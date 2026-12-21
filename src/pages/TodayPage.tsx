@@ -9,7 +9,7 @@ import { useProgress } from '../state/ProgressContext';
 import type { View } from '../types';
 
 const PILLAR_COUNTS: Record<string, string> = {
-  nsdr: '2 recordings',
+  nsdr: '1 recording',
   meditation: '7 guided · timer',
   hypnosis: '5 sessions',
 };

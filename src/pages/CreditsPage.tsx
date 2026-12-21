@@ -34,9 +34,11 @@ export function CreditsPage({ navigate }: { navigate: (view: View) => void }) {
             </h2>
             <p>
               {OpenTracks.length} human-voiced recordings, released under CC0 1.0 or into the public
-              domain by their creators. No attribution is legally required for CC0; we credit every
-              creator anyway. Each file here was loudness-normalized, lightly trimmed of leading and
-              trailing silence, and re-encoded as MP3 — the words and performances are unchanged.
+              domain by their creators. Every one is free for commercial use — none uses a
+              non-commercial, no-derivatives, or fair-use-only license. No attribution is legally
+              required for CC0; we credit every creator anyway. Each file here was loudness-normalized,
+              lightly trimmed of leading and trailing silence, and re-encoded as MP3 — the words and
+              performances are unchanged.
             </p>
           </div>
         </div>
@@ -99,8 +101,9 @@ export function CreditsPage({ navigate }: { navigate: (view: View) => void }) {
               These {YawnTracks.length} sessions are original scripts written for Yawn in the
               self-hypnosis tradition popularized by Dr. David Spiegel at Stanford: the eye-roll
               induction, floating in a safe place, the divided screen, and a 3–2–1 return. They are
-              narrated by an AI voice (ElevenLabs, voice “Brian”). No recording by Dr. Spiegel, Reveri,
-              or Huberman Lab is used or implied.
+              narrated by an AI voice (ElevenLabs, voice “Brian”) under a Creator plan whose terms
+              permit commercial use. No recording by Dr. Spiegel, Reveri, or Huberman Lab is used or
+              implied.
             </p>
           </div>
         </div>

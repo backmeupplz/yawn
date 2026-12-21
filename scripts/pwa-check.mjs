@@ -31,7 +31,7 @@ try {
   }));
   check('title', head.title.includes('Yawn'), head.title);
   check('manifest linked', head.manifest === '/manifest.webmanifest');
-  check('OG image meta', head.ogImage === '/og.png');
+  check('OG image meta', head.ogImage === 'https://useyawn.com/og.png', String(head.ogImage));
   check('apple touch icon linked', head.appleIcon === '/icons/apple-touch-icon.png');
 
   const sw = await page.evaluate(async () => {

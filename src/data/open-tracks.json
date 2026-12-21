@@ -28,34 +28,6 @@
     "sourceSha256": "eca477f513a642c4e57ef14098e3465c1f5954100feace3f343d98c8d6656bcc"
   },
   {
-    "id": "open-learn-to-relax-2",
-    "pillar": "nsdr",
-    "order": 2,
-    "title": "Learn to Relax: Body & Mind",
-    "shortTitle": "Learn to Relax",
-    "tag": "Deep relaxation",
-    "hook": "Two unhurried exercises for softening the body and quieting the mind.",
-    "description": "Gordon Rosenberg, a long-time relaxation teacher, reads two exercises from his guidebook Learn to Relax over gentle music. He begins by teaching you to listen to your body, then guides you in letting go of the constant stream of thought.",
-    "when": "Best in the evening, or after a long day.",
-    "narrator": "Gordon Rosenberg",
-    "duration": 1240.29,
-    "audio": "/audio/open/open-learn-to-relax-2.mp3",
-    "chapters": [],
-    "sleep": false,
-    "source": "open",
-    "note": null,
-    "license": {
-      "name": "CC0 1.0",
-      "short": "CC0",
-      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Gordon Rosenberg (music: Larry Reitz)",
-      "sourceName": "Internet Archive",
-      "sourceUrl": "https://archive.org/details/LearnToRelaxAudiobook-Part2",
-      "modifications": "Loudness-normalized, leading and trailing silence trimmed, re-encoded as MP3."
-    },
-    "sourceSha256": "5b5380df55c621e5035590344339e697cdec7682036937854a5e4d696836cfa1"
-  },
-  {
     "id": "open-doggo-3-min-reset",
     "pillar": "meditation",
     "order": 1,

@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+.gitignore
+.github
+.forgejo
+scripts
+README.md
+Dockerfile
+Caddyfile
+.dockerignore

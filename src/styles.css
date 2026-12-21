@@ -1296,6 +1296,24 @@ p {
 .info-tile p:last-child {
   margin-bottom: 0;
 }
+.info-tile--wide {
+  min-height: 0;
+  margin-bottom: 42px;
+  padding: 30px 34px;
+}
+.info-tile--wide h3 {
+  max-width: 19ch;
+}
+.info-tile--wide p {
+  max-width: 74ch;
+}
+.info-tile--wide::after {
+  width: 250px;
+  height: 250px;
+  right: -60px;
+  bottom: -150px;
+  box-shadow: 0 0 0 34px color-mix(in srgb, var(--accent) 7%, transparent), 0 0 0 70px color-mix(in srgb, var(--accent) 5%, transparent);
+}
 .info-tile .btn {
   align-self: flex-start;
   margin-top: 8px;
@@ -3536,6 +3554,9 @@ p {
   .info-tile {
     min-height: 0;
     padding: 24px 22px;
+  }
+  .info-tile--wide {
+    margin-bottom: 32px;
   }
   .steps-row {
     grid-template-columns: 1fr;

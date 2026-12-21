@@ -1,0 +1,18 @@
+# syntax=docker/dockerfile:1
+
+# Build the Vite app inside the image so the deployed site matches the repo.
+FROM node:24-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY tsconfig.json vite.config.ts vitest.config.ts index.html ./
+COPY src ./src
+COPY public ./public
+RUN npm run build
+
+# Serve the static build with Caddy behind Tugport's TLS proxy.
+FROM caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+# Drop once caddy:2-alpine is re-pushed with openssl >= 3.5.10 (same pin as homestill docs).
+RUN apk upgrade --no-cache
+COPY Caddyfile /etc/caddy/Caddyfile
+COPY --from=build /app/dist /srv

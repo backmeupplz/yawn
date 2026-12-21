@@ -6,6 +6,4 @@ dist
 .forgejo
 scripts
 README.md
-Dockerfile
-Caddyfile
 .dockerignore

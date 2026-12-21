@@ -39,30 +39,73 @@ try {
   check('live apex responds 200', resp?.status() === 200, String(resp?.status()));
   check('title', (await page.title()).includes('Yawn'));
   check('canonical domain', (await page.locator('link[rel=canonical]').getAttribute('href')) === 'https://useyawn.com/');
-  check('OG image absolute', (await page.locator('meta[property="og:image"]').getAttribute('content')) === 'https://useyawn.com/og.png');
-  check('home renders', (await page.locator('h1').innerText()).includes('How would you like'));
-  check('sidebar says 9 human-voiced recordings', (await page.locator('.sidebar-card').innerText()).includes('9 human-voiced recordings'));
+
+  // Open Graph / Twitter cards: every required tag, absolute URLs, and a real 1200x630 PNG.
+  const meta = await page.evaluate(() => {
+    const get = (sel, attr = 'content') => document.querySelector(sel)?.getAttribute(attr) || '';
+    return {
+      ogType: get('meta[property="og:type"]'),
+      ogSite: get('meta[property="og:site_name"]'),
+      ogLocale: get('meta[property="og:locale"]'),
+      ogUrl: get('meta[property="og:url"]'),
+      ogTitle: get('meta[property="og:title"]'),
+      ogDesc: get('meta[property="og:description"]'),
+      ogImage: get('meta[property="og:image"]'),
+      ogImageSecure: get('meta[property="og:image:secure_url"]'),
+      ogImageType: get('meta[property="og:image:type"]'),
+      ogImageWidth: get('meta[property="og:image:width"]'),
+      ogImageHeight: get('meta[property="og:image:height"]'),
+      ogImageAlt: get('meta[property="og:image:alt"]'),
+      twCard: get('meta[name="twitter:card"]'),
+      twTitle: get('meta[name="twitter:title"]'),
+      twDesc: get('meta[name="twitter:description"]'),
+      twImage: get('meta[name="twitter:image"]'),
+      twImageAlt: get('meta[name="twitter:image:alt"]'),
+      title: document.title,
+      desc: get('meta[name="description"]'),
+    };
+  });
+  check('OG core tags complete', meta.ogType === 'website' && meta.ogSite === 'Yawn' && meta.ogLocale === 'en_US' && meta.ogUrl === 'https://useyawn.com/' && meta.ogTitle === meta.title, JSON.stringify({ t: meta.ogTitle, u: meta.ogUrl }));
+  check('OG descriptions present', meta.ogDesc.length > 50 && meta.ogDesc.length < 220 && meta.desc.length > 50, `${meta.ogDesc.length}/${meta.desc.length} chars`);
+  check('OG image tags complete', meta.ogImage === 'https://useyawn.com/og.png' && meta.ogImageSecure === 'https://useyawn.com/og.png' && meta.ogImageType === 'image/png' && meta.ogImageWidth === '1200' && meta.ogImageHeight === '630' && meta.ogImageAlt.length > 20, meta.ogImage);
+  check('Twitter card tags complete', meta.twCard === 'summary_large_image' && meta.twTitle === meta.ogTitle && meta.twDesc === meta.ogDesc && meta.twImage === 'https://useyawn.com/og.png' && meta.twImageAlt.length > 20);
+  const ogFile = await page.evaluate(async () => {
+    const res = await fetch('/og.png');
+    const buf = new Uint8Array(await res.arrayBuffer());
+    const view = new DataView(buf.buffer);
+    return { status: res.status, type: res.headers.get('content-type'), bytes: buf.length, signature: String.fromCharCode(...buf.slice(1, 4)), width: view.getUint32(16), height: view.getUint32(20) };
+  });
+  check('OG image is a 1200x630 PNG', ogFile.status === 200 && ogFile.type === 'image/png' && ogFile.signature === 'PNG' && ogFile.width === 1200 && ogFile.height === 630 && ogFile.bytes > 20000 && ogFile.bytes < 1048576, JSON.stringify(ogFile));
+
+  check('home renders', (await page.locator('h1').innerText()).trim() === 'Today');
+  check('home notes open source + MIT', (await page.locator('.page--today').innerText()).includes('open source (MIT)'));
+  const homeText = await page.locator('.page--today').innerText();
+  check('home states open + original counts', homeText.includes('9 human-voiced recordings') && homeText.includes('6 original Yawn voiceovers'));
+  check('home has a Send feedback button', (await page.locator('.feedback-btn').first().innerText()).includes('Send feedback'));
   check('no removed Learn to Relax track', !(await page.content()).includes('Learn to Relax'));
 
-  // Credits page: 9 open recordings, 4 originals, commercial wording.
+  // Credits page: 9 open recordings, 6 originals, commercial wording.
   await page.goto(`${BASE}/#/credits`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(300);
-  const openCards = await page.locator('.credit-card').count();
+  const openEntries = await page.locator('.credit-entry').count();
   const yawnRows = await page.locator('.credit-table-row:not(.credit-table-head)').count();
   const creditsText = await page.locator('.page--credits').innerText();
-  check('credits lists 9 open recordings', openCards === 9, `cards=${openCards}`);
-  check('credits lists 4 Yawn originals', yawnRows === 4, `rows=${yawnRows}`);
+  check('credits lists 9 open recordings', openEntries === 9, `entries=${openEntries}`);
+  check('credits lists 6 Yawn originals', yawnRows === 6, `rows=${yawnRows}`);
   check('credits state commercial-use clearance', creditsText.includes('free for commercial use'));
+  check('credits name the new AI voices', ['George', 'Lily', 'Serena'].every((v) => creditsText.includes(v)));
   check('credits still exclude removed track', !creditsText.includes('Learn to Relax') && !creditsText.includes('Larry Reitz'));
 
-  // NSDR page: one featured recording, no empty library grid.
+  // NSDR page: new 10-minute original, 20-minute original, open yoga nidra.
   await page.goto(`${BASE}/#/nsdr`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(300);
-  check('NSDR has one featured recording', (await page.locator('.featured').count()) === 1 && (await page.locator('.featured-title').innerText()).includes('Yoga Nidra'));
-  check('NSDR note explains one recording', (await page.locator('.nsdr-info').innerText()).includes('commercially'));
+  check('NSDR featured is 10-Minute Reset', (await page.locator('.featured-title').innerText()).trim() === '10-Minute Reset');
+  const nsdrRows = await page.locator('.track-card-title').allInnerTexts();
+  check('NSDR lists Deep Rest and Yoga Nidra', nsdrRows.some((x) => x.includes('Deep Rest')) && nsdrRows.some((x) => x.includes('Yoga Nidra')), nsdrRows.join(', '));
+  check('NSDR page keeps the note', (await page.locator('.note').innerText()).includes('You may fall asleep'));
 
-  // Play the open recording through Cloudflare and verify time advances.
-  await page.locator('.featured .btn--accent').click();
+  // Play the open yoga nidra recording through Cloudflare and verify time advances.
+  await page.locator('.track-card', { hasText: 'Yoga Nidra' }).click();
   await page.locator('.player-overlay').waitFor();
   await page.waitForTimeout(2600);
   const t = await page.locator('.player-times span').first().innerText();
@@ -89,7 +132,7 @@ try {
   try {
     await page.reload({ waitUntil: 'domcontentloaded', timeout: 10000 });
     await page.waitForTimeout(600);
-    offlineOk = (await page.locator('h1').innerText()).includes('Rest without');
+    offlineOk = (await page.locator('h1').innerText()).trim() === 'NSDR';
   } catch (e) {
     console.log('offline reload error:', e.message.split('\n')[0]);
   }

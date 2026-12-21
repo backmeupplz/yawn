@@ -1,7 +1,7 @@
-import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
-import { PillarArt } from '../components/Art';
+import { ArrowRight } from 'lucide-react';
+import { FeedbackButton } from '../components/FeedbackButton';
 import { FeaturedTrack } from '../components/TrackCards';
-import { OPEN_TRACK_COUNT, pickDailyTrack } from '../data/catalog';
+import { OPEN_TRACK_COUNT, TRACKS, pickDailyTrack } from '../data/catalog';
 import { PILLARS, PILLAR_ORDER } from '../data/pillars';
 import { formatMinutes } from '../lib/format';
 import { computeStreak, minutesThisWeek } from '../lib/progress';
@@ -9,7 +9,7 @@ import { useProgress } from '../state/ProgressContext';
 import type { View } from '../types';
 
 const PILLAR_COUNTS: Record<string, string> = {
-  nsdr: '1 recording',
+  nsdr: '3 recordings',
   meditation: '7 guided · timer',
   hypnosis: '5 sessions',
 };
@@ -18,102 +18,79 @@ export function TodayPage({ navigate }: { navigate: (view: View) => void }) {
   const { history } = useProgress();
   const now = new Date();
   const daily = pickDailyTrack(now);
-  const dateLabel = new Intl.DateTimeFormat('en-US', {
+  const dateLabel = new Intl.DateTimeFormat('en-GB', {
     weekday: 'long',
-    month: 'long',
     day: 'numeric',
+    month: 'long',
   }).format(now);
   const weekMinutes = minutesThisWeek(history, now);
   const streak = computeStreak(history, now);
+  const yawnOriginals = TRACKS.length - OPEN_TRACK_COUNT;
 
   return (
     <div className="page page--today">
       <header className="today-head">
         <div className="today-head-copy">
-          <p className="eyebrow">{dateLabel}</p>
-          <h1 className="display">
-            How would you like to <em>rest</em>?
-          </h1>
+          <p className="today-date">{dateLabel}</p>
+          <h1 className="display">Today</h1>
           <p className="lede">
-            Three ways to downshift — non-sleep deep rest, meditation, and self-hypnosis. No account
-            needed. Pick what fits the moment.
+            Guided rest, meditation, and self-hypnosis. Pick a practice and press play. No account, and
+            everything is stored on this device.
           </p>
         </div>
-        <div className="today-stats" aria-label="Your practice this week">
-          <div className="today-stat">
-            <span className="today-stat-value">{formatMinutes(weekMinutes)}</span>
-            <span className="today-stat-label">this week</span>
-          </div>
-          <span className="today-stat-rule" aria-hidden="true" />
-          <div className="today-stat">
-            <span className="today-stat-value">
-              {streak} <small>{streak === 1 ? 'day' : 'days'}</small>
-            </span>
-            <span className="today-stat-label">current streak</span>
-          </div>
+        <div className="today-tools">
+          <FeedbackButton />
+          <p className="today-stats-line">
+            {weekMinutes > 0 ? `${formatMinutes(weekMinutes)} this week` : 'No sessions yet'}
+            {streak > 0 ? ` · ${streak}-day streak` : ''} ·{' '}
+            <button type="button" className="inline-link" onClick={() => navigate('you')}>
+              Your practice
+            </button>
+          </p>
         </div>
       </header>
 
-      <FeaturedTrack track={daily.track} eyebrow={`Today’s pick · ${daily.reason}`} />
+      <FeaturedTrack track={daily.track} eyebrow={`Today’s pick: ${daily.reason.toLowerCase()}`} />
 
-      <section className="today-pillars" aria-labelledby="pillars-heading">
+      <section className="pillars-section" aria-labelledby="practices-heading">
         <div className="section-head">
-          <div>
-            <p className="eyebrow">Choose your doorway</p>
-            <h2 id="pillars-heading" className="display-2">
-              Three ways to <em>downshift</em>.
-            </h2>
-          </div>
-          <p className="section-aside">
-            Lying down, sitting still, or turning inward on a cue. Each has its own pace.
-          </p>
+          <h2 id="practices-heading" className="section-title">
+            Practices
+          </h2>
         </div>
-
-        <div className="pillar-grid">
-          {PILLAR_ORDER.map((id, i) => {
+        <div className="pillar-list">
+          {PILLAR_ORDER.map((id) => {
             const p = PILLARS[id];
             return (
               <button
                 key={id}
                 type="button"
-                className={`pillar-card pillar-${id}`}
+                className={`pillar-row pillar-${id}`}
                 onClick={() => navigate(id)}
-                aria-label={`Explore ${p.name}`}
+                aria-label={`Open ${p.name}`}
               >
-                <div className="pillar-card-art">
-                  <PillarArt pillar={id} variant={[0, 2, 3][i]} />
-                  <span className="pillar-card-count">{PILLAR_COUNTS[id]}</span>
-                </div>
-                <div className="pillar-card-body">
-                  <span className="eyebrow">{p.kicker}</span>
-                  <h3 className="pillar-card-title">{p.name}</h3>
-                  <p className="pillar-card-text">{p.short}</p>
-                  <span className="pillar-card-cta">
-                    Explore {p.name} <ArrowRight size={16} />
-                  </span>
-                </div>
+                <span className="pillar-swatch" aria-hidden="true" />
+                <span className="pillar-row-name">{p.name}</span>
+                <span className="pillar-row-desc">{p.short}</span>
+                <span className="pillar-row-count">{PILLAR_COUNTS[id]}</span>
+                <ArrowRight size={18} aria-hidden="true" />
               </button>
             );
           })}
         </div>
       </section>
 
-      <section className="open-note" aria-label="About our recordings">
-        <span className="open-note-icon" aria-hidden="true">
-          <ShieldCheck size={20} strokeWidth={1.9} />
-        </span>
-        <div className="open-note-copy">
-          <h3>Human voices, openly licensed.</h3>
-          <p>
-            {OPEN_TRACK_COUNT} recordings in the library are real human readings released under CC0 or
-            into the public domain, credited to their creators. The Spiegel-inspired hypnosis originals
-            are narrated by an AI voice and labelled clearly.
-          </p>
-        </div>
-        <button type="button" className="text-link open-note-link" onClick={() => navigate('credits')}>
-          Credits &amp; licenses <ArrowUpRight size={15} />
+      <p className="page-note">
+        {OPEN_TRACK_COUNT} human-voiced recordings are CC0 or public domain. {yawnOriginals} original Yawn
+        voiceovers are voiced by AI and labelled. The app is open source (MIT):{' '}
+        <a className="inline-link" href="https://github.com/backmeupplz/yawn" target="_blank" rel="noreferrer">
+          code on GitHub
+        </a>
+        {' · '}
+        <button type="button" className="inline-link" onClick={() => navigate('credits')}>
+          Credits &amp; licenses
         </button>
-      </section>
+      </p>
     </div>
   );
 }

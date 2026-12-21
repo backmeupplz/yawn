@@ -1,17 +1,6 @@
 import { useState } from 'react';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  CheckCircle2,
-  Clock3,
-  Flame,
-  Moon,
-  RotateCcw,
-  ShieldCheck,
-  Sun,
-  Timer as TimerIcon,
-  Trash2,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Moon, Sun, Timer as TimerIcon, Trash2 } from 'lucide-react';
+import { FeedbackButton } from '../components/FeedbackButton';
 import { PILLARS } from '../data/pillars';
 import type { Theme } from '../hooks/useTheme';
 import { formatDurationLabel, formatMinutes } from '../lib/format';
@@ -48,81 +37,76 @@ export function YouPage({
 
   return (
     <div className="page page--you">
-      <header className="pillar-head">
-        <p className="eyebrow">Your practice</p>
-        <h1 className="display">
-          Small pauses, <em>quietly counted</em>.
-        </h1>
+      <header className="page-head">
+        <h1 className="display">Your practice</h1>
         <p className="lede">
-          Your sessions and streak live only on this device — no account, no cloud, no tracking. A
-          session counts when a recording or timer runs to the end.
+          Stored only on this device. No account, no cloud, no analytics. A session counts when a recording
+          or timer runs to the end.
         </p>
       </header>
 
-      <section className="stat-grid" aria-label="Practice totals">
-        <div className="stat-card">
-          <span className="stat-icon" aria-hidden="true"><Clock3 size={19} /></span>
+      <section className="practice-summary" aria-label="Practice totals">
+        <div className="summary-item">
           <span className="stat-value">{formatMinutes(total)}</span>
-          <span className="stat-label">practiced all time</span>
+          <span className="summary-label">practiced all time</span>
         </div>
-        <div className="stat-card">
-          <span className="stat-icon" aria-hidden="true"><Flame size={19} /></span>
+        <div className="summary-item">
           <span className="stat-value">
             {streak} <small>{streak === 1 ? 'day' : 'days'}</small>
           </span>
-          <span className="stat-label">current streak</span>
+          <span className="summary-label">current streak</span>
         </div>
-        <div className="stat-card">
-          <span className="stat-icon" aria-hidden="true"><CheckCircle2 size={19} /></span>
+        <div className="summary-item">
           <span className="stat-value">{history.length}</span>
-          <span className="stat-label">{history.length === 1 ? 'session completed' : 'sessions completed'}</span>
+          <span className="summary-label">{history.length === 1 ? 'session completed' : 'sessions completed'}</span>
         </div>
       </section>
 
       <div className="you-grid">
-        <section className="panel week-panel" aria-labelledby="week-heading">
-          <div className="panel-head">
-            <div>
-              <p className="eyebrow">This week</p>
-              <h2 id="week-heading" className="display-2">
-                Your <em>week</em>
-              </h2>
-            </div>
-            <span className="panel-aside">{formatMinutes(weekMinutes)}</span>
+        <section className="block week-block" aria-labelledby="week-heading">
+          <div className="block-head">
+            <h2 id="week-heading" className="section-title">This week</h2>
+            <span className="section-count">{formatMinutes(weekMinutes)}</span>
           </div>
-          <div className="week-chart" role="img" aria-label={`Minutes practiced each day this week: ${buckets.map((b) => `${new Intl.DateTimeFormat('en-US', { weekday: 'long' }).format(b.date)} ${Math.round(b.minutes)} minutes`).join(', ')}`}>
+          <div
+            className="week-chart"
+            role="img"
+            aria-label={`Minutes practiced each day this week: ${buckets
+              .map((b) => `${new Intl.DateTimeFormat('en-US', { weekday: 'long' }).format(b.date)} ${Math.round(b.minutes)} minutes`)
+              .join(', ')}`}
+          >
             {buckets.map((b) => (
               <div key={b.key} className={`week-col ${b.isToday ? 'is-today' : ''}`}>
                 <div className="week-bar-track">
                   {b.minutes > 0 && (
-                    <span
-                      className="week-bar"
-                      style={{ height: `${Math.max(9, Math.round((b.minutes / maxMinutes) * 100))}%` }}
-                    />
+                    <span className="week-bar" style={{ height: `${Math.max(6, Math.round((b.minutes / maxMinutes) * 100))}%` }} />
                   )}
                 </div>
                 <span className="week-day">{b.label}</span>
-                <span className="week-value">{b.minutes > 0 ? `${Math.round(b.minutes)}m` : '·'}</span>
+                <span className="week-value">{b.minutes > 0 ? `${Math.round(b.minutes)}m` : '–'}</span>
               </div>
             ))}
           </div>
-          <p className="week-note">A session is a full recording or a completed timer — not minutes opened and closed.</p>
+          <p className="week-note">A session is a full recording or a completed timer.</p>
         </section>
 
-        <section className="panel settings-panel" aria-labelledby="settings-heading">
-          <div className="panel-head">
+        <section className="block settings-block" aria-labelledby="settings-heading">
+          <div className="block-head">
+            <h2 id="settings-heading" className="section-title">Settings</h2>
+          </div>
+
+          <div className="setting-row">
             <div>
-              <p className="eyebrow">Settings</p>
-              <h2 id="settings-heading" className="display-2">
-                Make it <em>yours</em>.
-              </h2>
+              <span className="setting-title">Send feedback</span>
+              <span className="setting-desc">Questions, bugs, or a voice you’d like added.</span>
             </div>
+            <FeedbackButton />
           </div>
 
           <div className="setting-row">
             <div>
               <span className="setting-title">Appearance</span>
-              <span className="setting-desc">Dusk is easier on the eyes at night.</span>
+              <span className="setting-desc">Dark is easier on the eyes at night.</span>
             </div>
             <div className="theme-seg" role="group" aria-label="Appearance">
               <button
@@ -131,7 +115,7 @@ export function YouPage({
                 onClick={() => theme !== 'light' && toggleTheme()}
                 aria-pressed={theme === 'light'}
               >
-                <Sun size={15} /> Light
+                <Sun size={14} /> Light
               </button>
               <button
                 type="button"
@@ -139,18 +123,17 @@ export function YouPage({
                 onClick={() => theme !== 'dark' && toggleTheme()}
                 aria-pressed={theme === 'dark'}
               >
-                <Moon size={15} /> Dusk
+                <Moon size={14} /> Dark
               </button>
             </div>
           </div>
 
           <button type="button" className="setting-link" onClick={() => navigate('credits')}>
-            <span className="setting-icon" aria-hidden="true"><ShieldCheck size={18} /></span>
             <span className="setting-link-copy">
               <span className="setting-title">Credits &amp; licenses</span>
-              <span className="setting-desc">Every voice, script, sound, and font behind Yawn.</span>
+              <span className="setting-desc">Every recording, voice, script, sound, and font behind Yawn.</span>
             </span>
-            <ArrowUpRight size={17} />
+            <ArrowUpRight size={16} />
           </button>
 
           <div className="setting-row setting-row--reset">
@@ -169,7 +152,7 @@ export function YouPage({
                 onClick={() => setConfirmReset(true)}
                 disabled={!history.length}
               >
-                <Trash2 size={15} /> Reset
+                <Trash2 size={14} /> Reset
               </button>
             ) : null}
           </div>
@@ -188,7 +171,7 @@ export function YouPage({
                     setConfirmReset(false);
                   }}
                 >
-                  <RotateCcw size={15} /> Reset everything
+                  Reset everything
                 </button>
               </div>
             </div>
@@ -196,28 +179,20 @@ export function YouPage({
         </section>
       </div>
 
-      <section className="panel recent-panel" aria-labelledby="recent-heading">
-        <div className="panel-head">
-          <div>
-            <p className="eyebrow">Recent sessions</p>
-            <h2 id="recent-heading" className="display-2">
-              Recently <em>rested</em>
-            </h2>
-          </div>
-          {recent.length > 0 && <span className="panel-aside">{recent.length} shown</span>}
+      <section className="block recent-block" aria-labelledby="recent-heading">
+        <div className="block-head">
+          <h2 id="recent-heading" className="section-title">Recent sessions</h2>
+          {recent.length > 0 && <span className="section-count">{recent.length} shown</span>}
         </div>
 
         {recent.length === 0 ? (
           <div className="empty-state">
-            <span className="empty-mark" aria-hidden="true">
-              <Moon size={24} strokeWidth={1.7} />
-            </span>
             <div>
-              <h3>Your first pause will appear here.</h3>
-              <p>Finish any recording or timer and it will be added to this list, privately, on this device.</p>
+              <h3>No sessions yet.</h3>
+              <p>Finish a recording or timer and it will be listed here, privately, on this device.</p>
             </div>
             <button type="button" className="btn btn--accent" onClick={() => navigate('meditation')}>
-              Find a practice <ArrowRight size={16} />
+              Find a practice <ArrowRight size={15} />
             </button>
           </div>
         ) : (
@@ -227,7 +202,6 @@ export function YouPage({
               const meta = PILLARS[pillar];
               return (
                 <li key={entry.id} className={`session-row pillar-${pillar}`}>
-                  <span className="session-dot" aria-hidden="true" />
                   <span className="session-main">
                     <span className="session-title">{entry.title}</span>
                     <span className="session-sub">

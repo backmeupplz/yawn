@@ -1,4 +1,4 @@
-import { PillarFootnote, PillarHeader, StepsRow } from '../components/PillarBits';
+import { PillarFootnote, PillarHeader } from '../components/PillarBits';
 import { FeaturedTrack, TrackCard } from '../components/TrackCards';
 import { tracksByPillar } from '../data/catalog';
 
@@ -10,60 +10,33 @@ export function NsdrPage() {
     <div className="page page--pillar pillar-nsdr">
       <PillarHeader pillar="nsdr" />
 
-      {featured && <FeaturedTrack track={featured} eyebrow="Start here · Full-length" />}
+      {featured && <FeaturedTrack track={featured} eyebrow="Start here" />}
 
-      {rest.length > 0 ? (
-        <section className="library-section" aria-labelledby="nsdr-library">
-          <div className="section-head">
-            <div>
-              <p className="eyebrow">The library</p>
-              <h2 id="nsdr-library" className="display-2">
-                Longer ways to <em>let go</em>.
-              </h2>
-            </div>
-            <p className="section-aside">
-              NSDR is the modern umbrella term; yoga nidra is its older, traditional name.
-            </p>
-          </div>
-          <div className="track-grid track-grid--two">
-            {rest.map((track) => (
-              <TrackCard key={track.id} track={track} />
-            ))}
-            <aside className="info-tile pillar-nsdr">
-              <span className="eyebrow">Good to know</span>
-              <h3 className="display-2">
-                You may fall asleep. <em>That’s okay.</em>
-              </h3>
-              <p>
-                NSDR sits between waking and sleeping. Drifting happens, especially in a half-hour
-                practice. When you notice, come back to the voice or the feeling of the body resting.
-              </p>
-              <p>
-                Lie down, cover up if you can, and give yourself the whole length of the recording. There
-                is nothing to get right.
-              </p>
-            </aside>
-          </div>
-        </section>
-      ) : (
-        <aside className="info-tile info-tile--wide nsdr-info" aria-label="Good to know about NSDR">
-          <span className="eyebrow">Good to know</span>
-          <h3 className="display-2">
-            You may fall asleep. <em>That’s okay.</em>
-          </h3>
-          <p>
-            NSDR sits between waking and sleeping. Drifting happens, especially in a half-hour practice.
-            When you notice, come back to the voice or the feeling of the body resting.
-          </p>
-          <p>
-            Lie down, cover up if you can, and give yourself the whole length of the recording. There is
-            nothing to get right. We add new recordings slowly, and only when their creators have
-            released them for anyone to use — including commercially.
-          </p>
-        </aside>
-      )}
+      <section className="library-section" aria-labelledby="nsdr-library">
+        <div className="section-head">
+          <h2 id="nsdr-library" className="section-title">
+            All NSDR sessions
+          </h2>
+          <span className="section-count">{tracks.length} sessions</span>
+        </div>
+        <div className="track-list">
+          {rest.map((track, i) => (
+            <TrackCard key={track.id} track={track} index={i + 2} />
+          ))}
+        </div>
+      </section>
 
-      <StepsRow pillar="nsdr" />
+      <aside className="note">
+        <h2>You may fall asleep. That’s okay.</h2>
+        <p>
+          NSDR sits between waking and sleeping. Drifting happens, especially in a 20- or 30-minute practice.
+          When you notice, come back to the voice or to the feeling of the body resting.
+        </p>
+        <p>
+          Lie down, cover up if you can, and give yourself the whole recording. There is nothing to get right.
+        </p>
+      </aside>
+
       <PillarFootnote pillar="nsdr" />
     </div>
   );

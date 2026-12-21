@@ -27,8 +27,9 @@ try {
   });
   await page.reload({ waitUntil: 'networkidle' });
 
-  // Open licensed recording: play, check UI, skip forward, close, resume.
-  await page.locator('.featured .btn--accent').click();
+  // Open licensed recording (Yoga Nidra, now a row in the NSDR list): play, check UI, skip forward, close, resume.
+  const yogaRow = page.locator('.track-card', { hasText: 'Yoga Nidra' });
+  await yogaRow.click();
   await page.locator('.player-overlay').waitFor();
   await page.waitForTimeout(2300);
   const t1 = await page.locator('.player-times span').first().innerText();
@@ -43,7 +44,7 @@ try {
   check('position saved on close', nsdrPos > 1, `saved=${nsdrPos.toFixed(1)}s`);
 
   // Replay should resume where it left off.
-  await page.locator('.featured .btn--accent').click();
+  await yogaRow.click();
   await page.locator('.player-overlay').waitFor();
   await page.waitForTimeout(1200);
   const tResume = await page.locator('.player-times span').first().innerText();
@@ -87,7 +88,7 @@ try {
   await page.locator('.mini-icon[aria-label="Close player"]').click();
   await page.goBack();
   await page.waitForTimeout(300);
-  check('browser back switches view', (await page.locator('h1').innerText()).includes('Rest without sleeping'));
+  check('browser back switches view', (await page.locator('h1').innerText()).trim() === 'NSDR');
 
   check('no console errors', errors.length === 0, errors.join(' | '));
   console.log(failed ? `${failed} failed` : 'All extra checks passed');

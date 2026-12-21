@@ -55,55 +55,31 @@ function Switch({
   );
 }
 
-function TimerRing({ progress, time, caption }: { progress: number; time: string; caption: string }) {
-  const r = 138;
-  const c = 2 * Math.PI * r;
-  return (
-    <div className="timer-stage">
-      <span className="timer-halo timer-halo--one" aria-hidden="true" />
-      <span className="timer-halo timer-halo--two" aria-hidden="true" />
-      <svg className="timer-ring" viewBox="0 0 320 320" role="img" aria-label={`${time} remaining. ${caption}`}>
-        <circle cx="160" cy="160" r={r} className="timer-ring-track" />
-        <circle
-          cx="160"
-          cy="160"
-          r={r}
-          className="timer-ring-progress"
-          strokeDasharray={c}
-          strokeDashoffset={c * (1 - Math.max(0, Math.min(1, progress)))}
-          strokeLinecap="round"
-          transform="rotate(-90 160 160)"
-        />
-      </svg>
-      <div className="timer-center">
-        <span className="timer-time">{time}</span>
-        <span className="timer-caption">{caption}</span>
-      </div>
-    </div>
-  );
-}
-
 export function TimerPanel() {
   const timer = useTimer();
   const { settings, status, durationSec, displayTime, progress } = timer;
 
   if (status === 'running' || status === 'paused') {
     const running = status === 'running';
-    const caption = running ? 'remaining' : 'paused';
+    const metaParts = [
+      ambientLabel(timer.settings.ambient),
+      settings.intervalBell ? `bell every ${settings.intervalMinutes} min` : 'no interval bells',
+      settings.endBell ? 'closing bell on' : 'closing bell off',
+    ];
     return (
       <section className={`timer-live ${running ? 'is-running' : 'is-paused'}`} aria-label="Unguided meditation timer">
         <div className="timer-live-head">
-          <p className="eyebrow">Unguided meditation</p>
-          <h2 className="display-2">
-            {running ? (
-              <>Let the timer <em>hold the space</em>.</>
-            ) : (
-              <>Paused. <em>Take your time.</em></>
-            )}
-          </h2>
+          <p className="timer-mode">Unguided meditation · {formatDurationLabel(durationSec)}</p>
+          <h2 className="display-2">{running ? 'Sit with the timer.' : 'Timer paused.'}</h2>
         </div>
 
-        <TimerRing progress={progress} time={displayTime} caption={caption} />
+        <div className="timer-clock">
+          <span className="timer-time">{displayTime}</span>
+          <span className="timer-caption">{running ? 'remaining' : 'paused'}</span>
+        </div>
+        <div className="timer-progress" role="progressbar" aria-label="Timer progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
+          <span style={{ width: `${Math.max(0, Math.min(100, progress * 100))}%` }} />
+        </div>
 
         <div className="timer-live-controls">
           <button
@@ -112,22 +88,18 @@ export function TimerPanel() {
             onClick={() => (running ? timer.pause() : timer.resume())}
             aria-label={running ? 'Pause timer' : 'Resume timer'}
           >
-            {running ? <Pause size={18} fill="currentColor" strokeWidth={0} /> : <Play size={18} fill="currentColor" strokeWidth={0} />}
+            {running ? <Pause size={16} fill="currentColor" strokeWidth={0} /> : <Play size={16} fill="currentColor" strokeWidth={0} />}
             {running ? 'Pause' : 'Resume'}
           </button>
           <button type="button" className="btn btn--ghost" onClick={timer.addFive}>
-            <Plus size={17} /> 5 min
+            <Plus size={16} /> 5 min
           </button>
           <button type="button" className="btn btn--quiet" onClick={timer.reset}>
             End timer
           </button>
         </div>
 
-        <ul className="timer-live-meta" aria-label="Timer settings">
-          <li>{ambientLabel(timer.settings.ambient)}</li>
-          <li>{settings.intervalBell ? `Bell every ${settings.intervalMinutes} min` : 'No interval bells'}</li>
-          <li>{settings.endBell ? 'Closing bell on' : 'Closing bell off'}</li>
-        </ul>
+        <p className="timer-live-meta">{metaParts.join(' · ')}</p>
         <p className="timer-soft-note">
           Nothing to achieve. When the mind wanders, notice, and come back to the next breath.
         </p>
@@ -138,20 +110,17 @@ export function TimerPanel() {
   if (status === 'finished') {
     return (
       <section className="timer-live timer-finished" aria-label="Timer complete">
-        <div className="timer-done-mark" aria-hidden="true">
-          <Check size={30} strokeWidth={2.2} />
-        </div>
-        <p className="eyebrow">Timer complete</p>
-        <h2 className="display-2">
-          That was <em>yours</em>.
-        </h2>
+        <span className="timer-done-mark" aria-hidden="true">
+          <Check size={22} strokeWidth={2.2} />
+        </span>
+        <h2 className="display-2">Session complete</h2>
         <p className="timer-finished-copy">
-          {formatDurationLabel(durationSec)} of quiet, logged to your practice. Stay a little longer if
-          you like, or carry on with your day.
+          {formatDurationLabel(durationSec)} of quiet, saved to your practice. Stay a little longer if you
+          like, or carry on with your day.
         </p>
         <div className="timer-live-controls">
           <button type="button" className="btn btn--accent btn--lg" onClick={timer.start}>
-            <RotateCcw size={18} /> Sit again
+            <RotateCcw size={16} /> Sit again
           </button>
           <button type="button" className="btn btn--ghost" onClick={timer.reset}>
             Done
@@ -179,13 +148,10 @@ export function TimerPanel() {
   return (
     <section className="timer-idle" aria-label="Set up your unguided meditation">
       <div className="timer-form">
-        <p className="eyebrow">Unguided timer</p>
-        <h2 className="display-2">
-          Sit for <em>as long as you like</em>.
-        </h2>
+        <h2 className="display-2">Meditation timer</h2>
         <p className="timer-lede">
-          No voice, no script. Choose a length, add a little sound if it helps, and let the bells mark
-          the beginning and the end.
+          No voice and no script. Choose a length, add a soundscape if it helps, and let the bells mark the
+          beginning and the end.
         </p>
 
         <div className="timer-field">
@@ -208,13 +174,13 @@ export function TimerPanel() {
           </div>
           <div className="timer-stepper">
             <button type="button" className="stepper-btn" onClick={dec} aria-label="Decrease minutes" disabled={minutes <= 1}>
-              <Minus size={16} />
+              <Minus size={15} />
             </button>
             <span className="timer-stepper-value" aria-live="polite">
               {minutes} <small>min</small>
             </span>
             <button type="button" className="stepper-btn" onClick={inc} aria-label="Increase minutes" disabled={minutes >= 120}>
-              <Plus size={16} />
+              <Plus size={15} />
             </button>
           </div>
         </div>
@@ -222,7 +188,7 @@ export function TimerPanel() {
         <div className="timer-field">
           <div className="timer-field-head">
             <span className="field-label" id="timer-sound-label">Soundscape</span>
-            <span className="field-hint">Loops gently under the timer</span>
+            <span className="field-hint">Loops under the timer</span>
           </div>
           <div className="ambient-grid" role="group" aria-labelledby="timer-sound-label">
             {AMBIENTS.map(({ key, label, icon: Icon }) => (
@@ -233,7 +199,7 @@ export function TimerPanel() {
                 onClick={() => timer.setAmbient(key)}
                 aria-pressed={settings.ambient === key}
               >
-                <Icon size={19} strokeWidth={1.9} />
+                <Icon size={18} strokeWidth={1.8} />
                 <span>{label}</span>
               </button>
             ))}
@@ -280,41 +246,13 @@ export function TimerPanel() {
         </div>
 
         <button type="button" className="btn btn--accent btn--lg timer-start" onClick={timer.start}>
-          <Play size={18} fill="currentColor" strokeWidth={0} />
+          <Play size={16} fill="currentColor" strokeWidth={0} />
           Begin {minutes}-minute sit
         </button>
-      </div>
-
-      <aside className="timer-preview" aria-label="Timer summary">
-        <span className="eyebrow">Your sit</span>
-        <div className="timer-preview-ring">
-          <svg viewBox="0 0 240 240" aria-hidden="true">
-            <circle cx="120" cy="120" r="100" className="timer-ring-track" />
-            <circle cx="120" cy="120" r="116" className="timer-preview-dash" />
-          </svg>
-          <div className="timer-preview-center">
-            <span className="timer-preview-time">{displayTime}</span>
-            <span className="timer-preview-unit">minutes of quiet</span>
-          </div>
-        </div>
-        <dl className="timer-summary">
-          <div>
-            <dt>Guidance</dt>
-            <dd>Just you</dd>
-          </div>
-          <div>
-            <dt>Sound</dt>
-            <dd>{ambientLabel(settings.ambient)}</dd>
-          </div>
-          <div>
-            <dt>Bells</dt>
-            <dd>{bellSummary}</dd>
-          </div>
-        </dl>
-        <p className="timer-preview-note">
-          Sit or lie down. Keep the screen on if you want the ring; lock it if you don’t.
+        <p className="timer-summary-line">
+          {minutes} min · {ambientLabel(settings.ambient)} · {bellSummary}
         </p>
-      </aside>
+      </div>
     </section>
   );
 }

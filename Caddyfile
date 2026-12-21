@@ -20,6 +20,6 @@
 	@fresh path / /index.html /sw.js /manifest.webmanifest
 	header @fresh Cache-Control "no-cache"
 
-	try_files {path} /index.html
+	try_files {path} {path}.html {path}/index.html /index.html
 	file_server
 }

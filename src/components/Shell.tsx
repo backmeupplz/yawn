@@ -1,5 +1,4 @@
 import {
-  ArrowUpRight,
   Eye,
   Flower2,
   House,
@@ -9,9 +8,9 @@ import {
   UserRound,
   type LucideIcon,
 } from 'lucide-react';
-import { OPEN_TRACK_COUNT } from '../data/catalog';
 import type { Theme } from '../hooks/useTheme';
 import type { View } from '../types';
+import { FeedbackButton } from './FeedbackButton';
 import { Wordmark } from './Logo';
 
 interface NavItem {
@@ -42,11 +41,9 @@ export function Sidebar({ view, navigate }: { view: View; navigate: (v: View) =>
     <aside className="sidebar">
       <div className="sidebar-top">
         <Wordmark onClick={() => navigate('today')} />
-        <p className="sidebar-tag">Deep rest, on demand.</p>
       </div>
 
       <nav className="side-nav" aria-label="Primary">
-        <span className="side-nav-label">Your space</span>
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active = view === item.id;
@@ -58,7 +55,7 @@ export function Sidebar({ view, navigate }: { view: View; navigate: (v: View) =>
               onClick={() => navigate(item.id)}
               aria-current={active ? 'page' : undefined}
             >
-              <Icon size={19} strokeWidth={active ? 2.2 : 1.8} />
+              <Icon size={18} strokeWidth={1.8} />
               <span>{item.label}</span>
             </button>
           );
@@ -66,17 +63,18 @@ export function Sidebar({ view, navigate }: { view: View; navigate: (v: View) =>
       </nav>
 
       <div className="sidebar-foot">
-        <div className="sidebar-card">
-          <span className="sidebar-card-eyebrow">Open by default</span>
-          <p>
-            <strong>{OPEN_TRACK_COUNT} human-voiced recordings</strong> in the library are CC0 or public
-            domain.
-          </p>
-          <button type="button" className="text-link" onClick={() => navigate('credits')}>
-            Credits &amp; licenses <ArrowUpRight size={14} />
-          </button>
-        </div>
-        <p className="sidebar-fineprint">No account. No ads. Everything stays on this device.</p>
+        <button type="button" className="side-text-link" onClick={() => navigate('credits')}>
+          Credits &amp; licenses
+        </button>
+        <a
+          className="side-text-link"
+          href="https://github.com/backmeupplz/yawn"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Open source ↗
+        </a>
+        <FeedbackButton className="side-feedback" />
       </div>
     </aside>
   );
@@ -96,9 +94,7 @@ export function BottomNav({ view, navigate }: { view: View; navigate: (v: View) 
             onClick={() => navigate(item.id)}
             aria-current={active ? 'page' : undefined}
           >
-            <span className="bottom-nav-icon">
-              <Icon size={22} strokeWidth={active ? 2.2 : 1.75} />
-            </span>
+            <Icon size={21} strokeWidth={active ? 2.1 : 1.7} />
             <span>{item.label}</span>
           </button>
         );
@@ -123,23 +119,19 @@ export function TopBar({
       <div className="topbar-mobile-brand">
         <Wordmark onClick={() => navigate('today')} />
       </div>
-      <div className="topbar-crumb">
-        <span className="topbar-root">Yawn</span>
-        <span className="topbar-slash" aria-hidden="true">/</span>
-        <span className="topbar-current">{VIEW_TITLES[view]}</span>
-      </div>
-      <div className="topbar-actions">
-        <button
-          type="button"
-          className="theme-toggle"
-          onClick={toggleTheme}
-          aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dusk theme'}
-          title={theme === 'dark' ? 'Light theme' : 'Dusk theme'}
-        >
-          {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
-          <span>{theme === 'dark' ? 'Light' : 'Dusk'}</span>
-        </button>
-      </div>
+      <span className="topbar-crumb" aria-hidden={view === 'today' ? true : undefined}>
+        {view === 'today' ? '' : VIEW_TITLES[view]}
+      </span>
+      <button
+        type="button"
+        className="theme-toggle"
+        onClick={toggleTheme}
+        aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+        title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
+      >
+        {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+        <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+      </button>
     </header>
   );
 }

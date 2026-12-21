@@ -18,7 +18,9 @@ interface RawYawnTrack {
   sleep: boolean;
 }
 
-const YAWN_ORDER: Record<string, number> = {
+export const YAWN_ORDER: Record<string, number> = {
+  'yawn-ten-minute-reset-10': 1,
+  'yawn-deep-rest-20': 2,
   'yawn-clear-focus-8': 1,
   'yawn-two-minute-reset': 2,
   'yawn-softening-stress-10': 3,
@@ -31,7 +33,7 @@ const yawnTracks: Track[] = (yawnRaw as RawYawnTrack[]).map((t) => ({
   source: 'yawn',
   narrator: `${t.voiceName} · AI voice`,
   voiceName: t.voiceName,
-  note: t.pillar === 'hypnosis' ? 'Spiegel-inspired · Yawn original' : null,
+  note: t.pillar === 'hypnosis' ? 'Spiegel-inspired · Yawn original' : 'Original Yawn voiceover',
 }));
 
 const openTracks = openRaw as unknown as Track[];

@@ -34,7 +34,7 @@ try {
   await page.getByRole('button', { name: '5 min', exact: true }).click();
   for (let i = 0; i < 4; i++) await page.locator('.stepper-btn').first().click();
   check('stepper reaches one minute', (await page.locator('.timer-stepper-value').innerText()).replace(/\s+/g, ' ').trim() === '1 min');
-  check('preview reflects one minute', (await page.locator('.timer-preview-time').innerText()) === '1:00');
+  check('summary reflects one minute', (await page.locator('.timer-summary-line').innerText()).startsWith('1 min'));
   check('begin button copy updates', (await page.locator('.timer-start').innerText()).includes('1-minute'));
 
   await page.locator('.ambient-btn', { hasText: 'Ocean' }).click();

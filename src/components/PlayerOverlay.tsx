@@ -41,7 +41,9 @@ export function PlayerOverlay() {
       const root = overlayRef.current;
       if (!root) return;
       const focusables = Array.from(
-        root.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+        root.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
       ).filter((el) => el.offsetParent !== null);
       if (!focusables.length) return;
       const first = focusables[0];
@@ -88,64 +90,36 @@ export function PlayerOverlay() {
       aria-modal="true"
       aria-label={`Now playing: ${track.title}`}
     >
-      <div className="player-backdrop" aria-hidden="true">
-        <div className="player-backdrop-art">
-          <PillarArt pillar={track.pillar} variant={variant} />
-        </div>
-        <div className="player-backdrop-shade" />
-      </div>
-
       <header className="player-top">
-        <div className="player-top-left">
-          <Wordmark light onClick={closeOverlay} />
-        </div>
+        <Wordmark light onClick={closeOverlay} />
         <span className="player-top-label">
-          {track.pillar === 'hypnosis' ? 'Self-hypnosis' : pillar.kicker} · {formatClock(total)}
+          {pillar.name} · {formatClock(total)}
         </span>
-        <button
-          ref={closeRef}
-          type="button"
-          className="player-close"
-          onClick={closeOverlay}
-          aria-label="Close player"
-        >
-          <X size={20} />
+        <button ref={closeRef} type="button" className="player-close" onClick={closeOverlay} aria-label="Close player">
+          <X size={19} />
         </button>
       </header>
 
       <div className="player-scroll">
         <div className="player-layout">
           <section className="player-stage" aria-label="Session artwork">
-            <div className={`player-orb-wrap ${isPlaying ? 'is-playing' : ''}`}>
-              <span className="player-orb-ring player-orb-ring--one" aria-hidden="true" />
-              <span className="player-orb-ring player-orb-ring--two" aria-hidden="true" />
-              <div className="player-orb">
-                <PillarArt pillar={track.pillar} variant={variant} />
-                <span className="player-orb-sheen" aria-hidden="true" />
-              </div>
+            <div className="player-cover">
+              <PillarArt pillar={track.pillar} variant={variant} />
             </div>
             <div className="player-stage-caption">
               {completed ? (
                 <span className="player-done">
-                  <Check size={15} strokeWidth={2.6} /> Session complete
+                  <Check size={14} strokeWidth={2.6} /> Session complete
                 </span>
               ) : (
-                <>
-                  <span className="player-state-dot" aria-hidden="true" />
-                  {isPlaying ? 'Playing' : isLoading ? 'Loading' : currentTime > 1 ? 'Paused' : 'Ready'}
-                  <span className="dot-sep">·</span>
-                  {track.tag}
-                </>
+                <span>{isPlaying ? 'Playing' : isLoading ? 'Loading' : currentTime > 1 ? 'Paused' : 'Ready'}</span>
               )}
             </div>
           </section>
 
           <section className="player-panel">
-            <div className="player-heading">
-              <span className="eyebrow eyebrow--light">{pillar.kicker}</span>
-              <h2 className="player-title">{track.title}</h2>
-              <p className="player-hook">{track.hook}</p>
-            </div>
+            <h2 className="player-title">{track.title}</h2>
+            <p className="player-hook">{track.hook}</p>
 
             <div className="player-controls">
               <input
@@ -166,13 +140,8 @@ export function PlayerOverlay() {
               </div>
 
               <div className="player-buttons">
-                <button
-                  type="button"
-                  className="player-skip"
-                  onClick={() => skip(-15)}
-                  aria-label="Back 15 seconds"
-                >
-                  <RotateCcw size={22} strokeWidth={1.8} />
+                <button type="button" className="player-skip" onClick={() => skip(-15)} aria-label="Back 15 seconds">
+                  <RotateCcw size={21} strokeWidth={1.8} />
                   <span>15</span>
                 </button>
                 <button
@@ -182,22 +151,17 @@ export function PlayerOverlay() {
                   aria-label={isPlaying ? 'Pause' : completed ? 'Play again' : 'Play'}
                 >
                   {isLoading ? (
-                    <LoaderCircle size={30} className="spin" />
+                    <LoaderCircle size={26} className="spin" />
                   ) : isPlaying ? (
-                    <Pause size={30} fill="currentColor" strokeWidth={0} />
+                    <Pause size={26} fill="currentColor" strokeWidth={0} />
                   ) : completed ? (
-                    <RotateCcw size={27} strokeWidth={2} />
+                    <RotateCcw size={24} strokeWidth={2} />
                   ) : (
-                    <Play size={30} fill="currentColor" strokeWidth={0} className="play-nudge" />
+                    <Play size={26} fill="currentColor" strokeWidth={0} className="play-nudge" />
                   )}
                 </button>
-                <button
-                  type="button"
-                  className="player-skip"
-                  onClick={() => skip(15)}
-                  aria-label="Forward 15 seconds"
-                >
-                  <RotateCw size={22} strokeWidth={1.8} />
+                <button type="button" className="player-skip" onClick={() => skip(15)} aria-label="Forward 15 seconds">
+                  <RotateCw size={21} strokeWidth={1.8} />
                   <span>15</span>
                 </button>
               </div>
@@ -208,14 +172,14 @@ export function PlayerOverlay() {
                 </p>
               )}
               {track.sleep && !completed && (
-                <p className="player-sleep-note">For sleep — let the screen dim. There is nothing to do at the end.</p>
+                <p className="player-sleep-note">For sleep. Let the screen dim; there is nothing to do at the end.</p>
               )}
             </div>
 
             <div className="player-extra">
               {chapters.length > 0 ? (
                 <div className="player-chapters">
-                  <h3 className="panel-label">In this session</h3>
+                  <h3 className="panel-label">Chapters</h3>
                   <ol className="chapter-list">
                     {chapters.map((chapter, i) => (
                       <li key={`${chapter.t}-${chapter.label}`}>
@@ -251,12 +215,14 @@ export function PlayerOverlay() {
                   </p>
                 ) : (
                   <p className="credit-line">
-                    A Yawn original in the Spiegel-inspired tradition, narrated by an AI voice ({track.voiceName}).
+                    {track.pillar === 'hypnosis'
+                      ? `An original Yawn session in the Spiegel-inspired tradition, voiced by ${track.voiceName} (AI).`
+                      : `An original Yawn voiceover, written for Yawn and voiced by ${track.voiceName} (AI).`}
                   </p>
                 )}
                 {track.pillar === 'hypnosis' && (
                   <p className="credit-warning">
-                    A wellness practice, not medical care. Don’t listen while driving or operating machinery.
+                    A wellness practice, not medical care. Do not listen while driving or operating machinery.
                   </p>
                 )}
               </div>

@@ -1,5 +1,69 @@
 [
   {
+    "id": "yawn-ten-minute-reset-10",
+    "pillar": "nsdr",
+    "title": "10-Minute Reset",
+    "shortTitle": "10-Minute Reset",
+    "tag": "Reset",
+    "hook": "A quick midday downshift for a tired afternoon.",
+    "description": "A gentle body scan and breath practice to take the edge off a tired afternoon. Lie down, close your eyes, and let the spotlight of attention soften.",
+    "when": "Best at the afternoon dip, or whenever your brain feels fuzzy.",
+    "duration": 600,
+    "voiceName": "Serena",
+    "audio": "/audio/guided/yawn-ten-minute-reset-10.mp3",
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Arrive"
+      },
+      {
+        "t": 109,
+        "label": "Body scan"
+      },
+      {
+        "t": 393,
+        "label": "Rest here"
+      },
+      {
+        "t": 552,
+        "label": "Return"
+      }
+    ],
+    "sleep": false
+  },
+  {
+    "id": "yawn-deep-rest-20",
+    "pillar": "nsdr",
+    "title": "20-Minute Deep Rest",
+    "shortTitle": "Deep Rest",
+    "tag": "Recovery",
+    "hook": "A longer, slower descent for the days you are running on empty.",
+    "description": "A 20-minute NSDR practice for depleted days: after short sleep, a heavy week, or whenever you need a fuller reset. Serena guides you from breath to body to a still lake at dusk.",
+    "when": "Best after a short night, or on a slow weekend afternoon.",
+    "duration": 1200,
+    "voiceName": "Serena",
+    "audio": "/audio/guided/yawn-deep-rest-20.mp3",
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Arrive"
+      },
+      {
+        "t": 113,
+        "label": "Body scan"
+      },
+      {
+        "t": 481,
+        "label": "Still lake"
+      },
+      {
+        "t": 1101,
+        "label": "Return"
+      }
+    ],
+    "sleep": false
+  },
+  {
     "id": "yawn-clear-focus-8",
     "pillar": "hypnosis",
     "title": "Clear Focus",
@@ -9,7 +73,7 @@
     "description": "A Spiegel-inspired self-hypnosis session for focus. Roll your eyes up, let them close, float for a moment, then use a divided screen to set aside distractions and picture the next small step.",
     "when": "Best before deep work, or when your attention feels scattered.",
     "duration": 480,
-    "voiceName": "Brian",
+    "voiceName": "George",
     "audio": "/audio/guided/yawn-clear-focus-8.mp3",
     "chapters": [
       {
@@ -21,7 +85,7 @@
         "label": "Eye-roll induction"
       },
       {
-        "t": 140,
+        "t": 142,
         "label": "Clear space"
       },
       {
@@ -29,11 +93,11 @@
         "label": "The split screen"
       },
       {
-        "t": 363,
+        "t": 367,
         "label": "Your cue"
       },
       {
-        "t": 441,
+        "t": 444,
         "label": "Return"
       }
     ],
@@ -42,14 +106,14 @@
   {
     "id": "yawn-two-minute-reset",
     "pillar": "hypnosis",
-    "title": "The Two-Minute Reset",
-    "shortTitle": "Two-Minute Reset",
+    "title": "2-Minute Reset",
+    "shortTitle": "2-Minute Reset",
     "tag": "Refresher",
     "hook": "A quick self-hypnosis refresher you can use anywhere, eyes open at the end.",
     "description": "The eye-roll induction, condensed into two minutes. Look up, let your eyes close, float for a moment, set a cue, and come back. Use it between meetings or whenever you need to step back.",
     "when": "Best between meetings, or before something that asks for steadiness.",
     "duration": 120,
-    "voiceName": "Brian",
+    "voiceName": "Serena",
     "audio": "/audio/guided/yawn-two-minute-reset.mp3",
     "chapters": [
       {
@@ -57,11 +121,11 @@
         "label": "Eye-roll induction"
       },
       {
-        "t": 31,
+        "t": 30,
         "label": "Float"
       },
       {
-        "t": 76,
+        "t": 74,
         "label": "Return"
       }
     ],
@@ -77,7 +141,7 @@
     "description": "A self-hypnosis session for stressful days, inspired by the eye-roll induction and divided-screen technique popularized by Dr. David Spiegel. You will settle your body, picture a safe place, and look at one worry from a calmer distance.",
     "when": "Best in the evening, or before a conversation you are dreading.",
     "duration": 600,
-    "voiceName": "Brian",
+    "voiceName": "Lily",
     "audio": "/audio/guided/yawn-softening-stress-10.mp3",
     "chapters": [
       {
@@ -85,23 +149,23 @@
         "label": "Arrive"
       },
       {
-        "t": 52,
+        "t": 51,
         "label": "Eye-roll induction"
       },
       {
-        "t": 207,
+        "t": 204,
         "label": "Safe place"
       },
       {
-        "t": 299,
+        "t": 294,
         "label": "The split screen"
       },
       {
-        "t": 459,
+        "t": 451,
         "label": "Your cue"
       },
       {
-        "t": 563,
+        "t": 555,
         "label": "Return"
       }
     ],
@@ -117,7 +181,7 @@
     "description": "A fifteen-minute self-hypnosis session for bedtime. There is no count back up and nothing to do at the end. Let the words grow distant, and allow sleep to take over.",
     "when": "Best in bed, lights out, with headphones or a sleep timer.",
     "duration": 900,
-    "voiceName": "Brian",
+    "voiceName": "George",
     "audio": "/audio/guided/yawn-nightfall-15.mp3",
     "chapters": [
       {
@@ -129,7 +193,7 @@
         "label": "The staircase"
       },
       {
-        "t": 373,
+        "t": 369,
         "label": "The quiet room"
       }
     ],

@@ -51,7 +51,7 @@ try {
   try {
     await page.reload({ waitUntil: 'domcontentloaded', timeout: 10000 });
     await page.waitForTimeout(400);
-    offlineOk = (await page.locator('h1').innerText()).includes('How would you like');
+    offlineOk = (await page.locator('h1').innerText()).trim() === 'Today';
   } catch (e) {
     console.log('offline reload error', e.message.split('\n')[0]);
   }

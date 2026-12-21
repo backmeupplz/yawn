@@ -22,7 +22,7 @@ export const OPEN_SOURCES = [
   {
     id: 'open-yoga-nidra-chakras',
     pillar: 'nsdr',
-    order: 1,
+    order: 3,
     title: 'Yoga Nidra: Walk Through the Chakras',
     shortTitle: 'Yoga Nidra',
     tag: 'Deep rest',

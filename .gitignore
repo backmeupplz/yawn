@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.log
+scripts/audio/.cache
+scripts/audio/research
+scripts/audio/.test
+scripts/.shots
+.webly

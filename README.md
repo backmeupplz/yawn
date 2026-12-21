@@ -156,6 +156,7 @@ node scripts/e2e-timer.mjs     # fake-clock timer completion + mobile dock geome
 node scripts/e2e-extra.mjs     # open recordings, resume, skip, theme persistence, back button
 node scripts/layout-check.mjs  # 5 viewports × 6 pages, overflow + console errors
 node scripts/pwa-check.mjs     # production build: SW, offline reload, assets, audio
+node scripts/live-check.mjs    # https://useyawn.com through Cloudflare: pages, playback, SW/offline, www redirect, origins
 ```
 
 The e2e scripts drive the locally installed headless Chrome via `playwright-core` with a throwaway profile and close it in `finally`.

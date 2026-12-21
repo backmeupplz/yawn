@@ -1,0 +1,1 @@
+First release: guided NSDR, meditation, and self-hypnosis, an unguided timer, and background playback. Works offline. No account or tracking.

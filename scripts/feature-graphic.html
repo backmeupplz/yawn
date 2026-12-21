@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: 'Instrument Serif';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-weight: 100 1000;
+    src: url('../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1024px; height: 500px; overflow: hidden; }
+  body { font-family: 'DM Sans', sans-serif; background: #F2EFE8; color: #1C221E; }
+  .fg { position: relative; width: 1024px; height: 500px; background: #F2EFE8; }
+  .brand { position: absolute; left: 56px; top: 44px; display: flex; align-items: center; gap: 11px; }
+  .brand span { font-family: 'Instrument Serif', serif; font-size: 38px; line-height: 1; letter-spacing: -0.02em; margin-top: -5px; }
+  h1 { position: absolute; left: 56px; top: 138px; margin: 0; width: 470px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 86px; line-height: 0.94; letter-spacing: -0.016em; }
+  p { position: absolute; left: 56px; top: 318px; margin: 0; width: 440px; font-size: 20px; line-height: 1.45; color: #4B544D; font-weight: 450; }
+  .url { position: absolute; left: 56px; bottom: 42px; font-size: 15px; font-weight: 600; color: #666C63; }
+  .covers { position: absolute; right: 56px; top: 56px; width: 344px; display: grid; grid-template-columns: 164px 164px; gap: 12px 16px; }
+  .cover svg { display: block; width: 164px; height: 164px; border-radius: 4px; }
+  .cover span { display: block; margin-top: 5px; font-size: 12.5px; font-weight: 550; color: #4B544D; }
+  .rule { position: absolute; left: 56px; right: 56px; top: 466px; height: 1px; background: #D6D1C5; }
+</style>
+</head>
+<body>
+  <div class="fg">
+    <div class="brand">
+      <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#1C221E" />
+        <circle cx="20" cy="12.2" r="2.4" fill="#F2EFE8" />
+        <path d="M9.8 23.2c3.4 0 3.4-4.2 6.8-4.2s3.4 4.2 6.8 4.2 3.4-4.2 6.8-4.2" stroke="#F2EFE8" stroke-width="2.7" stroke-linecap="round" />
+      </svg>
+      <span>yawn</span>
+    </div>
+    <h1>Deep rest,<br />on demand.</h1>
+    <p>Guided NSDR, meditation, and Spiegel-inspired self-hypnosis. Free, offline, no account.</p>
+    <div class="url">useyawn.com</div>
+    <div class="covers">
+      <div class="cover">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <rect width="400" height="400" fill="#B55A37" />
+          <circle cx="200" cy="164" r="84" fill="#F2E6D2" />
+          <path d="M0 278c72-22 128-24 190-8 68 18 132 12 210-10v140H0Z" fill="#74351E" />
+          <path d="M0 328c80-16 150-10 224 2 62 10 118 6 176-8v78H0Z" fill="#4F2413" />
+          <path d="M74 260c9-7 18-7 27 0M108 270c8-6 16-6 24 0" stroke="#D99570" stroke-width="4" stroke-linecap="round" fill="none" />
+        </svg>
+        <span>NSDR</span>
+      </div>
+      <div class="cover">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <rect width="400" height="400" fill="#B9CCB8" />
+          <g fill="none" stroke="#335B47">
+            <circle cx="200" cy="200" r="36" stroke-width="6" />
+            <circle cx="200" cy="200" r="76" stroke-width="4" />
+            <circle cx="200" cy="200" r="118" stroke-width="3" opacity="0.7" />
+            <circle cx="200" cy="200" r="160" stroke-width="2" opacity="0.45" />
+          </g>
+          <circle cx="200" cy="200" r="14" fill="#335B47" />
+          <circle cx="62" cy="70" r="9" fill="#F3F1E4" />
+          <circle cx="338" cy="330" r="12" fill="#7FA28A" />
+        </svg>
+        <span>Meditation</span>
+      </div>
+      <div class="cover">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <rect width="400" height="400" fill="#39386F" />
+          <g fill="none" stroke="#D3D1EC">
+            <ellipse cx="200" cy="200" rx="34" ry="22" stroke-width="5" />
+            <ellipse cx="200" cy="200" rx="66" ry="42" stroke-width="4" transform="rotate(-5 200 200)" opacity="0.9" />
+            <ellipse cx="200" cy="200" rx="98" ry="62" stroke-width="3.5" transform="rotate(-10 200 200)" opacity="0.72" />
+            <ellipse cx="200" cy="200" rx="130" ry="82" stroke-width="3" transform="rotate(-15 200 200)" opacity="0.52" />
+            <ellipse cx="200" cy="200" rx="162" ry="102" stroke-width="2" transform="rotate(-20 200 200)" opacity="0.34" />
+          </g>
+          <circle cx="200" cy="200" r="13" fill="#F1EFFA" />
+          <path d="M62 92l5 13 13 5-13 5-5 13-5-13-13-5 13-5Z" fill="#D3D1EC" opacity="0.8" />
+          <circle cx="336" cy="312" r="6" fill="#D3D1EC" opacity="0.6" />
+        </svg>
+        <span>Hypnosis</span>
+      </div>
+    </div>
+    <div class="rule"></div>
+  </div>
+</body>
+</html>

@@ -53,6 +53,35 @@ UI copy uses digits (3 min, 10-Minute Reset), short plain titles, and no seconda
 - **PWA** — manifest, icons, service worker precaching the hashed build (offline reload works after first visit), absolute canonical + OG/Twitter tags, 1200×630 flat OG image, `robots.txt`, `sitemap.xml`, `/privacy`, `/support`.
 - **Static help pages** — `public/privacy.html`, `public/support.html` (served at `/privacy` and `/support` by Caddy).
 
+## Native apps (iOS and Android)
+
+The same web app ships as universal native apps through Capacitor 9. Every recording, sound, font, and page is bundled inside the app, so both apps work fully offline. App ID: `com.borodutch.yawn`; version `1.0.0` (build 1).
+
+- **iOS** (`ios/App`, SwiftUI + WKWebView, iOS 16+): `TARGETED_DEVICE_FAMILY = "1,2"` (iPhone + iPad), all orientations, iPhone Duo compatible; `UIBackgroundModes: audio` plus `AVAudioSession(.playback)` set at launch so tracks play with the screen off; `PrivacyInfo.xcprivacy` declares no tracking and no collection; `ITSAppUsesNonExemptEncryption = false`. The layout was checked on iPhone 17 Pro, iPhone 17 Pro Max (6.9"), iPhone Duo (short 466×678 viewport), and iPad Pro 13.
+- **Android** (`android/`, Capacitor BridgeActivity, minSdk 26 / targetSdk 37): phone, 7" and 10" tablets, and foldables (inner and cover displays); no orientation lock; `configChanges` keeps state across rotation and folding. `PlaybackService` is a `mediaPlayback` foreground service with a quiet ongoing notification and partial wake lock, started/stopped from the player so audio keeps playing with the screen off; `POST_NOTIFICATIONS` is requested on first playback (playback starts even if declined). `allowBackup="false"` and `data_extraction_rules.xml` keep localStorage on the device only. Checked on `rc-phone` (1080×2160), `rc-7in` (1200×1920), `rc-tablet` (2560×1600, rotated 1600×2560), and `rc-fold` (2208×1840 inner display).
+- **Shared native glue** (`src/lib/native.ts`, `src/lib/playback.ts`): fills `window.__YAWN_NATIVE__` from `@capacitor/device` + `@capacitor/app` so feedback emails carry `Yawn iPhone/iPad/Android 1.0.0 (1)`, OS version, model, and language; `Send feedback…` opens the installed mail app through `mailto:` and falls back to Capacitor's native clipboard + toast when no mail app handles it. The web service worker is skipped in the native WebView. Safe-area CSS (`env(safe-area-inset-*)`) keeps fixed bars clear of notches, the Duo status pill, and gesture bars.
+- **Icons and splash**: generated from original SVG by `node scripts/make-icons.mjs` (`assets/` + `public/icons/`), then `npx capacitor-assets generate --ios --android --assetPath assets`.
+
+Build and run:
+
+```bash
+npm run build && npx cap sync
+# iOS simulator (debug)
+xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+  -destination 'platform=iOS Simulator,name=Yawn iPhone 17 Pro' build
+# iOS release IPA (cloud-signed with the ASC API key; add nothing after --no-upload to upload once the app record exists)
+bash ios/release.sh 1.0.0 1 --no-upload      # -> ios/build/export/App.ipa
+# Android debug + signed release bundle (upload key in android/keystore.properties, vault "Yawn: Android upload keystore")
+cd android && ./gradlew assembleDebug bundleRelease
+```
+
+Store assets live in the repo in the shared Borodutch layout (`~/code/absplus/.github/scripts/listings.py` reads them):
+
+- `appstore/listing.md`, `appstore/screenshots/en-US/*.png` (6.9" iPhone 1320×2868), `appstore/screenshots/en-US/ipad-13/*.png` (13" iPad 2064×2752)
+- `fastlane/metadata/android/en-US/{title,short_description,full_description}.txt`, `changelogs/1.txt`, and `images/{featureGraphic.png (1024×500), icon.png (512), phoneScreenshots (1080×2160), sevenInchScreenshots (1200×1920), tenInchScreenshots (1600×2560)}`
+
+**Store status:** both app records still have to be created by hand in App Store Connect and Google Play Console — neither store has an API to create a new app. The App Store bundle ID `com.borodutch.yawn` (App ID `4DNPJW67V2`) is registered and the IPA exports/cloud-signs with a distribution profile; `altool` refuses the upload with "create this app in App Store Connect first". Play has no record for `com.borodutch.yawn` yet (publisher API returns "Package not found"), and the existing Play service account only has access to ABS+. Once the records exist, upload/ship with the shared Borodutch scripts in `~/code/absplus/.github/scripts/` (`play.py`, `listings.py`, `appstore.py`).
+
 ## Voiceovers and recordings
 
 All original Yawn voiceovers are made with the ElevenLabs Creator plan (commercial use permitted) using calm, contrasting voices instead of the earlier deep male "trailer" voice: **Serena** (gentle female — NSDR and 2-Minute Reset), **Lily** (velvety British female — Softening Stress), **George** (warm British male — Clear Focus and Nightfall). Every AI-voiced track is labelled in the UI.
@@ -129,10 +158,25 @@ scripts/
   cf-domains.py           Cloudflare Registrar availability checker (token via vault-exec)
   e2e*.mjs, layout-check, pwa-check, live-check   headless Chrome QA (dev-only)
   og.html, make-og.mjs    OG image generator
+  make-icons.mjs          flat web/native icons + splash screens (assets/)
+  feature-graphic.html, finish-play-listing.mjs   Play feature graphic + listing icon
+  android_check.mjs       Android emulator QA via CDP + adb (foreground service, notification, background audio, feedback, clipboard)
+  android-store-shots.mjs Android Play screenshots at native emulator sizes
+  ios-store-shots.sh      App Store screenshots via XCUITest on 6.9" iPhone + 13" iPad
 public/
   audio/{guided,open,ambient,bells}
   icons/, favicon.svg, manifest.webmanifest, sw.js, og.png, robots.txt, sitemap.xml, privacy.html, support.html
-Dockerfile, Caddyfile, .dockerignore, .forgejo/workflows/ci.yml
+ios/
+  App/                    Capacitor iOS project (SwiftUI, AppDelegate audio session, PrivacyInfo.xcprivacy, generated assets)
+  UITests/                XcodeGen project.yml + XCUITest (navigation/timer, background playback, StoreShots)
+  release.sh, ExportOptions.plist
+android/
+  app/src/main/java/com/borodutch/yawn/   MainActivity, PlaybackPlugin, PlaybackService
+  app/src/main/res/       generated icons, splash screens, notification icon, colors/data rules
+  app/build.gradle        release signing via keystore.properties; versionName 1.0.0, versionCode 1
+appstore/, fastlane/      store listings + screenshots
+assets/                   icon layers + splash screens for capacitor-assets
+capacitor.config.ts, Dockerfile, Caddyfile, .dockerignore, .forgejo/workflows/ci.yml
 ```
 
 ## Audio pipeline
@@ -167,8 +211,34 @@ node scripts/live-check.mjs    # https://useyawn.com through Cloudflare end-to-e
 
 Never run the feedback test without its anchor-click stub: the scripts never fire real `mailto:` handlers.
 
+Native QA (debug builds — release builds disable WebView inspection):
+
+```bash
+# iOS: regenerate the UI test project, then run on any booted Yawn simulator
+(cd ios/UITests && xcodegen generate)
+xcodebuild test -project ios/UITests/YawnUITests.xcodeproj -scheme YawnUITests \
+  -destination 'platform=iOS Simulator,name=Yawn iPhone 17 Pro' -derivedDataPath ios/UITests/build \
+  -only-testing:YawnUITests/YawnUITests    # navigation, timer, playback, background audio on iPhone 17 Pro, iPhone 17 Pro Max, iPhone Duo, iPad Pro 13
+
+# Android: install the debug APK on an emulator, then drive the WebView via CDP + adb
+node scripts/android_check.mjs emulator-5554 phone     # also: 7in, 10in, fold (labels are just for output/screenshots)
+```
+
+`android_check.mjs` verifies 44 checks per emulator: navigation, bundled privacy page, native info injection, timer, foreground `PlaybackService` + ongoing notification title, real background audio across HOME, pause/resume service lifecycle, a Serena track and a George track, `mailto:` opening Gmail when present, and the clipboard + toast fallback when no mail app is available.
+
+Store screenshots:
+
+```bash
+bash scripts/ios-store-shots.sh                 # iPhone 17 Pro Max 1320×2868 + iPad Pro 13 2064×2752, clean installs, 9:41 status bar
+node scripts/finish-play-listing.mjs            # 1024×500 feature graphic + 512 icon
+node scripts/android-store-shots.mjs emulator-5554 phone fastlane/metadata/android/en-US/images/phoneScreenshots
+# 7" -> sevenInchScreenshots on rc-7in (1200×1920); rotate rc-tablet with `adb emu rotate` -> tenInchScreenshots (1600×2560)
+```
+
 ## Known gaps
 
+- **Store records**: Yawn is not yet live on the App Store or Google Play. The app records do not exist, and neither store exposes an API to create them; a person with access must create them in App Store Connect (name "Yawn: NSDR, Meditation, Sleep", bundle ID `com.borodutch.yawn`, SKU `yawn-ios`) and in Google Play Console (app name "Yawn", package `com.borodutch.yawn`, free, no ads). After that, upload the IPA / AAB and submit the listing from `appstore/` and `fastlane/metadata/android/` (or run the shared release scripts). The existing Play publisher service account (`github-play@absplus-510417`) needs access to the new Play app.
 - The 4 Spiegel-inspired sessions are AI-voiced originals, not recordings by Dr. Spiegel. They can be re-recorded with a human voice later without changing the app.
 - Web history and settings are per-browser; there is no account or sync between web and mobile.
+- Android keeps audio alive with a foreground service and ongoing notification; lock-screen transport controls come from the system media session of the WebView/Chromium build and may vary by OEM.
 - Self-hypnosis is a wellness practice, not medical care. See the in-app "Please read" section and `/support`.

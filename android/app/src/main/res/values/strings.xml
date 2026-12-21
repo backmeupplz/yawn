@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Yawn</string>
+    <string name="title_activity_main">Yawn</string>
+    <string name="package_name">com.borodutch.yawn</string>
+    <string name="custom_url_scheme">com.borodutch.yawn</string>
+    <string name="playback_channel_name">Playback</string>
+    <string name="playback_channel_description">Shown while a Yawn recording is playing</string>
+</resources>

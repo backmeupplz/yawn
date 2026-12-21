@@ -1,0 +1,118 @@
+import XCTest
+
+final class YawnUITests: XCTestCase {
+    let app = XCUIApplication(bundleIdentifier: "com.borodutch.yawn")
+
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        app.launch()
+    }
+
+    private func button(beginningWith prefix: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", prefix)).firstMatch
+    }
+
+    private func timeLabels() -> [String] {
+        let predicate = NSPredicate(format: "label MATCHES %@", "^[0-9]+:[0-9][0-9]$")
+        return app.staticTexts.matching(predicate).allElementsBoundByIndex.map { $0.label }
+    }
+
+    private func seconds(_ label: String) -> Int {
+        let parts = label.split(separator: ":").compactMap { Int($0) }
+        return parts.count == 2 ? parts[0] * 60 + parts[1] : 0
+    }
+
+    func test01NavigationAndTimer() throws {
+        XCTAssertTrue(app.staticTexts["Today"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["Send feedback…"].firstMatch.exists)
+
+        app.buttons["NSDR"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Play 10-Minute Reset"].waitForExistence(timeout: 10))
+        XCTAssertTrue(button(beginningWith: "Play 20-Minute Deep Rest").exists)
+        XCTAssertTrue(button(beginningWith: "Play Yoga Nidra").exists)
+        XCTAssertTrue(app.staticTexts["Serena · AI voice · Original Yawn voiceover"].exists)
+
+        app.buttons["Meditate"].firstMatch.tap()
+        XCTAssertTrue(button(beginningWith: "Play 3-Minute Reset").waitForExistence(timeout: 10))
+        app.buttons["Timer"].firstMatch.tap()
+        // A previous run may have left a timer running or paused on the device.
+        if app.buttons["End timer"].firstMatch.waitForExistence(timeout: 3) {
+            app.buttons["End timer"].firstMatch.tap()
+            sleep(1)
+        }
+        XCTAssertTrue(app.buttons["Begin 10-minute sit"].waitForExistence(timeout: 10))
+        app.switches["5 min"].tap()
+        XCTAssertTrue(app.buttons["Begin 5-minute sit"].waitForExistence(timeout: 5))
+        app.buttons["Begin 5-minute sit"].tap()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Unguided meditation'")).firstMatch.waitForExistence(timeout: 5))
+        let countdown = app.staticTexts.matching(NSPredicate(format: "label MATCHES '^4:5[0-9]$'")).firstMatch
+        XCTAssertTrue(countdown.waitForExistence(timeout: 5), "timer countdown did not start")
+
+        app.buttons["Hypnosis"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Clear Focus"].waitForExistence(timeout: 10))
+        XCTAssertTrue(button(beginningWith: "Play 2-Minute Reset").exists)
+        XCTAssertTrue(button(beginningWith: "Play Softening Stress").exists)
+        XCTAssertTrue(button(beginningWith: "Play Nightfall").exists)
+        XCTAssertTrue(button(beginningWith: "Play Hypnosis for Stress").exists)
+
+        app.buttons["You"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Settings"].waitForExistence(timeout: 10))
+        app.buttons["Switch to dark theme"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Switch to light theme"].firstMatch.waitForExistence(timeout: 5))
+
+        app.buttons["Today"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Today"].waitForExistence(timeout: 10))
+        app.buttons["Switch to light theme"].firstMatch.tap()
+    }
+
+    func test02PlaybackSurvivesBackground() throws {
+        XCTAssertTrue(app.staticTexts["Today"].waitForExistence(timeout: 20))
+        app.buttons["NSDR"].firstMatch.tap()
+        app.buttons["Play 10-Minute Reset"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Pause"].firstMatch.waitForExistence(timeout: 15))
+
+        let deadline = Date().addingTimeInterval(12)
+        var advanced = false
+        while Date() < deadline {
+            sleep(1)
+            if let first = timeLabels().first, seconds(first) >= 2 {
+                advanced = true
+                print("PLAYING_AT \(first)")
+                break
+            }
+        }
+        XCTAssertTrue(advanced, "audio did not start playing: \(timeLabels())")
+
+        // Background the app and make sure the audio clock keeps running.
+        let before = seconds(timeLabels().first ?? "0:00")
+        XCUIDevice.shared.press(.home)
+        sleep(4)
+        app.activate()
+        XCTAssertTrue(app.buttons["Pause"].firstMatch.waitForExistence(timeout: 10))
+        let after = seconds(timeLabels().first ?? "0:00")
+        print("BACKGROUND_TEST before=\(before) after=\(after)")
+        XCTAssertGreaterThanOrEqual(after - before, 3, "audio did not keep playing in the background")
+
+        // Pause, confirm the clock holds, resume, then close and use the mini player.
+        app.buttons["Pause"].firstMatch.tap()
+        sleep(1)
+        let pausedA = seconds(timeLabels().first ?? "0:00")
+        sleep(2)
+        let pausedB = seconds(timeLabels().first ?? "0:00")
+        XCTAssertEqual(pausedA, pausedB, "clock moved while paused")
+
+        app.buttons["Play"].firstMatch.tap()
+        sleep(2)
+        let resumed = seconds(timeLabels().first ?? "0:00")
+        XCTAssertGreaterThanOrEqual(resumed, pausedB, "audio did not resume")
+
+        app.buttons["Close player"].firstMatch.tap()
+        XCTAssertTrue(button(beginningWith: "Open player: 10-Minute Reset").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Pause"].firstMatch.exists)
+        app.buttons["Pause"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Play"].firstMatch.waitForExistence(timeout: 5))
+        // Now the mini player offers Play and Close; close it.
+        app.buttons["Close player"].firstMatch.tap()
+        XCTAssertTrue(button(beginningWith: "Play 10-Minute Reset").waitForExistence(timeout: 5))
+    }
+}

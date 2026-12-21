@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MessageSquare } from 'lucide-react';
 import { feedbackEmail, getFeedbackAbout } from '../lib/feedback';
+import { copyText } from '../lib/native';
 
 /**
  * Prominent "Send feedback…" button, matching the other Borodutch apps: opens
@@ -24,12 +25,12 @@ export function FeedbackButton({ className = '', label = 'Send feedback…' }: {
   };
 
   const copyFallback = async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast('No mail app opened, so the address and details were copied. Paste them into an email.');
-    } catch {
-      showToast('No mail app opened. Write to support@borodutch.com with your feedback.');
-    }
+    const copied = await copyText(text);
+    showToast(
+      copied
+        ? 'No mail app opened, so the address and details were copied. Paste them into an email.'
+        : 'No mail app opened. Write to support@borodutch.com with your feedback.',
+    );
   };
 
   const send = () => {

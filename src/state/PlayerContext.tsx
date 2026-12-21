@@ -11,6 +11,7 @@ import {
 import { getTrack } from '../data/catalog';
 import { readStore, writeStore } from '../hooks/useStoredState';
 import { clamp } from '../lib/format';
+import { syncNativePlayback } from '../lib/playback';
 import type { Track } from '../types';
 import { useProgress } from './ProgressContext';
 
@@ -88,6 +89,11 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const actionsRef = useRef<{ play: () => void; skip: (d: number) => void; seek: (t: number) => void } | null>(null);
 
   const track = getTrack(trackId);
+
+  // On Android, mirror playback into a foreground service so audio survives backgrounding.
+  useEffect(() => {
+    syncNativePlayback(isPlaying, track ? { title: track.title, narrator: track.narrator, duration: track.duration } : null);
+  }, [isPlaying, track]);
 
   const storePosition = useCallback((id: string, sec: number) => {
     if (sec > 0) positionsRef.current[id] = sec;

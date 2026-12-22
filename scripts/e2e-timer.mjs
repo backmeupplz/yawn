@@ -94,22 +94,24 @@ try {
   check('mobile play button fits viewport', !!playBox && playBox.y + playBox.height < 664, JSON.stringify(playBox));
   await m.locator('.player-close').tap();
   // The mini player floats over the page: nothing you can press may be under it.
-  for (const page of ['recording', 'timer']) {
-    if (page === 'timer') {
-      await m.locator('.mini-icon').tap();
-      await m.locator('nav a', { hasText: 'Timer' }).tap();
-      await m.locator('.timer-start').tap();
-      await m.locator('.player-close').tap();
-    }
-    await m.waitForTimeout(500);
+  const uncovered = async (where) => {
+    await m.waitForTimeout(700);
     const geo = await m.evaluate(() => {
       const mini = document.querySelector('.mini-player').getBoundingClientRect();
       const inside = mini.left >= 0 && mini.right <= innerWidth && mini.bottom <= innerHeight;
       const under = [...document.querySelectorAll('.band :is(button, select)')].filter((el) => el.checkVisibility() && el.getBoundingClientRect().bottom > mini.top);
       return { inside, under: under.map((el) => el.textContent.trim()) };
     });
-    check(`mini player covers nothing on the ${page} page`, geo.inside && geo.under.length === 0, JSON.stringify(geo));
-  }
+    check(`mini player covers nothing ${where}`, geo.inside && geo.under.length === 0, JSON.stringify(geo));
+  };
+  await uncovered('on the recordings');
+  await m.locator('nav a', { hasText: 'Timer' }).tap();
+  await uncovered('on the timer');
+  check('timer can start while a recording waits', await m.locator('.timer-start').isVisible());
+  await m.locator('.timer-start').tap();
+  await m.locator('.player-close').tap();
+  await uncovered('while the timer runs');
+  check('starting the timer puts the recording away', (await m.locator('.mini-main b').textContent()) === 'Timer');
   await mctx.close();
 
   check('no console errors', errors.length === 0, errors.join(' | '));

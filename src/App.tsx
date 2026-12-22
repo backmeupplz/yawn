@@ -84,7 +84,7 @@ function AppInner() {
     if (status === 'finished') reset();
   }, [lying, track, completed, close, status, reset]);
 
-  const mini = !lying && !!(track ? !completed : timer.isActive);
+  const mini = lying ? undefined : track ? !completed && 'voice' : timer.isActive && 'timer';
 
   return (
     <div className="app" data-page={page} data-mini={mini || undefined}>

@@ -233,8 +233,6 @@ body.lying :is(.top, main) { opacity: 0; }
 
 /* One column: the ruler is the sheet itself, and the list lives under the methods. bed/layout.ts asks the same questions. */
 @media (max-width: 1023.98px), (orientation: portrait) {
-  .app[data-mini] { --mini: 72px; }
-  .app[data-mini] [data-mode="timer"] .go { display: none; }
   .ruler { display: none; }
   .grip { padding-left: calc(50% - 22px); }
   .grip b { display: block; }
@@ -277,12 +275,15 @@ body.lying :is(.top, main) { opacity: 0; }
   .band { gap: 12px; top: calc(var(--foot) + 16px); bottom: calc(14px + var(--mini) + var(--safe-bottom)); }
   .band h2 { font-size: 2rem; }
 }
+/* Room for the small player. When it is the timer it is also the way back in, so the big button can go. */
+@media (max-width: 1023.98px) and (min-height: 500.02px), (orientation: portrait) {
+  .app[data-mini] { --mini: 72px; }
+  .app[data-mini="timer"] [data-mode="timer"] .go, .app[data-mini="voice"] [data-mode="timer"] .what p { display: none; }
+}
 /* A phone on its side: the bed on the left, everything else on the right. */
 @media (max-height: 500px) and (orientation: landscape) {
   .stage, .rest { height: max(100svh, 340px); }
   .stage canvas { height: max(100lvh, 340px); }
-  .app[data-mini] { --mini: 0px; }
-  .app[data-mini] [data-mode="timer"] .go { display: flex; }
   .top { height: calc(64px + var(--safe-top)); }
   .grip { padding-left: calc(36% - 22px); }
   .grip b { display: block; }

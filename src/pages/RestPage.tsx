@@ -1,7 +1,7 @@
 import { useRef, type CSSProperties, type PointerEvent, type RefObject } from 'react';
 import { FeedbackButton } from '../components/FeedbackButton';
 import { Icon } from '../components/Icon';
-import { BY_LENGTH, OPEN_TRACK_COUNT, TRACKS } from '../data/catalog';
+import { BY_LENGTH, OPEN_TRACK_COUNT } from '../data/catalog';
 import { PILLARS, PILLAR_ORDER } from '../data/pillars';
 import { clamp, formatClock } from '../lib/format';
 import { MARKS } from '../lib/ruler';
@@ -132,7 +132,7 @@ export function RestPage({ timing, pos, choose, setHover, setMinutes, begin, gri
 
       <footer className="foot">
         <p>
-          No account. No ads. Everything stays on this device. {OPEN_TRACK_COUNT} human-voiced recordings are CC0 or public domain. {TRACKS.length - OPEN_TRACK_COUNT}{' '}
+          No account. No ads. Everything stays on this device. {OPEN_TRACK_COUNT} human-voiced recordings are CC0 or public domain. {BY_LENGTH.length - OPEN_TRACK_COUNT}{' '}
           original Yawn voiceovers are voiced by AI and labelled. The app is open source (MIT).
         </p>
         <p className="links">
@@ -187,7 +187,7 @@ function TrackBand({ track, begin }: { track: Track; begin: () => void }) {
 }
 
 function TimerBand({ begin }: { begin: () => void }) {
-  const { settings, status, isActive, setAmbient, setIntervalBell, setIntervalMinutes, setEndBell } = useTimer();
+  const { settings, status, isActive, updateSettings } = useTimer();
   const left = useTimerTime();
 
   return (
@@ -200,7 +200,7 @@ function TimerBand({ begin }: { begin: () => void }) {
         <div className="options">
           <label>
             Sound{' '}
-            <select value={settings.ambient} onChange={(e) => setAmbient(e.target.value as AmbientKey)}>
+            <select value={settings.ambient} onChange={(e) => updateSettings({ ambient: e.target.value as AmbientKey })}>
               <option value="none">None</option>
               <option value="rain">Rain</option>
               <option value="ocean">Ocean</option>
@@ -213,8 +213,7 @@ function TimerBand({ begin }: { begin: () => void }) {
               value={settings.intervalBell ? settings.intervalMinutes : 0}
               onChange={(e) => {
                 const every = Number(e.target.value);
-                setIntervalBell(every > 0);
-                if (every) setIntervalMinutes(every);
+                updateSettings(every ? { intervalBell: true, intervalMinutes: every } : { intervalBell: false });
               }}
             >
               <option value={0}>Never</option>
@@ -227,7 +226,7 @@ function TimerBand({ begin }: { begin: () => void }) {
           </label>
           <label>
             Closing bell{' '}
-            <select value={settings.endBell ? 1 : 0} onChange={(e) => setEndBell(e.target.value === '1')}>
+            <select value={settings.endBell ? 1 : 0} onChange={(e) => updateSettings({ endBell: e.target.value === '1' })}>
               <option value={1}>On</option>
               <option value={0}>Off</option>
             </select>

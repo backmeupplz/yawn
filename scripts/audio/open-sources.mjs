@@ -6,15 +6,13 @@
 // room/hiss recordings flagged `denoise: true` are first cleaned with RNNoise.
 // No words are changed; no music is added or removed.
 
-export const OPEN_CC0 = {
+const OPEN_CC0 = {
   name: 'CC0 1.0',
-  short: 'CC0',
   url: 'https://creativecommons.org/publicdomain/zero/1.0/',
 };
 
-export const OPEN_PD = {
+const OPEN_PD = {
   name: 'Public Domain',
-  short: 'PD',
   url: 'https://creativecommons.org/licenses/publicdomain/',
 };
 
@@ -23,10 +21,8 @@ export const OPEN_SOURCES = [
   {
     id: 'open-yoga-nidra-chakras',
     pillar: 'nsdr',
-    order: 7,
     title: 'Yoga Nidra: Walk Through the Chakras',
     shortTitle: 'Yoga Nidra',
-    tag: 'Deep rest',
     narrator: 'Amy Carr Hilton',
     hook: 'A traditional yoga nidra journey through the body and its energy centres — the original non-sleep deep rest.',
     description:
@@ -48,10 +44,8 @@ export const OPEN_SOURCES = [
   {
     id: 'open-doggo-3-min-reset',
     pillar: 'meditation',
-    order: 2,
     title: '3-Minute Reset',
     shortTitle: '3-Minute Reset',
-    tag: 'Quick reset',
     narrator: 'Hello Doggo',
     hook: 'A short pause you can take anywhere, sitting or standing, eyes open or closed.',
     description:
@@ -70,10 +64,8 @@ export const OPEN_SOURCES = [
   {
     id: 'open-yonten-mindfulness',
     pillar: 'meditation',
-    order: 11,
     title: 'Mindfulness of the Breath',
     shortTitle: 'Mindfulness of the Breath',
-    tag: 'Breath',
     narrator: 'Ven. Lozang Yonten',
     hook: 'A calm, secular breath meditation with a short introduction and closing.',
     description:
@@ -95,10 +87,8 @@ export const OPEN_SOURCES = [
   {
     id: 'open-doggo-loving-kindness',
     pillar: 'meditation',
-    order: 5,
     title: 'Loving Kindness',
     shortTitle: 'Loving Kindness',
-    tag: 'Heart',
     narrator: 'Hello Doggo',
     hook: 'Simple wishes of kindness, offered first to yourself and then outward.',
     description:
@@ -117,10 +107,9 @@ export const OPEN_SOURCES = [
   {
     id: 'open-doggo-sleep-meditation',
     pillar: 'meditation',
-    order: 6,
     title: 'Sleep Meditation',
     shortTitle: 'Sleep Meditation',
-    tag: 'Sleep',
+    sleep: true,
     narrator: 'Hello Doggo',
     hook: 'A gentle practice for making a little room for sleep.',
     description:
@@ -139,10 +128,8 @@ export const OPEN_SOURCES = [
   {
     id: 'open-doggo-walking-meditation',
     pillar: 'meditation',
-    order: 4,
     title: 'Walking Meditation',
     shortTitle: 'Walking Meditation',
-    tag: 'In motion',
     narrator: 'Hello Doggo',
     hook: 'A slow walk along a short path, with your eyes open and your attention easy.',
     description:
@@ -161,10 +148,8 @@ export const OPEN_SOURCES = [
   {
     id: 'open-doggo-golden-light-qigong',
     pillar: 'meditation',
-    order: 8,
     title: 'Golden Light Qigong',
     shortTitle: 'Golden Light Qigong',
-    tag: 'Movement',
     narrator: 'Hello Doggo',
     hook: 'A gentle standing practice of slow movements and golden light.',
     description:
@@ -183,10 +168,8 @@ export const OPEN_SOURCES = [
   {
     id: 'open-doggo-poem-barter',
     pillar: 'meditation',
-    order: 9,
     title: 'Poem Meditation: Barter',
     shortTitle: 'Poem Meditation',
-    tag: 'Poetry',
     narrator: 'Hello Doggo',
     hook: 'Sara Teasdale’s “Barter”, read slowly, then a few quiet minutes to notice what is already here.',
     description:
@@ -207,10 +190,8 @@ export const OPEN_SOURCES = [
   {
     id: 'open-hypnosis-for-stress',
     pillar: 'hypnosis',
-    order: 6,
     title: 'Hypnosis for Stress',
     shortTitle: 'Hypnosis for Stress',
-    tag: 'Classic',
     narrator: 'Rachael Towne',
     hook: 'A traditional hypnosis session for deep relaxation and stress relief.',
     description:

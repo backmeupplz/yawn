@@ -58,7 +58,7 @@ The same web app ships as universal native apps through Capacitor 9. Every recor
 - **iOS** (`ios/App`, SwiftUI + WKWebView, iOS 16+): `TARGETED_DEVICE_FAMILY = "1,2"` (iPhone + iPad), all orientations, iPhone Duo compatible (short 466×678 viewport); `UIBackgroundModes: audio` plus `AVAudioSession(.playback)` set at launch so tracks play with the screen off; `PrivacyInfo.xcprivacy` declares no tracking and no collection; `ITSAppUsesNonExemptEncryption = false`.
 - **Android** (`android/`, Capacitor BridgeActivity, minSdk 26 / targetSdk 37): phone, 7" and 10" tablets, and foldables (inner and cover displays); no orientation lock; `configChanges` keeps state across rotation and folding. `PlaybackService` is a `mediaPlayback` foreground service with a quiet ongoing notification and partial wake lock, started/stopped from the player so audio keeps playing with the screen off; `POST_NOTIFICATIONS` is requested on first playback (playback starts even if declined). `allowBackup="false"` and `data_extraction_rules.xml` keep localStorage on the device only. Checked on `rc-phone` (1080×2160), `rc-7in` (1200×1920), `rc-tablet` (2560×1600, rotated 1600×2560), and `rc-fold` (2208×1840 inner display).
 - **Shared native glue** (`src/lib/native.ts`, `src/lib/playback.ts`): fills `window.__YAWN_NATIVE__` from `@capacitor/device` + `@capacitor/app` so feedback emails carry `Yawn iPhone/iPad/Android 1.0.0 (1)`, OS version, model, and language; `Send feedback…` opens the installed mail app through `mailto:` and falls back to Capacitor's native clipboard + toast when no mail app handles it. The web service worker is skipped in the native WebView. Safe-area CSS (`--safe-*` in `styles.css`) keeps everything clear of notches, the Duo status pill, and gesture bars, and the clock and battery turn light when the room goes dark.
-- **Icons and splash**: `node scripts/make-icons.mjs` renders them with the app's own bed (`assets/`, `public/icons/`, the link preview, and the Play feature graphic; needs ffmpeg), then `npx capacitor-assets generate --ios --android --assetPath assets`.
+- **Icons and splash**: `node scripts/make-icons.mjs` renders them with the app's own bed (`assets/`, `public/icons/`, the link preview, and the Play feature graphic; needs ffmpeg), then `npx @capacitor/assets generate --ios --android --assetPath assets`.
 
 Build and run:
 
@@ -154,6 +154,7 @@ Synthesized beds, rain, ocean, brown noise, and singing-bowl chimes are generate
 - **Host:** Tugport project `yawn`, service `web` — Node 24 build stage → pinned Caddy 2 Alpine serving `dist/`, auto-deploying on every push to `main`.
 - **Repos:** Forgejo `backmeupplz/yawn` (origin, public, Forgejo Actions CI) with a push mirror to public GitHub `backmeupplz/yawn`. `renovate` has write access.
 - **CSP:** strict Content-Security-Policy set in `Caddyfile` (hashed inline theme script; self-only scripts/styles/media/fonts). It also stops Cloudflare's automatic Web Analytics beacon from being injected: the live site makes zero third-party requests.
+- **Security headers:** CSP, HSTS, COOP, `nosniff`, no framing. `npm audit` is clean; `overrides` in `package.json` lifts `plist` past its advisory until Capacitor's CLI does.
 - **Caddy:** `try_files` maps `/privacy` → `/privacy.html`, `/support` → `/support.html`; hashed `/assets/*` are immutable, `/audio/*` and `/fonts/*` cached 7 days, HTML and `sw.js` `no-cache`.
 
 ## Architecture
@@ -171,7 +172,8 @@ src/
   lib/                    ruler.ts, tracks.ts, format.ts, progress.ts, feedback.ts, native.ts (+ vitest tests)
   styles.css              the four lights, type, layout
 scripts/
-  audio/                  scripts.mjs, synth.mjs, build.mjs (ElevenLabs TTS), build-open.mjs, open-sources.mjs
+  lib/                    what the checks share: browser.mjs (headless Chrome), android.mjs (adb + DevTools)
+  audio/                  lib.mjs (shared), scripts.mjs, synth.mjs, build.mjs (ElevenLabs TTS), build-open.mjs, open-sources.mjs
   cf-domains.py           Cloudflare Registrar availability checker (token via vault-exec)
   e2e*.mjs, layout-check, pwa-check, live-check   headless Chrome QA (dev-only)
   make-icons.mjs, art.html   icons, splash screens, OG image, and Play graphics, all rendered from the bed

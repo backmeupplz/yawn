@@ -1,7 +1,8 @@
 import { useRef } from 'react';
 import { FeedbackButton } from '../components/FeedbackButton';
-import { formatDurationLabel, formatMinutes } from '../lib/format';
+import { formatMinutes } from '../lib/format';
 import { computeStreak, formatSessionTime, minutesThisWeek, recentSessions, totalMinutes, weekBuckets } from '../lib/progress';
+import { minutesOf } from '../lib/tracks';
 import { useProgress } from '../state/ProgressContext';
 
 const weekday = (length: 'short' | 'long') => new Intl.DateTimeFormat('en-US', { weekday: length });
@@ -44,7 +45,7 @@ export function YouPage() {
               {recentSessions(history, 10).map((entry) => (
                 <li key={entry.id}>
                   <b className="session-title">{entry.title.replace(/ · \d+ min$/, '')}</b>
-                  <span>{formatDurationLabel(entry.durationSec)}</span>
+                  <span>{formatMinutes(minutesOf(entry.durationSec))}</span>
                   <span>{formatSessionTime(entry.completedAt, now)}</span>
                 </li>
               ))}

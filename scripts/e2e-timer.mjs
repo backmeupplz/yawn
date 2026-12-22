@@ -1,25 +1,7 @@
-import { chromium } from 'playwright-core';
+import { BASE, DESKTOP, PHONE, fresh, run } from './lib/browser.mjs';
 
-const BASE = process.env.BASE_URL || 'http://127.0.0.1:5173';
-let browser;
-let failed = 0;
-function check(name, ok, extra = '') {
-  console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? ` — ${extra}` : ''}`);
-  if (!ok) failed += 1;
-}
-
-try {
-  browser = await chromium.launch({
-    executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    headless: true,
-    args: ['--no-first-run', '--no-default-browser-check', '--mute-audio'],
-  });
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: 'light' });
-  const page = await ctx.newPage();
-  const errors = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-
+await run(async ({ open, check }) => {
+  const page = await open(DESKTOP);
   await page.clock.install({ time: new Date('2026-12-21T15:00:00') });
   await page.goto(`${BASE}/#/timer`, { waitUntil: 'networkidle' });
   await page.evaluate(() => {
@@ -74,17 +56,9 @@ try {
   check('reset clears history', (await logged()) === 0);
   check('empty state returns', (await page.locator('.you h1').innerText()).startsWith('Nothing yet'));
 
-  await ctx.close();
-
   // Phone geometry, with the browser's own bars taking their share of the screen
-  const mctx = await browser.newContext({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true });
-  const m = await mctx.newPage();
-  await m.goto(`${BASE}/#/yawn-nsdr-reset-10`, { waitUntil: 'networkidle' });
-  await m.evaluate(() => {
-    localStorage.clear();
-    localStorage.setItem('yawn.v1.theme', '"light"');
-  });
-  await m.reload({ waitUntil: 'networkidle' });
+  const m = await open({ ...PHONE, viewport: { width: 390, height: 664 } });
+  await fresh(m, `${BASE}/#/yawn-nsdr-reset-10`);
   await m.locator('.go .start').tap();
   await m.locator('.player[open]').waitFor();
   await m.waitForTimeout(600);
@@ -112,11 +86,4 @@ try {
   await m.locator('.player-close').tap();
   await uncovered('while the timer runs');
   check('starting the timer puts the recording away', (await m.locator('.mini-main b').textContent()) === 'Timer');
-  await mctx.close();
-
-  check('no console errors', errors.length === 0, errors.join(' | '));
-  console.log(failed ? `\n${failed} check(s) failed` : '\nAll timer/layout checks passed');
-  if (failed) process.exitCode = 1;
-} finally {
-  if (browser) await browser.close();
-}
+});

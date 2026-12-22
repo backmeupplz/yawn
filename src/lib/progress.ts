@@ -1,4 +1,4 @@
-import type { HistoryEntry, Pillar } from '../types';
+import type { HistoryEntry } from '../types';
 
 export function dateKey(date: Date): string {
   const y = date.getFullYear();
@@ -7,11 +7,11 @@ export function dateKey(date: Date): string {
   return `${y}-${m}-${d}`;
 }
 
-export function startOfDay(date: Date): Date {
+function startOfDay(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
-export function addDays(date: Date, days: number): Date {
+function addDays(date: Date, days: number): Date {
   const d = new Date(date);
   d.setDate(d.getDate() + days);
   return d;
@@ -44,25 +44,15 @@ export function totalMinutes(history: HistoryEntry[]): number {
   return history.reduce((sum, h) => sum + h.durationSec, 0) / 60;
 }
 
-export function minutesThisWeek(history: HistoryEntry[], now: Date = new Date()): number {
-  const start = startOfWeek(now).getTime();
-  const end = addDays(startOfWeek(now), 7).getTime();
-  const seconds = history.reduce((sum, h) => {
-    const t = new Date(h.completedAt).getTime();
-    return t >= start && t < end ? sum + h.durationSec : sum;
-  }, 0);
-  return seconds / 60;
-}
+export const minutesThisWeek = (history: HistoryEntry[], now?: Date): number =>
+  weekBuckets(history, now).reduce((sum, day) => sum + day.minutes, 0);
 
-export interface WeekBucket {
+interface WeekBucket {
   date: Date;
   key: string;
-  label: string;
   minutes: number;
   isToday: boolean;
 }
-
-const DAY_INITIALS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 export function weekBuckets(history: HistoryEntry[], now: Date = new Date()): WeekBucket[] {
   const monday = startOfWeek(now);
@@ -78,17 +68,10 @@ export function weekBuckets(history: HistoryEntry[], now: Date = new Date()): We
     return {
       date,
       key,
-      label: DAY_INITIALS[i],
       minutes: minutesByDay.get(key) ?? 0,
       isToday: key === todayKey,
     };
   });
-}
-
-export function sessionsByPillar(history: HistoryEntry[]): Record<Pillar, number> {
-  const counts: Record<Pillar, number> = { nsdr: 0, meditation: 0, hypnosis: 0 };
-  for (const h of history) counts[h.pillar] += 1;
-  return counts;
 }
 
 export function formatSessionTime(iso: string, now: Date = new Date()): string {

@@ -4,14 +4,8 @@ export type Page = 'rest' | 'timer' | 'you' | 'credits';
 
 export type AmbientKey = 'none' | 'rain' | 'ocean' | 'hum';
 
-export interface Chapter {
-  t: number;
-  label: string;
-}
-
-export interface LicenseInfo {
+interface LicenseInfo {
   name: string;
-  short?: string;
   url: string;
   author: string;
   sourceName: string;
@@ -22,16 +16,14 @@ export interface LicenseInfo {
 export interface Track {
   id: string;
   pillar: Pillar;
-  order: number;
   title: string;
   shortTitle: string;
-  tag: string;
   hook: string;
   description: string;
   when: string;
   duration: number;
   audio: string;
-  chapters: Chapter[];
+  chapters: { t: number; label: string }[];
   sleep: boolean;
   source: 'yawn' | 'open';
   narrator: string;

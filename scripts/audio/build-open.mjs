@@ -8,39 +8,23 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { fileURLToPath } from 'node:url';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { CACHE, ROOT, buildTracks, duration as durationOf, ffmpeg, flag, megabytes } from './lib.mjs';
 import { OPEN_SOURCES, HELLO_DOGGO_ZIP } from './open-sources.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '../..');
-const CACHE = path.join(__dirname, '.cache/open');
-const SRC_DIR = path.join(CACHE, 'src');
-const WORK = path.join(CACHE, 'work');
-const DOGGO_DIR = path.join(CACHE, 'hellodoggo');
+const SRC_DIR = path.join(CACHE, 'open/src');
+const WORK = path.join(CACHE, 'open/work');
+const DOGGO_DIR = path.join(CACHE, 'open/hellodoggo');
 const OUT_DIR = path.join(ROOT, 'public/audio/open');
-const META_FILE = path.join(ROOT, 'src/data/open-tracks.json');
 
-const args = process.argv.slice(2);
-const ONLY = (args.find((a) => a.startsWith('--only=')) || '').replace('--only=', '').split(',').filter(Boolean);
-const FORCE = args.includes('--force');
-const TARGET_I = -19;
-const TARGET_TP = -1.5;
-const TARGET_LRA = 13;
+const FORCE = flag('force');
+const TARGET = 'loudnorm=I=-19:TP=-1.5:LRA=13';
 
-for (const d of [SRC_DIR, WORK, DOGGO_DIR, OUT_DIR, path.dirname(META_FILE)]) fs.mkdirSync(d, { recursive: true });
+for (const d of [SRC_DIR, WORK, DOGGO_DIR, OUT_DIR]) fs.mkdirSync(d, { recursive: true });
 
-function ffmpeg(argsArr, opts = {}) {
-  const res = spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...argsArr], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, ...opts });
-  if (res.status !== 0) {
-    throw new Error(`ffmpeg failed (${res.status}): ${argsArr.join(' ')}\n${(res.stderr || '').slice(-1500)}`);
-  }
-  return res;
-}
-
-function ffprobeDuration(file) {
-  return parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]).toString().trim());
-}
+/** Runs a filter over a file and returns what it reports about it. */
+const analyze = (file, filter) =>
+  spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-af', filter, '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).stderr;
 
 function sha256File(file) {
   return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
@@ -58,7 +42,7 @@ async function download(url, dest) {
 }
 
 // RNNoise speech denoiser model (somnolent-hogwash, BSD-3-Clause, GregorR/rnnoise-models).
-const RNNOISE_DIR = path.join(__dirname, '.cache/rnnoise');
+const RNNOISE_DIR = path.join(CACHE, 'rnnoise');
 const RNNOISE_MODEL = path.join(RNNOISE_DIR, 'sh.rnnn');
 const RNNOISE_URL = 'https://raw.githubusercontent.com/GregorR/rnnoise-models/master/somnolent-hogwash-2018-09-01/sh.rnnn';
 const RNNOISE_SHA256 = '70bb6685eb0c2a1d18e2918dca3fbfbd39317010b1802eb1b6ea73a92f3fdec0';
@@ -100,10 +84,7 @@ function parseLoudnormJson(stderr) {
 }
 
 function measure(file) {
-  const res = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-af', 'ebur128=peak=true:framelog=quiet', '-f', 'null', '-'], {
-    encoding: 'utf8', maxBuffer: 32 * 1024 * 1024,
-  });
-  const s = res.stderr || '';
+  const s = analyze(file, 'ebur128=peak=true:framelog=quiet');
   const tail = s.slice(s.lastIndexOf('Integrated loudness'));
   const i = parseFloat((tail.match(/I:\s+(-?[\d.]+)\s+LUFS/) || [])[1]);
   const lra = parseFloat((tail.match(/LRA:\s+([\d.]+)\s+LU/) || [])[1]);
@@ -135,45 +116,40 @@ async function buildOne(info) {
       'areverse',
     );
   }
-  ffmpeg(['-y', '-i', source, '-af', filters.join(','), '-ar', '44100', '-ac', '2', '-c:a', 'pcm_s16le', trimWav]);
-  const preDur = ffprobeDuration(trimWav);
+  ffmpeg(['-i', source, '-af', filters.join(','), '-ar', '44100', '-ac', '2', '-c:a', 'pcm_s16le', trimWav]);
+  const preDur = durationOf(trimWav);
   const preStats = measure(trimWav);
-  console.log(`  source ${path.basename(source)} (${(fs.statSync(source).size / 1048576).toFixed(1)} MB) -> cleaned ${preDur.toFixed(1)}s, ${preStats.i} LUFS, peak ${preStats.peak} dBFS`);
+  console.log(`  source ${path.basename(source)} (${megabytes(source)}) -> cleaned ${preDur.toFixed(1)}s, ${preStats.i} LUFS, peak ${preStats.peak} dBFS`);
 
   if (!fs.existsSync(outMp3) || FORCE) {
     // Two-pass EBU R128 normalization to a consistent, gentle spoken-word level.
-    const pass1 = ffmpeg(['-i', trimWav, '-af', `loudnorm=I=${TARGET_I}:TP=${TARGET_TP}:LRA=${TARGET_LRA}:print_format=json`, '-f', 'null', '-']);
-    const m = parseLoudnormJson(pass1.stderr);
+    const m = parseLoudnormJson(analyze(trimWav, `${TARGET}:print_format=json`));
     // loudnorm's dynamic mode can overshoot its true-peak target after MP3 encoding;
     // a gentle sample-peak limiter keeps every open track safely below -1 dBTP.
     const af = [
-      `loudnorm=I=${TARGET_I}:TP=${TARGET_TP}:LRA=${TARGET_LRA}`,
+      TARGET,
       `measured_I=${m.input_i}`, `measured_TP=${m.input_tp}`, `measured_LRA=${m.input_lra}`,
-      `measured_thresh=${m.input_thresh}`, `offset=${m.target_offset}`, 'linear=true', 'print_format=summary',
+      `measured_thresh=${m.input_thresh}`, `offset=${m.target_offset}`, 'linear=true',
     ].join(':') + ',alimiter=limit=-3dB:level=disabled';
-    const res = ffmpeg([
-      '-y', '-i', trimWav, '-af', af, '-ar', '44100', '-ac', '2',
+    ffmpeg([
+      '-i', trimWav, '-af', af, '-ar', '44100', '-ac', '2',
       '-c:a', 'libmp3lame', '-b:a', '112k',
       '-metadata', `title=${info.title}`, '-metadata', `artist=${info.narrator}`, '-metadata', 'album=Yawn',
       outMp3,
     ]);
-    const summary = (res.stderr || '').split('\n').filter((l) => /Normalization Type|Output Integrated|Output True Peak|Output LRA/.test(l)).map((l) => l.trim()).join(' | ');
-    console.log(`  normalized: ${summary || 'done'}`);
   } else {
     console.log('  output exists, reusing (use --force to re-encode)');
   }
   const outStats = measure(outMp3);
-  const duration = ffprobeDuration(outMp3);
-  console.log(`  -> ${path.relative(ROOT, outMp3)} (${duration.toFixed(1)}s, ${(fs.statSync(outMp3).size / 1048576).toFixed(1)} MB, ${outStats.i} LUFS, peak ${outStats.peak} dBFS)`);
+  const duration = durationOf(outMp3);
+  console.log(`  -> ${path.relative(ROOT, outMp3)} (${duration.toFixed(1)}s, ${megabytes(outMp3)}, ${outStats.i} LUFS, peak ${outStats.peak} dBFS)`);
   fs.rmSync(trimWav, { force: true });
 
   return {
     id: info.id,
     pillar: info.pillar,
-    order: info.order,
     title: info.title,
     shortTitle: info.shortTitle,
-    tag: info.tag,
     hook: info.hook,
     description: info.description,
     when: info.when,
@@ -181,7 +157,7 @@ async function buildOne(info) {
     duration: Number(duration.toFixed(2)),
     audio: `/audio/open/${info.id}.mp3`,
     chapters: [],
-    sleep: info.tag === 'Sleep',
+    sleep: !!info.sleep,
     source: 'open',
     note: info.note || null,
     license: info.license,
@@ -189,22 +165,5 @@ async function buildOne(info) {
   };
 }
 
-async function main() {
-  const selected = ONLY.length ? OPEN_SOURCES.filter((s) => ONLY.includes(s.id)) : OPEN_SOURCES;
-  if (!selected.length) throw new Error(`No open tracks matched --only=${ONLY.join(',')}`);
-  const existing = fs.existsSync(META_FILE) ? JSON.parse(fs.readFileSync(META_FILE, 'utf8')) : [];
-  const byId = new Map(existing.map((t) => [t.id, t]));
-  for (const info of selected) {
-    const meta = await buildOne(info);
-    byId.set(meta.id, meta);
-  }
-  const ordered = OPEN_SOURCES.map((s) => byId.get(s.id)).filter(Boolean);
-  fs.writeFileSync(META_FILE, JSON.stringify(ordered, null, 2) + '\n');
-  fs.rmSync(WORK, { recursive: true, force: true });
-  console.log(`\n[done] wrote ${ordered.length} open tracks to ${path.relative(ROOT, META_FILE)}`);
-}
-
-main().catch((err) => {
-  console.error('\n[error]', err.stack || err.message || err);
-  process.exit(1);
-});
+await buildTracks(OPEN_SOURCES, 'src/data/open-tracks.json', buildOne);
+fs.rmSync(WORK, { recursive: true, force: true });

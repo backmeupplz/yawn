@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { BY_LENGTH } from '../data/catalog';
 import { PILLARS, PILLAR_ORDER } from '../data/pillars';
-import { formatDurationLabel } from '../lib/format';
+import { minutesOf } from '../lib/tracks';
 
 const ordered = PILLAR_ORDER.flatMap((id) => BY_LENGTH.filter((t) => t.pillar === id));
 const open = ordered.filter((t) => t.source === 'open');
@@ -39,7 +39,7 @@ export function CreditsPage() {
               <li key={track.id} className="credit-entry">
                 <b>{track.title}</b>
                 <span>
-                  {track.license?.author}, {formatDurationLabel(track.duration)}. <Out href={track.license?.url}>{track.license?.name}</Out>, from{' '}
+                  {track.license?.author}, {minutesOf(track.duration)} min. <Out href={track.license?.url}>{track.license?.name}</Out>, from{' '}
                   <Out href={track.license?.sourceUrl}>{track.license?.sourceName}</Out>. {track.license?.modifications} {track.note}
                 </span>
               </li>
@@ -63,7 +63,7 @@ export function CreditsPage() {
               <li key={track.id} className="credit-entry credit-entry--yawn">
                 <b>{track.title}</b>
                 <span>
-                  {formatDurationLabel(track.duration)}. {PILLARS[track.pillar].name}. {track.narrator}.
+                  {minutesOf(track.duration)} min. {PILLARS[track.pillar].name}. {track.narrator}.
                 </span>
               </li>
             ))}

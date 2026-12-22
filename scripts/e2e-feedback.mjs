@@ -1,27 +1,9 @@
 // Feedback button test. Never lets a real mailto: URL handler fire: the anchor
 // click is stubbed and the clipboard is mocked, then both are asserted.
-import { chromium } from 'playwright-core';
+import { BASE, DESKTOP, run } from './lib/browser.mjs';
 
-const BASE = process.env.BASE_URL || 'http://127.0.0.1:5173';
-let browser;
-let failed = 0;
-const check = (name, ok, extra = '') => {
-  console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? ` — ${extra}` : ''}`);
-  if (!ok) failed += 1;
-};
-
-try {
-  browser = await chromium.launch({
-    executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    headless: true,
-    args: ['--no-first-run', '--no-default-browser-check'],
-  });
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: 'light' });
-  const page = await ctx.newPage();
-  const errors = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-
+await run(async ({ open, check }) => {
+  const page = await open(DESKTOP);
   await page.addInitScript(() => {
     window.__mailto = null;
     window.__copied = null;
@@ -80,11 +62,4 @@ try {
     const text = await res.text();
     check(`${path} served`, res.ok() && text.includes('Yawn'), String(res.status()));
   }
-
-  check('no console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
-  await ctx.close();
-  console.log(failed ? `${failed} check(s) failed` : 'All feedback checks passed');
-  if (failed) process.exitCode = 1;
-} finally {
-  if (browser) await browser.close();
-}
+});

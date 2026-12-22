@@ -12,21 +12,9 @@ export function formatClock(totalSeconds: number): string {
   return `${m}:${String(sec).padStart(2, '0')}`;
 }
 
-/** Human duration for cards and metadata: "45 sec", "33 min", "1 hr 5 min". */
-export function formatDurationLabel(totalSeconds: number): string {
-  const secs = Math.max(0, totalSeconds);
-  if (secs < 60) return `${Math.max(1, Math.round(secs))} sec`;
-  const mins = Math.round(secs / 60);
-  if (mins < 60) return `${mins} min`;
-  const h = Math.floor(mins / 60);
-  const m = mins % 60;
-  return m === 0 ? `${h} hr` : `${h} hr ${m} min`;
-}
-
+/** "34 min", "2 hr", "2 hr 5 min". */
 export function formatMinutes(minutes: number): string {
-  if (minutes < 1) return '0 min';
-  if (minutes < 60) return `${Math.round(minutes)} min`;
-  const h = Math.floor(minutes / 60);
-  const m = Math.round(minutes % 60);
-  return m === 0 ? `${h} hr` : `${h} hr ${m} min`;
+  const total = Math.round(minutes);
+  const h = Math.floor(total / 60), m = total % 60;
+  return [h && `${h} hr`, (m || !h) && `${m} min`].filter(Boolean).join(' ');
 }

@@ -8,7 +8,7 @@ import { Icon } from './Icon';
 
 /** Lying down: a recording or the timer, with everything else out of the way. */
 export function Player({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { track, isPlaying, isLoading, duration, completed, error, togglePlay, seek, skip } = usePlayer();
+  const { track, isPlaying, isLoading, completed, error, togglePlay, seek, skip } = usePlayer();
   const time = usePlayerTime();
   const timer = useTimer();
   const left = useTimerTime();
@@ -19,7 +19,7 @@ export function Player({ open, onClose }: { open: boolean; onClose: () => void }
   const running = track ? isPlaying || isLoading : timer.status === 'running';
   const done = track ? completed : timer.status === 'finished';
   const toggle = track ? togglePlay : running ? timer.pause : timer.resume;
-  const total = Math.round(track ? duration : timer.durationSec);
+  const total = Math.round(track ? track.duration : timer.durationSec);
   const chapters = track?.chapters ?? [];
   const chapter = chapters.filter((c) => c.t <= time + 0.5).at(-1);
 

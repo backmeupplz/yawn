@@ -1,19 +1,12 @@
-export const SUPPORT_EMAIL = 'support@borodutch.com';
+const SUPPORT_EMAIL = 'support@borodutch.com';
 
-export interface YawnNativeInfo {
-  platform?: string;
-  version?: string;
-  build?: string;
-  system?: string;
-  device?: string;
-}
-
+/** What a feedback email says about the app; empty details are left out. */
 export interface FeedbackAbout {
   platform: string;
   version: string;
-  build: string;
-  system: string;
-  device: string;
+  build?: string;
+  system?: string;
+  device?: string;
   language: string;
 }
 
@@ -48,46 +41,18 @@ export function feedbackEmail(about: FeedbackAbout): FeedbackEmail {
   return { subject, body, url, text };
 }
 
-function describeWebSystem(): string {
-  const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
-  let browser = 'Browser';
-  const edge = ua.match(/Edg\/([\d]+)/);
-  const chrome = ua.match(/Chrome\/([\d]+)/);
-  const firefox = ua.match(/Firefox\/([\d]+)/);
-  const safari = ua.match(/Version\/([\d]+).*Safari/);
-  if (edge) browser = `Edge ${edge[1]}`;
-  else if (chrome) browser = `Chrome ${chrome[1]}`;
-  else if (firefox) browser = `Firefox ${firefox[1]}`;
-  else if (safari) browser = `Safari ${safari[1]}`;
+const BROWSERS: [string, RegExp][] = [['Edge', /Edg\/(\d+)/], ['Chrome', /Chrome\/(\d+)/], ['Firefox', /Firefox\/(\d+)/], ['Safari', /Version\/(\d+).*Safari/]];
+const SYSTEMS: [string, RegExp][] = [['iOS', /iPhone|iPad|iPod/], ['Android', /Android/], ['macOS', /Mac OS X/], ['Windows', /Windows/], ['Linux', /Linux/]];
 
-  let os = '';
-  if (/iPhone|iPad|iPod/.test(ua)) os = 'iOS';
-  else if (/Android/.test(ua)) os = 'Android';
-  else if (/Mac OS X/.test(ua)) os = 'macOS';
-  else if (/Windows/.test(ua)) os = 'Windows';
-  else if (/Linux/.test(ua)) os = 'Linux';
-  return os ? `${browser} on ${os}` : browser;
+function describeWebSystem(): string {
+  const ua = navigator.userAgent;
+  const browser = BROWSERS.find(([, pattern]) => pattern.test(ua));
+  const system = SYSTEMS.find(([, pattern]) => pattern.test(ua));
+  const name = browser ? `${browser[0]} ${ua.match(browser[1])![1]}` : 'Browser';
+  return system ? `${name} on ${system[0]}` : name;
 }
 
 export function getFeedbackAbout(): FeedbackAbout {
-  const language = typeof navigator !== 'undefined' ? navigator.language || 'en-US' : 'en-US';
-  const native = typeof window !== 'undefined' ? window.__YAWN_NATIVE__ : undefined;
-  if (native?.platform) {
-    return {
-      platform: native.platform,
-      version: native.version || __APP_VERSION__,
-      build: native.build || '',
-      system: native.system || '',
-      device: native.device || '',
-      language,
-    };
-  }
-  return {
-    platform: 'Web',
-    version: __APP_VERSION__,
-    build: '',
-    system: describeWebSystem(),
-    device: '',
-    language,
-  };
+  const about = window.__YAWN_NATIVE__ ?? { platform: 'Web', version: __APP_VERSION__, system: describeWebSystem() };
+  return { ...about, language: navigator.language || 'en-US' };
 }

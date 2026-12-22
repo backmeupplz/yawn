@@ -1,53 +1,10 @@
-// End-to-end smoke test with headless Chrome + throwaway profile.
-// Captures screenshots into scripts/.shots and prints a JSON report.
-import { chromium } from 'playwright-core';
-import fs from 'node:fs';
-import path from 'node:path';
+// End-to-end smoke test on a desktop and a phone. Captures screenshots into scripts/.shots.
+import { BASE, DESKTOP, PHONE, fresh, playing, run, shot } from './lib/browser.mjs';
 
-const BASE = process.env.BASE_URL || 'http://127.0.0.1:5173';
-const OUT = path.resolve('scripts/.shots');
-fs.mkdirSync(OUT, { recursive: true });
-
-const report = { checks: [], errors: [], shots: [] };
-let failed = 0;
-function check(name, condition, extra = '') {
-  report.checks.push({ name, ok: !!condition, extra });
-  if (!condition) failed += 1;
-  console.log(`${condition ? 'PASS' : 'FAIL'}  ${name}${extra ? ` — ${extra}` : ''}`);
-}
-async function shot(page, name, opts = {}) {
-  const file = path.join(OUT, `${name}.png`);
-  await page.screenshot({ path: file, ...opts });
-  report.shots.push(file);
-  return file;
-}
-
-let browser;
-try {
-  browser = await chromium.launch({
-    executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    headless: true,
-    args: ['--no-first-run', '--no-default-browser-check', '--autoplay-policy=no-user-gesture-required', '--mute-audio'],
-  });
-
+await run(async ({ open, check }) => {
   /* ----------------------------- Desktop flow ---------------------------- */
-  const ctx = await browser.newContext({
-    viewport: { width: 1440, height: 1000 },
-    deviceScaleFactor: 1,
-    colorScheme: 'light',
-  });
-  const page = await ctx.newPage();
-  page.on('console', (msg) => {
-    if (msg.type() === 'error') report.errors.push(`desktop console: ${msg.text()}`);
-  });
-  page.on('pageerror', (err) => report.errors.push(`desktop pageerror: ${err.message}`));
-
-  await page.goto(`${BASE}/#/yawn-clear-focus-8`, { waitUntil: 'networkidle' });
-  await page.evaluate(() => {
-    localStorage.clear();
-    localStorage.setItem('yawn.v1.theme', '"light"');
-  });
-  await page.reload({ waitUntil: 'networkidle' });
+  const page = await open(DESKTOP);
+  await fresh(page, `${BASE}/#/yawn-clear-focus-8`);
   await page.locator('.stage.live').waitFor();
   await page.waitForTimeout(900);
   await shot(page, 'home-desktop');
@@ -74,9 +31,8 @@ try {
   const state = () => page.locator('.player-play').getAttribute('aria-label');
   await page.locator('.go .start').click();
   await page.locator('.player[open]').waitFor();
-  await page.waitForTimeout(2600);
+  const timeText1 = await playing(page);
   await shot(page, 'player-desktop');
-  const timeText1 = await time();
   check('guided audio starts playing', timeText1 !== '0:00', `time=${timeText1}`);
   check('player shows chapter list', (await page.locator('.chapter-btn').count()) >= 5);
 
@@ -200,28 +156,10 @@ try {
   await shot(page, 'home-dark-desktop', { fullPage: true });
   await page.locator('.theme-toggle').click();
 
-  await ctx.close();
-
   /* ----------------------------- Mobile flow ----------------------------- */
-  const mctx = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    deviceScaleFactor: 1,
-    isMobile: true,
-    hasTouch: true,
-    colorScheme: 'light',
-  });
-  const m = await mctx.newPage();
-  m.on('console', (msg) => {
-    if (msg.type() === 'error') report.errors.push(`mobile console: ${msg.text()}`);
-  });
-  m.on('pageerror', (err) => report.errors.push(`mobile pageerror: ${err.message}`));
+  const m = await open(PHONE);
   const overflows = () => m.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-  await m.goto(`${BASE}/#/yawn-clear-focus-8`, { waitUntil: 'networkidle' });
-  await m.evaluate(() => {
-    localStorage.clear();
-    localStorage.setItem('yawn.v1.theme', '"light"');
-  });
-  await m.reload({ waitUntil: 'networkidle' });
+  await fresh(m, `${BASE}/#/yawn-clear-focus-8`);
   await m.locator('.stage.live').waitFor();
   await m.waitForTimeout(900);
   await shot(m, 'home-mobile');
@@ -251,15 +189,4 @@ try {
   await shot(m, 'timer-running-mobile');
   check('mobile timer has no horizontal overflow', !(await overflows()));
   await m.getByRole('button', { name: 'End timer' }).tap();
-  await mctx.close();
-
-  await ctxCloseAll(browser);
-  console.log('\nSUMMARY', JSON.stringify({ failed, checks: report.checks.length, errors: report.errors }, null, 2));
-  if (failed || report.errors.length) process.exitCode = 1;
-} finally {
-  if (browser) await browser.close();
-}
-
-async function ctxCloseAll(b) {
-  for (const c of b.contexts()) await c.close().catch(() => {});
-}
+});

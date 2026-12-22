@@ -1,7 +1,6 @@
 import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 
 export function readStore<T>(key: string, fallback: T): T {
-  if (typeof window === 'undefined') return fallback;
   try {
     const raw = window.localStorage.getItem(key);
     if (raw == null) return fallback;
@@ -12,7 +11,6 @@ export function readStore<T>(key: string, fallback: T): T {
 }
 
 export function writeStore<T>(key: string, value: T): void {
-  if (typeof window === 'undefined') return;
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
   } catch {
@@ -20,18 +18,9 @@ export function writeStore<T>(key: string, value: T): void {
   }
 }
 
-export function useStoredState<T>(
-  key: string,
-  initial: T | (() => T),
-): [T, Dispatch<SetStateAction<T>>] {
-  const [value, setValue] = useState<T>(() => {
-    const fallback = typeof initial === 'function' ? (initial as () => T)() : initial;
-    return readStore<T>(key, fallback);
-  });
-
-  useEffect(() => {
-    writeStore(key, value);
-  }, [key, value]);
+export function useStoredState<T>(key: string, initial: T): [T, Dispatch<SetStateAction<T>>] {
+  const [value, setValue] = useState(() => readStore(key, initial));
+  useEffect(() => writeStore(key, value), [key, value]);
 
   return [value, setValue];
 }

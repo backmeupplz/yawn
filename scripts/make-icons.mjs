@@ -1,9 +1,9 @@
 // Draws every picture that is made from the bed: web and native icons, splash screens, the link preview and the Play
-// feature graphic. Run with: node scripts/make-icons.mjs (needs ffmpeg), then `npx capacitor-assets generate`.
+// feature graphic. Run with: node scripts/make-icons.mjs (needs ffmpeg), then `npx @capacitor/assets generate`.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
+import { launch } from './lib/browser.mjs';
 
 const PLAY = 'fastlane/metadata/android/en-US/images';
 // width, height, and the word on it: its shape, the size of half a stroke, where its top is and where the hem is.
@@ -18,10 +18,7 @@ const SPLASH = { 'splash.png': ['#c4d3f7', '#e8452b'], 'splash-dark.png': ['#130
 const server = await createServer({ server: { port: 5199 }, logLevel: 'error' });
 await server.listen();
 const [site] = server.resolvedUrls.local;
-const browser = await chromium.launch({
-  executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'],
-});
+const browser = await launch({ args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
 const temp = fs.mkdtempSync('/tmp/yawn-');
 const from = (name) => `${temp}/${name}.png`;
 const make = (name, out, ...filters) => execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', from(name), ...filters, out]);

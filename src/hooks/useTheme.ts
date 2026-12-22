@@ -1,27 +1,19 @@
-import { useCallback, useEffect, useState } from 'react';
-import { readStore, writeStore } from './useStoredState';
+import { useCallback, useEffect } from 'react';
+import { useStoredState } from './useStoredState';
 
 export type Theme = 'light' | 'dark';
 
 const KEY = 'yawn.v1.theme';
 
-function initialTheme(): Theme {
-  const saved = readStore<Theme | null>(KEY, null);
-  if (saved === 'light' || saved === 'dark') return saved;
-  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
-    return 'dark';
-  }
-  return 'light';
-}
+const systemTheme = (): Theme => (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
 export function useTheme(): [Theme, () => void] {
-  const [theme, setTheme] = useState<Theme>(() => initialTheme());
+  const [theme, setTheme] = useStoredState<Theme>(KEY, systemTheme());
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    writeStore(KEY, theme);
   }, [theme]);
 
-  const toggle = useCallback(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')), []);
+  const toggle = useCallback(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')), [setTheme]);
   return [theme, toggle];
 }

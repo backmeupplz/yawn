@@ -1,40 +1,19 @@
-import { chromium } from 'playwright-core';
+import { BASE, run } from './lib/browser.mjs';
 
-const BASE = process.env.BASE_URL || 'http://127.0.0.1:5173';
 const viewports = [
-  { name: 'phone', width: 390, height: 844, mobile: true },
-  { name: 'phone-bars', width: 390, height: 664, mobile: true },
-  { name: 'small-phone', width: 360, height: 640, mobile: true },
-  { name: 'phone-side', width: 844, height: 390, mobile: true },
-  { name: 'tablet', width: 768, height: 1024, mobile: true },
-  { name: 'laptop', width: 1280, height: 800, mobile: false },
-  { name: 'desktop', width: 1440, height: 1000, mobile: false },
+  { name: 'phone', width: 390, height: 844, isMobile: true },
+  { name: 'phone-bars', width: 390, height: 664, isMobile: true },
+  { name: 'small-phone', width: 360, height: 640, isMobile: true },
+  { name: 'phone-side', width: 844, height: 390, isMobile: true },
+  { name: 'tablet', width: 768, height: 1024, isMobile: true },
+  { name: 'laptop', width: 1280, height: 800 },
+  { name: 'desktop', width: 1440, height: 1000 },
 ];
 const routes = ['today', 'timer', 'nsdr', 'you', 'credits'];
-let browser;
-let issues = 0;
-try {
-  browser = await chromium.launch({
-    executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    headless: true,
-    args: ['--no-first-run', '--no-default-browser-check'],
-  });
-  for (const vp of viewports) {
-    const ctx = await browser.newContext({
-      viewport: { width: vp.width, height: vp.height },
-      isMobile: vp.mobile,
-      hasTouch: vp.mobile,
-      colorScheme: 'light',
-    });
-    const page = await ctx.newPage();
-    const errors = [];
-    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-    page.on('pageerror', (e) => errors.push(`PAGEERROR ${e.message}`));
-    await page.addInitScript(() => {
-      try {
-        localStorage.setItem('yawn.v1.theme', '"light"');
-      } catch {}
-    });
+
+await run(async ({ open, check }) => {
+  for (const { name, width, height, isMobile = false } of viewports) {
+    const page = await open({ viewport: { width, height }, isMobile, hasTouch: isMobile, colorScheme: 'light' });
     for (const route of routes) {
       await page.goto(`${BASE}/#/${route}`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(250);
@@ -57,17 +36,8 @@ try {
         const low = start && window.scrollY === 0 ? Math.max(0, start.getBoundingClientRect().bottom - window.innerHeight) : 0;
         return { over, bad, low, h1: document.querySelector('h1')?.textContent?.trim() };
       });
-      if (res.over > 1 || res.low || errors.length) {
-        issues += 1;
-        console.log(`ISSUE ${vp.name} ${route}: overflow=${res.over} start below the screen=${res.low}`, res.bad, errors);
-      } else {
-        console.log(`ok ${vp.name.padEnd(11)} ${route.padEnd(10)} overflow=0 h1="${(res.h1 || '').slice(0, 44)}"`);
-      }
+      check(`${name} ${route}`, res.over <= 1 && !res.low, res.over > 1 || res.low ? `overflow=${res.over} start below the screen=${res.low} ${res.bad.join(' | ')}` : '');
     }
-    await ctx.close();
+    await page.context().close();
   }
-  console.log(issues ? `\n${issues} issue(s)` : '\nAll layout checks passed');
-  if (issues) process.exitCode = 1;
-} finally {
-  if (browser) await browser.close();
-}
+});

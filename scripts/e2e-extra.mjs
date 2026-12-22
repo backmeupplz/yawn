@@ -1,31 +1,8 @@
-import { chromium } from 'playwright-core';
+import { BASE, DESKTOP, fresh, playing, run } from './lib/browser.mjs';
 
-const BASE = process.env.BASE_URL || 'http://127.0.0.1:5173';
-let browser;
-let failed = 0;
-const check = (name, ok, extra = '') => {
-  console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? ` — ${extra}` : ''}`);
-  if (!ok) failed += 1;
-};
-
-try {
-  browser = await chromium.launch({
-    executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    headless: true,
-    args: ['--no-first-run', '--no-default-browser-check', '--autoplay-policy=no-user-gesture-required', '--mute-audio'],
-  });
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: 'light' });
-  const page = await ctx.newPage();
-  const errors = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-
-  await page.goto(`${BASE}/#/open-yoga-nidra-chakras`, { waitUntil: 'networkidle' });
-  await page.evaluate(() => {
-    localStorage.clear();
-    localStorage.setItem('yawn.v1.theme', '"light"');
-  });
-  await page.reload({ waitUntil: 'networkidle' });
+await run(async ({ open, check }) => {
+  const page = await open(DESKTOP);
+  await fresh(page, `${BASE}/#/open-yoga-nidra-chakras`);
 
   // Open licensed recording: read about it, play, skip forward, close, resume.
   const start = page.locator('.go .start');
@@ -34,8 +11,7 @@ try {
   check('about section credits the open recording', (await page.locator('#about').innerText()).includes('CC0 1.0'));
   await start.click();
   await page.locator('.player[open]').waitFor();
-  await page.waitForTimeout(2300);
-  const t1 = await clock();
+  const t1 = await playing(page);
   check('open recording plays', t1 !== '0:00', `time=${t1}`);
   await page.locator('.player-skip').last().click();
   await page.waitForTimeout(350);
@@ -85,10 +61,4 @@ try {
   await page.goBack();
   await page.locator('.rest').waitFor();
   check('browser back switches view', (await page.locator('#rest-title').innerText()) === 'Yoga Nidra', await page.locator('#rest-title').innerText());
-
-  check('no console errors', errors.length === 0, errors.join(' | '));
-  console.log(failed ? `${failed} failed` : 'All extra checks passed');
-  if (failed) process.exitCode = 1;
-} finally {
-  if (browser) await browser.close();
-}
+});

@@ -35,7 +35,7 @@ function AppInner() {
   const grip = useRef<HTMLDivElement>(null);
   const pos = hand ?? (timing ? markOf(left / 60) : recording);
 
-  const setMinutes = (minutes: number) => (timer.isActive ? timer.setLeft(minutes * 60) : timer.setMinutes(minutes));
+  const setMinutes = (minutes: number) => (timer.isActive ? timer.setLeft(minutes * 60) : timer.updateSettings({ minutes }));
   const choose = (next: number, settled = true) => {
     setHand(settled ? null : next);
     if (timing) setMinutes(minutesAt(next));

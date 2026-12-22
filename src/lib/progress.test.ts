@@ -89,7 +89,7 @@ describe('weekly totals', () => {
   it('buckets Monday through Sunday', () => {
     const buckets = weekBuckets([entry(MON, 10), entry(WED, 4)], WED);
     expect(buckets).toHaveLength(7);
-    expect(buckets.map((b) => b.label).join('')).toBe('MTWTFSS');
+    expect(buckets.map((b) => b.date.getDay())).toEqual([1, 2, 3, 4, 5, 6, 0]);
     expect(buckets[0].minutes).toBe(10);
     expect(buckets[2].minutes).toBe(4);
     expect(buckets[2].isToday).toBe(true);

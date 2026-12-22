@@ -198,5 +198,317 @@
       }
     ],
     "sleep": true
+  },
+  {
+    "id": "yawn-one-minute-pause",
+    "pillar": "meditation",
+    "title": "1-Minute Pause",
+    "shortTitle": "1-Min Pause",
+    "tag": "Pause",
+    "hook": "One minute to arrive, right where you are.",
+    "description": "A single minute of breathing and attention for the space between things. Eyes open or closed, at a desk, on a train, or just before you walk into a room.",
+    "when": "Best between tasks, or before a meeting.",
+    "duration": 60,
+    "voiceName": "George",
+    "audio": "/audio/guided/yawn-one-minute-pause.mp3",
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Arrive"
+      }
+    ],
+    "sleep": false
+  },
+  {
+    "id": "yawn-three-minute-breathing-space",
+    "pillar": "meditation",
+    "title": "3-Minute Breathing Space",
+    "shortTitle": "Breathing Space",
+    "tag": "Breath",
+    "hook": "Three minutes to step out of autopilot and back into the room.",
+    "description": "A short breathing space in three movements: notice what is here, gather your attention on the breath, and widen out again. No special posture needed.",
+    "when": "Best mid-morning or mid-afternoon, sitting or standing.",
+    "duration": 180,
+    "voiceName": "Serena",
+    "audio": "/audio/guided/yawn-three-minute-breathing-space.mp3",
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Notice"
+      },
+      {
+        "t": 42,
+        "label": "Breathe"
+      },
+      {
+        "t": 127,
+        "label": "Widen"
+      }
+    ],
+    "sleep": false
+  },
+  {
+    "id": "yawn-four-minute-body-scan",
+    "pillar": "nsdr",
+    "title": "4-Minute Body Scan",
+    "shortTitle": "Body Scan",
+    "tag": "Reset",
+    "hook": "A brief, complete sweep of the body for a quick lie-down.",
+    "description": "Four minutes of guided body awareness in the NSDR style: a slow sweep from feet to face, with soft breath, for a fast reset when you can lie down or recline.",
+    "when": "Best when you can lie down for a few minutes, or recline in a chair.",
+    "duration": 240,
+    "voiceName": "Serena",
+    "audio": "/audio/guided/yawn-four-minute-body-scan.mp3",
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Arrive"
+      },
+      {
+        "t": 31,
+        "label": "Body scan"
+      },
+      {
+        "t": 124,
+        "label": "Soften"
+      },
+      {
+        "t": 210,
+        "label": "Return"
+      }
+    ],
+    "sleep": false
+  },
+  {
+    "id": "yawn-five-minute-grounding",
+    "pillar": "meditation",
+    "title": "5-Minute Grounding",
+    "shortTitle": "Grounding",
+    "tag": "Steady",
+    "hook": "Five minutes to come down from a busy mind and land in the senses.",
+    "description": "A steady grounding practice for scattered moments: feel the support beneath you, tune into sound and touch, and let the breath gather you back. Eyes open or closed.",
+    "when": "Best after a stressful call, or whenever you feel pulled in several directions.",
+    "duration": 300,
+    "voiceName": "Lily",
+    "audio": "/audio/guided/yawn-five-minute-grounding.mp3",
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Arrive"
+      },
+      {
+        "t": 63,
+        "label": "Land"
+      },
+      {
+        "t": 148,
+        "label": "Gather"
+      },
+      {
+        "t": 265,
+        "label": "Carry"
+      }
+    ],
+    "sleep": false
+  },
+  {
+    "id": "yawn-six-minute-reset",
+    "pillar": "hypnosis",
+    "title": "6-Minute Reset",
+    "shortTitle": "6-Minute Reset",
+    "tag": "Reset",
+    "hook": "A longer self-hypnosis reset for the middle of the day.",
+    "description": "Six minutes of Spiegel-inspired self-hypnosis: the eye-roll induction, a safe place, a divided screen for one nagging thought, and a simple cue to carry back.",
+    "when": "Best before a difficult conversation, or when the day has scattered you.",
+    "duration": 360,
+    "voiceName": "Serena",
+    "audio": "/audio/guided/yawn-six-minute-reset.mp3",
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Eye-roll induction"
+      },
+      {
+        "t": 99,
+        "label": "Float"
+      },
+      {
+        "t": 195,
+        "label": "The split screen"
+      },
+      {
+        "t": 248,
+        "label": "Your cue"
+      },
+      {
+        "t": 303,
+        "label": "Return"
+      }
+    ],
+    "sleep": false
+  },
+  {
+    "id": "yawn-seven-minute-unwind",
+    "pillar": "meditation",
+    "title": "7-Minute Unwind",
+    "shortTitle": "Unwind",
+    "tag": "Evening",
+    "hook": "Seven minutes to put the working day down and soften into the evening.",
+    "description": "A gentle evening practice for the gap between work and home: slow breathing, a kind review of the day, and a simple letting-go into the night.",
+    "when": "Best at the end of the workday, before dinner or bed.",
+    "duration": 420,
+    "voiceName": "George",
+    "audio": "/audio/guided/yawn-seven-minute-unwind.mp3",
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Arrive"
+      },
+      {
+        "t": 109,
+        "label": "Review the day"
+      },
+      {
+        "t": 241,
+        "label": "Soften"
+      },
+      {
+        "t": 358,
+        "label": "Let go"
+      }
+    ],
+    "sleep": false
+  },
+  {
+    "id": "yawn-nine-minute-reset",
+    "pillar": "nsdr",
+    "title": "9-Minute Reset",
+    "shortTitle": "9-Minute Reset",
+    "tag": "Reset",
+    "hook": "A compact NSDR reset for a tired body and a busy mind.",
+    "description": "Nine minutes of NSDR: breath, a warm body scan, and a short rest in stillness. The 10-Minute Reset is a little longer; this one fits into the gaps of a full day.",
+    "when": "Best in the late afternoon, or after a long stretch at a screen.",
+    "duration": 540,
+    "voiceName": "Serena",
+    "audio": "/audio/guided/yawn-nine-minute-reset.mp3",
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Arrive"
+      },
+      {
+        "t": 92,
+        "label": "Body scan"
+      },
+      {
+        "t": 311,
+        "label": "Rest here"
+      },
+      {
+        "t": 500,
+        "label": "Return"
+      }
+    ],
+    "sleep": false
+  },
+  {
+    "id": "yawn-twelve-minute-open-awareness",
+    "pillar": "meditation",
+    "title": "12-Minute Open Awareness",
+    "shortTitle": "Open Awareness",
+    "tag": "Sitting",
+    "hook": "Twelve minutes of open, unhurried awareness — no object, no effort.",
+    "description": "A longer sitting practice that moves from the breath to open awareness: resting in the space around thoughts and sounds without following any of them. Lily guides you gently out at the end.",
+    "when": "Best when you want to sit a little longer, in the morning or at dusk.",
+    "duration": 720,
+    "voiceName": "Lily",
+    "audio": "/audio/guided/yawn-twelve-minute-open-awareness.mp3",
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Settle"
+      },
+      {
+        "t": 105,
+        "label": "Breath"
+      },
+      {
+        "t": 257,
+        "label": "Open awareness"
+      },
+      {
+        "t": 639,
+        "label": "Return"
+      }
+    ],
+    "sleep": false
+  },
+  {
+    "id": "yawn-twenty-five-minute-deep-rest",
+    "pillar": "nsdr",
+    "title": "25-Minute Deep Rest",
+    "shortTitle": "Long Deep Rest",
+    "tag": "Recovery",
+    "hook": "A long, unhurried NSDR for a real reset when you have twenty-five minutes.",
+    "description": "Twenty-five minutes of non-sleep deep rest: a slow body scan, the breath, and a long rest in a quiet garden at night. The 20-Minute Deep Rest is a little shorter; this one gives you more time to let go.",
+    "when": "Best when you need a fuller reset, or after a short night.",
+    "duration": 1500,
+    "voiceName": "Serena",
+    "audio": "/audio/guided/yawn-twenty-five-minute-deep-rest.mp3",
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Arrive"
+      },
+      {
+        "t": 199,
+        "label": "Body scan"
+      },
+      {
+        "t": 667,
+        "label": "The night garden"
+      },
+      {
+        "t": 1034,
+        "label": "Rest here"
+      },
+      {
+        "t": 1388,
+        "label": "Return"
+      }
+    ],
+    "sleep": false
+  },
+  {
+    "id": "yawn-thirty-minute-deep-rest",
+    "pillar": "nsdr",
+    "title": "30-Minute Deep Rest",
+    "shortTitle": "30-Min Deep Rest",
+    "tag": "Deep rest",
+    "hook": "Half an hour of guided deep rest for the end of a long day.",
+    "description": "A thirty-minute NSDR with George: breath, body, and a slow descent to a quiet shore at dusk. Enough time for the mind to truly slow down, and a gentle return at the end.",
+    "when": "Best on a slow evening, or when you can give yourself half an hour.",
+    "duration": 1800,
+    "voiceName": "George",
+    "audio": "/audio/guided/yawn-thirty-minute-deep-rest.mp3",
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Arrive"
+      },
+      {
+        "t": 215,
+        "label": "Body scan"
+      },
+      {
+        "t": 696,
+        "label": "The shore at dusk"
+      },
+      {
+        "t": 1705,
+        "label": "Return"
+      }
+    ],
+    "sleep": false
   }
 ]

@@ -41,19 +41,19 @@ How the bed is made (`src/bed/`):
 
 ## What is in the web app
 
-- **Recordings** (the first page) — all 15 on one ruler from 2 to 33 minutes. Pull the sheet, use the arrow keys, or pick a line; a time-of-day pick waits on arrival. Below are the chapters or the license of the chosen recording and the three methods with their lists (`#/nsdr`, `#/meditation`, `#/hypnosis`). Every recording has its own address and names its narrator or its AI voice.
+- **Recordings** (the first page) — all 25 on one ruler from 1 to 33 minutes. Pull the sheet, use the arrow keys, or pick a line; a time-of-day pick waits on arrival. Below are the chapters or the license of the chosen recording and the three methods with their lists (`#/nsdr`, `#/meditation`, `#/hypnosis`). Every recording has its own address and names its narrator or its AI voice.
 - **Timer** — the same ruler from 1 to 120 min, silence / rain / ocean / brown noise, interval bell (5–30 min), closing double bell, pause/resume, +5 min, end early. The countdown is timestamp-based and survives reloads as paused at the right time. Starting a recording pauses the timer, and the other way round.
 - **Player** — scrubber, ±15 s, chapter jumps for Yawn originals, resume position, completed state, Media Session metadata, Escape/focus trap, sleep note. After a few seconds the controls leave you alone with the sheet; a tap, a key, or the mouse brings them back.
 - **Mini player** — keeps the recording or the timer reachable on every page.
 - **You** — the week, practice totals, recent sessions, feedback button, links, local history reset.
-- **Credits & licenses** — 9 open recordings with creator/source/license/edits, 6 original Yawn voiceovers, sound/type/picture credits, open-source links, health disclaimer, privacy & support links.
+- **Credits & licenses** — 9 open recordings with creator/source/license/edits, 16 original Yawn voiceovers, sound/type/picture credits, open-source links, health disclaimer, privacy & support links.
 - **Feedback** — a **Send feedback…** button in the header (under the start button on phones), in the footer, and in You settings, matching the other Borodutch apps: opens a pre-filled email to `support@borodutch.com` with subject `Yawn feedback (<platform> <version>)` and App / System / Device / Language details. If no mail app opens, the same text is copied to the clipboard with a toast.
 - **PWA** — manifest, icons, service worker precaching the hashed build with its font and cloth (offline reload works after first visit), absolute canonical + OG/Twitter tags, 1200×630 OG image, `robots.txt`, `sitemap.xml`, `/privacy`, `/support`.
 - **Static help pages** — `public/privacy.html`, `public/support.html` (served at `/privacy` and `/support` by Caddy).
 
 ## Native apps (iOS and Android)
 
-The same web app ships as universal native apps through Capacitor 9. Every recording, sound, font, and page is bundled inside the app, so both apps work fully offline. App ID: `com.borodutch.yawn`; version `1.0.0` (build 1).
+The same web app ships as universal native apps through Capacitor 9. Every recording, sound, font, and page is bundled inside the app, so both apps work fully offline. App ID: `com.borodutch.yawn`; 1.1.0 (build 2, Android versionCode 2) is live on Google Play and waiting for review on the App Store (released automatically once approved).
 
 - **iOS** (`ios/App`, SwiftUI + WKWebView, iOS 16+): `TARGETED_DEVICE_FAMILY = "1,2"` (iPhone + iPad), all orientations, iPhone Duo compatible (short 466×678 viewport); `UIBackgroundModes: audio` plus `AVAudioSession(.playback)` set at launch so tracks play with the screen off; `PrivacyInfo.xcprivacy` declares no tracking and no collection; `ITSAppUsesNonExemptEncryption = false`.
 - **Android** (`android/`, Capacitor BridgeActivity, minSdk 26 / targetSdk 37): phone, 7" and 10" tablets, and foldables (inner and cover displays); no orientation lock; `configChanges` keeps state across rotation and folding. `PlaybackService` is a `mediaPlayback` foreground service with a quiet ongoing notification and partial wake lock, started/stopped from the player so audio keeps playing with the screen off; `POST_NOTIFICATIONS` is requested on first playback (playback starts even if declined). `allowBackup="false"` and `data_extraction_rules.xml` keep localStorage on the device only. Checked on `rc-phone` (1080×2160), `rc-7in` (1200×1920), `rc-tablet` (2560×1600, rotated 1600×2560), and `rc-fold` (2208×1840 inner display).
@@ -68,7 +68,7 @@ npm run build && npx cap sync
 xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
   -destination 'platform=iOS Simulator,name=Yawn iPhone 17 Pro' build
 # iOS release IPA (cloud-signed with the ASC API key; add nothing after --no-upload to upload once the app record exists)
-bash ios/release.sh 1.0.0 1 --no-upload      # -> ios/build/export/App.ipa
+bash ios/release.sh 1.1.0 2 --no-upload      # -> ios/build/export/App.ipa
 # Android debug + signed release bundle (upload key in android/keystore.properties, vault "Yawn: Android upload keystore")
 cd android && ./gradlew assembleDebug bundleRelease
 ```
@@ -78,22 +78,34 @@ Store assets live in the repo in the shared Borodutch layout (`~/code/absplus/.g
 - `appstore/listing.md`, `appstore/screenshots/en-US/*.png` (6.9" iPhone 1320×2868), `appstore/screenshots/en-US/ipad-13/*.png` (13" iPad 2064×2752)
 - `fastlane/metadata/android/en-US/{title,short_description,full_description}.txt`, `changelogs/1.txt`, and `images/{featureGraphic.png (1024×500), icon.png (512), phoneScreenshots (1080×2160), sevenInchScreenshots (1200×1920), tenInchScreenshots (1600×2560)}`
 
-**Store status:** both app records still have to be created by hand in App Store Connect and Google Play Console — neither store has an API to create a new app. The App Store bundle ID `com.borodutch.yawn` (App ID `4DNPJW67V2`) is registered and the IPA exports/cloud-signs with a distribution profile; `altool` refuses the upload with "create this app in App Store Connect first". Play has no record for `com.borodutch.yawn` yet (publisher API returns "Package not found"), and the existing Play service account only has access to ABS+. Once the records exist, upload/ship with the shared Borodutch scripts in `~/code/absplus/.github/scripts/` (`play.py`, `listings.py`, `appstore.py`).
+**Store status:** App Store app ID `6850418415`, bundle ID `com.borodutch.yawn`; Google Play package `com.borodutch.yawn` (app id `4972029984072383783`), live at https://play.google.com/store/apps/details?id=com.borodutch.yawn. The Play publisher service account `github-play@absplus-510417` now has Admin access to the app. App Store submission 1.1.0 (build 2) is waiting for review (1.0.0 was replaced before review; released automatically once approved); China mainland is excluded from App Store availability because the China-specific security-assessment and AIGC-service declarations are not needed for a free, non-AIGC-service wellness app distributed there. Google Play 1.1.0 (versionCode 2) is live with the 10 new sessions and updated listing; 1.0.0 (versionCode 1) was the first release.
 
 ## Voiceovers and recordings
 
-All original Yawn voiceovers are made with the ElevenLabs Creator plan (commercial use permitted) using calm, contrasting voices instead of the earlier deep male "trailer" voice: **Serena** (gentle female — NSDR and 2-Minute Reset), **Lily** (velvety British female — Softening Stress), **George** (warm British male — Clear Focus and Nightfall). Every AI-voiced track is labelled in the UI.
+All original Yawn voiceovers are made with the ElevenLabs Creator plan (commercial use permitted) using calm, contrasting voices instead of the earlier deep male "trailer" voice: **Serena** (gentle female — NSDR, meditation, and resets), **Lily** (velvety British female — grounding, open awareness, and softening stress), **George** (warm British male — pauses, unwinding, focus, sleep, and the 30-minute rest). Every AI-voiced track is labelled in the UI.
 
-### Original Yawn voiceovers (6, CC BY 4.0)
+### Original Yawn voiceovers (16, CC BY 4.0)
+
+The ladder covers **every integer length from 1 to 10 minutes**, plus **12, 15, 20, 25 and 30 minutes**:
 
 | Session | Pillar | Length | Voice | Script |
 | --- | --- | --- | --- | --- |
-| 10-Minute Reset | NSDR | 10 min | Serena · AI voice | original |
-| 20-Minute Deep Rest | NSDR | 20 min | Serena · AI voice | original |
-| Clear Focus | Hypnosis | 8 min | George · AI voice | original, Spiegel-inspired |
+| 1-Minute Pause | Meditation | 1 min | George · AI voice | original |
 | 2-Minute Reset | Hypnosis | 2 min | Serena · AI voice | original, Spiegel-inspired |
+| 3-Minute Breathing Space | Meditation | 3 min | Serena · AI voice | original |
+| 4-Minute Body Scan | NSDR | 4 min | Serena · AI voice | original |
+| 5-Minute Grounding | Meditation | 5 min | Lily · AI voice | original |
+| 6-Minute Reset | Hypnosis | 6 min | Serena · AI voice | original, Spiegel-inspired |
+| 7-Minute Unwind | Meditation | 7 min | George · AI voice | original |
+| Clear Focus | Hypnosis | 8 min | George · AI voice | original, Spiegel-inspired |
+| 9-Minute Reset | NSDR | 9 min | Serena · AI voice | original |
+| 10-Minute Reset | NSDR | 10 min | Serena · AI voice | original |
 | Softening Stress | Hypnosis | 10 min | Lily · AI voice | original, Spiegel-inspired |
+| 12-Minute Open Awareness | Meditation | 12 min | Lily · AI voice | original |
 | Nightfall | Hypnosis | 15 min | George · AI voice | original, sleep, no count-up |
+| 20-Minute Deep Rest | NSDR | 20 min | Serena · AI voice | original |
+| 25-Minute Deep Rest | NSDR | 25 min | Serena · AI voice | original |
+| 30-Minute Deep Rest | NSDR | 30 min | George · AI voice | original |
 
 Scripts live in `scripts/audio/scripts.mjs`. The hypnosis sessions follow the eye-roll induction / floating / divided-screen / 3-2-1 return structure popularized by Dr. David Spiegel; no text is copied from Spiegel, Reveri, or Huberman Lab, and no recording by them is used. Every Yawn original is labelled as an AI voice in the UI.
 
@@ -110,6 +122,12 @@ Scripts live in `scripts/audio/scripts.mjs`. The hypnosis sessions follow the ey
 | Meditation | Golden Light Qigong (7 min) | Hello Doggo | CC0 1.0 | [Hello Doggo · The Garden](https://hellodoggo.ai/garden/) |
 | Meditation | Poem Meditation: Barter (7 min) | Hello Doggo (poem: Sara Teasdale, public domain) | CC0 1.0 | [Hello Doggo · The Garden](https://hellodoggo.ai/garden/) |
 | Hypnosis | Hypnosis for Stress (18 min, 2009) | Rachael Towne | Public Domain Dedication | [Internet Archive](https://archive.org/details/HypnosisForStress18MinutesLong) |
+
+Background-noise treatment:
+
+- Human recordings with audible room tone/hiss — Amy Carr Hilton, Ven. Lozang Yonten and Rachael Towne — are denoised with RNNoise (`arnndn` with the `somnolent-hogwash` model, mix 1.0) before loudness normalization; their `modifications` field in Credits says so.
+- The six Hello Doggo recordings are clean digital studio masters with silent gaps (no noise floor to remove), so they are left untouched; the open-license terms are unchanged.
+- RNNoise model: `sh.rnnn` from [GregorR/rnnoise-models](https://github.com/GregorR/rnnoise-models) (BSD-3-Clause), downloaded on demand by `build-open.mjs` and cached under `scripts/audio/.cache/rnnoise/`.
 
 Commercial-use audit:
 
@@ -170,7 +188,7 @@ ios/
 android/
   app/src/main/java/com/borodutch/yawn/   MainActivity, PlaybackPlugin, PlaybackService
   app/src/main/res/       generated icons, splash screens, notification icon, colors/data rules
-  app/build.gradle        release signing via keystore.properties; versionName 1.0.0, versionCode 1
+  app/build.gradle        release signing via keystore.properties; versionName 1.1.0, versionCode 2
 appstore/, fastlane/      store listings + screenshots
 assets/                   icon layers + splash screens for capacitor-assets
 capacitor.config.ts, Dockerfile, Caddyfile, .dockerignore, .forgejo/workflows/ci.yml
@@ -180,8 +198,8 @@ capacitor.config.ts, Dockerfile, Caddyfile, .dockerignore, .forgejo/workflows/ci
 
 ```bash
 npm run audio:synth   # beds, ambience, bells
-npm run audio:open    # download/normalize/encode the 9 open recordings
-npm run audio:build   # ElevenLabs TTS for the 6 Yawn originals
+npm run audio:open    # download, RNNoise-denoise noisy human tracks, normalize, encode the 9 open recordings
+npm run audio:build   # ElevenLabs TTS for the 16 Yawn originals
 ```
 
 `audio:build` needs `ELEVENLABS_API_KEY`, injected on this Mac with:
@@ -191,7 +209,7 @@ node ~/code/ops/bin/vault-exec.mjs --item 'ElevenLabs API key' --field password 
   --env ELEVENLABS_API_KEY -- node scripts/audio/build.mjs --skip-synth
 ```
 
-Output: 44.1 kHz stereo MP3 (112–128 kbps), around −18 to −19 LUFS, true peaks about −1.1 to −1.6 dBFS. TTS segments are cached by content hash.
+Output: 44.1 kHz stereo MP3 (112–128 kbps); Yawn originals sit around −18.4 to −19.6 LUFS with peaks at −1.1 to −2.7 dBFS, the open tracks around −19.4 LUFS with peaks below −1 dBFS. TTS segments are cached by content hash.
 
 ## QA
 

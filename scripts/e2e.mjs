@@ -64,7 +64,7 @@ try {
   check('pulling the sheet up picks a longer rest', pulled !== 'Clear Focus', pulled);
   await page.locator('.length').focus();
   await page.keyboard.press('Home');
-  check('the Home key goes to the shortest rest', (await picked()) === '2-Minute Reset', await picked());
+  check('the Home key goes to the shortest rest', (await picked()) === '1-Min Pause', await picked());
   await page.locator('.ruler button', { hasText: 'Clear Focus' }).click();
   check('the ruler picks a recording', (await picked()) === 'Clear Focus', await picked());
   check('the address follows the recording', page.url().endsWith('#/yawn-clear-focus-8'), page.url());

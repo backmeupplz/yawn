@@ -22,7 +22,7 @@ export const PILLARS: Record<Pillar, PillarMeta> = {
     id: 'meditation',
     name: 'Meditation',
     summary:
-      'Guided practices for steadiness, kindness, and sleep, all read by people. On a cushion, in a chair, walking, or in bed.',
+      'Guided practices for steadiness, kindness, and sleep. On a cushion, in a chair, walking, or in bed.',
     how: 'Prefer silence? Set the timer, add rain or the ocean if you like, and let soft bells mark the start and the end.',
     footnote: 'Nothing to fix. Even 3 minutes counts.',
   },

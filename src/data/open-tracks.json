@@ -2,7 +2,7 @@
   {
     "id": "open-yoga-nidra-chakras",
     "pillar": "nsdr",
-    "order": 3,
+    "order": 7,
     "title": "Yoga Nidra: Walk Through the Chakras",
     "shortTitle": "Yoga Nidra",
     "tag": "Deep rest",
@@ -10,7 +10,7 @@
     "description": "Amy Carr Hilton guides a full-length yoga nidra: settling into stillness, rotating awareness through the body, and travelling through the chakras with gentle imagery. Yoga nidra is the classic practice behind the modern term NSDR.",
     "when": "Best when you have half an hour and somewhere quiet to lie down.",
     "narrator": "Amy Carr Hilton",
-    "duration": 2008.84,
+    "duration": 2008.8,
     "audio": "/audio/open/open-yoga-nidra-chakras.mp3",
     "chapters": [],
     "sleep": false,
@@ -23,14 +23,14 @@
       "author": "Amy Carr Hilton",
       "sourceName": "Internet Archive",
       "sourceUrl": "https://archive.org/details/YogaNidra-WalkThruTheChakras",
-      "modifications": "Loudness-normalized, leading and trailing silence trimmed, re-encoded as MP3."
+      "modifications": "Background noise reduced (RNNoise), loudness-normalized, leading and trailing silence trimmed, re-encoded as MP3."
     },
     "sourceSha256": "eca477f513a642c4e57ef14098e3465c1f5954100feace3f343d98c8d6656bcc"
   },
   {
     "id": "open-doggo-3-min-reset",
     "pillar": "meditation",
-    "order": 1,
+    "order": 2,
     "title": "3-Minute Reset",
     "shortTitle": "3-Minute Reset",
     "tag": "Quick reset",
@@ -58,7 +58,7 @@
   {
     "id": "open-yonten-mindfulness",
     "pillar": "meditation",
-    "order": 2,
+    "order": 11,
     "title": "Mindfulness of the Breath",
     "shortTitle": "Mindfulness of the Breath",
     "tag": "Breath",
@@ -66,7 +66,7 @@
     "description": "Ven. Lozang Yonten guides a traditional mindfulness-of-breath practice in plain, modern language, without religious jargon. The recording is quiet and unhurried, with a short introduction and a closing bell.",
     "when": "Best when you want to sit for a little longer.",
     "narrator": "Ven. Lozang Yonten",
-    "duration": 740.19,
+    "duration": 738.42,
     "audio": "/audio/open/open-yonten-mindfulness.mp3",
     "chapters": [],
     "sleep": false,
@@ -79,14 +79,14 @@
       "author": "Venerable Lozang Yonten",
       "sourceName": "Internet Archive",
       "sourceUrl": "https://archive.org/details/5MinuteMindfulnessMeditation-WithShortIntroAndConclusion",
-      "modifications": "Loudness-normalized, leading and trailing silence trimmed, re-encoded as MP3."
+      "modifications": "Background noise reduced (RNNoise), loudness-normalized, leading and trailing silence trimmed, re-encoded as MP3."
     },
     "sourceSha256": "661e35439154cd7b0720ec6e19bcd60ff697708ec37ca0ef25fe32ce30c18808"
   },
   {
     "id": "open-doggo-loving-kindness",
     "pillar": "meditation",
-    "order": 3,
+    "order": 5,
     "title": "Loving Kindness",
     "shortTitle": "Loving Kindness",
     "tag": "Heart",
@@ -114,7 +114,7 @@
   {
     "id": "open-doggo-sleep-meditation",
     "pillar": "meditation",
-    "order": 4,
+    "order": 6,
     "title": "Sleep Meditation",
     "shortTitle": "Sleep Meditation",
     "tag": "Sleep",
@@ -142,7 +142,7 @@
   {
     "id": "open-doggo-walking-meditation",
     "pillar": "meditation",
-    "order": 5,
+    "order": 4,
     "title": "Walking Meditation",
     "shortTitle": "Walking Meditation",
     "tag": "In motion",
@@ -170,7 +170,7 @@
   {
     "id": "open-doggo-golden-light-qigong",
     "pillar": "meditation",
-    "order": 6,
+    "order": 8,
     "title": "Golden Light Qigong",
     "shortTitle": "Golden Light Qigong",
     "tag": "Movement",
@@ -198,7 +198,7 @@
   {
     "id": "open-doggo-poem-barter",
     "pillar": "meditation",
-    "order": 7,
+    "order": 9,
     "title": "Poem Meditation: Barter",
     "shortTitle": "Poem Meditation",
     "tag": "Poetry",
@@ -226,7 +226,7 @@
   {
     "id": "open-hypnosis-for-stress",
     "pillar": "hypnosis",
-    "order": 5,
+    "order": 6,
     "title": "Hypnosis for Stress",
     "shortTitle": "Hypnosis for Stress",
     "tag": "Classic",
@@ -234,7 +234,7 @@
     "description": "Rachael Towne guides a classic eye-fixation induction, progressive relaxation from head to toe, and suggestions for calm, then counts you gently back to full alertness. A piece of classic hypnosis history, released to the public domain by its creator.",
     "when": "Best when you can sit or lie somewhere quiet for twenty minutes.",
     "narrator": "Rachael Towne",
-    "duration": 1089.32,
+    "duration": 1075.49,
     "audio": "/audio/open/open-hypnosis-for-stress.mp3",
     "chapters": [],
     "sleep": false,
@@ -247,7 +247,7 @@
       "author": "Rachael Towne",
       "sourceName": "Internet Archive",
       "sourceUrl": "https://archive.org/details/HypnosisForStress18MinutesLong",
-      "modifications": "Loudness-normalized, leading and trailing silence trimmed, re-encoded as MP3."
+      "modifications": "Background noise reduced (RNNoise), loudness-normalized, leading and trailing silence trimmed, re-encoded as MP3."
     },
     "sourceSha256": "4ffa7e2fe81c687712cfb9710c11d0495c28c6f6cc105973ed18573412870702"
   }

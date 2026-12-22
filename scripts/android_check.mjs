@@ -161,8 +161,8 @@ async function main() {
   const methods = await cdp.eval(`[...document.querySelectorAll('.method h2')].map((h) => h.textContent)`);
   check('the first page has every kind of rest', methods.join(', ') === 'Non-sleep deep rest, Meditation, Self-hypnosis', methods.join(', '));
   const rows = await cdp.eval(`[...document.querySelectorAll('.list button')].map((b) => b.getAttribute('aria-label'))`);
-  check('it lists all 15 recordings', rows.length === 15, `rows=${rows.length}`);
-  check('it lists the 6 originals', ['10-Minute Reset', '20-Minute Deep Rest', 'Clear Focus', '2-Minute Reset', 'Softening Stress', 'Nightfall'].every((t) => rows.some((r) => r.startsWith(`Play ${t}`))));
+  check('it lists all 25 recordings', rows.length === 25, `rows=${rows.length}`);
+  check('it lists Yawn originals', ['10-Minute Reset', '20-Minute Deep Rest', 'Clear Focus', '2-Minute Reset', 'Softening Stress', 'Nightfall'].every((t) => rows.some((r) => r.startsWith(`Play ${t}`))));
   check('originals name their AI voice', ['Serena', 'Lily', 'George'].every((v) => rows.some((r) => r.endsWith(`read by ${v}, an AI voice`))));
   check('open recordings name their narrator', rows.some((r) => r.startsWith('Play Yoga Nidra') && r.includes('Amy Carr Hilton')));
   await cdp.eval(`location.hash = '#/nsdr'`);
@@ -197,7 +197,7 @@ async function main() {
   check('Credits page renders', await waitFor(cdp, `!!document.querySelector('.credits')`));
   const creditsText = await cdp.eval(`document.querySelector('.credits').innerText`);
   check('Credits lists 9 open recordings', (await cdp.eval(`document.querySelectorAll('.credit-entry:not(.credit-entry--yawn)').length`)) === 9);
-  check('Credits lists 6 Yawn originals', (await cdp.eval(`document.querySelectorAll('.credit-entry--yawn').length`)) === 6);
+  check('Credits lists 16 Yawn originals', (await cdp.eval(`document.querySelectorAll('.credit-entry--yawn').length`)) === 16);
   check('Credits note open source + MIT', creditsText.includes('MIT') && creditsText.includes('Forgejo') && creditsText.includes('GitHub'));
   await sleep(800);
   shot('credits');

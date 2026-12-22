@@ -274,13 +274,14 @@ export function TimerProvider({ children }: { children: ReactNode }) {
   const resume = useCallback(() => {
     const cur = sessionRef.current;
     if (cur.status !== 'paused' || cur.remainingSec <= 0.05) return;
+    pausePlayer();
     const now = Date.now();
     prevElapsedRef.current = cur.durationSec - cur.remainingSec;
     setNowTick(now);
     setSession({ ...cur, status: 'running', endAt: now + cur.remainingSec * 1000 });
     startAmbient(cur.ambient);
     void requestWake();
-  }, [requestWake, setSession, startAmbient]);
+  }, [pausePlayer, requestWake, setSession, startAmbient]);
 
   const addFive = useCallback(() => {
     const cur = sessionRef.current;
@@ -309,7 +310,8 @@ export function TimerProvider({ children }: { children: ReactNode }) {
     (patch: Partial<TimerSettings>) => {
       setState((prev) => {
         const settings: TimerSettings = { ...prev.settings, ...patch };
-        const session = prev.session.status === 'idle' ? idleSession(settings) : prev.session;
+        const { minutes: _length, ...bells } = settings;
+        const session = prev.session.status === 'idle' ? idleSession(settings) : { ...prev.session, ...bells };
         sessionRef.current = session;
         stateRef.current = { ...prev, settings, session };
         return { settings, session };

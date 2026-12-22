@@ -119,21 +119,24 @@ async function main() {
   await sleep(1500);
   const cdp = await connect();
 
-  await waitFor(cdp, `document.body?.innerText.includes('Today')`, 25000);
+  await waitFor(cdp, `!!document.querySelector('.go .start')`, 25000);
   // Always capture in the light theme, even when the emulator's system UI is dark.
   await cdp.eval(`localStorage.setItem('yawn.v1.theme', '"light"'); location.reload();`);
   await sleep(900);
-  await waitFor(cdp, `document.querySelector('h1')?.textContent.trim() === 'Today'`, 15000);
+  await waitFor(cdp, `!!document.querySelector('.stage.live')`, 15000);
   await waitFor(cdp, `document.documentElement.dataset.theme === 'light'`, 8000);
-  await sleep(700);
+  await sleep(1500);
   await shot('01-today.png');
 
-  await cdp.eval(`location.hash = '#/nsdr'`);
-  await waitFor(cdp, `document.body.innerText.includes('10-Minute Reset')`);
-  await sleep(700);
+  const method = async (id) => {
+    await cdp.eval(`location.hash = '#/${id}'`);
+    await waitFor(cdp, `Math.abs(document.querySelector('#${id}').getBoundingClientRect().top) < 2`);
+    await sleep(900);
+  };
+  await method('nsdr');
   await shot('02-nsdr.png');
 
-  await cdp.eval(`document.querySelector('.featured .btn--accent').click()`);
+  await cdp.eval(`document.querySelector('.list [aria-label^="Play 10-Minute Reset"]').click()`);
   await waitFor(cdp, `document.querySelector('.player-play')?.getAttribute('aria-label') === 'Pause'`);
   await sleep(2800);
   await shot('03-player.png');
@@ -144,16 +147,12 @@ async function main() {
   await cdp.eval(`document.querySelector('.mini-icon[aria-label="Close player"]')?.click()`);
   await sleep(400);
 
-  await cdp.eval(`location.hash = '#/hypnosis'`);
-  await waitFor(cdp, `document.body.innerText.includes('Clear Focus')`);
-  await sleep(700);
+  await method('hypnosis');
   await shot('04-hypnosis.png');
 
-  await cdp.eval(`location.hash = '#/meditation'`);
-  await waitFor(cdp, `!!document.querySelector('.page--pillar.pillar-meditation')`);
-  await cdp.eval(`[...document.querySelectorAll('.tab')].find((b) => b.textContent.trim() === 'Timer').click()`);
-  await waitFor(cdp, `!!document.querySelector('.timer-idle')`);
-  await sleep(700);
+  await cdp.eval(`location.hash = '#/timer'`);
+  await waitFor(cdp, `!!document.querySelector('.timer-start')`);
+  await sleep(1200);
   await shot('05-timer.png');
 
   cdp.ws.close();

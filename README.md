@@ -1,8 +1,8 @@
-# Yawn — Deep rest, on demand
+# Yawn: rest, as long as you like
 
 Live at **[useyawn.com](https://useyawn.com/)**. Open-source code (MIT) on [Forgejo](https://git.borodutch.com/backmeupplz/yawn) and mirrored to [GitHub](https://github.com/backmeupplz/yawn).
 
-A quiet web app (installable PWA) for three kinds of downshift:
+A quiet web app (installable PWA) with one control: pull the sheet up to rest longer. It has three kinds of rest:
 
 1. **NSDR** — non-sleep deep rest for lying down.
 2. **Meditation** — guided human-voiced practices plus an unguided timer.
@@ -20,47 +20,45 @@ npm test          # unit tests
 
 No accounts, analytics, or third-party runtime requests. Theme, practice history, audio positions, and timer state live in localStorage (or app-local storage) only.
 
-## Design: deliberately not AI slop
+## Design: one bed
 
-The visual language is a flat, quiet utility: warm paper, near-black ink, one serif for titles (Instrument Serif, roman only), DM Sans for everything else, hairline rules, and three solid accent colours. Cover art is flat two-tone vector work. There are no gradients, glows, glass cards, decorative motion, pills, uppercase eyebrows, or coloured italic words in headlines.
+The word *yawn* lies in bed and a white sheet covers it. How far you pull the sheet up is how long you rest. The app has this one picture and tells everything with it:
 
-This follows a checklist assembled from [Paralect's "Signs of AI slop in design"](https://www.paralect.com/blog/signs-of-ai-slop-in-design) (21 patterns) and [daily.dev's slop bench](https://daily.dev/blog/how-to-make-website-not-look-ai-generated/), and deliberately avoids these common ticks:
+- on the first page and on the timer, the sheet picks the length;
+- in the player the lights go out. A recording starts all covered and the sheet comes down as it plays, the timer's sheet sinks with the time that is left, and a sleep session keeps you covered while the lamp dims;
+- on You, the sheet is the week: higher over the days you rested longer.
 
-- coloured stripe on rounded cards, borders around every block, boxes inside boxes;
-- coloured italic serif accent words and two fonts mixed inside a headline;
-- all-caps eyebrow labels above headings and pill badges or dots that mean nothing;
-- purple/blue gradients, gradient text, glow, neon, dark-mode grid lines, glassmorphism;
-- the same corner radius and soft shadow on everything; rounded cards for every item;
-- a row of big decorative stats, filler marketing copy, fake proof, emoji icons;
-- decorative animation, heavy scroll/appear animations, pulsing orbs.
+The light in the room follows the clock: morning, day, evening, and night in the dark theme and whenever you lie down.
 
-UI copy uses digits (3 min, 10-Minute Reset), short plain titles, and no secondary labels where the layout can explain itself. Motion is limited to functional hover/focus feedback and the loading spinner; `prefers-reduced-motion` is respected. Every page shows right away.
+There is one typeface (Yawn Sans), and what is not the sheet is text written on it. It follows a checklist assembled from [Paralect's "Signs of AI slop in design"](https://www.paralect.com/blog/signs-of-ai-slop-in-design) (21 patterns) and [daily.dev's slop bench](https://daily.dev/blog/how-to-make-website-not-look-ai-generated/): no cards or boxes inside boxes, no coloured stripes, no accent words inside headlines, no all-caps eyebrows, no badges or dots that mean nothing, no gradient text, glow, or glass, no row of big numbers, no emoji icons.
+
+How the bed is made (`src/bed/`):
+
+- The cloth is a real simulation, baked to three small grey pictures: over a wide word, over a tall one for phones, and with nobody under it. Each holds the light at the end of a breath out and a breath in.
+- `sheet.frag` colours the cloth, cuts it at the hem, draws the letters above it, and breathes between the two pictures. `bed.ts` moves the sheet like a heavy spring. It draws every frame only while something moves and about 15 times a second otherwise, stops in a hidden tab, and lowers its resolution if a device cannot keep up.
+- `layout.ts` decides where the word, the hem, and the columns are for a window of any size. The canvas and the styles read the same numbers.
+- Without WebGL the word and a plain cloth are drawn with SVG and CSS. With `prefers-reduced-motion` nothing moves on its own.
 
 ## What is in the web app
 
-- **Today** — date, a time-of-day pick, a plain list of the three practices, weekly minutes / streak line, the **Send feedback…** button, and an open-source / licensing note.
-- **NSDR** — 10-Minute Reset (featured), 4-Minute Body Scan, 9-Minute Reset, 20-Minute Deep Rest, 25-Minute Deep Rest, 30-Minute Deep Rest, and Amy Carr Hilton's 33-minute Yoga Nidra. Each row shows title, hook, duration, narrator, and label.
-- **Meditate** — underline tabs for Guided and Timer:
-  - 12 guided recordings: five Yawn originals (1-Minute Pause, 3-Minute Breathing Space, 5-Minute Grounding, 7-Minute Unwind, 12-Minute Open Awareness) and seven human-voiced CC0 recordings;
-  - unguided timer with presets 5–45 min, stepper 1–120 min, silence / rain / ocean / brown noise, interval bell (5–30 min), closing double bell, pause/resume, +5 min, end early;
-  - timestamp-based countdown, survives tab navigation and reloads as paused at the right time; a compact timer pill keeps it reachable elsewhere;
-  - starting one pauses the other.
-- **Hypnosis** — Clear Focus (featured), 2-Minute Reset, 6-Minute Reset, Softening Stress, Nightfall, and the public-domain classic Hypnosis for Stress. Plain-language disclosure of AI voices.
-- **Full player** — flat cover, scrubber, ±15 s, chapter jumps for Yawn originals, resume position, completed state, Media Session metadata, Escape/focus trap, sleep note.
-- **You** — compact practice totals, flat weekly chart, recent sessions, light/dark theme, feedback button, credits link, local history reset.
-- **Credits & licenses** — 9 open recordings with creator/source/license/edits, 16 original Yawn voiceovers, sound/type/code credits, open-source links, health disclaimer, privacy & support links. Every length from 1 to 10 minutes, plus 12, 15, 20, 25, and 30 minutes, is represented across the three practices.
-- **Feedback** — prominent **Send feedback…** button on Today and in You settings (plus the sidebar), matching the other Borodutch apps: opens a pre-filled email to `support@borodutch.com` with subject `Yawn feedback (<platform> <version>)` and App / System / Device / Language details. If no mail app opens, the same text is copied to the clipboard with a toast.
-- **PWA** — manifest, icons, service worker precaching the hashed build (offline reload works after first visit), absolute canonical + OG/Twitter tags, 1200×630 flat OG image, `robots.txt`, `sitemap.xml`, `/privacy`, `/support`.
+- **Recordings** (the first page) — all 25 on one ruler from 1 to 33 minutes. Pull the sheet, use the arrow keys, or pick a line; a time-of-day pick waits on arrival. Below are the chapters or the license of the chosen recording and the three methods with their lists (`#/nsdr`, `#/meditation`, `#/hypnosis`). Every recording has its own address and names its narrator or its AI voice.
+- **Timer** — the same ruler from 1 to 120 min, silence / rain / ocean / brown noise, interval bell (5–30 min), closing double bell, pause/resume, +5 min, end early. The countdown is timestamp-based and survives reloads as paused at the right time. Starting a recording pauses the timer, and the other way round.
+- **Player** — scrubber, ±15 s, chapter jumps for Yawn originals, resume position, completed state, Media Session metadata, Escape/focus trap, sleep note. After a few seconds the controls leave you alone with the sheet; a tap, a key, or the mouse brings them back.
+- **Mini player** — keeps the recording or the timer reachable on every page.
+- **You** — the week, practice totals, recent sessions, feedback button, links, local history reset.
+- **Credits & licenses** — 9 open recordings with creator/source/license/edits, 16 original Yawn voiceovers, sound/type/picture credits, open-source links, health disclaimer, privacy & support links.
+- **Feedback** — a **Send feedback…** button in the header (under the start button on phones), in the footer, and in You settings, matching the other Borodutch apps: opens a pre-filled email to `support@borodutch.com` with subject `Yawn feedback (<platform> <version>)` and App / System / Device / Language details. If no mail app opens, the same text is copied to the clipboard with a toast.
+- **PWA** — manifest, icons, service worker precaching the hashed build with its font and cloth (offline reload works after first visit), absolute canonical + OG/Twitter tags, 1200×630 OG image, `robots.txt`, `sitemap.xml`, `/privacy`, `/support`.
 - **Static help pages** — `public/privacy.html`, `public/support.html` (served at `/privacy` and `/support` by Caddy).
 
 ## Native apps (iOS and Android)
 
 The same web app ships as universal native apps through Capacitor 9. Every recording, sound, font, and page is bundled inside the app, so both apps work fully offline. App ID: `com.borodutch.yawn`; 1.1.0 (build 2, Android versionCode 2) is live on Google Play and waiting for review on the App Store (released automatically once approved).
 
-- **iOS** (`ios/App`, SwiftUI + WKWebView, iOS 16+): `TARGETED_DEVICE_FAMILY = "1,2"` (iPhone + iPad), all orientations, iPhone Duo compatible; `UIBackgroundModes: audio` plus `AVAudioSession(.playback)` set at launch so tracks play with the screen off; `PrivacyInfo.xcprivacy` declares no tracking and no collection; `ITSAppUsesNonExemptEncryption = false`. The layout was checked on iPhone 17 Pro, iPhone 17 Pro Max (6.9"), iPhone Duo (short 466×678 viewport), and iPad Pro 13.
+- **iOS** (`ios/App`, SwiftUI + WKWebView, iOS 16+): `TARGETED_DEVICE_FAMILY = "1,2"` (iPhone + iPad), all orientations, iPhone Duo compatible (short 466×678 viewport); `UIBackgroundModes: audio` plus `AVAudioSession(.playback)` set at launch so tracks play with the screen off; `PrivacyInfo.xcprivacy` declares no tracking and no collection; `ITSAppUsesNonExemptEncryption = false`.
 - **Android** (`android/`, Capacitor BridgeActivity, minSdk 26 / targetSdk 37): phone, 7" and 10" tablets, and foldables (inner and cover displays); no orientation lock; `configChanges` keeps state across rotation and folding. `PlaybackService` is a `mediaPlayback` foreground service with a quiet ongoing notification and partial wake lock, started/stopped from the player so audio keeps playing with the screen off; `POST_NOTIFICATIONS` is requested on first playback (playback starts even if declined). `allowBackup="false"` and `data_extraction_rules.xml` keep localStorage on the device only. Checked on `rc-phone` (1080×2160), `rc-7in` (1200×1920), `rc-tablet` (2560×1600, rotated 1600×2560), and `rc-fold` (2208×1840 inner display).
-- **Shared native glue** (`src/lib/native.ts`, `src/lib/playback.ts`): fills `window.__YAWN_NATIVE__` from `@capacitor/device` + `@capacitor/app` so feedback emails carry `Yawn iPhone/iPad/Android 1.0.0 (1)`, OS version, model, and language; `Send feedback…` opens the installed mail app through `mailto:` and falls back to Capacitor's native clipboard + toast when no mail app handles it. The web service worker is skipped in the native WebView. Safe-area CSS (`env(safe-area-inset-*)`) keeps fixed bars clear of notches, the Duo status pill, and gesture bars.
-- **Icons and splash**: generated from original SVG by `node scripts/make-icons.mjs` (`assets/` + `public/icons/`), then `npx capacitor-assets generate --ios --android --assetPath assets`.
+- **Shared native glue** (`src/lib/native.ts`, `src/lib/playback.ts`): fills `window.__YAWN_NATIVE__` from `@capacitor/device` + `@capacitor/app` so feedback emails carry `Yawn iPhone/iPad/Android 1.0.0 (1)`, OS version, model, and language; `Send feedback…` opens the installed mail app through `mailto:` and falls back to Capacitor's native clipboard + toast when no mail app handles it. The web service worker is skipped in the native WebView. Safe-area CSS (`--safe-*` in `styles.css`) keeps everything clear of notches, the Duo status pill, and gesture bars, and the clock and battery turn light when the room goes dark.
+- **Icons and splash**: `node scripts/make-icons.mjs` renders them with the app's own bed (`assets/`, `public/icons/`, the link preview, and the Play feature graphic; needs ffmpeg), then `npx capacitor-assets generate --ios --android --assetPath assets`.
 
 Build and run:
 
@@ -141,14 +139,14 @@ Commercial-use audit:
 - **Rachael Towne:** creator-uploaded under the CC Public Domain Dedication; classic eye-fixation induction, not the Spiegel eye-roll method.
 - **Yawn originals:** original scripts and ElevenLabs Creator-plan narration; no third-party samples, music, or copied text.
 
-Synthesized beds, rain, ocean, brown noise, and singing-bowl chimes are generated locally by `scripts/audio/synth.mjs` (no sample libraries). Cover art is original flat SVG.
+Synthesized beds, rain, ocean, brown noise, and singing-bowl chimes are generated locally by `scripts/audio/synth.mjs` (no sample libraries). The bed is drawn by the app itself; its cloth was simulated for Yawn.
 
 ## Licenses
 
 - **Code:** MIT — see [LICENSE](LICENSE).
 - **Original Yawn scripts, voiceovers, and synthesized sounds:** CC BY 4.0 — see [AUDIO-LICENSE.md](AUDIO-LICENSE.md).
 - **Open recordings:** their own CC0 1.0 / public-domain terms (see Credits in the app).
-- **Fonts / icons:** SIL OFL 1.1 (Instrument Serif, DM Sans) and ISC (Lucide).
+- **Font:** Yawn Sans, cut down from GitHub's Mona Sans, under SIL OFL 1.1 — see [public/fonts/OFL.txt](public/fonts/OFL.txt).
 
 ## Deployment
 
@@ -156,34 +154,33 @@ Synthesized beds, rain, ocean, brown noise, and singing-bowl chimes are generate
 - **Host:** Tugport project `yawn`, service `web` — Node 24 build stage → pinned Caddy 2 Alpine serving `dist/`, auto-deploying on every push to `main`.
 - **Repos:** Forgejo `backmeupplz/yawn` (origin, public, Forgejo Actions CI) with a push mirror to public GitHub `backmeupplz/yawn`. `renovate` has write access.
 - **CSP:** strict Content-Security-Policy set in `Caddyfile` (hashed inline theme script; self-only scripts/styles/media/fonts). It also stops Cloudflare's automatic Web Analytics beacon from being injected: the live site makes zero third-party requests.
-- **Caddy:** `try_files` maps `/privacy` → `/privacy.html`, `/support` → `/support.html`; hashed `/assets/*` are immutable, `/audio/*` cached 7 days, HTML and `sw.js` `no-cache`.
+- **Caddy:** `try_files` maps `/privacy` → `/privacy.html`, `/support` → `/support.html`; hashed `/assets/*` are immutable, `/audio/*` and `/fonts/*` cached 7 days, HTML and `sw.js` `no-cache`.
 
 ## Architecture
 
 ```
 src/
-  App.tsx                 providers + hash routing (Today / NSDR / Meditate / Hypnosis / You / Credits)
-  pages/                  Today, NSDR, Meditation, Hypnosis, You, Credits
-  components/             Art (flat SVG covers), Shell, TrackCards (feature + rows), TimerPanel,
-                          PlayerOverlay, BottomDock, FeedbackButton, PillarBits, Logo
+  App.tsx                 providers, hash routing, and where the sheet is
+  bed/                    Stage (what the bed shows now), bed.ts (WebGL and motion), sheet.frag, layout.ts, letters.ts,
+                          wide/tall/plain.webp (the baked cloth)
+  pages/                  Rest (recordings and timer), You, Credits
+  components/             Top, Player, Mini, FeedbackButton, Edges (colours for Safari's bars), Icon
   state/                  ProgressContext, PlayerContext (single Audio element), TimerContext (endAt timestamp)
   data/                   catalog.ts, pillars.ts, tracks.json (Yawn originals), open-tracks.json (open recordings)
   hooks/                  useHashRoute, useStoredState, useTheme
-  lib/                    format.ts, progress.ts, feedback.ts (+ vitest tests)
-  styles.css              flat design tokens, light/dark themes, responsive rules
+  lib/                    ruler.ts, tracks.ts, format.ts, progress.ts, feedback.ts, native.ts (+ vitest tests)
+  styles.css              the four lights, type, layout
 scripts/
   audio/                  scripts.mjs, synth.mjs, build.mjs (ElevenLabs TTS), build-open.mjs, open-sources.mjs
   cf-domains.py           Cloudflare Registrar availability checker (token via vault-exec)
   e2e*.mjs, layout-check, pwa-check, live-check   headless Chrome QA (dev-only)
-  og.html, make-og.mjs    OG image generator
-  make-icons.mjs          flat web/native icons + splash screens (assets/)
-  feature-graphic.html, finish-play-listing.mjs   Play feature graphic + listing icon
+  make-icons.mjs, art.html   icons, splash screens, OG image, and Play graphics, all rendered from the bed
   android_check.mjs       Android emulator QA via CDP + adb (foreground service, notification, background audio, feedback, clipboard)
   android-store-shots.mjs Android Play screenshots at native emulator sizes
   ios-store-shots.sh      App Store screenshots via XCUITest on 6.9" iPhone + 13" iPad
 public/
   audio/{guided,open,ambient,bells}
-  icons/, favicon.svg, manifest.webmanifest, sw.js, og.png, robots.txt, sitemap.xml, privacy.html, support.html
+  fonts/, icons/, favicon.svg, manifest.webmanifest, sw.js, og.jpg, robots.txt, sitemap.xml, privacy.html, support.html
 ios/
   App/                    Capacitor iOS project (SwiftUI, AppDelegate audio session, PrivacyInfo.xcprivacy, generated assets)
   UITests/                XcodeGen project.yml + XCUITest (navigation/timer, background playback, StoreShots)
@@ -218,11 +215,11 @@ Output: 44.1 kHz stereo MP3 (112–128 kbps); Yawn originals sit around −18.4 
 
 ```bash
 npm run typecheck && npm test
-node scripts/e2e.mjs           # player, completion logging, timer, mobile, dark theme
-node scripts/e2e-timer.mjs     # fake-clock timer completion + mobile dock geometry
+node scripts/e2e.mjs           # pulling the sheet, player, completion logging, timer, mobile, dark theme
+node scripts/e2e-timer.mjs     # fake-clock timer completion + phone geometry
 node scripts/e2e-extra.mjs     # open recording playback, resume, skip, theme persistence, back
 node scripts/e2e-feedback.mjs  # feedback mailto + clipboard fallback (with stubbed opener/clipboard)
-node scripts/layout-check.mjs  # 5 viewports × 6 pages, overflow + console errors
+node scripts/layout-check.mjs  # 7 viewports × 5 pages, overflow, start button in view, console errors
 node scripts/pwa-check.mjs     # production build: SW offline reload, assets, audio, OG tags
 node scripts/live-check.mjs    # https://useyawn.com through Cloudflare end-to-end
 ```
@@ -242,13 +239,12 @@ xcodebuild test -project ios/UITests/YawnUITests.xcodeproj -scheme YawnUITests \
 node scripts/android_check.mjs emulator-5554 phone     # also: 7in, 10in, fold (labels are just for output/screenshots)
 ```
 
-`android_check.mjs` verifies 44 checks per emulator: navigation, bundled privacy page, native info injection, timer, foreground `PlaybackService` + ongoing notification title, real background audio across HOME, pause/resume service lifecycle, a Serena track and a George track, `mailto:` opening Gmail when present, and the clipboard + toast fallback when no mail app is available.
+`android_check.mjs` verifies 41 checks per emulator: navigation, bundled privacy page, native info injection, timer, foreground `PlaybackService` + ongoing notification title, real background audio across HOME, pause/resume service lifecycle, a Serena track and a George track, `mailto:` opening Gmail when present, and the clipboard + toast fallback when no mail app is available.
 
 Store screenshots:
 
 ```bash
 bash scripts/ios-store-shots.sh                 # iPhone 17 Pro Max 1320×2868 + iPad Pro 13 2064×2752, clean installs, 9:41 status bar
-node scripts/finish-play-listing.mjs            # 1024×500 feature graphic + 512 icon
 node scripts/android-store-shots.mjs emulator-5554 phone fastlane/metadata/android/en-US/images/phoneScreenshots
 # 7" -> sevenInchScreenshots on rc-7in (1200×1920); rotate rc-tablet with `adb emu rotate` -> tenInchScreenshots (1600×2560)
 ```

@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Yawn — Deep rest, on demand</title>
+    <title>Yawn: rest, as long as you like</title>
     <meta
       name="description"
-      content="Guided NSDR, meditation, and Spiegel-inspired self-hypnosis. Open-licensed human recordings, original voiceovers, and no account."
+      content="Guided NSDR, meditation, and Spiegel-inspired self-hypnosis. Open-licensed human recordings, original voiceovers, an unguided timer, and no account."
     />
-    <meta name="theme-color" content="#F2EFE8" />
+    <meta name="theme-color" content="#deedff" />
     <meta name="color-scheme" content="light dark" />
     <meta name="application-name" content="Yawn" />
     <meta name="robots" content="index,follow" />
@@ -17,6 +17,9 @@
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="canonical" href="https://useyawn.com/" />
+    <link rel="preload" href="/fonts/yawn-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/bed/wide.webp" as="fetch" media="(min-aspect-ratio: 10/11)" />
+    <link rel="preload" href="/src/bed/tall.webp" as="fetch" media="(max-aspect-ratio: 10/11)" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -26,43 +29,41 @@
     <meta property="og:site_name" content="Yawn" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://useyawn.com/" />
-    <meta property="og:title" content="Yawn — Deep rest, on demand" />
+    <meta property="og:title" content="Yawn: rest, as long as you like" />
     <meta
       property="og:description"
-      content="Guided NSDR, meditation, and Spiegel-inspired self-hypnosis. Open-licensed human recordings and original voiceovers, with no account."
+      content="Pull the sheet up to rest longer. Guided NSDR, meditation, and self-hypnosis from one minute to thirty-three, and a timer with no voice at all."
     />
-    <meta property="og:image" content="https://useyawn.com/og.png" />
-    <meta property="og:image:secure_url" content="https://useyawn.com/og.png" />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image" content="https://useyawn.com/og.jpg" />
+    <meta property="og:image:secure_url" content="https://useyawn.com/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Yawn — Deep rest, on demand. Flat cover art for NSDR, Meditation, and Hypnosis."
+      content="The word yawn in bed, with a white sheet pulled up over it."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Yawn — Deep rest, on demand" />
+    <meta name="twitter:title" content="Yawn: rest, as long as you like" />
     <meta
       name="twitter:description"
-      content="Guided NSDR, meditation, and Spiegel-inspired self-hypnosis. Open-licensed human recordings and original voiceovers, with no account."
+      content="Pull the sheet up to rest longer. Guided NSDR, meditation, and self-hypnosis from one minute to thirty-three, and a timer with no voice at all."
     />
-    <meta name="twitter:image" content="https://useyawn.com/og.png" />
+    <meta name="twitter:image" content="https://useyawn.com/og.jpg" />
     <meta
       name="twitter:image:alt"
-      content="Yawn — Deep rest, on demand. Flat cover art for NSDR, Meditation, and Hypnosis."
+      content="The word yawn in bed, with a white sheet pulled up over it."
     />
 
     <script>
       (function () {
+        var html = document.documentElement, hour = new Date().getHours(), theme;
         try {
-          var t = JSON.parse(localStorage.getItem('yawn.v1.theme'));
-          if (t !== 'light' && t !== 'dark') {
-            t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-          }
-          document.documentElement.dataset.theme = t;
-        } catch (e) {
-          document.documentElement.dataset.theme = 'light';
-        }
+          theme = JSON.parse(localStorage.getItem('yawn.v1.theme'));
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        html.dataset.theme = theme;
+        html.dataset.light = theme === 'dark' ? 'night' : hour >= 5 && hour < 11 ? 'morning' : hour >= 11 && hour < 17 ? 'day' : 'evening';
       })();
     </script>
   </head>

@@ -1,20 +1,19 @@
 /* Yawn service worker: offline app shell. Audio is left to the browser cache. */
-const CACHE = 'yawn-shell-v3';
+const CACHE = 'yawn-shell-v4';
 const SHELL = [
   '/',
   '/manifest.webmanifest',
   '/favicon.svg',
+  '/fonts/yawn-sans.woff2',
   '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/icons/apple-touch-icon.png',
 ];
 
 async function precacheAppShell(cache) {
   // Base files first.
   await cache.addAll(SHELL);
 
-  // Vite fingerprints JS/CSS/font filenames, so read index.html at install time
-  // and precache exactly the assets this build needs. That keeps a reload
+  // Vite fingerprints JS, CSS and picture filenames, so read index.html at install
+  // time and precache exactly the assets this build needs. That keeps a reload
   // working offline right after the very first visit.
   const htmlRes = await fetch('/index.html', { cache: 'reload' });
   if (!htmlRes.ok) return;
@@ -32,19 +31,15 @@ async function precacheAppShell(cache) {
   if (!assets.length) return;
   await cache.addAll(assets);
 
-  // Self-hosted fonts are referenced from the CSS bundle.
-  for (const href of assets.filter((a) => a.endsWith('.css'))) {
+  // The pictures of the sheet are named in the script.
+  for (const href of assets.filter((a) => a.endsWith('.js'))) {
     try {
-      const cssRes = await cache.match(href);
-      if (!cssRes) continue;
-      const css = await cssRes.text();
-      const fontMatches = [...css.matchAll(/url\((?:"|')?(\/assets\/[^"')]+\.woff2?)(?:"|')?\)/g)].map(
-        (m) => m[1],
-      );
-      const fonts = [...new Set(fontMatches)];
-      if (fonts.length) await cache.addAll(fonts);
+      const script = await cache.match(href);
+      if (!script) continue;
+      const pictures = (await script.text()).match(/\/assets\/[\w.-]+\.webp/g) ?? [];
+      await cache.addAll([...new Set(pictures)]);
     } catch {
-      // Fonts fall back to system serif/sans if one fails to cache.
+      // Without them the app draws a plain sheet.
     }
   }
 }

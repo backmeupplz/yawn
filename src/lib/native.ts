@@ -5,6 +5,7 @@
 type CapacitorGlobal = {
   isNativePlatform?: () => boolean;
   getPlatform?: () => string;
+  Plugins?: { SystemBars?: { setStyle: (options: { style: 'DARK' | 'LIGHT' }) => Promise<void> } };
 };
 
 function cap(): CapacitorGlobal | undefined {
@@ -68,6 +69,11 @@ export async function bootstrapNativeInfo(): Promise<void> {
       version: __APP_VERSION__,
     };
   }
+}
+
+/** The phone's own clock and battery sign: light on a dark wall, dark on a light one. */
+export function setSystemBars(dark: boolean): void {
+  cap()?.Plugins?.SystemBars?.setStyle({ style: dark ? 'DARK' : 'LIGHT' }).catch(() => undefined);
 }
 
 /** Writes text to the clipboard, falling back to Capacitor's native clipboard. */

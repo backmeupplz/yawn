@@ -46,7 +46,7 @@ try {
   await page.goto(`${BASE}/#/today`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(300);
 
-  const button = page.locator('.today-tools .feedback-btn');
+  const button = page.locator('.top .feedback-btn');
   check('Send feedback button on the main screen', (await button.innerText()).includes('Send feedback…'));
   const box = await button.boundingBox();
   check('Send feedback button is visible and clickable', !!box && box.width > 80 && box.height >= 30, JSON.stringify(box));
@@ -69,7 +69,7 @@ try {
   // Same button in You -> Settings, and privacy/support links.
   await page.goto(`${BASE}/#/you`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(250);
-  check('Send feedback in You settings', (await page.locator('.settings-block .feedback-btn').count()) === 1);
+  check('Send feedback in You settings', (await page.locator('.settings .feedback-btn').count()) === 1);
   await page.goto(`${BASE}/#/credits`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(250);
   check('privacy + support links in credits', (await page.locator('a[href="/privacy.html"]').count()) === 1 && (await page.locator('a[href="/support.html"]').count()) === 1);

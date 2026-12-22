@@ -1,29 +1,23 @@
-import { useCallback, useEffect, useState } from 'react';
-import type { View } from '../types';
+import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 
-const VALID: View[] = ['today', 'nsdr', 'meditation', 'hypnosis', 'you', 'credits'];
+const read = () => ({ name: window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0] || 'today' });
 
-function parseHash(): View {
-  const raw = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
-  return (VALID as string[]).includes(raw) ? (raw as View) : 'today';
-}
-
-export function useHashRoute(): [View, (view: View) => void] {
-  const [view, setView] = useState<View>(() => parseHash());
+/** The part of the address after `#/`. A new object on every navigation, also to the same place. */
+export function useHashRoute(): { name: string } {
+  const [route, setRoute] = useState(read);
 
   useEffect(() => {
-    const onHash = () => setView(parseHash());
+    const onHash = () => {
+      if (window.location.hash && !window.location.hash.startsWith('#/')) return; // a plain link within the page
+      const turn = () => flushSync(() => setRoute(read()));
+      // From far down the page the text would fly past, so it just changes.
+      if (document.startViewTransition && window.scrollY < 100 && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(turn);
+      else turn();
+    };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  const navigate = useCallback((next: View) => {
-    if (parseHash() === next) {
-      setView(next);
-      return;
-    }
-    window.location.hash = `/${next}`;
-  }, []);
-
-  return [view, navigate];
+  return route;
 }

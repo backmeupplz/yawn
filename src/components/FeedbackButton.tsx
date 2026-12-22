@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { MessageSquare } from 'lucide-react';
 import { feedbackEmail, getFeedbackAbout } from '../lib/feedback';
 import { copyText } from '../lib/native';
 
@@ -8,7 +7,7 @@ import { copyText } from '../lib/native';
  * a pre-filled email to support@borodutch.com. If no mail app takes over, the
  * address and details are copied to the clipboard instead.
  */
-export function FeedbackButton({ className = '', label = 'Send feedback…' }: { className?: string; label?: string }) {
+export function FeedbackButton() {
   const [toast, setToast] = useState<string | null>(null);
   const timers = useRef<number[]>([]);
 
@@ -59,9 +58,8 @@ export function FeedbackButton({ className = '', label = 'Send feedback…' }: {
 
   return (
     <>
-      <button type="button" className={`btn btn--ghost feedback-btn ${className}`.trim()} onClick={send}>
-        <MessageSquare size={15} aria-hidden="true" />
-        {label}
+      <button type="button" className="feedback-btn quiet" onClick={send}>
+        Send feedback…
       </button>
       {toast && (
         <div className="feedback-toast" role="status">

@@ -21,21 +21,29 @@ final class StoreShots: XCTestCase {
         add(attachment)
     }
 
+    /// The recordings are listed under their method, further down the first page.
+    private func row(_ name: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Play \(name), ")).firstMatch
+    }
+
+    private func scroll(to row: XCUIElement) {
+        for _ in 0..<15 where !row.isHittable { app.swipeUp(velocity: .slow) }
+    }
+
     func testStoreShots() throws {
         continueAfterFailure = false
         app.launch()
-        XCTAssertTrue(app.staticTexts["Today"].waitForExistence(timeout: 25))
-        sleep(2)
+        XCTAssertTrue(row("10-Minute Reset").waitForExistence(timeout: 25))
+        sleep(3)
         save("01-today.png")
 
-        app.buttons["NSDR"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Play 10-Minute Reset"].waitForExistence(timeout: 10))
+        scroll(to: row("Yoga Nidra: Walk Through the Chakras"))
         sleep(1)
         save("02-nsdr.png")
 
-        app.buttons["Play 10-Minute Reset"].firstMatch.tap()
+        row("10-Minute Reset").tap()
         XCTAssertTrue(app.buttons["Pause"].firstMatch.waitForExistence(timeout: 15))
-        sleep(3)
+        sleep(2)
         save("03-player.png")
         app.buttons["Pause"].firstMatch.tap()
         sleep(1)
@@ -44,16 +52,13 @@ final class StoreShots: XCTestCase {
             app.buttons["Close player"].firstMatch.tap()
         }
 
-        app.buttons["Hypnosis"].firstMatch.tap()
-        XCTAssertTrue(app.staticTexts["Clear Focus"].waitForExistence(timeout: 10))
+        scroll(to: row("Hypnosis for Stress"))
         sleep(1)
         save("04-hypnosis.png")
 
-        app.buttons["Meditate"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Timer"].firstMatch.waitForExistence(timeout: 10))
-        app.buttons["Timer"].firstMatch.tap()
+        app.links["Timer"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Begin 10-minute sit"].waitForExistence(timeout: 10))
-        sleep(1)
+        sleep(2)
         save("05-timer.png")
     }
 }

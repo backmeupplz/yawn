@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import { readStore, writeStore } from '../hooks/useStoredState';
-import { clamp, formatClock } from '../lib/format';
+import { clamp } from '../lib/format';
 import type { AmbientKey } from '../types';
 import { usePlayer } from './PlayerContext';
 import { useProgress } from './ProgressContext';
@@ -46,14 +46,13 @@ interface TimerContextValue {
   settings: TimerSettings;
   status: TimerStatus;
   durationSec: number;
-  remainingSec: number;
-  displayTime: string;
-  progress: number;
   isActive: boolean;
   start: () => void;
   pause: () => void;
   resume: () => void;
   addFive: () => void;
+  /** Changes how long the running or paused timer still has. */
+  setLeft: (seconds: number) => void;
   reset: () => void;
   setMinutes: (minutes: number) => void;
   setAmbient: (ambient: AmbientKey) => void;
@@ -106,9 +105,11 @@ function initialTimerState(): TimerState {
 }
 
 const TimerContext = createContext<TimerContextValue | null>(null);
+/** Whole seconds left, apart from the rest for the same reason as the player's clock. */
+const TimerTimeContext = createContext(0);
 
 export function TimerProvider({ children }: { children: ReactNode }) {
-  const { pause: pausePlayer, isPlaying } = usePlayer();
+  const { close: closePlayer, isPlaying } = usePlayer();
   const { logSession } = useProgress();
 
   const [state, setState] = useState<TimerState>(() => initialTimerState());
@@ -237,7 +238,7 @@ export function TimerProvider({ children }: { children: ReactNode }) {
 
   const start = useCallback(() => {
     const s = stateRef.current.settings;
-    pausePlayer();
+    closePlayer();
     const duration = Math.max(60, Math.round(s.minutes * 60));
     const now = Date.now();
     const next: TimerSession = {
@@ -256,7 +257,7 @@ export function TimerProvider({ children }: { children: ReactNode }) {
     playCue('bell-soft.mp3', 0.6);
     startAmbient(s.ambient);
     void requestWake();
-  }, [pausePlayer, playCue, requestWake, setSession, startAmbient]);
+  }, [closePlayer, playCue, requestWake, setSession, startAmbient]);
 
   const pause = useCallback(() => {
     const cur = sessionRef.current;
@@ -274,29 +275,28 @@ export function TimerProvider({ children }: { children: ReactNode }) {
   const resume = useCallback(() => {
     const cur = sessionRef.current;
     if (cur.status !== 'paused' || cur.remainingSec <= 0.05) return;
+    closePlayer();
     const now = Date.now();
     prevElapsedRef.current = cur.durationSec - cur.remainingSec;
     setNowTick(now);
     setSession({ ...cur, status: 'running', endAt: now + cur.remainingSec * 1000 });
     startAmbient(cur.ambient);
     void requestWake();
-  }, [requestWake, setSession, startAmbient]);
+  }, [closePlayer, requestWake, setSession, startAmbient]);
 
-  const addFive = useCallback(() => {
+  const addTime = useCallback((seconds: (left: number) => number) => {
     const cur = sessionRef.current;
+    const now = Date.now();
+    const more = seconds(cur.status === 'running' ? ((cur.endAt ?? now) - now) / 1000 : cur.remainingSec);
     if (cur.status === 'running') {
-      const now = Date.now();
-      const next = {
-        ...cur,
-        durationSec: cur.durationSec + 300,
-        endAt: (cur.endAt ?? now) + 300000,
-      };
       setNowTick(now);
-      setSession(next);
+      setSession({ ...cur, durationSec: cur.durationSec + more, endAt: (cur.endAt ?? now) + more * 1000 });
     } else if (cur.status === 'paused') {
-      setSession({ ...cur, durationSec: cur.durationSec + 300, remainingSec: cur.remainingSec + 300 });
+      setSession({ ...cur, durationSec: cur.durationSec + more, remainingSec: cur.remainingSec + more });
     }
   }, [setSession]);
+  const addFive = useCallback(() => addTime(() => 300), [addTime]);
+  const setLeft = useCallback((seconds: number) => addTime((left) => seconds - left), [addTime]);
 
   const reset = useCallback(() => {
     stopAmbient(160);
@@ -309,7 +309,8 @@ export function TimerProvider({ children }: { children: ReactNode }) {
     (patch: Partial<TimerSettings>) => {
       setState((prev) => {
         const settings: TimerSettings = { ...prev.settings, ...patch };
-        const session = prev.session.status === 'idle' ? idleSession(settings) : prev.session;
+        const { minutes: _length, ...bells } = settings;
+        const session = prev.session.status === 'idle' ? idleSession(settings) : { ...prev.session, ...bells };
         sessionRef.current = session;
         stateRef.current = { ...prev, settings, session };
         return { settings, session };
@@ -386,23 +387,18 @@ export function TimerProvider({ children }: { children: ReactNode }) {
       ? Math.max(0, (state.session.endAt - nowTick) / 1000)
       : state.session.remainingSec;
   const durationSec = state.session.durationSec;
-  const displaySeconds = Math.max(0, Math.ceil(remainingSec - 0.001));
-  const displayTime = formatClock(displaySeconds);
-  const progress = durationSec > 0 ? clamp(1 - remainingSec / durationSec, 0, 1) : 0;
 
   const value = useMemo<TimerContextValue>(
     () => ({
       settings: state.settings,
       status,
       durationSec,
-      remainingSec,
-      displayTime,
-      progress,
       isActive: status === 'running' || status === 'paused',
       start,
       pause,
       resume,
       addFive,
+      setLeft,
       reset,
       setMinutes,
       setAmbient,
@@ -411,14 +407,20 @@ export function TimerProvider({ children }: { children: ReactNode }) {
       setEndBell,
     }),
     [
-      state.settings, status, durationSec, remainingSec, displayTime, progress,
-      start, pause, resume, addFive, reset, setMinutes, setAmbient,
+      state.settings, status, durationSec,
+      start, pause, resume, addFive, setLeft, reset, setMinutes, setAmbient,
       setIntervalBell, setIntervalMinutes, setEndBell,
     ],
   );
 
-  return <TimerContext.Provider value={value}>{children}</TimerContext.Provider>;
+  return (
+    <TimerContext.Provider value={value}>
+      <TimerTimeContext.Provider value={Math.ceil(remainingSec)}>{children}</TimerTimeContext.Provider>
+    </TimerContext.Provider>
+  );
 }
+
+export const useTimerTime = (): number => useContext(TimerTimeContext);
 
 export function useTimer(): TimerContextValue {
   const ctx = useContext(TimerContext);

@@ -3,12 +3,14 @@ import { chromium } from 'playwright-core';
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:5173';
 const viewports = [
   { name: 'phone', width: 390, height: 844, mobile: true },
-  { name: 'small-phone', width: 360, height: 740, mobile: true },
+  { name: 'phone-bars', width: 390, height: 664, mobile: true },
+  { name: 'small-phone', width: 360, height: 640, mobile: true },
+  { name: 'phone-side', width: 844, height: 390, mobile: true },
   { name: 'tablet', width: 768, height: 1024, mobile: true },
   { name: 'laptop', width: 1280, height: 800, mobile: false },
   { name: 'desktop', width: 1440, height: 1000, mobile: false },
 ];
-const routes = ['today', 'nsdr', 'meditation', 'hypnosis', 'you', 'credits'];
+const routes = ['today', 'timer', 'nsdr', 'you', 'credits'];
 let browser;
 let issues = 0;
 try {
@@ -50,20 +52,14 @@ try {
             .map((el) => `${el.tagName}.${String(el.className).slice(0, 40)} right=${Math.round(el.getBoundingClientRect().right)}`);
           bad.push(...els);
         }
-        const tappables = Array.from(document.querySelectorAll('button, a')).filter((el) => {
-          const r = el.getBoundingClientRect();
-          const s = getComputedStyle(el);
-          return r.width > 0 && r.height > 0 && s.visibility !== 'hidden';
-        });
-        const tooSmall = tappables.filter((el) => {
-          const r = el.getBoundingClientRect();
-          return r.height < 28 && /bottom-nav|side-nav/.test(el.className);
-        }).length;
-        return { over, bad, tooSmall, h1: document.querySelector('h1')?.textContent?.trim() };
+        // The way in is always on the first screen.
+        const start = document.querySelector('.go .start');
+        const low = start && window.scrollY === 0 ? Math.max(0, start.getBoundingClientRect().bottom - window.innerHeight) : 0;
+        return { over, bad, low, h1: document.querySelector('h1')?.textContent?.trim() };
       });
-      if (res.over > 1 || errors.length) {
+      if (res.over > 1 || res.low || errors.length) {
         issues += 1;
-        console.log(`ISSUE ${vp.name} ${route}: overflow=${res.over}`, res.bad, errors);
+        console.log(`ISSUE ${vp.name} ${route}: overflow=${res.over} start below the screen=${res.low}`, res.bad, errors);
       } else {
         console.log(`ok ${vp.name.padEnd(11)} ${route.padEnd(10)} overflow=0 h1="${(res.h1 || '').slice(0, 44)}"`);
       }

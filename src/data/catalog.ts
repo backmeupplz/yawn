@@ -59,28 +59,21 @@ export function getTrack(id: string | null | undefined): Track | undefined {
   return id ? byId.get(id) : undefined;
 }
 
-export function tracksByPillar(pillar: Pillar): Track[] {
-  return TRACKS.filter((t) => t.pillar === pillar).sort((a, b) => a.order - b.order);
-}
+/** The ruler of the home page: every recording, shortest first. */
+export const BY_LENGTH: Track[] = [...TRACKS].sort((a, b) => a.duration - b.duration);
 
-export function featuredTrack(pillar: Pillar): Track {
-  const list = tracksByPillar(pillar);
-  if (!list.length) throw new Error(`No tracks for pillar ${pillar}`);
-  return list[0];
-}
-
-export function pickDailyTrack(now: Date = new Date()): { track: Track; reason: string } {
+export function pickDailyTrack(now: Date = new Date()): Track {
   const h = now.getHours();
   if (h >= 5 && h < 11) {
-    return { track: getTrack('yawn-clear-focus-8')!, reason: 'For a clear start' };
+    return getTrack('yawn-clear-focus-8')!;
   }
   if (h >= 11 && h < 16) {
-    return { track: getTrack('open-doggo-3-min-reset')!, reason: 'For the afternoon dip' };
+    return getTrack('open-doggo-3-min-reset')!;
   }
   if (h >= 16 && h < 21) {
-    return { track: getTrack('yawn-softening-stress-10')!, reason: 'To put the day down' };
+    return getTrack('yawn-softening-stress-10')!;
   }
-  return { track: getTrack('yawn-nightfall-15')!, reason: 'For winding down' };
+  return getTrack('yawn-nightfall-15')!;
 }
 
 export const OPEN_TRACK_COUNT = TRACKS.filter((t) => t.source === 'open').length;

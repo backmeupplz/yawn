@@ -126,8 +126,8 @@ await run(
     check('live site works offline after first visit', offlineOk);
     await page.context().setOffline(false);
 
-    // A missing file is a 404, not the app under a wrong name.
-    const missing = await page.request.get(`${BASE}/assets/nope.js`);
+    // A missing file is a 404, not the app under a wrong name. A new name each time, or Cloudflare may answer from its cache.
+    const missing = await page.request.get(`${BASE}/assets/nope-${Date.now()}.js`);
     check('missing files are not found', missing.status() === 404 && !/immutable/.test(missing.headers()['cache-control'] ?? ''), String(missing.status()));
 
     // www redirect.

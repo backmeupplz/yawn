@@ -25,7 +25,7 @@
 	}
 	header @week Cache-Control "public, max-age=604800"
 
-	@fresh path_regexp ^/([^.]*|index\.html|sw\.js|manifest\.webmanifest)$
+	@fresh path_regexp ^/([^.]*|index\.html|sw\.js|manifest\.webmanifest|favicon\.\w+|icons/.+)$
 	header @fresh Cache-Control "no-cache"
 
 	# The build writes a page for every address of the app, so anything that is not a file is a real 404.

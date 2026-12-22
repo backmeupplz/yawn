@@ -1,5 +1,5 @@
 /* Yawn service worker: offline app shell. Audio is left to the browser cache. */
-const CACHE = 'yawn-shell-v7';
+const CACHE = 'yawn-shell-v8';
 const SHELL = [
   '/',
   '/manifest.webmanifest',
@@ -9,8 +9,8 @@ const SHELL = [
 ];
 
 async function precacheAppShell(cache) {
-  // Base files first.
-  await cache.addAll(SHELL);
+  // Base files first, past the browser's own cache: what lands here is served until the next version.
+  await cache.addAll(SHELL.map((url) => new Request(url, { cache: 'reload' })));
 
   // Vite fingerprints JS, CSS and picture filenames, so read index.html at install
   // time and precache exactly the assets this build needs. That keeps a reload

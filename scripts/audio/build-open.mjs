@@ -150,7 +150,7 @@ async function buildOne(info) {
       `loudnorm=I=${TARGET_I}:TP=${TARGET_TP}:LRA=${TARGET_LRA}`,
       `measured_I=${m.input_i}`, `measured_TP=${m.input_tp}`, `measured_LRA=${m.input_lra}`,
       `measured_thresh=${m.input_thresh}`, `offset=${m.target_offset}`, 'linear=true', 'print_format=summary',
-    ].join(':') + ',alimiter=limit=-1.5dB:level=disabled';
+    ].join(':') + ',alimiter=limit=-3dB:level=disabled';
     const res = ffmpeg([
       '-y', '-i', trimWav, '-af', af, '-ar', '44100', '-ac', '2',
       '-c:a', 'libmp3lame', '-b:a', '112k',

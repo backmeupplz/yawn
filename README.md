@@ -212,7 +212,7 @@ node ~/code/ops/bin/vault-exec.mjs --item 'ElevenLabs API key' --field password 
   --env ELEVENLABS_API_KEY -- node scripts/audio/build.mjs --skip-synth
 ```
 
-Output: 44.1 kHz stereo MP3 (112–128 kbps), around −18 to −19 LUFS, true peaks about −1.1 to −1.6 dBFS. TTS segments are cached by content hash.
+Output: 44.1 kHz stereo MP3 (112–128 kbps); Yawn originals sit around −18.4 to −19.6 LUFS with peaks at −1.1 to −2.7 dBFS, the open tracks around −19.4 LUFS with peaks below −1 dBFS. TTS segments are cached by content hash.
 
 ## QA
 

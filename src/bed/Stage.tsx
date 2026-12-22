@@ -8,6 +8,7 @@ import { useProgress } from '../state/ProgressContext';
 import { useTimer, useTimerTime } from '../state/TimerContext';
 import type { Page } from '../types';
 import { createBed, LIGHTS, SHAPES, type Bed, type Lie, type View } from './bed';
+import { Drawn } from './Drawn';
 import { layoutFor, type Layout } from './layout';
 import { letters } from './letters';
 
@@ -124,7 +125,14 @@ export function Stage({ page, pos, steps, lying, theme, grip }: Props) {
       hem = y;
       if (grip.current) grip.current.style.transform = `translateY(${y}px)`;
     };
-    const made = canvas.current && createBed(canvas.current, follow, setView);
+    const show = (now: View) => {
+      if (now === 'drawn') {
+        hem = NaN;
+        grip.current?.style.removeProperty('transform');
+      }
+      setView(now);
+    };
+    const made = canvas.current && createBed(canvas.current, follow, show);
     if (!made) setView('drawn');
     bed.current = made;
     laid.current = null;
@@ -143,18 +151,19 @@ export function Stage({ page, pos, steps, lying, theme, grip }: Props) {
       laid.current = at;
     }
     bed.current?.lie(next);
-    if (view === 'drawn' && grip.current) grip.current.style.transform = `translateY(${next.edge}px)`;
+    document.documentElement.style.setProperty('--edge', `${next.edge}px`); // without the canvas the grip follows this
   });
+
+  const word = at && next && next.shape !== 'plain' && (
+    <svg className="word" viewBox={`0 0 31.5 ${SHAPES[next.shape].tall}`} style={{ left: at.word[0], top: at.word[1], width: at.word[2], height: at.word[3] }}>
+      <path d={letters(SHAPES[next.shape].tall)} />
+    </svg>
+  );
 
   return (
     <div ref={stage} className={`stage ${view === 'canvas' ? 'live' : ''}`} aria-hidden="true">
       <i ref={insets} className="insets" />
-      {at && next && view !== 'canvas' && next.shape !== 'plain' && (
-        <svg className="word" viewBox={`0 0 31.5 ${SHAPES[next.shape].tall}`} style={{ left: at.word[0], top: at.word[1], width: at.word[2], height: at.word[3] }}>
-          <path d={letters(SHAPES[next.shape].tall)} />
-        </svg>
-      )}
-      {next && view === 'drawn' && <div className="cloth" style={{ transform: `translateY(${next.edge}px)` }} />}
+      {at && next && view === 'drawn' ? <Drawn at={at} lie={next}>{word}</Drawn> : view !== 'canvas' && word}
       <canvas ref={canvas} />
     </div>
   );

@@ -61,4 +61,23 @@ await run(async ({ open, check }) => {
   await page.goBack();
   await page.locator('.rest').waitFor();
   check('browser back switches view', (await page.locator('#rest-title').innerText()) === 'Yoga Nidra', await page.locator('#rest-title').innerText());
+
+  // Without WebGL the bed is drawn with CSS: the cloth is there, and the grip stays on the hem from page to page.
+  const plain = await open(DESKTOP);
+  await plain.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
+      return type.startsWith('webgl') ? null : getContext.call(this, type, ...rest);
+    };
+  });
+  for (const route of ['nsdr', 'timer']) {
+    await plain.goto(`${BASE}/#/${route}`, { waitUntil: 'networkidle' });
+    await plain.waitForTimeout(800);
+    const bed = await plain.evaluate(() => ({
+      cloth: getComputedStyle(document.querySelector('.light')).filter,
+      picture: getComputedStyle(document.querySelector('.light i')).backgroundImage.includes('.webp'),
+      apart: Math.abs(document.querySelector('.grip').getBoundingClientRect().top - document.querySelector('.sheet').getBoundingClientRect().top),
+    }));
+    check(`${route} without WebGL has its cloth and grip`, bed.cloth.includes('#cloth') && bed.picture && bed.apart < 80, JSON.stringify(bed));
+  }
 });

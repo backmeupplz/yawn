@@ -56,7 +56,7 @@ export interface Bed {
 // Breathing changes the light by less than one step of brightness per frame at this rate, so more frames only heat the device.
 const CALM = 1000 / 15;
 
-function lab(hex: string): number[] {
+export function lab(hex: string): number[] {
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
   const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);

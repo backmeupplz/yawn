@@ -67,20 +67,32 @@ svg text { font: 700 9.5px "Yawn Sans", system-ui, sans-serif; }
   .player-play:hover { scale: 1.04; }
 }
 
-/* The bed. The drawn word and a plain cloth stand in for the canvas until it is ready, and for good without WebGL. */
+/* The bed. The word alone stands in for the canvas until it is ready. Without WebGL bed/Drawn.tsx draws everything. */
 .stage { position: absolute; inset: 0 0 auto; height: max(100svh, 600px); background: var(--wall); }
 .stage.live, body.lying .stage { position: fixed; }
 .stage:not(.live) { overflow: hidden; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: max(100lvh, 600px); opacity: 0; }
 .stage.live canvas { opacity: 1; }
 .word { position: absolute; overflow: visible; fill: none; stroke: var(--word); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.cloth { position: absolute; inset: 0 0 -25%; background: var(--cloth); box-shadow: 0 -2px 24px rgb(0 0 0 / 0.16); }
+.wall, .dark, .light, .light b { position: absolute; inset: 0; }
+.dark { background: #000; pointer-events: none; }
+.sheet, .cut, .cloth { position: absolute; inset: 0 0 auto; }
+.sheet svg { position: absolute; width: 100%; height: 1px; overflow: visible; }
+.wall + .word { stroke: url("#ink"); }
+.shadow { fill: none; stroke-opacity: 0.0105; }
+.cloth { will-change: transform; }
+.cloth::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, var(--cloth) 96%); } /* the page goes on below it */
+.light { filter: url("#cloth"); }
+.light i { position: absolute; background-repeat: no-repeat; }
 .edge { position: fixed; z-index: 3; inset: 0 0 auto; height: 20px; background: var(--wall); filter: opacity(0); pointer-events: none; }
 .edge + .edge { inset: auto 0 0; }
 .edge + .edge, [data-covered] .edge { background: var(--cloth); }
 /* In the apps the clock and the battery lie on the page, so there the text fades out under them. */
 .native[data-covered] body:not(.lying) .edge:has(+ .edge) { height: calc(var(--safe-top) + 10px); filter: none; mask: linear-gradient(#000 var(--safe-top), transparent); }
-.cloth, .stage:not(.live) ~ main .grip { transition: transform 0.3s cubic-bezier(0.3, 1.2, 0.4, 1); }
+.stage:not(.live) ~ main .grip { transform: translateY(var(--edge)); }
+.sheet, .cloth, .stage:not(.live) ~ main .grip { transition: transform 0.3s cubic-bezier(0.3, 1.2, 0.4, 1); }
+body.lying :is(.sheet, .cloth) { transition: transform 1.4s ease-in-out; }
+.dark { transition: opacity 0.9s; }
 
 /* Turning a page changes the words. The sheet is alive and keeps moving under them. */
 .stage { view-transition-name: stage; }

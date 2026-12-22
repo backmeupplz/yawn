@@ -37,7 +37,7 @@ How the bed is made (`src/bed/`):
 - The cloth is a real simulation, baked to three small grey pictures: over a wide word, over a tall one for phones, and with nobody under it. Each holds the light at the end of a breath out and a breath in.
 - `sheet.frag` colours the cloth, cuts it at the hem, draws the letters above it, and breathes between the two pictures. `bed.ts` moves the sheet like a heavy spring. It draws every frame only while something moves and about 15 times a second otherwise, stops in a hidden tab, and lowers its resolution if a device cannot keep up.
 - `layout.ts` decides where the word, the hem, and the columns are for a window of any size. The canvas and the styles read the same numbers.
-- Without WebGL the word and a plain cloth are drawn with SVG and CSS. With `prefers-reduced-motion` nothing moves on its own.
+- Without WebGL (LibreWolf, Tor) `Drawn.tsx` lays out the same cloth, light and hem with CSS and an SVG filter; it only does not breathe. With `prefers-reduced-motion` nothing moves on its own.
 
 ## What is in the web app
 

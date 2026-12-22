@@ -152,7 +152,7 @@ Synthesized beds, rain, ocean, brown noise, and singing-bowl chimes are generate
 ## Deployment
 
 - **Domain:** [useyawn.com](https://useyawn.com/) (registered at Cloudflare Registrar, auto-renew, WHOIS redaction; `www` 301s to apex). Cloudflare DNS is proxied to hetzner-main (`148.251.0.158`), SSL strict, Always Use HTTPS, TLS 1.2+.
-- **Host:** Tugport project `yawn`, service `web` — Node 24 build stage → pinned Caddy 2 Alpine serving `dist/`, auto-deploying on every push to `main`.
+- **Host:** Tugport project `yawn`, service `web` — Node 24 build stage → pinned Caddy 2 Alpine serving `dist/`, deploying every push to `main` that changes the site (watch paths on the service). The recordings are an image layer of their own.
 - **Repos:** Forgejo `backmeupplz/yawn` (origin, public, Forgejo Actions CI) with a push mirror to public GitHub `backmeupplz/yawn`. `renovate` has write access.
 - **CSP:** strict Content-Security-Policy set in `Caddyfile` (hashed inline theme script; self-only scripts/styles/media/fonts). It also stops Cloudflare's automatic Web Analytics beacon from being injected: the live site makes zero third-party requests.
 - **Security headers:** CSP, HSTS, COOP, `nosniff`, no framing. `npm audit` is clean; `overrides` in `package.json` lifts `plist` past its advisory until Capacitor's CLI does.

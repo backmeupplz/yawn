@@ -4,6 +4,7 @@ import type { Theme } from '../hooks/useTheme';
 import type { Page, Pillar } from '../types';
 import { FeedbackButton } from './FeedbackButton';
 import { Icon } from './Icon';
+import { Stores } from './Stores';
 
 /** The kinds of rest, and at the other end what belongs to the app. */
 const LINKS = [...PILLAR_ORDER.map((id) => [id, PILLARS[id].short]), ['timer', 'Timer'], ['you', 'You']];
@@ -19,6 +20,7 @@ export function Top({ page, pillar, theme, toggleTheme }: { page: Page; pillar: 
         ))}
       </nav>
       <FeedbackButton />
+      <Stores />
       <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
         <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
       </button>

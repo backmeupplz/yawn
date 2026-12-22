@@ -108,6 +108,7 @@ main { view-transition-name: main; }
 .top nav a, .top .quiet { padding: 10px 14px; text-decoration: none; }
 .top nav a:last-child { margin-inline-start: auto; }
 .top nav a[aria-current] { font-weight: 640; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+.top .stores { flex-wrap: nowrap; margin-inline: 10px; }
 .theme-toggle { display: grid; place-items: center; width: 44px; height: 44px; }
 
 main { position: relative; z-index: 1; overflow-x: clip; }
@@ -155,6 +156,10 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 .start:active { scale: 0.98; }
 .quiet { min-height: 44px; padding: 10px 0; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 .go .feedback-btn { display: none; }
+.stores { display: flex; flex-wrap: wrap; gap: 12px; }
+.stores img { display: block; width: auto; height: 48px; }
+.top .stores img { height: 40px; }
+.rest .stores { display: none; }
 .options label { display: grid; grid-template-columns: 10rem auto; justify-content: start; align-items: center; min-height: 3rem; }
 .options select, .recent select { appearance: none; field-sizing: content; padding: 0 0 1px; border: 0; border-bottom: 1px solid; border-radius: 0; background: none; line-height: 1.35; font-weight: 640; cursor: pointer; }
 option { color: #111; background: #fff; }
@@ -185,6 +190,7 @@ option { color: #111; background: #fff; }
 
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; padding: 48px var(--pad) calc(48px + var(--mini) + var(--safe-bottom)); }
 .foot p:first-child { max-width: 70ch; }
+.stores + .links { flex-basis: 100%; }
 
 /* How it felt: asked at the end, charted on You. */
 .feelings { display: flex; gap: 10px; margin-top: 16px; }
@@ -290,6 +296,15 @@ body.lying :is(.top, main) { opacity: 0; }
   .method .lead { margin-top: 22px; }
   .credits section { gap: 18px; padding-top: 72px; }
   .chapters { left: var(--pad); }
+}
+/* No room in the header: the badges come right after the first screen. On the timer that is where the footer has them. */
+@media (max-width: 1199.98px), (orientation: portrait) {
+  .top .stores { display: none; }
+  .rest:not([data-mode="timer"]) .stores { display: flex; position: absolute; top: calc(100% + 36px); left: var(--pad); right: var(--pad); }
+  .rest:has(.stores) + .about { padding-top: 144px; }
+}
+@media (max-width: 359.98px) {
+  .stores img { height: 40px; } /* two still fit side by side */
 }
 @media (max-width: 760px) {
   .top .feedback-btn { display: none; }

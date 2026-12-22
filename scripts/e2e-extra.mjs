@@ -62,6 +62,17 @@ await run(async ({ open, check }) => {
   await page.locator('.rest').waitFor();
   check('browser back switches view', (await page.locator('#rest-title').innerText()) === 'Yoga Nidra', await page.locator('#rest-title').innerText());
 
+  // The store badges: one in sight on the first screen of a computer, none inside the apps.
+  const badges = async (setUp) => {
+    const page = await open(DESKTOP);
+    if (setUp) await page.addInitScript(setUp);
+    await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+    return page.locator('.top .stores a').evaluateAll((links) => links.map((a) => `${a.href} ${a.firstChild.naturalWidth > 0 && a.firstChild.checkVisibility()}`));
+  };
+  const web = await badges(), inApp = await badges(() => (window.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'ios' }));
+  check('Google Play badge on the web', web.includes('https://play.google.com/store/apps/details?id=com.borodutch.yawn true'), web.join(', '));
+  check('no store badges inside the apps', !inApp.length, inApp.join(', '));
+
   // Without WebGL the bed is drawn with CSS: the cloth is there, and the grip stays on the hem from page to page.
   const plain = await open(DESKTOP);
   await plain.addInitScript(() => {

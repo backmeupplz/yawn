@@ -1,6 +1,7 @@
 import { useRef, type CSSProperties, type PointerEvent, type RefObject } from 'react';
 import { FeedbackButton } from '../components/FeedbackButton';
 import { Icon } from '../components/Icon';
+import { Stores } from '../components/Stores';
 import { BY_LENGTH, OPEN_TRACK_COUNT } from '../data/catalog';
 import { PILLARS } from '../data/pillars';
 import { follow } from '../hooks/useRoute';
@@ -129,6 +130,7 @@ export function RestPage({ timing, pos, steps, minutes, pillar, near, track, pic
             </>
           )}
         </div>
+        <Stores />
       </section>
 
       {!timing && (
@@ -163,6 +165,7 @@ export function RestPage({ timing, pos, steps, minutes, pillar, near, track, pic
           No account. No ads. Everything stays on this device. {OPEN_TRACK_COUNT} human-voiced recordings are CC0 or public domain. {BY_LENGTH.length - OPEN_TRACK_COUNT}{' '}
           original Yawn voiceovers are voiced by AI and labelled. The app is open source (MIT).
         </p>
+        <Stores />
         <p className="links">
           <a href="https://github.com/backmeupplz/yawn" target="_blank" rel="noreferrer">
             Code on GitHub

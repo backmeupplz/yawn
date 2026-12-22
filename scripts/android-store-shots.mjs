@@ -32,14 +32,15 @@ main(async () => {
   await sleep(1500);
   shoot('01-today.png');
 
-  const method = async (id) => {
+  const section = async (id) => {
     await cdp.eval(`location.hash = '#/${id}'`);
-    await cdp.waitFor(`Math.abs(document.querySelector('#${id}').getBoundingClientRect().top) < 2`);
-    await sleep(900);
+    await cdp.waitFor(`!!document.querySelector('article#${id}')`);
+    await sleep(1200);
   };
-  await method('nsdr');
-  shoot('02-nsdr.png');
+  await section('meditation');
+  shoot('02-meditation.png');
 
+  await section('nsdr');
   await cdp.click('.list [aria-label^="Play 10-Minute Reset"]');
   await cdp.waitFor(`document.querySelector('.player-play')?.getAttribute('aria-label') === 'Pause'`);
   await sleep(2800);
@@ -51,7 +52,7 @@ main(async () => {
   await cdp.eval(`document.querySelector('.mini-icon[aria-label="Close player"]')?.click()`);
   await sleep(400);
 
-  await method('hypnosis');
+  await section('hypnosis');
   shoot('04-hypnosis.png');
 
   await cdp.eval(`location.hash = '#/timer'`);

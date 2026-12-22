@@ -1,12 +1,13 @@
 import { createContext, useCallback, useContext, useMemo, type ReactNode } from 'react';
 import { useStoredState } from '../hooks/useStoredState';
-import type { HistoryEntry } from '../types';
+import type { Feeling, HistoryEntry } from '../types';
 
 const KEY = 'yawn.v1.history';
 
 interface ProgressContextValue {
   history: HistoryEntry[];
   logSession: (entry: Omit<HistoryEntry, 'id' | 'completedAt'>) => void;
+  rateSession: (id: string, feeling: Feeling | undefined) => void;
   resetHistory: () => void;
 }
 
@@ -23,11 +24,16 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     [setHistory],
   );
 
+  const rateSession = useCallback(
+    (id: string, feeling: Feeling | undefined) => setHistory((prev) => prev.map((entry) => (entry.id === id ? { ...entry, feeling } : entry))),
+    [setHistory],
+  );
+
   const resetHistory = useCallback(() => setHistory([]), [setHistory]);
 
   const value = useMemo<ProgressContextValue>(
-    () => ({ history, logSession, resetHistory }),
-    [history, logSession, resetHistory],
+    () => ({ history, logSession, rateSession, resetHistory }),
+    [history, logSession, rateSession, resetHistory],
   );
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;

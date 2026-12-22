@@ -1,6 +1,6 @@
 import yawn from './tracks.json';
 import open from './open-tracks.json';
-import type { Track } from '../types';
+import type { Pillar, Track } from '../types';
 
 const originals = yawn.map((t) => ({ ...t, source: 'yawn', narrator: `${t.voiceName} · AI voice` }));
 
@@ -13,18 +13,10 @@ export function getTrack(id: string | null | undefined): Track | undefined {
   return id ? byId.get(id) : undefined;
 }
 
-export function pickDailyTrack(now: Date = new Date()): Track {
-  const h = now.getHours();
-  if (h >= 5 && h < 11) {
-    return getTrack('yawn-clear-focus-8')!;
-  }
-  if (h >= 11 && h < 16) {
-    return getTrack('open-doggo-3-min-reset')!;
-  }
-  if (h >= 16 && h < 21) {
-    return getTrack('yawn-softening-stress-10')!;
-  }
-  return getTrack('yawn-nightfall-15')!;
+/** The recordings of one kind closest to a length, closest first. Any recording is among those for its own length. */
+export function nearest(pillar: Pillar, minutes: number): Track[] {
+  const off = (t: Track) => Math.abs(t.duration - minutes * 60);
+  return BY_LENGTH.filter((t) => t.pillar === pillar).sort((a, b) => off(a) - off(b)).slice(0, 4);
 }
 
 export const OPEN_TRACK_COUNT = BY_LENGTH.filter((t) => t.source === 'open').length;

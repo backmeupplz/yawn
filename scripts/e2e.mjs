@@ -21,10 +21,25 @@ await run(async ({ open, check }) => {
   check('pulling the sheet up picks a longer rest', pulled !== 'Clear Focus', pulled);
   await page.locator('.length').focus();
   await page.keyboard.press('Home');
-  check('the Home key goes to the shortest rest', (await picked()) === '1-Min Pause', await picked());
-  await page.locator('.ruler button', { hasText: 'Clear Focus' }).click();
-  check('the ruler picks a recording', (await picked()) === 'Clear Focus', await picked());
+  check('the Home key goes to the shortest rest', (await picked()) === '2-Minute Reset', await picked());
+  await page.locator('.near button', { hasText: 'Clear Focus' }).click();
+  check('the list picks a recording', (await picked()) === 'Clear Focus', await picked());
   check('the address follows the recording', page.url().endsWith('#/yawn-clear-focus-8'), page.url());
+
+  // Section, length, session: the length stays when the section changes and after a reload
+  const offered = () => page.locator('.near span').allInnerTexts();
+  await page.locator('nav a', { hasText: 'NSDR' }).click();
+  await page.locator('.ruler button', { hasText: '20' }).click();
+  check('the closest session comes first', (await offered()).join() === '20,25,10,30', (await offered()).join());
+  await page.locator('nav a', { hasText: 'Meditation' }).click();
+  await page.waitForTimeout(500);
+  check('another section keeps the length', (await page.locator('.near h2').innerText()) === 'Closest to 20 minutes' && (await offered())[0] === '12', (await offered()).join());
+  await page.goto(`${BASE}/#/you`);
+  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  check('section and length are remembered', page.url().endsWith('#/meditation') && (await page.locator('.near h2').innerText()) === 'Closest to 20 minutes', page.url());
+  await page.goto(`${BASE}/#/yawn-clear-focus-8`);
+  await page.waitForTimeout(500);
+  check('a shared address picks its recording', (await picked()) === 'Clear Focus', await picked());
 
   // Start the recording
   const time = () => page.locator('.player-times .clock').first().innerText();
@@ -82,6 +97,12 @@ await run(async ({ open, check }) => {
   check('guided completion logged once', hist1.length === 1 && hist1[0].title === 'Clear Focus', JSON.stringify(hist1.map((h) => h.title)));
   await shot(page, 'player-complete-desktop');
 
+  // How it felt: asked at the end, and changeable
+  const feeling = () => page.evaluate(() => JSON.parse(localStorage.getItem('yawn.v1.history'))[0].feeling);
+  await page.locator('.feelings button', { hasText: 'OK' }).click();
+  await page.locator('.feelings button', { hasText: 'Great' }).click();
+  check('the answer is kept', (await feeling()) === 'great', await feeling());
+
   // Done: a finished recording leaves nothing behind
   await page.locator('.after .start').click();
   await page.waitForTimeout(500);
@@ -93,6 +114,9 @@ await run(async ({ open, check }) => {
   const week = await page.locator('.you').innerText();
   check('You page counts the session', week.includes('8 min this week') && week.includes('1 session'), week.replace(/\s+/g, ' ').slice(0, 80));
   check('recent sessions lists the track', (await page.locator('.session-title').first().innerText()) === 'Clear Focus');
+  check('the answer is on the chart', (await page.locator('.felt-chart li').innerText()).startsWith('Great: Clear Focus'));
+  await page.locator('.recent select').selectOption('bad');
+  check('an answer can be changed later', (await feeling()) === 'bad' && (await page.locator('.felt-chart li').innerText()).startsWith('Bad'));
   await shot(page, 'you-with-history-desktop', { fullPage: true });
 
   // Timer flow
@@ -121,7 +145,7 @@ await run(async ({ open, check }) => {
   // navigate away: the timer follows in the mini player
   const mini = page.locator('.mini-player');
   await page.locator('.player-close').click();
-  await page.locator('nav a', { hasText: 'Recordings' }).click();
+  await page.locator('nav a', { hasText: 'NSDR' }).click();
   await page.waitForTimeout(600);
   check('mini player shows the timer on other pages', (await mini.innerText()).includes('Timer'));
   await page.locator('.mini-play').click();
@@ -139,7 +163,7 @@ await run(async ({ open, check }) => {
   await page.locator('.timer-start').click();
   await page.locator('.timer-time').waitFor();
   await page.locator('.player-close').click();
-  await page.locator('nav a', { hasText: 'Recordings' }).click();
+  await page.locator('nav a', { hasText: 'NSDR' }).click();
   await page.locator('.go .start').click();
   await page.locator('.player[open] .player-times').waitFor();
   await page.waitForTimeout(600);

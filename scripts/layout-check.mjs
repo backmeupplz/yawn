@@ -5,11 +5,15 @@ const viewports = [
   { name: 'phone-bars', width: 390, height: 664, isMobile: true },
   { name: 'small-phone', width: 360, height: 640, isMobile: true },
   { name: 'phone-side', width: 844, height: 390, isMobile: true },
+  { name: 'tiny-phone', width: 320, height: 568, isMobile: true },
+  { name: 'phone-side-low', width: 740, height: 360, isMobile: true },
+  { name: 'duo', width: 466, height: 678, isMobile: true },
   { name: 'tablet', width: 768, height: 1024, isMobile: true },
+  { name: 'tablet-side', width: 1024, height: 768, isMobile: true },
   { name: 'laptop', width: 1280, height: 800 },
   { name: 'desktop', width: 1440, height: 1000 },
 ];
-const routes = ['today', 'timer', 'nsdr', 'you', 'credits'];
+const routes = ['nsdr', 'meditation', 'hypnosis', 'timer', 'you', 'credits'];
 
 await run(async ({ open, check }) => {
   for (const { name, width, height, isMobile = false } of viewports) {
@@ -34,9 +38,13 @@ await run(async ({ open, check }) => {
         // The way in is always on the first screen.
         const start = document.querySelector('.go .start');
         const low = start && window.scrollY === 0 ? Math.max(0, start.getBoundingClientRect().bottom - window.innerHeight) : 0;
-        return { over, bad, low, h1: document.querySelector('h1')?.textContent?.trim() };
+        // Nothing lies on the list of sessions.
+        const rows = [...document.querySelectorAll('.near button')], last = rows.at(-1)?.getBoundingClientRect();
+        const go = start?.getBoundingClientRect();
+        const covered = window.scrollY === 0 && last && go && last.bottom > go.top + 1 && last.right > go.left ? Math.round(last.bottom - go.top) : 0;
+        return { over, bad, low, covered, h1: document.querySelector('h1')?.textContent?.trim() };
       });
-      check(`${name} ${route}`, res.over <= 1 && !res.low, res.over > 1 || res.low ? `overflow=${res.over} start below the screen=${res.low} ${res.bad.join(' | ')}` : '');
+      check(`${name} ${route}`, res.over <= 1 && !res.low && !res.covered, res.over > 1 || res.low || res.covered ? `overflow=${res.over} start below the screen=${res.low} list under start=${res.covered} ${res.bad.join(' | ')}` : '');
     }
     await page.context().close();
   }

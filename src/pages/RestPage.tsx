@@ -2,13 +2,13 @@ import { useRef, type CSSProperties, type PointerEvent, type RefObject } from 'r
 import { FeedbackButton } from '../components/FeedbackButton';
 import { Icon } from '../components/Icon';
 import { BY_LENGTH, OPEN_TRACK_COUNT } from '../data/catalog';
-import { PILLARS, PILLAR_ORDER } from '../data/pillars';
+import { PILLARS } from '../data/pillars';
 import { clamp, formatClock } from '../lib/format';
 import { MARKS } from '../lib/ruler';
 import { minutesOf, readBy, rulerName, spoken } from '../lib/tracks';
 import { usePlayer } from '../state/PlayerContext';
 import { useTimer, useTimerTime } from '../state/TimerContext';
-import type { AmbientKey, Track } from '../types';
+import type { AmbientKey, Pillar, Track } from '../types';
 
 const SPOKEN: Record<number, string> = {
   1: 'One minute', 3: 'Three minutes', 5: 'Five minutes', 10: 'Ten minutes', 15: 'A quarter of an hour', 20: 'Twenty minutes',
@@ -17,8 +17,15 @@ const SPOKEN: Record<number, string> = {
 
 interface Props {
   timing: boolean;
-  /** Where the sheet is on the ruler. In the hand it moves freely; let go and it settles on the nearest length. */
+  /** Where the sheet is on the ruler. In the hand it moves freely; let go and it settles on a whole length. */
   pos: number;
+  steps: number;
+  minutes: number;
+  pillar: Pillar;
+  /** The recordings closest to that length, and the one that Start plays. */
+  near: Track[];
+  track: Track;
+  pick: (track: Track) => void;
   choose: (pos: number, settled?: boolean) => void;
   setHover: (pos: number | null) => void;
   setMinutes: (minutes: number) => void;
@@ -26,11 +33,8 @@ interface Props {
   grip: RefObject<HTMLDivElement | null>;
 }
 
-export function RestPage({ timing, pos, choose, setHover, setMinutes, begin, grip }: Props) {
-  const rows = timing ? MARKS.map((m) => ({ key: String(m), minutes: m, name: SPOKEN[m] })) : BY_LENGTH.map((t) => ({ key: t.id, minutes: minutesOf(t.duration), name: rulerName(t) }));
-  const steps = rows.length - 1;
-  const track = BY_LENGTH[Math.round(clamp(pos, 0, BY_LENGTH.length - 1))];
-  const minutes = Math.max(1, Math.ceil(useTimerTime() / 60));
+export function RestPage({ timing, pos, steps, minutes, pillar, near, track, pick, choose, setHover, setMinutes, begin, grip }: Props) {
+  const method = PILLARS[pillar];
   const held = useRef<{ id: number; y: number; pos: number; step: number; now?: number } | null>(null);
 
   const drop = (e: PointerEvent) => {
@@ -42,19 +46,19 @@ export function RestPage({ timing, pos, choose, setHover, setMinutes, begin, gri
 
   return (
     <>
-      <section className="rest" data-mode={timing ? 'timer' : 'voice'} aria-labelledby="rest-title" style={{ '--steps': steps } as CSSProperties}>
-        <h1 className="sr">{timing ? 'Timer' : 'Guided rest, meditation, and self-hypnosis'}</h1>
+      <section className="rest" data-mode={timing ? 'timer' : 'voice'} aria-labelledby="rest-title" style={{ '--steps': steps, '--pos': pos } as CSSProperties}>
+        <h1 className="sr" tabIndex={-1}>{timing ? 'Timer' : method.name}</h1>
 
         <input
           type="range"
           className="length sr"
           aria-label="How long to rest"
           aria-orientation="vertical"
-          aria-valuetext={timing ? spoken(minutes) : `${spoken(minutesOf(track.duration))}, ${track.title}`}
-          min={timing ? 1 : 0}
-          max={timing ? 120 : steps}
-          value={timing ? minutes : Math.round(pos)}
-          onChange={(e) => (timing ? setMinutes(Number(e.target.value)) : choose(Number(e.target.value)))}
+          aria-valuetext={spoken(minutes)}
+          min={1}
+          max={MARKS[steps]}
+          value={minutes}
+          onChange={(e) => setMinutes(Number(e.target.value))}
         />
         <div
           ref={grip}
@@ -77,7 +81,7 @@ export function RestPage({ timing, pos, choose, setHover, setMinutes, begin, gri
           onPointerCancel={drop}
         >
           <i />
-          <b>{timing ? minutes : minutesOf(track.duration)} min</b>
+          <b>{minutes} min</b>
         </div>
 
         <ol
@@ -88,45 +92,62 @@ export function RestPage({ timing, pos, choose, setHover, setMinutes, begin, gri
           }}
           onPointerLeave={() => setHover(null)}
         >
-          {rows.map(({ key, minutes, name }, i) => (
-            <li key={key} data-at={i} className={i < pos ? 'under' : undefined} style={{ '--i': i / steps } as CSSProperties}>
-              <button type="button" onClick={() => choose(i)} aria-current={Math.abs(i - pos) < 0.01 ? 'true' : undefined}>
-                <span>{minutes}</span>
-                <b>{name}</b>
-              </button>
-            </li>
-          )).reverse()}
+          {MARKS.slice(0, steps + 1)
+            .map((mark, i) => (
+              <li key={mark} data-at={i} className={i < pos ? 'under' : undefined} style={{ '--i': i / steps } as CSSProperties}>
+                <button type="button" onClick={() => choose(i)} aria-label={spoken(mark)} aria-current={Math.abs(i - pos) < 0.01 ? 'true' : undefined}>
+                  <span>{mark}</span>
+                  <b>{SPOKEN[mark]}</b>
+                </button>
+              </li>
+            ))
+            .reverse()}
         </ol>
 
-        <div className="band">{timing ? <TimerBand begin={begin} /> : <TrackBand track={track} begin={begin} />}</div>
+        {!timing && (
+          <div className="near">
+            <h2>Closest to {spoken(minutes)}</h2>
+            <ul>
+              {near.map((t, i) => (
+                <li key={t.id} style={{ '--i': i } as CSSProperties}>
+                  <button type="button" onClick={() => pick(t)} aria-pressed={t === track}>
+                    <span>{minutesOf(t.duration)}</span>
+                    <b>{rulerName(t)}</b>
+                    <small>{t.narrator}</small>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div className="band">{timing ? <TimerBand begin={begin} /> : <TrackBand track={track} begin={() => begin(track)} />}</div>
       </section>
 
       {!timing && (
         <>
           <About track={track} />
-          {PILLAR_ORDER.map((id) => (
-            <article key={id} id={id} className="method pair" aria-labelledby={`${id}-title`} tabIndex={-1}>
-              <div>
-                <h2 id={`${id}-title`}>{PILLARS[id].name}</h2>
-                <p className="lead">{PILLARS[id].summary}</p>
-                <p>
-                  {PILLARS[id].how} {id === 'meditation' && <a href="#/timer">Open the timer</a>}
-                </p>
-                <p className="small">{PILLARS[id].footnote}</p>
-              </div>
-              <ul className="list">
-                {BY_LENGTH.filter((t) => t.pillar === id).map((t) => (
-                  <li key={t.id}>
-                    <button type="button" onClick={() => begin(t)} aria-label={`Play ${t.title}, ${spoken(minutesOf(t.duration))}, ${readBy(t)}`}>
-                      <span>{minutesOf(t.duration)}</span>
-                      <b>{rulerName(t)}</b>
-                      <small>{readBy(t)}</small>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+          <article id={pillar} className="method pair" aria-labelledby="method-title">
+            <div>
+              <h2 id="method-title">{method.name}</h2>
+              <p className="lead">{method.summary}</p>
+              <p>
+                {method.how} {pillar === 'meditation' && <a href="#/timer">Open the timer</a>}
+              </p>
+              <p className="small">{method.footnote}</p>
+            </div>
+            <ul className="list">
+              {BY_LENGTH.filter((t) => t.pillar === pillar).map((t) => (
+                <li key={t.id}>
+                  <button type="button" onClick={() => begin(t)} aria-label={`Play ${t.title}, ${spoken(minutesOf(t.duration))}, ${readBy(t)}`}>
+                    <span>{minutesOf(t.duration)}</span>
+                    <b>{rulerName(t)}</b>
+                    <small>{readBy(t)}</small>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </article>
         </>
       )}
 
@@ -165,7 +186,7 @@ function TrackBand({ track, begin }: { track: Track; begin: () => void }) {
         </p>
       </div>
       <div className="go">
-        <button type="button" className="start" onClick={() => begin()} aria-label={`Play ${track.title}`}>
+        <button type="button" className="start" onClick={begin} aria-label={`Play ${track.title}`}>
           <Icon name="play" />
           {on && player.isPlaying ? 'Open' : player.resumeAt(track) ? 'Resume' : 'Start'}
         </button>

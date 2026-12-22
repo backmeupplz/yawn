@@ -21,13 +21,9 @@ final class StoreShots: XCTestCase {
         add(attachment)
     }
 
-    /// The recordings are listed under their method, further down the first page.
+    /// The recordings of a section are listed further down its page.
     private func row(_ name: String) -> XCUIElement {
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Play \(name), ")).firstMatch
-    }
-
-    private func scroll(to row: XCUIElement) {
-        for _ in 0..<15 where !row.isHittable { app.swipeUp(velocity: .slow) }
     }
 
     func testStoreShots() throws {
@@ -37,10 +33,11 @@ final class StoreShots: XCTestCase {
         sleep(3)
         save("01-today.png")
 
-        scroll(to: row("Yoga Nidra: Walk Through the Chakras"))
-        sleep(1)
-        save("02-nsdr.png")
+        app.links["Meditation"].firstMatch.tap()
+        sleep(2)
+        save("02-meditation.png")
 
+        app.links["NSDR"].firstMatch.tap()
         row("10-Minute Reset").tap()
         XCTAssertTrue(app.buttons["Pause"].firstMatch.waitForExistence(timeout: 15))
         sleep(2)
@@ -52,8 +49,8 @@ final class StoreShots: XCTestCase {
             app.buttons["Close player"].firstMatch.tap()
         }
 
-        scroll(to: row("Hypnosis for Stress"))
-        sleep(1)
+        app.links["Hypnosis"].firstMatch.tap()
+        sleep(2)
         save("04-hypnosis.png")
 
         app.links["Timer"].firstMatch.tap()

@@ -43,6 +43,7 @@ export function Stage({ page, pos, steps, lying, theme, grip }: Props) {
   const { history } = useProgress();
   const hour = useHour();
   const stage = useRef<HTMLDivElement>(null);
+  const insets = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const bed = useRef<Bed | null>(null);
   const laid = useRef<Layout | null>(null);
@@ -113,6 +114,8 @@ export function Stage({ page, pos, steps, lying, theme, grip }: Props) {
     measure();
     const watch = new ResizeObserver(measure);
     if (stage.current) watch.observe(stage.current);
+    // iOS may report its safe areas after the first layout, with the stage's size unchanged.
+    if (insets.current) watch.observe(insets.current);
 
     let hem = NaN;
     const follow = (y: number, covered: boolean) => {
@@ -145,6 +148,7 @@ export function Stage({ page, pos, steps, lying, theme, grip }: Props) {
 
   return (
     <div ref={stage} className={`stage ${view === 'canvas' ? 'live' : ''}`} aria-hidden="true">
+      <i ref={insets} className="insets" />
       {at && next && view !== 'canvas' && next.shape !== 'plain' && (
         <svg className="word" viewBox={`0 0 31.5 ${SHAPES[next.shape].tall}`} style={{ left: at.word[0], top: at.word[1], width: at.word[2], height: at.word[3] }}>
           <path d={letters(SHAPES[next.shape].tall)} />

@@ -2,8 +2,10 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { formatClock } from '../lib/format';
 import { minutesOf, spoken } from '../lib/tracks';
 import { usePlayer, usePlayerTime } from '../state/PlayerContext';
+import { useProgress } from '../state/ProgressContext';
 import { useTimer, useTimerTime } from '../state/TimerContext';
 import { Edges } from './Edges';
+import { Feelings } from './Feelings';
 import { Icon } from './Icon';
 
 /** Lying down: a recording or the timer, with everything else out of the way. */
@@ -12,6 +14,7 @@ export function Player({ open, onClose }: { open: boolean; onClose: () => void }
   const time = usePlayerTime();
   const timer = useTimer();
   const left = useTimerTime();
+  const [latest] = useProgress().history;
   const dialog = useRef<HTMLDialogElement>(null);
   const play = useRef<HTMLButtonElement>(null);
   const [idle, setIdle] = useState(false);
@@ -73,7 +76,7 @@ export function Player({ open, onClose }: { open: boolean; onClose: () => void }
   let line = '';
   if (done) {
     title = `That was ${spoken(minutesOf(total))}`;
-    line = track?.sleep ? 'There is nothing to do. Good night.' : 'It is in your week now. Stay a little longer if you like.';
+    line = track?.sleep ? 'There is nothing to do. Good night.' : latest?.feeling ? 'Noted. Stay a little longer if you like.' : 'How did it feel?';
   } else if (error) line = error;
   else if (isLoading) line = 'Loading';
   else if (!track) line = running ? 'Nothing to achieve. When the mind wanders, notice, and come back to the next breath.' : 'Paused. Take your time.';
@@ -113,6 +116,7 @@ export function Player({ open, onClose }: { open: boolean; onClose: () => void }
             {title}
           </h2>
           <p role="status">{line}</p>
+          {done && latest && <Feelings entry={latest} />}
         </div>
 
         {done ? (

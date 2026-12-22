@@ -46,7 +46,7 @@ await run(async ({ open, check }) => {
   check('body has App/System/Language details', body.includes('App: Yawn Web') && body.includes('System: ') && body.includes('Language: '), body.replace(/\n/g, ' | ').slice(0, 160));
   check('fallback copies the same address and details', typeof copied === 'string' && copied.startsWith('To: support@borodutch.com\nSubject: Yawn feedback (Web '), String(copied).slice(0, 80));
   check('toast explains the copy fallback', toast.includes('No mail app opened') && toast.includes('copied'), toast);
-  check('page stayed open', page.url().endsWith('/#/today'), page.url());
+  check('page stayed open', page.url().endsWith('/#/nsdr'), page.url());
 
   // Same button in You -> Settings, and privacy/support links.
   await page.goto(`${BASE}/#/you`, { waitUntil: 'networkidle' });

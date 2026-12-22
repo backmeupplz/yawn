@@ -1,5 +1,5 @@
 /* Yawn service worker: offline app shell. Audio is left to the browser cache. */
-const CACHE = 'yawn-shell-v4';
+const CACHE = 'yawn-shell-v5';
 const SHELL = [
   '/',
   '/manifest.webmanifest',

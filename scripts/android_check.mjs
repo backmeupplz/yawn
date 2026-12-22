@@ -48,15 +48,19 @@ main(async () => {
   shoot('home');
 
   // ---------- Navigation ----------
-  const methods = await cdp.eval(`[...document.querySelectorAll('.method h2')].map((h) => h.textContent)`);
-  check('the first page has every kind of rest', methods.join(', ') === 'Non-sleep deep rest, Meditation, Self-hypnosis', methods.join(', '));
-  const rows = await cdp.eval(`[...document.querySelectorAll('.list button')].map((b) => b.getAttribute('aria-label'))`);
+  const section = async (id) => {
+    await cdp.eval(`location.hash = '#/${id}'`);
+    await cdp.waitFor(`!!document.querySelector('article#${id}')`);
+    return cdp.eval(`[...document.querySelectorAll('.list button')].map((b) => b.getAttribute('aria-label'))`);
+  };
+  const rows = [...(await section('meditation')), ...(await section('hypnosis')), ...(await section('nsdr'))];
   check('it lists all 25 recordings', rows.length === 25, `rows=${rows.length}`);
   check('it lists Yawn originals', ['10-Minute Reset', '20-Minute Deep Rest', 'Clear Focus', '2-Minute Reset', 'Softening Stress', 'Nightfall'].every((t) => rows.some((r) => r.startsWith(`Play ${t}`))));
   check('originals name their AI voice', ['Serena', 'Lily', 'George'].every((v) => rows.some((r) => r.endsWith(`read by ${v}, an AI voice`))));
   check('open recordings name their narrator', rows.some((r) => r.startsWith('Play Yoga Nidra') && r.includes('Amy Carr Hilton')));
-  await cdp.eval(`location.hash = '#/nsdr'`);
-  check('a link to a method scrolls to it', await cdp.waitFor(`Math.abs(document.querySelector('#nsdr').getBoundingClientRect().top) < 2`));
+  await cdp.click('.ruler button[aria-label="20 minutes"]');
+  check('the closest session comes first', await cdp.waitFor(`[...document.querySelectorAll('.near span')].map((s) => s.textContent).join() === '20,25,10,30'`));
+  await cdp.click('.ruler button[aria-label="10 minutes"]');
   shoot('nsdr');
 
   await cdp.eval(`location.hash = '#/timer'`);
@@ -149,9 +153,10 @@ main(async () => {
   check('mini player closes', await cdp.waitFor(`!document.querySelector('.mini-player')`));
 
   // A second track plays from bundled assets (clear-focus, George voice).
+  await section('hypnosis');
   await cdp.click('.list [aria-label^="Play Clear Focus"]');
   check('a second track opens', await cdp.waitFor(`document.querySelector('.player-title')?.textContent === 'Clear Focus'`, 10000));
-  await sleep(2400);
+  await sleep(3400);
   check('second track plays (George)', await cdp.waitFor(`document.querySelector('.player-play')?.getAttribute('aria-label') === 'Pause'`, 5000) && secs(await clock()) >= 2, await clock());
   await cdp.click('.player-play');
   await sleep(300);
@@ -167,9 +172,13 @@ main(async () => {
   await cdp.eval(`document.querySelector('.mini-icon[aria-label="Close player"]')?.click()`);
   await sleep(400);
   await sendFeedback();
-  await sleep(1800);
-  const topAfterMail = sh('dumpsys', 'activity', 'activities');
-  const mailOpened = /topResumedActivity=.*(gm|mail|outlook)/i.test(topAfterMail);
+  // A mail app can take seconds to start, and Yawn can't read the clipboard while another app is in front.
+  let topAfterMail = '', mailOpened = false;
+  for (let i = 0; i < 8 && !mailOpened; i += 1) {
+    await sleep(1000);
+    topAfterMail = sh('dumpsys', 'activity', 'activities');
+    mailOpened = /topResumedActivity=.*(gm|mail|outlook)/i.test(topAfterMail);
+  }
   if (mailOpened) {
     const line = (topAfterMail.match(/topResumedActivity=.*/) || [''])[0];
     check('Send feedback opens the installed mail app via mailto', /gm|mail|outlook/i.test(line), line.slice(0, 110));

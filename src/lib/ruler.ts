@@ -1,7 +1,8 @@
 import type { Light } from '../bed/bed';
 
-/** The ruler of the timer. The sheet moves freely between the marks. */
+/** The ruler. The sheet moves freely between the marks. The timer uses all of it, the recordings only as far as they go. */
 export const MARKS = [1, 3, 5, 10, 15, 20, 30, 45, 60, 90, 120];
+export const LONGEST_RECORDING = 30;
 
 export function minutesAt(pos: number): number {
   const i = Math.min(Math.max(Math.floor(pos), 0), MARKS.length - 2);

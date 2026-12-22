@@ -35,6 +35,7 @@ await run(async ({ open, check }) => {
   const history = await page.evaluate(() => JSON.parse(localStorage.getItem('yawn.v1.history') || '[]'));
   check('timer completion logged once', history.length === 1 && history[0].kind === 'timer' && history[0].durationSec === 60, JSON.stringify(history));
 
+  check('the timer asks how it felt too', (await page.locator('.feelings button').count()) === 3);
   await page.locator('.after .start').click();
   await page.waitForTimeout(200);
   check('Done returns to the ruler', (await page.locator('.player[open], .mini-player').count()) === 0 && (await picked()) === '1 minute');
@@ -58,7 +59,7 @@ await run(async ({ open, check }) => {
 
   // Phone geometry, with the browser's own bars taking their share of the screen
   const m = await open({ ...PHONE, viewport: { width: 390, height: 664 } });
-  await fresh(m, `${BASE}/#/yawn-nsdr-reset-10`);
+  await fresh(m, `${BASE}/#/nsdr`);
   await m.locator('.go .start').tap();
   await m.locator('.player[open]').waitFor();
   await m.waitForTimeout(600);
@@ -73,7 +74,9 @@ await run(async ({ open, check }) => {
     const geo = await m.evaluate(() => {
       const mini = document.querySelector('.mini-player').getBoundingClientRect();
       const inside = mini.left >= 0 && mini.right <= innerWidth && mini.bottom <= innerHeight;
-      const under = [...document.querySelectorAll('.band :is(button, select)')].filter((el) => el.checkVisibility() && el.getBoundingClientRect().bottom > mini.top);
+      const under = [...document.querySelectorAll('.near button, .band :is(button, select)')].filter((el) => el.checkVisibility() && el.getBoundingClientRect().bottom > mini.top);
+      const start = document.querySelector('.go .start'), rows = [...document.querySelectorAll('.near button')];
+      if (start?.checkVisibility()) under.push(...rows.filter((el) => el.getBoundingClientRect().bottom > start.getBoundingClientRect().top + 1));
       return { inside, under: under.map((el) => el.textContent.trim()) };
     });
     check(`mini player covers nothing ${where}`, geo.inside && geo.under.length === 0, JSON.stringify(geo));

@@ -24,7 +24,7 @@ No accounts, analytics, or third-party runtime requests. Theme, practice history
 
 The word *yawn* lies in bed and a white sheet covers it. How far you pull the sheet up is how long you rest. The app has this one picture and tells everything with it:
 
-- on the first page and on the timer, the sheet picks the length;
+- in every section and on the timer, the sheet picks the length;
 - in the player the lights go out. A recording starts all covered and the sheet comes down as it plays, the timer's sheet sinks with the time that is left, and a sleep session keeps you covered while the lamp dims;
 - on You, the sheet is the week: higher over the days you rested longer.
 
@@ -41,11 +41,12 @@ How the bed is made (`src/bed/`):
 
 ## What is in the web app
 
-- **Recordings** (the first page) — all 25 on one ruler from 1 to 33 minutes. Pull the sheet, use the arrow keys, or pick a line; a time-of-day pick waits on arrival. Below are the chapters or the license of the chosen recording and the three methods with their lists (`#/nsdr`, `#/meditation`, `#/hypnosis`). Every recording has its own address and names its narrator or its AI voice.
+- **NSDR, Meditation, Hypnosis** (`#/nsdr`, `#/meditation`, `#/hypnosis`) — pick a section, pull the sheet to a length from 1 to 30 minutes, and choose from the four sessions closest to it. The section and the length (shared with the timer) are remembered. Below are the chapters or the license of the chosen recording and the section's full list. Every recording has its own address and names its narrator or its AI voice. 25 recordings, 1 to 33 minutes.
 - **Timer** — the same ruler from 1 to 120 min, silence / rain / ocean / brown noise, interval bell (5–30 min), closing double bell, pause/resume, +5 min, end early. The countdown is timestamp-based and survives reloads as paused at the right time. Starting a recording pauses the timer, and the other way round.
 - **Player** — scrubber, ±15 s, chapter jumps for Yawn originals, resume position, completed state, Media Session metadata, Escape/focus trap, sleep note. After a few seconds the controls leave you alone with the sheet; a tap, a key, or the mouse brings them back.
+- **How it felt** — when a recording or the timer ends, also in the mini player, the app asks: bad, OK, or great. The answer is kept with the session on this device, can be changed in the recent list, and is charted on You.
 - **Mini player** — keeps the recording or the timer reachable on every page.
-- **You** — the week, practice totals, recent sessions, feedback button, links, local history reset.
+- **You** — the week, practice totals, how the latest 20 rated sessions felt, recent sessions, feedback button, links, local history reset.
 - **Credits & licenses** — 9 open recordings with creator/source/license/edits, 16 original Yawn voiceovers, sound/type/picture credits, open-source links, health disclaimer, privacy & support links.
 - **Feedback** — a **Send feedback…** button in the header (under the start button on phones), in the footer, and in You settings, matching the other Borodutch apps: opens a pre-filled email to `support@borodutch.com` with subject `Yawn feedback (<platform> <version>)` and App / System / Device / Language details. If no mail app opens, the same text is copied to the clipboard with a toast.
 - **PWA** — manifest, icons, service worker precaching the hashed build with its font and cloth (offline reload works after first visit), absolute canonical + OG/Twitter tags, 1200×630 OG image, `robots.txt`, `sitemap.xml`, `/privacy`, `/support`.
@@ -57,7 +58,7 @@ The same web app ships as universal native apps through Capacitor 9. Every recor
 
 - **iOS** (`ios/App`, SwiftUI + WKWebView, iOS 16+): `TARGETED_DEVICE_FAMILY = "1,2"` (iPhone + iPad), all orientations, iPhone Duo compatible (short 466×678 viewport); `UIBackgroundModes: audio` plus `AVAudioSession(.playback)` set at launch so tracks play with the screen off; `PrivacyInfo.xcprivacy` declares no tracking and no collection; `ITSAppUsesNonExemptEncryption = false`.
 - **Android** (`android/`, Capacitor BridgeActivity, minSdk 26 / targetSdk 37): phone, 7" and 10" tablets, and foldables (inner and cover displays); no orientation lock; `configChanges` keeps state across rotation and folding. `PlaybackService` is a `mediaPlayback` foreground service with a quiet ongoing notification and partial wake lock, started/stopped from the player so audio keeps playing with the screen off; `POST_NOTIFICATIONS` is requested on first playback (playback starts even if declined). `allowBackup="false"` and `data_extraction_rules.xml` keep localStorage on the device only. Checked on `rc-phone` (1080×2160), `rc-7in` (1200×1920), `rc-tablet` (2560×1600, rotated 1600×2560), and `rc-fold` (2208×1840 inner display).
-- **Shared native glue** (`src/lib/native.ts`, `src/lib/playback.ts`): fills `window.__YAWN_NATIVE__` from `@capacitor/device` + `@capacitor/app` so feedback emails carry `Yawn iPhone/iPad/Android 1.0.0 (1)`, OS version, model, and language; `Send feedback…` opens the installed mail app through `mailto:` and falls back to Capacitor's native clipboard + toast when no mail app handles it. The web service worker is skipped in the native WebView. Safe-area CSS (`--safe-*` in `styles.css`) keeps everything clear of notches, the Duo status pill, and gesture bars, and the clock and battery turn light when the room goes dark.
+- **Shared native glue** (`src/lib/native.ts`, `src/lib/playback.ts`): fills `window.__YAWN_NATIVE__` from `@capacitor/device` + `@capacitor/app` so feedback emails carry `Yawn iPhone/iPad/Android <version> (<build>)`, OS version, model, and language; `Send feedback…` opens the installed mail app through `mailto:` and falls back to Capacitor's native clipboard + toast when no mail app handles it. The web service worker is skipped in the native WebView. Safe-area CSS (`--safe-*` in `styles.css`) keeps everything clear of notches, the Duo status pill, and gesture bars, and the clock and battery turn light when the room goes dark.
 - **Icons and splash**: `node scripts/make-icons.mjs` renders them with the app's own bed (`assets/`, `public/icons/`, the link preview, and the Play feature graphic; needs ffmpeg), then `npx @capacitor/assets generate --ios --android --assetPath assets`.
 
 Build and run:
@@ -68,7 +69,7 @@ npm run build && npx cap sync
 xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
   -destination 'platform=iOS Simulator,name=Yawn iPhone 17 Pro' build
 # iOS release IPA (cloud-signed with the ASC API key; add nothing after --no-upload to upload once the app record exists)
-bash ios/release.sh 1.1.0 2 --no-upload      # -> ios/build/export/App.ipa
+bash ios/release.sh 1.2.0 3 --no-upload      # -> ios/build/export/App.ipa
 # Android debug + signed release bundle (upload key in android/keystore.properties, vault "Yawn: Android upload keystore")
 cd android && ./gradlew assembleDebug bundleRelease
 ```
@@ -165,7 +166,7 @@ src/
   bed/                    Stage (what the bed shows now), bed.ts (WebGL and motion), sheet.frag, layout.ts, letters.ts,
                           wide/tall/plain.webp (the baked cloth)
   pages/                  Rest (recordings and timer), You, Credits
-  components/             Top, Player, Mini, FeedbackButton, Edges (colours for Safari's bars), Icon
+  components/             Top, Player, Mini, Feelings (the question), Felt (the chart), FeedbackButton, Edges (colours for Safari's bars), Icon
   state/                  ProgressContext, PlayerContext (single Audio element), TimerContext (endAt timestamp)
   data/                   catalog.ts, pillars.ts, tracks.json (Yawn originals), open-tracks.json (open recordings)
   hooks/                  useHashRoute, useStoredState, useTheme
@@ -190,7 +191,7 @@ ios/
 android/
   app/src/main/java/com/borodutch/yawn/   MainActivity, PlaybackPlugin, PlaybackService
   app/src/main/res/       generated icons, splash screens, notification icon, colors/data rules
-  app/build.gradle        release signing via keystore.properties; versionName 1.1.0, versionCode 2
+  app/build.gradle        release signing via keystore.properties; versionName 1.2.0, versionCode 3
 appstore/, fastlane/      store listings + screenshots
 assets/                   icon layers + splash screens for capacitor-assets
 capacitor.config.ts, Dockerfile, Caddyfile, .dockerignore, .forgejo/workflows/ci.yml
@@ -217,11 +218,11 @@ Output: 44.1 kHz stereo MP3 (112–128 kbps); Yawn originals sit around −18.4 
 
 ```bash
 npm run typecheck && npm test
-node scripts/e2e.mjs           # pulling the sheet, player, completion logging, timer, mobile, dark theme
+node scripts/e2e.mjs           # section → length → session, player, how it felt, timer, mobile, dark theme
 node scripts/e2e-timer.mjs     # fake-clock timer completion + phone geometry
 node scripts/e2e-extra.mjs     # open recording playback, resume, skip, theme persistence, back
 node scripts/e2e-feedback.mjs  # feedback mailto + clipboard fallback (with stubbed opener/clipboard)
-node scripts/layout-check.mjs  # 7 viewports × 5 pages, overflow, start button in view, console errors
+node scripts/layout-check.mjs  # 11 viewports × 6 pages, overflow, start button in view, nothing over the list
 node scripts/pwa-check.mjs     # production build: SW offline reload, assets, audio, OG tags
 node scripts/live-check.mjs    # https://useyawn.com through Cloudflare end-to-end
 ```
@@ -253,6 +254,7 @@ node scripts/android-store-shots.mjs emulator-5554 phone fastlane/metadata/andro
 
 ## Known gaps
 
+- The stores still have 1.1.0 with the old design. 1.2.0 (the bed, sections by length, and how it felt) is on the web only; a store release needs new screenshots from the two capture scripts.
 - **Store records**: Yawn is not yet live on the App Store or Google Play. The app records do not exist, and neither store exposes an API to create them; a person with access must create them in App Store Connect (name "Yawn: NSDR, Meditation, Sleep", bundle ID `com.borodutch.yawn`, SKU `yawn-ios`) and in Google Play Console (app name "Yawn", package `com.borodutch.yawn`, free, no ads). After that, upload the IPA / AAB and submit the listing from `appstore/` and `fastlane/metadata/android/` (or run the shared release scripts). The existing Play publisher service account (`github-play@absplus-510417`) needs access to the new Play app.
 - The 4 Spiegel-inspired sessions are AI-voiced originals, not recordings by Dr. Spiegel. They can be re-recorded with a human voice later without changing the app.
 - Web history and settings are per-browser; there is no account or sync between web and mobile.

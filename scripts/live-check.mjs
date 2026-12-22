@@ -77,15 +77,23 @@ await run(
     check('credits name the new AI voices', ['George', 'Lily', 'Serena'].every((v) => creditsText.includes(v)));
     check('credits still exclude removed track', !creditsText.includes('Learn to Relax') && !creditsText.includes('Larry Reitz'));
 
-    // NSDR: both originals and the open yoga nidra.
-    await page.goto(`${BASE}/#/nsdr`, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(300);
-    const nsdr = await page.locator('#nsdr .list button').evaluateAll((rows) => rows.map((row) => row.getAttribute('aria-label')));
+    // Each section lists its own recordings.
+    const list = async (section) => {
+      await page.goto(`${BASE}/#/${section}`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(300);
+      return page.locator('.list button').evaluateAll((rows) => rows.map((row) => row.getAttribute('aria-label')));
+    };
+    const counts = { nsdr: 7, meditation: 12, hypnosis: 6 };
+    for (const [section, count] of Object.entries(counts)) {
+      const rows = await list(section);
+      check(`${section} lists ${count} recordings`, rows.length === count, String(rows.length));
+    }
+    const nsdr = await list('nsdr');
     check('NSDR has the short and long ladder and Yoga Nidra', ['4-Minute Body Scan', '10-Minute Reset', '30-Minute Deep Rest', 'Yoga Nidra'].every((name) => nsdr.some((row) => row.includes(name))), nsdr.join(' | '));
-    check('NSDR keeps the note', (await page.locator('#nsdr').innerText()).includes('You may fall asleep'));
+    check('NSDR keeps the note', (await page.locator('.method').innerText()).includes('You may fall asleep'));
 
     // Play the open yoga nidra recording through Cloudflare and verify time advances.
-    await page.locator('#nsdr .list button', { hasText: 'Yoga Nidra' }).click();
+    await page.locator('.list button', { hasText: 'Yoga Nidra' }).click();
     await page.locator('.player[open]').waitFor();
     const t = await playing(page);
     check('audio plays from useyawn.com', t !== '0:00', `time=${t}`);

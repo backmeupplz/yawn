@@ -31,8 +31,15 @@ final class YawnUITests: XCTestCase {
     func test01NavigationAndTimer() throws {
         XCTAssertTrue(button(beginningWith: "Play 10-Minute Reset, ").waitForExistence(timeout: 20))
         XCTAssertTrue(app.buttons["Send feedback…"].firstMatch.exists)
-        for name in ["20-Minute Deep Rest", "Yoga Nidra", "3-Minute Reset", "Clear Focus", "2-Minute Reset", "Softening Stress", "Nightfall", "Hypnosis for Stress"] {
-            XCTAssertTrue(button(beginningWith: "Play \(name)").exists, "\(name) is not on the first page")
+        for (section, names) in [
+            ("Meditation", ["3-Minute Reset", "Mindfulness of the Breath"]),
+            ("Hypnosis", ["Clear Focus", "2-Minute Reset", "Softening Stress", "Nightfall", "Hypnosis for Stress"]),
+            ("NSDR", ["20-Minute Deep Rest", "Yoga Nidra"]),
+        ] {
+            app.links[section].firstMatch.tap()
+            for name in names {
+                XCTAssertTrue(button(beginningWith: "Play \(name)").waitForExistence(timeout: 5), "\(name) is not under \(section)")
+            }
         }
         XCTAssertTrue(app.buttons["Play 10-Minute Reset, 10 minutes, read by Serena, an AI voice"].exists)
 
@@ -49,6 +56,7 @@ final class YawnUITests: XCTestCase {
         app.buttons["Add 5 minutes"].tap()
         let longer = app.staticTexts.matching(NSPredicate(format: "label MATCHES '^14:[0-9][0-9]$'")).firstMatch
         XCTAssertTrue(longer.waitForExistence(timeout: 5), "5 more minutes were not added")
+        wakePlayer()
         app.buttons["End timer"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Begin 10-minute sit"].waitForExistence(timeout: 5))
 
@@ -57,7 +65,7 @@ final class YawnUITests: XCTestCase {
         app.buttons["Switch to dark theme"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Switch to light theme"].firstMatch.waitForExistence(timeout: 5))
 
-        app.links["Recordings"].firstMatch.tap()
+        app.links["NSDR"].firstMatch.tap()
         XCTAssertTrue(button(beginningWith: "Play 10-Minute Reset, ").waitForExistence(timeout: 10))
         app.buttons["Switch to light theme"].firstMatch.tap()
     }

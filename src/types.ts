@@ -2,6 +2,8 @@ export type Pillar = 'nsdr' | 'meditation' | 'hypnosis';
 
 export type Page = 'rest' | 'timer' | 'you' | 'credits';
 
+export type Feeling = 'bad' | 'ok' | 'great';
+
 export type AmbientKey = 'none' | 'rain' | 'ocean' | 'hum';
 
 interface LicenseInfo {
@@ -40,4 +42,6 @@ export interface HistoryEntry {
   durationSec: number;
   completedAt: string;
   kind: 'guided' | 'timer';
+  /** How it felt, if you said so. */
+  feeling?: Feeling;
 }

@@ -12,7 +12,7 @@ export function useHashRoute(): { name: string } {
       if (window.location.hash && !window.location.hash.startsWith('#/')) return; // a plain link within the page
       const turn = () => flushSync(() => setRoute(read()));
       // From far down the page the text would fly past, so it just changes.
-      if (document.startViewTransition && window.scrollY < 100 && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(turn);
+      if (document.startViewTransition && window.scrollY < 100 && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(turn).ready.catch(() => {}); // skipped when the window changes meanwhile
       else turn();
     };
     window.addEventListener('hashchange', onHash);

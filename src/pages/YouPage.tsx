@@ -1,14 +1,17 @@
 import { useRef } from 'react';
+import { FEELINGS } from '../components/Feelings';
+import { Felt } from '../components/Felt';
 import { FeedbackButton } from '../components/FeedbackButton';
 import { formatMinutes } from '../lib/format';
 import { computeStreak, formatSessionTime, minutesThisWeek, recentSessions, totalMinutes, weekBuckets } from '../lib/progress';
 import { minutesOf } from '../lib/tracks';
 import { useProgress } from '../state/ProgressContext';
+import type { Feeling } from '../types';
 
 const weekday = (length: 'short' | 'long') => new Intl.DateTimeFormat('en-US', { weekday: length });
 
 export function YouPage() {
-  const { history, resetHistory } = useProgress();
+  const { history, rateSession, resetHistory } = useProgress();
   const ask = useRef<HTMLDialogElement>(null);
   const now = new Date();
   const week = minutesThisWeek(history, now);
@@ -37,6 +40,8 @@ export function YouPage() {
         </ol>
       </section>
 
+      <Felt />
+
       <div className="pair">
         <section className="recent" aria-labelledby="recent-title">
           <h2 id="recent-title">Recent</h2>
@@ -47,6 +52,14 @@ export function YouPage() {
                   <b className="session-title">{entry.title.replace(/ · \d+ min$/, '')}</b>
                   <span>{formatMinutes(minutesOf(entry.durationSec))}</span>
                   <span>{formatSessionTime(entry.completedAt, now)}</span>
+                  <select aria-label={`How ${entry.title} felt`} value={entry.feeling ?? ''} onChange={(e) => rateSession(entry.id, (e.target.value || undefined) as Feeling | undefined)}>
+                    <option value="">How was it?</option>
+                    {Object.entries(FEELINGS).map(([id, name]) => (
+                      <option key={id} value={id}>
+                        {name}
+                      </option>
+                    ))}
+                  </select>
                 </li>
               ))}
             </ul>

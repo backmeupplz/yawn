@@ -1,16 +1,13 @@
 import { letters } from '../bed/letters';
+import { PILLARS, PILLAR_ORDER } from '../data/pillars';
 import type { Theme } from '../hooks/useTheme';
-import type { Page } from '../types';
+import type { Page, Pillar } from '../types';
 import { FeedbackButton } from './FeedbackButton';
 import { Icon } from './Icon';
 
-const LINKS: [Page, string, string][] = [
-  ['rest', '#/today', 'Recordings'],
-  ['timer', '#/timer', 'Timer'],
-  ['you', '#/you', 'You'],
-];
+const LINKS = [...PILLAR_ORDER.map((id) => [id, PILLARS[id].short]), ['timer', 'Timer'], ['you', 'You']];
 
-export function Top({ page, theme, toggleTheme }: { page: Page; theme: Theme; toggleTheme: () => void }) {
+export function Top({ page, pillar, theme, toggleTheme }: { page: Page; pillar: Pillar; theme: Theme; toggleTheme: () => void }) {
   return (
     <header className="top">
       {page === 'rest' || page === 'timer' ? (
@@ -23,8 +20,8 @@ export function Top({ page, theme, toggleTheme }: { page: Page; theme: Theme; to
         </a>
       )}
       <nav aria-label="Main">
-        {LINKS.map(([id, href, label]) => (
-          <a key={id} href={href} aria-current={page === id ? 'page' : undefined}>
+        {LINKS.map(([id, label]) => (
+          <a key={id} href={`#/${id}`} aria-current={(page === 'rest' ? pillar : page) === id ? 'page' : undefined}>
             {label}
           </a>
         ))}

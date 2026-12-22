@@ -5,5 +5,11 @@ dist
 .github
 .forgejo
 scripts
-README.md
+*.md
+android
+ios
+appstore
+fastlane
+assets
+**/*.test.ts
 .dockerignore

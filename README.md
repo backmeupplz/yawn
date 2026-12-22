@@ -13,7 +13,7 @@ A quiet web app (installable PWA) with one control: pull the sheet up to rest lo
 ```bash
 npm install
 npm run dev       # http://127.0.0.1:5173
-npm run build     # typecheck + production build into dist/
+npm run build     # production build into dist/
 npm run preview   # serve dist/ at http://127.0.0.1:4173
 npm test          # unit tests
 ```

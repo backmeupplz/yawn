@@ -15,6 +15,7 @@ BUILD="${2:?usage: ios/release.sh <version> <build number> [--no-upload]}"
 OUT=ios/build
 rm -rf "$OUT/Yawn.xcarchive" "$OUT/export" "$OUT/sign.entitlements"
 # The web bundle is copied into the app by Capacitor; build fresh before archiving.
+npm run typecheck >/dev/null
 npm run build >/dev/null
 npx cap sync ios >/dev/null
 xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \

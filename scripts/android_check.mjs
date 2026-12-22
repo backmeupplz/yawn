@@ -200,7 +200,7 @@ async function main() {
   check('Credits page renders', await waitForText(cdp, 'Credits & licenses') || (await waitForText(cdp, 'Open source')));
   const creditsText = await cdp.eval(`document.querySelector('.page').innerText`);
   check('Credits lists 9 open recordings', (await cdp.eval(`document.querySelectorAll('.credit-entry').length`)) === 9);
-  check('Credits lists 6 Yawn originals', (await cdp.eval(`document.querySelectorAll('.credit-table-row:not(.credit-table-head)').length`)) === 6);
+  check('Credits lists 16 Yawn originals', (await cdp.eval(`document.querySelectorAll('.credit-table-row:not(.credit-table-head)').length`)) === 16);
   check('Credits note open source + MIT', creditsText.includes('MIT') && creditsText.includes('Forgejo') && creditsText.includes('GitHub'));
   shot('credits');
 

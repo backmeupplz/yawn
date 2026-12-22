@@ -19,12 +19,25 @@ interface RawYawnTrack {
 }
 
 export const YAWN_ORDER: Record<string, number> = {
+  // NSDR: featured 10-Minute Reset, then shorter resets, long rest, and the open Yoga Nidra.
   'yawn-ten-minute-reset-10': 1,
-  'yawn-deep-rest-20': 2,
+  'yawn-four-minute-body-scan': 2,
+  'yawn-nine-minute-reset': 3,
+  'yawn-deep-rest-20': 4,
+  'yawn-twenty-five-minute-deep-rest': 5,
+  'yawn-thirty-minute-deep-rest': 6,
+  // Meditation: every length from one minute to twelve minutes.
+  'yawn-one-minute-pause': 1,
+  'yawn-three-minute-breathing-space': 3,
+  'yawn-five-minute-grounding': 7,
+  'yawn-seven-minute-unwind': 10,
+  'yawn-twelve-minute-open-awareness': 12,
+  // Hypnosis: featured Clear Focus, then the 2, 6, 10 and 15 minute sessions.
   'yawn-clear-focus-8': 1,
   'yawn-two-minute-reset': 2,
-  'yawn-softening-stress-10': 3,
-  'yawn-nightfall-15': 4,
+  'yawn-six-minute-reset': 3,
+  'yawn-softening-stress-10': 4,
+  'yawn-nightfall-15': 5,
 };
 
 const yawnTracks: Track[] = (yawnRaw as RawYawnTrack[]).map((t) => ({

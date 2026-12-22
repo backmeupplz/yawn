@@ -57,6 +57,22 @@ async function download(url, dest) {
   fs.renameSync(tmp, dest);
 }
 
+// RNNoise speech denoiser model (somnolent-hogwash, BSD-3-Clause, GregorR/rnnoise-models).
+const RNNOISE_DIR = path.join(__dirname, '.cache/rnnoise');
+const RNNOISE_MODEL = path.join(RNNOISE_DIR, 'sh.rnnn');
+const RNNOISE_URL = 'https://raw.githubusercontent.com/GregorR/rnnoise-models/master/somnolent-hogwash-2018-09-01/sh.rnnn';
+const RNNOISE_SHA256 = '70bb6685eb0c2a1d18e2918dca3fbfbd39317010b1802eb1b6ea73a92f3fdec0';
+
+async function ensureRnnoiseModel() {
+  if (fs.existsSync(RNNOISE_MODEL) && sha256File(RNNOISE_MODEL) === RNNOISE_SHA256) return RNNOISE_MODEL;
+  fs.mkdirSync(RNNOISE_DIR, { recursive: true });
+  console.log('  download RNNoise model sh.rnnn...');
+  await download(RNNOISE_URL, RNNOISE_MODEL);
+  const hash = sha256File(RNNOISE_MODEL);
+  if (hash !== RNNOISE_SHA256) throw new Error(`RNNoise model hash mismatch: ${hash}`);
+  return RNNOISE_MODEL;
+}
+
 async function ensureSource(info) {
   if (info.downloadUrl) {
     const dest = path.join(SRC_DIR, `${info.id}.${info.ext}`);
@@ -102,10 +118,17 @@ async function buildOne(info) {
   const outMp3 = path.join(OUT_DIR, `${info.id}.mp3`);
   const trimWav = path.join(WORK, `${info.id}.wav`);
 
-  // Decode to a consistent WAV, optionally trimming dead air at both ends.
+  // Decode to a consistent WAV. Human recordings with audible room tone/hiss
+  // get a pass through RNNoise first, so trailing-noise trimming and loudness
+  // normalization see a clean signal. Clean studio recordings are untouched.
   const filters = ['aresample=44100', 'aformat=channel_layouts=stereo'];
+  if (info.denoise) {
+    const model = await ensureRnnoiseModel();
+    filters.push(`arnndn=model=${model}:mix=1`);
+    console.log('  denoise RNNoise (sh.rnnn)');
+  }
   if (info.trim) {
-    filters.unshift(
+    filters.push(
       'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.3',
       'areverse',
       'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.7',
@@ -121,11 +144,13 @@ async function buildOne(info) {
     // Two-pass EBU R128 normalization to a consistent, gentle spoken-word level.
     const pass1 = ffmpeg(['-i', trimWav, '-af', `loudnorm=I=${TARGET_I}:TP=${TARGET_TP}:LRA=${TARGET_LRA}:print_format=json`, '-f', 'null', '-']);
     const m = parseLoudnormJson(pass1.stderr);
+    // loudnorm's dynamic mode can overshoot its true-peak target after MP3 encoding;
+    // a gentle sample-peak limiter keeps every open track safely below -1 dBTP.
     const af = [
       `loudnorm=I=${TARGET_I}:TP=${TARGET_TP}:LRA=${TARGET_LRA}`,
       `measured_I=${m.input_i}`, `measured_TP=${m.input_tp}`, `measured_LRA=${m.input_lra}`,
       `measured_thresh=${m.input_thresh}`, `offset=${m.target_offset}`, 'linear=true', 'print_format=summary',
-    ].join(':');
+    ].join(':') + ',alimiter=limit=-1.5dB:level=disabled';
     const res = ffmpeg([
       '-y', '-i', trimWav, '-af', af, '-ar', '44100', '-ac', '2',
       '-c:a', 'libmp3lame', '-b:a', '112k',

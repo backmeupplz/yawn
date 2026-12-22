@@ -2,8 +2,9 @@
 // Every source was checked against its creator's own upload or site:
 //   - CC0 1.0 / Public Domain Dedication: no attribution required (we credit anyway)
 //   - Public Domain Mark / old CC Public Domain Dedication: public domain
-// Audio is only loudness-normalized, lightly trimmed and re-encoded to MP3.
-// No words are changed; no music is added.
+// Audio is loudness-normalized, lightly trimmed and re-encoded to MP3; noisy
+// room/hiss recordings flagged `denoise: true` are first cleaned with RNNoise.
+// No words are changed; no music is added or removed.
 
 export const OPEN_CC0 = {
   name: 'CC0 1.0',
@@ -22,7 +23,7 @@ export const OPEN_SOURCES = [
   {
     id: 'open-yoga-nidra-chakras',
     pillar: 'nsdr',
-    order: 3,
+    order: 7,
     title: 'Yoga Nidra: Walk Through the Chakras',
     shortTitle: 'Yoga Nidra',
     tag: 'Deep rest',
@@ -36,17 +37,18 @@ export const OPEN_SOURCES = [
       author: 'Amy Carr Hilton',
       sourceName: 'Internet Archive',
       sourceUrl: 'https://archive.org/details/YogaNidra-WalkThruTheChakras',
-      modifications: 'Loudness-normalized, leading and trailing silence trimmed, re-encoded as MP3.',
+      modifications: 'Background noise reduced (RNNoise), loudness-normalized, leading and trailing silence trimmed, re-encoded as MP3.',
     },
     downloadUrl: 'https://archive.org/download/YogaNidra-WalkThruTheChakras/YogaNidra.ogg',
     ext: 'ogg',
     trim: true,
+    denoise: true,
   },
   /* --------------------------- MEDITATION -------------------------- */
   {
     id: 'open-doggo-3-min-reset',
     pillar: 'meditation',
-    order: 1,
+    order: 2,
     title: '3-Minute Reset',
     shortTitle: '3-Minute Reset',
     tag: 'Quick reset',
@@ -68,7 +70,7 @@ export const OPEN_SOURCES = [
   {
     id: 'open-yonten-mindfulness',
     pillar: 'meditation',
-    order: 2,
+    order: 11,
     title: 'Mindfulness of the Breath',
     shortTitle: 'Mindfulness of the Breath',
     tag: 'Breath',
@@ -82,17 +84,18 @@ export const OPEN_SOURCES = [
       author: 'Venerable Lozang Yonten',
       sourceName: 'Internet Archive',
       sourceUrl: 'https://archive.org/details/5MinuteMindfulnessMeditation-WithShortIntroAndConclusion',
-      modifications: 'Loudness-normalized, leading and trailing silence trimmed, re-encoded as MP3.',
+      modifications: 'Background noise reduced (RNNoise), loudness-normalized, leading and trailing silence trimmed, re-encoded as MP3.',
     },
     downloadUrl:
       'https://archive.org/download/5MinuteMindfulnessMeditation-WithShortIntroAndConclusion/5MinuteBeginnersMindfulnessOnTheBreathMeditation-WithShortIntro_relaxationAndConclusion.ogg',
     ext: 'ogg',
     trim: true,
+    denoise: true,
   },
   {
     id: 'open-doggo-loving-kindness',
     pillar: 'meditation',
-    order: 3,
+    order: 5,
     title: 'Loving Kindness',
     shortTitle: 'Loving Kindness',
     tag: 'Heart',
@@ -114,7 +117,7 @@ export const OPEN_SOURCES = [
   {
     id: 'open-doggo-sleep-meditation',
     pillar: 'meditation',
-    order: 4,
+    order: 6,
     title: 'Sleep Meditation',
     shortTitle: 'Sleep Meditation',
     tag: 'Sleep',
@@ -136,7 +139,7 @@ export const OPEN_SOURCES = [
   {
     id: 'open-doggo-walking-meditation',
     pillar: 'meditation',
-    order: 5,
+    order: 4,
     title: 'Walking Meditation',
     shortTitle: 'Walking Meditation',
     tag: 'In motion',
@@ -158,7 +161,7 @@ export const OPEN_SOURCES = [
   {
     id: 'open-doggo-golden-light-qigong',
     pillar: 'meditation',
-    order: 6,
+    order: 8,
     title: 'Golden Light Qigong',
     shortTitle: 'Golden Light Qigong',
     tag: 'Movement',
@@ -180,7 +183,7 @@ export const OPEN_SOURCES = [
   {
     id: 'open-doggo-poem-barter',
     pillar: 'meditation',
-    order: 7,
+    order: 9,
     title: 'Poem Meditation: Barter',
     shortTitle: 'Poem Meditation',
     tag: 'Poetry',
@@ -204,7 +207,7 @@ export const OPEN_SOURCES = [
   {
     id: 'open-hypnosis-for-stress',
     pillar: 'hypnosis',
-    order: 5,
+    order: 6,
     title: 'Hypnosis for Stress',
     shortTitle: 'Hypnosis for Stress',
     tag: 'Classic',
@@ -218,11 +221,12 @@ export const OPEN_SOURCES = [
       author: 'Rachael Towne',
       sourceName: 'Internet Archive',
       sourceUrl: 'https://archive.org/details/HypnosisForStress18MinutesLong',
-      modifications: 'Loudness-normalized, leading and trailing silence trimmed, re-encoded as MP3.',
+      modifications: 'Background noise reduced (RNNoise), loudness-normalized, leading and trailing silence trimmed, re-encoded as MP3.',
     },
     downloadUrl: 'https://archive.org/download/HypnosisForStress18MinutesLong/Med1_stress.mp3',
     ext: 'mp3',
     trim: true,
+    denoise: true,
     note: 'Classic eye-fixation induction — not the Spiegel eye-roll method.',
   },
 ];

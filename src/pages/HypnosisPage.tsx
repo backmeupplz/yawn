@@ -5,6 +5,7 @@ import { tracksByPillar } from '../data/catalog';
 export function HypnosisPage() {
   const tracks = tracksByPillar('hypnosis');
   const [featured, ...rest] = tracks;
+  const originals = tracks.filter((track) => track.source === 'yawn').length;
 
   return (
     <div className="page page--pillar pillar-hypnosis">
@@ -27,7 +28,7 @@ export function HypnosisPage() {
       </section>
 
       <p className="note-text">
-        <strong>About these recordings.</strong> The 4 Yawn self-hypnosis sessions are original scripts voiced
+        <strong>About these recordings.</strong> The {originals} Yawn self-hypnosis sessions are original scripts voiced
         by AI: George, Lily, and Serena. <em>Hypnosis for Stress</em> is a 2009 human recording released to the
         public domain by its creator. It uses a classic eye-fixation induction rather than the eye-roll method.
       </p>

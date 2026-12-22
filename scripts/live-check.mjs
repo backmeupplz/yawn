@@ -80,18 +80,18 @@ try {
   check('home renders', (await page.locator('h1').innerText()).trim() === 'Today');
   check('home notes open source + MIT', (await page.locator('.page--today').innerText()).includes('open source (MIT)'));
   const homeText = await page.locator('.page--today').innerText();
-  check('home states open + original counts', homeText.includes('9 human-voiced recordings') && homeText.includes('6 original Yawn voiceovers'));
+  check('home states open + original counts', homeText.includes('9 human-voiced recordings') && homeText.includes('16 original Yawn voiceovers'));
   check('home has a Send feedback button', (await page.locator('.feedback-btn').first().innerText()).includes('Send feedback'));
   check('no removed Learn to Relax track', !(await page.content()).includes('Learn to Relax'));
 
-  // Credits page: 9 open recordings, 6 originals, commercial wording.
+  // Credits page: 9 open recordings, 16 originals, commercial wording.
   await page.goto(`${BASE}/#/credits`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(300);
   const openEntries = await page.locator('.credit-entry').count();
   const yawnRows = await page.locator('.credit-table-row:not(.credit-table-head)').count();
   const creditsText = await page.locator('.page--credits').innerText();
   check('credits lists 9 open recordings', openEntries === 9, `entries=${openEntries}`);
-  check('credits lists 6 Yawn originals', yawnRows === 6, `rows=${yawnRows}`);
+  check('credits lists 16 Yawn originals', yawnRows === 16, `rows=${yawnRows}`);
   check('credits state commercial-use clearance', creditsText.includes('free for commercial use'));
   check('credits name the new AI voices', ['George', 'Lily', 'Serena'].every((v) => creditsText.includes(v)));
   check('credits still exclude removed track', !creditsText.includes('Learn to Relax') && !creditsText.includes('Larry Reitz'));
@@ -103,6 +103,19 @@ try {
   const nsdrRows = await page.locator('.track-card-title').allInnerTexts();
   check('NSDR lists Deep Rest and Yoga Nidra', nsdrRows.some((x) => x.includes('Deep Rest')) && nsdrRows.some((x) => x.includes('Yoga Nidra')), nsdrRows.join(', '));
   check('NSDR page keeps the note', (await page.locator('.note').innerText()).includes('You may fall asleep'));
+  check('NSDR has the short and long ladder', nsdrRows.some((x) => x.includes('4-Minute Body Scan')) && nsdrRows.some((x) => x.includes('30-Minute Deep Rest')), nsdrRows.join(', '));
+
+  // Meditation + Hypnosis content ladder.
+  await page.goto(`${BASE}/#/meditation`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(300);
+  const medText = await page.locator('.page--pillar.pillar-meditation').innerText();
+  check('Meditation features 1-Minute Pause and lists 12-Minute Open Awareness', (await page.locator('.featured-title').innerText()).trim() === '1-Minute Pause' && medText.includes('12-Minute Open Awareness') && medText.includes('5-Minute Grounding'));
+  await page.goto(`${BASE}/#/hypnosis`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(300);
+  const hypText = await page.locator('.page--pillar.pillar-hypnosis').innerText();
+  check('Hypnosis lists 6-Minute Reset and 5 originals', hypText.includes('6-Minute Reset') && hypText.includes('5 Yawn self-hypnosis sessions'));
+  await page.goto(`${BASE}/#/nsdr`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(300);
 
   // Play the open yoga nidra recording through Cloudflare and verify time advances.
   await page.locator('.track-card', { hasText: 'Yoga Nidra' }).click();

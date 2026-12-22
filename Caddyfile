@@ -25,10 +25,10 @@
 	}
 	header @week Cache-Control "public, max-age=604800"
 
-	@fresh path / /index.html /sw.js /manifest.webmanifest
+	@fresh path_regexp ^/([^.]*|index\.html|sw\.js|manifest\.webmanifest)$
 	header @fresh Cache-Control "no-cache"
 
-	# Pages live after the #, so anything else that is not a file is a real 404.
+	# The build writes a page for every address of the app, so anything that is not a file is a real 404.
 	try_files {path} {path}.html
 	file_server
 }

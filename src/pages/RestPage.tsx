@@ -3,6 +3,7 @@ import { FeedbackButton } from '../components/FeedbackButton';
 import { Icon } from '../components/Icon';
 import { BY_LENGTH, OPEN_TRACK_COUNT } from '../data/catalog';
 import { PILLARS } from '../data/pillars';
+import { follow } from '../hooks/useRoute';
 import { clamp, formatClock } from '../lib/format';
 import { MARKS } from '../lib/ruler';
 import { minutesOf, readBy, rulerName, spoken } from '../lib/tracks';
@@ -138,7 +139,7 @@ export function RestPage({ timing, pos, steps, minutes, pillar, near, track, pic
               <h2 id="method-title">{method.name}</h2>
               <p className="lead">{method.summary}</p>
               <p>
-                {method.how} {pillar === 'meditation' && <a href="#/timer">Open the timer</a>}
+                {method.how} {pillar === 'meditation' && <a href="/timer" onClick={follow}>Open the timer</a>}
               </p>
               <p className="small">{method.footnote}</p>
             </div>
@@ -166,7 +167,7 @@ export function RestPage({ timing, pos, steps, minutes, pillar, near, track, pic
           <a href="https://github.com/backmeupplz/yawn" target="_blank" rel="noreferrer">
             Code on GitHub
           </a>
-          <a href="#/credits">Credits &amp; licenses</a>
+          <a href="/credits" onClick={follow}>Credits &amp; licenses</a>
           <FeedbackButton />
         </p>
       </footer>

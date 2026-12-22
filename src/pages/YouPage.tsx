@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { FEELINGS } from '../components/Feelings';
 import { Felt } from '../components/Felt';
 import { FeedbackButton } from '../components/FeedbackButton';
+import { follow } from '../hooks/useRoute';
 import { formatMinutes } from '../lib/format';
 import { computeStreak, formatSessionTime, minutesThisWeek, recentSessions, totalMinutes, weekBuckets } from '../lib/progress';
 import { minutesOf } from '../lib/tracks';
@@ -67,7 +68,7 @@ export function YouPage() {
             <>
               <p>Your first rest will appear here. Finish a recording or a timer and it is added to this list, privately, on this device.</p>
               <p>
-                <a href="#/today">Find something to listen to</a>
+                <a href="/" onClick={follow}>Find something to listen to</a>
               </p>
             </>
           )}
@@ -81,7 +82,7 @@ export function YouPage() {
           <p>Questions, bugs, or a voice you’d like added? Write to us.</p>
           <p className="links">
             <FeedbackButton />
-            <a href="#/credits">Credits &amp; licenses</a>
+            <a href="/credits" onClick={follow}>Credits &amp; licenses</a>
             <a href="/privacy.html">Privacy policy</a>
             <a href="/support.html">Support</a>
             {history.length > 0 && (

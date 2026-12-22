@@ -3,7 +3,7 @@ import { BASE, DESKTOP, PHONE, fresh, run } from './lib/browser.mjs';
 await run(async ({ open, check }) => {
   const page = await open(DESKTOP);
   await page.clock.install({ time: new Date('2026-12-21T15:00:00') });
-  await page.goto(`${BASE}/#/timer`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/timer`, { waitUntil: 'networkidle' });
   await page.evaluate(() => {
     localStorage.removeItem('yawn.v1.history');
     localStorage.removeItem('yawn.v1.timer');
@@ -59,7 +59,7 @@ await run(async ({ open, check }) => {
 
   // Phone geometry, with the browser's own bars taking their share of the screen
   const m = await open({ ...PHONE, viewport: { width: 390, height: 664 } });
-  await fresh(m, `${BASE}/#/nsdr`);
+  await fresh(m, `${BASE}/nsdr`);
   await m.locator('.go .start').tap();
   await m.locator('.player[open]').waitFor();
   await m.waitForTimeout(600);

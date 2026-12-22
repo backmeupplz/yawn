@@ -51,7 +51,7 @@ await run(async ({ open, check }) => {
   }
 
   // Production build: start a guided track, confirm playback.
-  await page.goto(`${BASE}/#/yawn-clear-focus-8`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/yawn-clear-focus-8`, { waitUntil: 'networkidle' });
   await page.locator('.go .start').click();
   await page.locator('.player[open]').waitFor();
   const time = await playing(page);

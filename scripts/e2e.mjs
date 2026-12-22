@@ -4,7 +4,7 @@ import { BASE, DESKTOP, PHONE, fresh, playing, run, shot } from './lib/browser.m
 await run(async ({ open, check }) => {
   /* ----------------------------- Desktop flow ---------------------------- */
   const page = await open(DESKTOP);
-  await fresh(page, `${BASE}/#/yawn-clear-focus-8`);
+  await fresh(page, `${BASE}/yawn-clear-focus-8`);
   await page.locator('.stage.live').waitFor();
   await page.waitForTimeout(900);
   await shot(page, 'home-desktop');
@@ -24,7 +24,7 @@ await run(async ({ open, check }) => {
   check('the Home key goes to the shortest rest', (await picked()) === '2-Minute Reset', await picked());
   await page.locator('.near button', { hasText: 'Clear Focus' }).click();
   check('the list picks a recording', (await picked()) === 'Clear Focus', await picked());
-  check('the address follows the recording', page.url().endsWith('#/yawn-clear-focus-8'), page.url());
+  check('the address follows the recording', page.url().endsWith('/yawn-clear-focus-8'), page.url());
 
   // Section, length, session: the length stays when the section changes and after a reload
   const offered = () => page.locator('.near span').allInnerTexts();
@@ -34,10 +34,25 @@ await run(async ({ open, check }) => {
   await page.locator('nav a', { hasText: 'Meditation' }).click();
   await page.waitForTimeout(500);
   check('another section keeps the length', (await page.locator('.near h2').innerText()) === 'Closest to 20 minutes' && (await offered())[0] === '12', (await offered()).join());
-  await page.goto(`${BASE}/#/you`);
+  await page.goto(`${BASE}/you`);
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
-  check('section and length are remembered', page.url().endsWith('#/meditation') && (await page.locator('.near h2').innerText()) === 'Closest to 20 minutes', page.url());
-  await page.goto(`${BASE}/#/yawn-clear-focus-8`);
+  check('section and length are remembered', (await page.locator('nav [aria-current]').innerText()) === 'Meditation' && (await page.locator('.near h2').innerText()) === 'Closest to 20 minutes', page.url());
+
+  // Every page has an address of its own; the old ones with a # still lead there.
+  await page.goto(`${BASE}/#/timer`);
+  await page.waitForURL(`${BASE}/timer`, { timeout: 3000 }).catch(() => {});
+  check('an old address moves to the new one', new URL(page.url()).href === `${BASE}/timer` && (await page.title()) === 'Timer · Yawn', page.url());
+  await page.evaluate(() => (window.here = true));
+  await page.locator('nav a', { hasText: 'You' }).click();
+  await page.locator('.you').waitFor();
+  check('a link turns the page without loading it', page.url() === `${BASE}/you` && (await page.evaluate(() => window.here)), page.url());
+  await page.goBack();
+  await page.locator('.options').waitFor();
+  check('back goes back', page.url() === `${BASE}/timer`, page.url());
+  await page.goto(`${BASE}/#//example.com/x`);
+  await page.locator('.rest').waitFor();
+  check('an odd old address stays on this site', page.url().startsWith(BASE), page.url());
+  await page.goto(`${BASE}/yawn-clear-focus-8`);
   await page.waitForTimeout(500);
   check('a shared address picks its recording', (await picked()) === 'Clear Focus', await picked());
 
@@ -109,7 +124,7 @@ await run(async ({ open, check }) => {
   check('done puts the recording away', (await page.locator('.player[open], .mini-player').count()) === 0);
 
   // The week reflects the completed session
-  await page.goto(`${BASE}/#/you`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/you`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(900);
   const week = await page.locator('.you').innerText();
   check('You page counts the session', week.includes('8 min this week') && week.includes('1 session'), week.replace(/\s+/g, ' ').slice(0, 80));
@@ -183,7 +198,7 @@ await run(async ({ open, check }) => {
   /* ----------------------------- Mobile flow ----------------------------- */
   const m = await open(PHONE);
   const overflows = () => m.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-  await fresh(m, `${BASE}/#/yawn-clear-focus-8`);
+  await fresh(m, `${BASE}/yawn-clear-focus-8`);
   await m.locator('.stage.live').waitFor();
   await m.waitForTimeout(900);
   await shot(m, 'home-mobile');

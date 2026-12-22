@@ -2,7 +2,7 @@ import { BASE, DESKTOP, fresh, playing, run } from './lib/browser.mjs';
 
 await run(async ({ open, check }) => {
   const page = await open(DESKTOP);
-  await fresh(page, `${BASE}/#/open-yoga-nidra-chakras`);
+  await fresh(page, `${BASE}/open-yoga-nidra-chakras`);
 
   // Open licensed recording: read about it, play, skip forward, close, resume.
   const start = page.locator('.go .start');
@@ -71,7 +71,7 @@ await run(async ({ open, check }) => {
     };
   });
   for (const route of ['nsdr', 'timer']) {
-    await plain.goto(`${BASE}/#/${route}`, { waitUntil: 'networkidle' });
+    await plain.goto(`${BASE}/${route}`, { waitUntil: 'networkidle' });
     await plain.waitForTimeout(800);
     const bed = await plain.evaluate(() => ({
       cloth: getComputedStyle(document.querySelector('.light')).filter,

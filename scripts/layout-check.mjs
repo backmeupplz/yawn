@@ -20,7 +20,7 @@ await run(async ({ open, check }) => {
   for (const { name, width, height, isMobile = false } of viewports) {
     const page = await open({ viewport: { width, height }, isMobile, hasTouch: isMobile, colorScheme: 'light' });
     for (const route of routes) {
-      await page.goto(`${BASE}/#/${route}`, { waitUntil: 'networkidle' });
+      await page.goto(`${BASE}/${route}`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(250);
       const res = await page.evaluate(() => {
         const doc = document.documentElement;

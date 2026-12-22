@@ -6,7 +6,8 @@ import { Player } from './components/Player';
 import { Top } from './components/Top';
 import { getTrack, nearest } from './data/catalog';
 import { PILLARS } from './data/pillars';
-import { useHashRoute } from './hooks/useHashRoute';
+import { ADDRESSES } from './data/addresses';
+import { useRoute } from './hooks/useRoute';
 import { useStoredState } from './hooks/useStoredState';
 import { useTheme } from './hooks/useTheme';
 import { LONGEST_RECORDING, MARKS, markOf, minutesAt } from './lib/ruler';
@@ -20,10 +21,10 @@ import { TimerProvider, useTimer, useTimerTime } from './state/TimerContext';
 import type { Page, Pillar, Track } from './types';
 
 const PAGES: Record<string, Page> = { timer: 'timer', you: 'you', credits: 'credits' };
-const TITLES: Record<Page, string> = { rest: 'Yawn: rest, as long as you like', timer: 'Timer · Yawn', you: 'Your week · Yawn', credits: 'Credits & licenses · Yawn' };
+const HOME = 'Yawn: rest, as long as you like';
 
 function AppInner() {
-  const route = useHashRoute();
+  const route = useRoute();
   const [theme, toggleTheme] = useTheme();
   const { track, completed, playTrack, close } = usePlayer();
   const timer = useTimer();
@@ -101,8 +102,9 @@ function AppInner() {
 
   // The address follows what is picked, so it can be shared.
   useEffect(() => {
-    document.title = page === 'rest' && picked ? `${picked.shortTitle} · Yawn` : TITLES[page];
-    if (page === 'rest') window.history.replaceState(null, '', `#/${picked?.id ?? pillar}`);
+    const { pathname } = window.location;
+    if (page === 'rest' && (picked || pathname !== '/')) window.history.replaceState(null, '', `/${picked?.id ?? pillar}`);
+    document.title = ADDRESSES[window.location.pathname.slice(1)]?.title ?? HOME;
   }, [route, page, picked, pillar]);
 
   const mini = lying ? undefined : track ? !completed && 'voice' : timer.isActive && 'timer';

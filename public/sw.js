@@ -1,5 +1,5 @@
 /* Yawn service worker: offline app shell. Audio is left to the browser cache. */
-const CACHE = 'yawn-shell-v5';
+const CACHE = 'yawn-shell-v6';
 const SHELL = [
   '/',
   '/manifest.webmanifest',
@@ -77,13 +77,13 @@ self.addEventListener('fetch', (event) => {
         .then((res) => {
           if (res.ok) {
             const copy = res.clone();
-            caches.open(CACHE).then((cache) => cache.put('/index.html', copy));
+            caches.open(CACHE).then((cache) => cache.put(req, copy));
           }
           return res;
         })
         .catch(async () => {
           const cache = await caches.open(CACHE);
-          return (await cache.match('/index.html')) || (await cache.match('/')) || Response.error();
+          return (await cache.match(req, { ignoreSearch: true })) || (await cache.match('/index.html')) || (await cache.match('/')) || Response.error();
         }),
     );
     return;

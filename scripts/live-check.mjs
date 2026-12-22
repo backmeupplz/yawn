@@ -66,7 +66,7 @@ await run(
     check('no removed Learn to Relax track', !(await page.content()).includes('Learn to Relax'));
 
     // Credits page: 9 open recordings, 16 originals, commercial wording.
-    await page.goto(`${BASE}/#/credits`, { waitUntil: 'networkidle' });
+    await page.goto(`${BASE}/credits`, { waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
     const openEntries = await page.locator('.credit-entry:not(.credit-entry--yawn)').count();
     const yawnRows = await page.locator('.credit-entry--yawn').count();
@@ -77,9 +77,14 @@ await run(
     check('credits name the new AI voices', ['George', 'Lily', 'Serena'].every((v) => creditsText.includes(v)));
     check('credits still exclude removed track', !creditsText.includes('Learn to Relax') && !creditsText.includes('Larry Reitz'));
 
+    // Every address is a page of its own, also before any script runs.
+    const shared = await page.request.get(`${BASE}/yawn-clear-focus-8`);
+    check('a shared session has its own title', shared.ok() && (await shared.text()).includes('<title>Clear Focus · Yawn</title>'), String(shared.status()));
+    check('an unknown address is not found', (await page.request.get(`${BASE}/nope-${Date.now()}`)).status() === 404);
+
     // Each section lists its own recordings.
     const list = async (section) => {
-      await page.goto(`${BASE}/#/${section}`, { waitUntil: 'networkidle' });
+      await page.goto(`${BASE}/${section}`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(300);
       return page.locator('.list button').evaluateAll((rows) => rows.map((row) => row.getAttribute('aria-label')));
     };

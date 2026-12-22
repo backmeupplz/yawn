@@ -41,7 +41,7 @@ How the bed is made (`src/bed/`):
 
 ## What is in the web app
 
-- **NSDR, Meditation, Hypnosis** (`#/nsdr`, `#/meditation`, `#/hypnosis`) — pick a section, pull the sheet to a length from 1 to 30 minutes, and choose from the four sessions closest to it. The section and the length (shared with the timer) are remembered. Below are the chapters or the license of the chosen recording and the section's full list. Every recording has its own address and names its narrator or its AI voice. 25 recordings, 1 to 33 minutes.
+- **NSDR, Meditation, Hypnosis** (`/nsdr`, `/meditation`, `/hypnosis`) — pick a section, pull the sheet to a length from 1 to 30 minutes, and choose from the four sessions closest to it. The section and the length (shared with the timer) are remembered. Below are the chapters or the license of the chosen recording and the section's full list. Every recording has its own address and names its narrator or its AI voice. 25 recordings, 1 to 33 minutes.
 - **Timer** — the same ruler from 1 to 120 min, silence / rain / ocean / brown noise, interval bell (5–30 min), closing double bell, pause/resume, +5 min, end early. The countdown is timestamp-based and survives reloads as paused at the right time. Starting a recording pauses the timer, and the other way round.
 - **Player** — scrubber, ±15 s, chapter jumps for Yawn originals, resume position, completed state, Media Session metadata, Escape/focus trap, sleep note. After a few seconds the controls leave you alone with the sheet; a tap, a key, or the mouse brings them back.
 - **How it felt** — when a recording or the timer ends, also in the mini player, the app asks: bad, OK, or great. The answer is kept with the session on this device, can be changed in the recent list, and is charted on You.
@@ -169,7 +169,7 @@ src/
   components/             Top, Player, Mini, Feelings (the question), Felt (the chart), FeedbackButton, Edges (colours for Safari's bars), Icon
   state/                  ProgressContext, PlayerContext (single Audio element), TimerContext (endAt timestamp)
   data/                   catalog.ts, pillars.ts, tracks.json (Yawn originals), open-tracks.json (open recordings)
-  hooks/                  useHashRoute, useStoredState, useTheme
+  hooks/                  useRoute, useStoredState, useTheme
   lib/                    ruler.ts, tracks.ts, format.ts, progress.ts, feedback.ts, native.ts (+ vitest tests)
   styles.css              the four lights, type, layout
 scripts/

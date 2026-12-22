@@ -25,7 +25,7 @@ await run(async ({ open, check }) => {
     });
   });
 
-  await page.goto(`${BASE}/#/today`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(300);
 
   const button = page.locator('.top .feedback-btn');
@@ -46,13 +46,13 @@ await run(async ({ open, check }) => {
   check('body has App/System/Language details', body.includes('App: Yawn Web') && body.includes('System: ') && body.includes('Language: '), body.replace(/\n/g, ' | ').slice(0, 160));
   check('fallback copies the same address and details', typeof copied === 'string' && copied.startsWith('To: support@borodutch.com\nSubject: Yawn feedback (Web '), String(copied).slice(0, 80));
   check('toast explains the copy fallback', toast.includes('No mail app opened') && toast.includes('copied'), toast);
-  check('page stayed open', page.url().endsWith('/#/nsdr'), page.url());
+  check('page stayed open', new URL(page.url()).pathname === '/', page.url());
 
   // Same button in You -> Settings, and privacy/support links.
-  await page.goto(`${BASE}/#/you`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/you`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(250);
   check('Send feedback in You settings', (await page.locator('.settings .feedback-btn').count()) === 1);
-  await page.goto(`${BASE}/#/credits`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/credits`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(250);
   check('privacy + support links in credits', (await page.locator('a[href="/privacy.html"]').count()) === 1 && (await page.locator('a[href="/support.html"]').count()) === 1);
 

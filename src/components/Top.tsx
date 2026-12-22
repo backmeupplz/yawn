@@ -1,4 +1,5 @@
 import { PILLARS, PILLAR_ORDER } from '../data/pillars';
+import { follow } from '../hooks/useRoute';
 import type { Theme } from '../hooks/useTheme';
 import type { Page, Pillar } from '../types';
 import { FeedbackButton } from './FeedbackButton';
@@ -12,7 +13,7 @@ export function Top({ page, pillar, theme, toggleTheme }: { page: Page; pillar: 
     <header className="top">
       <nav aria-label="Main">
         {LINKS.map(([id, label]) => (
-          <a key={id} href={`#/${id}`} aria-current={(page === 'rest' ? pillar : page) === id ? 'page' : undefined}>
+          <a key={id} href={`/${id}`} onClick={follow} aria-current={(page === 'rest' ? pillar : page) === id ? 'page' : undefined}>
             {label}
           </a>
         ))}

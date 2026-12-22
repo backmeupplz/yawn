@@ -1,141 +1,74 @@
-// Generates the flat Yawn icons, native app icon layers, splash screens, and
-// web app icons from original SVG. Run with: node scripts/make-icons.mjs
-import { chromium } from 'playwright-core';
+// Draws every picture that is made from the bed: web and native icons, splash screens, the link preview and the Play
+// feature graphic. Run with: node scripts/make-icons.mjs (needs ffmpeg), then `npx capacitor-assets generate`.
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { chromium } from 'playwright-core';
+import { createServer } from 'vite';
 
-const INK = '#1C221E';
-const PAPER = '#F2EFE8';
-const DARK = '#121512';
-const PAPER_DARK = '#EFEBE1';
+const PLAY = 'fastlane/metadata/android/en-US/images';
+// width, height, and the word on it: its shape, the size of half a stroke, where its top is and where the hem is.
+const PICTURES = [
+  { name: 'icon', width: 512, height: 512, shape: 'tall', unit: 12.6, top: 58, edge: 292 },
+  { name: 'maskable', width: 512, height: 512, shape: 'tall', unit: 9.4, top: 112, edge: 288 },
+  { name: 'og', width: 1200, height: 630, shape: 'wide', unit: 25, top: 62, edge: 372 },
+  { name: 'feature', width: 1024, height: 500, shape: 'wide', unit: 20, top: 48, edge: 292 },
+];
+const SPLASH = { 'splash.png': ['#c4d3f7', '#e8452b'], 'splash-dark.png': ['#13070b', '#cf6f60'] };
 
-// The mark, in the 40x40 wordmark coordinate system.
-const markPaths = (fg) => `
-  <circle cx="20" cy="12.2" r="2.4" fill="${fg}" />
-  <path d="M9.8 23.2c3.4 0 3.4-4.2 6.8-4.2s3.4 4.2 6.8 4.2 3.4-4.2 6.8-4.2" fill="none" stroke="${fg}" stroke-width="2.7" stroke-linecap="round" />
-`;
+const server = await createServer({ server: { port: 5199 }, logLevel: 'error' });
+await server.listen();
+const [site] = server.resolvedUrls.local;
+const browser = await chromium.launch({
+  executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'],
+});
+const temp = fs.mkdtempSync('/tmp/yawn-');
+const from = (name) => `${temp}/${name}.png`;
+const make = (name, out, ...filters) => execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', from(name), ...filters, out]);
+const size = (n) => ['-vf', `scale=${n}:-1:flags=lanczos`];
+const small = (n) => ['-filter_complex', `scale=${n}:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=single[p];[b][p]paletteuse=dither=floyd_steinberg`];
 
-// The mark without its square, centred in a 1024 canvas at the given scale (px per mark unit).
-function markOnly(fg, scale, size = 1024) {
-  const cx = 19.5;
-  const cy = 17.18;
-  const tx = size / 2 - cx * scale;
-  const ty = size / 2 - cy * scale;
-  return `<g transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${scale})">${markPaths(fg)}</g>`;
-}
+try {
+  await Promise.all(
+    PICTURES.map(async ({ name, width, height, ...bed }) => {
+      const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2 });
+      await page.goto(`${site}scripts/art.html?${new URLSearchParams(bed)}`);
+      await page.waitForFunction(() => document.title === 'canvas');
+      await page.screenshot({ path: from(name) });
+    }),
+  );
 
-function roundedMark(size, squareColor, cutColor) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 40 40">
-    <rect width="40" height="40" rx="12.5" fill="${squareColor}" />
-    ${markPaths(cutColor)}
-  </svg>`;
-}
+  const page = await browser.newPage();
+  const draw = async (width, height, html, out, transparent = false) => {
+    await page.setViewportSize({ width, height });
+    await page.setContent(`<style>body { margin: 0 } svg { display: block }</style>${html}`);
+    await page.screenshot({ path: out, omitBackground: transparent });
+  };
+  await draw(32, 32, fs.readFileSync('public/favicon.svg', 'utf8').replace('<svg', '<svg width="32" height="32"'), 'public/icons/favicon-32.png', true);
 
-const svgFor = (size, background, rx, fg, scale = 12.8) => {
-  const pad = (size - 40 * scale) / 2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-    <rect width="${size}" height="${size}" rx="${rx}" fill="${background}" />
-    <g transform="translate(${pad} ${pad}) scale(${scale})">${markPaths(fg)}</g>
-  </svg>`;
-};
-
-async function render(page, svgOrHtml, width, height, { html = false, transparent = false, out } = {}) {
-  await page.setViewportSize({ width, height });
-  if (html) {
-    await page.setContent(svgOrHtml, { waitUntil: 'load' });
-    await page.evaluate(() => document.fonts.ready);
-  } else {
-    await page.setContent(
-      `<!doctype html><html><head><style>html,body{margin:0;padding:0;background:transparent}svg{display:block}</style></head><body>${svgOrHtml}</body></html>`,
-      { waitUntil: 'load' },
+  // The splash screen is what the app itself starts with: the word on the wall, before the sheet is pulled up.
+  await page.goto(`${site}scripts/art.html`);
+  const word = await page.evaluate(async () => (await import('/src/bed/letters.ts')).letters(19.5));
+  for (const [file, [wall, ink]] of Object.entries(SPLASH)) {
+    await draw(
+      2732, 2732,
+      `<svg width="2732" height="2732" viewBox="-49.5 -55.5 130.5 130.5"><path fill="${wall}" d="M-50-56h132v132h-132z"/><path fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round" d="${word}"/></svg>`,
+      `assets/${file}`,
     );
   }
-  await page.waitForTimeout(80);
-  fs.mkdirSync(path.dirname(out), { recursive: true });
-  await page.screenshot({ path: out, omitBackground: transparent, clip: { x: 0, y: 0, width, height } });
-}
+  await draw(1024, 1024, '', 'assets/icon-foreground.png', true); // the sheet and the wall are one picture, so all of it is the background
 
-function splashHtml(dark) {
-  const bg = dark ? DARK : PAPER;
-  const square = dark ? PAPER_DARK : INK;
-  const cut = dark ? DARK : PAPER;
-  const text = dark ? PAPER_DARK : INK;
-  const fontPath = pathToFileURL(path.resolve('node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2')).href;
-  return `<!doctype html><html><head><style>
-    @font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; src: url('${fontPath}') format('woff2'); }
-    html, body { margin: 0; width: 2732px; height: 2732px; background: ${bg}; overflow: hidden; }
-    .wrap { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 64px; background: ${bg}; }
-    .word { font-family: 'Instrument Serif', Georgia, serif; font-size: 190px; line-height: 1; letter-spacing: -0.02em; color: ${text}; margin-top: -28px; }
-  </style></head><body>
-    <div class="wrap">
-      ${roundedMark(420, square, cut)}
-      <div class="word">yawn</div>
-    </div>
-  </body></html>`;
-}
-
-let browser;
-try {
-  browser = await chromium.launch({
-    executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    headless: true,
-    args: ['--no-first-run', '--no-default-browser-check', '--allow-file-access-from-files'],
-  });
-  const page = await browser.newPage({ deviceScaleFactor: 1 });
-
-  // Web source SVGs.
-  fs.writeFileSync(
-    'public/icons/icon.svg',
-    `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">\n  <rect width="512" height="512" rx="144" fill="${INK}"/>\n  <g transform="translate(6.4 6.4) scale(12.8)">\n${markPaths(PAPER)}  </g>\n</svg>\n`,
-  );
-  fs.writeFileSync(
-    'public/icons/icon-maskable.svg',
-    `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">\n  <rect width="512" height="512" fill="${INK}"/>\n  <g transform="translate(108.6 108.6) scale(7.8)">\n${markPaths(PAPER)}  </g>\n</svg>\n`,
-  );
-  fs.writeFileSync(
-    'public/favicon.svg',
-    `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 40 40">\n  <rect width="40" height="40" rx="11.5" fill="${INK}"/>\n${markPaths(PAPER)}</svg>\n`,
-  );
-
-  // Web icons (rounded, flat).
-  const rounded = (size) =>
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="${INK}"/>${markPaths(PAPER)}</svg>`;
-  const square = (size, scale) => {
-    const tx = size / 2 - (40 * scale) / 2;
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" fill="${INK}"/><g transform="translate(${tx} ${tx}) scale(${scale})">${markPaths(PAPER)}</g></svg>`;
-  };
-
-  await render(page, rounded(192), 192, 192, { out: 'public/icons/icon-192.png' });
-  await render(page, rounded(512), 512, 512, { out: 'public/icons/icon-512.png' });
-  await render(page, square(512, 9.6), 512, 512, { out: 'public/icons/icon-maskable-512.png' });
-  await render(page, rounded(180), 180, 180, { out: 'public/icons/apple-touch-icon.png' });
-  await render(page, rounded(32), 32, 32, { out: 'public/icons/favicon-32.png' });
-
-  // Native icon layers.
-  // icon-only: full-bleed ink square (iOS masks the corners itself).
-  const iconOnly = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-    <rect width="1024" height="1024" fill="${INK}"/>
-    ${markOnly(PAPER, 27)}
-  </svg>`;
-  await render(page, iconOnly, 1024, 1024, { out: 'assets/icon-only.png' });
-
-  // Android adaptive foreground: transparent, mark inside the central safe zone.
-  const foreground = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-    ${markOnly(PAPER, 23)}
-  </svg>`;
-  await render(page, foreground, 1024, 1024, { out: 'assets/icon-foreground.png', transparent: true });
-
-  const background = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-    <rect width="1024" height="1024" fill="${INK}"/>
-  </svg>`;
-  await render(page, background, 1024, 1024, { out: 'assets/icon-background.png' });
-
-  // Splash screens (2732x2732).
-  await render(page, splashHtml(false), 2732, 2732, { out: 'assets/splash.png', html: true });
-  await render(page, splashHtml(true), 2732, 2732, { out: 'assets/splash-dark.png', html: true });
-
-  console.log('wrote web icons, assets/icon-*.png, and splash screens');
+  make('icon', 'public/icons/icon-512.png', ...small(512));
+  make('icon', 'public/icons/icon-192.png', ...small(192));
+  make('icon', 'public/icons/apple-touch-icon.png', ...small(180));
+  make('maskable', 'public/icons/icon-maskable-512.png', ...small(512));
+  make('icon', 'assets/icon-only.png', ...size(1024));
+  make('icon', 'assets/icon-background.png', ...size(1024));
+  make('og', 'public/og.jpg', ...size(1200), '-q:v', '3');
+  make('feature', `${PLAY}/featureGraphic.png`, ...size(1024));
+  make('icon', `${PLAY}/icon.png`, ...size(512));
 } finally {
-  if (browser) await browser.close();
+  fs.rmSync(temp, { recursive: true });
+  await browser.close();
+  await server.close();
 }

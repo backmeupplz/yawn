@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#1C221E</color>
-    <color name="colorPrimaryDark">#121512</color>
-    <color name="colorAccent">#A85332</color>
-    <color name="splashBackground">#F2EFE8</color>
-    <color name="splashBackgroundDark">#121512</color>
+    <color name="colorPrimary">#16224F</color>
+    <color name="colorPrimaryDark">#13070B</color>
+    <color name="colorAccent">#CF3A1F</color>
+    <color name="splashBackground">#C4D3F7</color>
+    <color name="splashBackgroundDark">#13070B</color>
+    <color name="splashWord">#E8452B</color>
 </resources>

@@ -4,7 +4,7 @@ const config: CapacitorConfig = {
   appId: 'com.borodutch.yawn',
   appName: 'Yawn',
   webDir: 'dist',
-  backgroundColor: '#F2EFE8',
+  backgroundColor: '#C4D3F7',
   ios: {
     contentInset: 'never',
     preferredContentMode: 'mobile',

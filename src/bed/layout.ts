@@ -27,9 +27,10 @@ export function layoutFor(W: number, H: number): Layout {
   const phone = is('(max-width: 600px)'), low = is('(max-height: 500px) and (orientation: landscape)'), side = !low && is('(min-width: 1024px) and (orientation: landscape)');
   // The folded iPhone Duo has its status column at the top right: only the header and the player's close button step aside for it.
   const pad = phone ? 20 : Math.max(side ? 56 : 40, inset('left') + 8, inset('right') + 8);
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
   const top = (phone ? 72 : low ? 68 : 88) + inset('top');
   const shape = H > W * 1.1 ? 'tall' : 'wide', { tall } = SHAPES[shape];
-  const under = (phone ? 346 : low ? 20 : side ? 236 : 290) + inset('bottom'); // kept free for the title and the button
+  const under = (phone ? 346 : low ? 20 : side ? 344 * rem : 290) + inset('bottom'); // kept free for the sessions and the button
   const unit = Math.max(5, Math.min((low ? W * 0.42 : side ? Math.min(W * 0.63, W - 466) : W - 2 * pad) / 31.5, (H - top - under) / tall));
   const w = 31.5 * unit, h = tall * unit, col = pad + w + (low ? 36 : 64);
   return {

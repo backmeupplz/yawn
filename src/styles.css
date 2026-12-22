@@ -104,65 +104,58 @@ main { view-transition-name: main; }
 ::view-transition-new(stage) { animation: none; }
 
 .top { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; height: calc(76px + var(--safe-top)); padding: var(--safe-top) max(var(--pad) - 14px, var(--safe-right)) 0 var(--pad); white-space: nowrap; }
-.top nav { display: flex; gap: 6px; margin-inline-start: auto; }
+.top nav { flex: 1; display: flex; gap: 6px; margin-inline-start: -14px; }
 .top nav a, .top .quiet { padding: 10px 14px; text-decoration: none; }
-.top nav a:nth-child(3) { margin-inline-end: 18px; }
-.top nav a[aria-current] { font-weight: 640; }
+.top nav a:last-child { margin-inline-start: auto; }
+.top nav a[aria-current] { font-weight: 640; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
 .theme-toggle { display: grid; place-items: center; width: 44px; height: 44px; }
-.home svg { width: 62px; height: 38px; fill: none; stroke: var(--word); stroke-width: 2; stroke-linecap: round; overflow: visible; }
 
 main { position: relative; z-index: 1; overflow-x: clip; }
 
 /* Home: one control, the sheet itself. */
-.rest { position: relative; height: max(100svh, 600px); --row: calc((var(--lo) - var(--hi)) / var(--steps)); }
+/* From top to bottom: the kind (.top), how long (the sheet and its ruler), which one and the way in (.band). */
+.rest { position: relative; height: clamp(600px, var(--foot) + 23rem, 100svh); --row: calc((var(--lo) - var(--hi)) / var(--steps)); }
 .grip {
-  position: absolute; z-index: 1; top: -40px; left: 0; display: flex; gap: 12px; width: var(--grip); height: 112px; padding: calc(54px + var(--roll)) 0 0 calc(36% - 22px);
+  position: absolute; z-index: 1; top: -40px; left: 0; display: flex; gap: 12px; width: var(--grip); height: 112px; padding: calc(54px + var(--roll)) 0 0 var(--pad);
   cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform;
 }
 .grip:active { cursor: grabbing; }
-.grip i { width: 44px; height: 6px; border-radius: 3px; background: var(--ink); opacity: 0.5; transition: opacity 0.2s, scale 0.2s; }
+.grip i { flex: none; width: 44px; height: 6px; border-radius: 3px; background: var(--ink); opacity: 0.5; transition: opacity 0.2s, scale 0.2s; }
 .grip:active i { opacity: 1; scale: 1.25 1; }
 .length:focus-visible + .grip i { opacity: 1; outline: 3px solid var(--ink); outline-offset: 4px; }
-.grip b { display: none; line-height: 6px; }
+.grip :is(b, span) { line-height: 6px; white-space: nowrap; }
 
 .ruler li {
   position: absolute; left: var(--col); right: var(--pad); top: calc(var(--lo) - (var(--lo) - var(--hi)) * var(--i));
   height: var(--row); translate: 0 -100%; transition: translate 0.35s cubic-bezier(0.3, 1.3, 0.5, 1);
 }
-.ruler li.under { translate: 0 calc(-100% + var(--roll) * 0.7); }
+.ruler li.under { translate: 0 calc(-100% + var(--roll) * 1.2); }
 .ruler button { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: baseline; align-content: center; width: 100%; height: 100%; text-align: start; line-height: 1; white-space: nowrap; transition: font-size 0.25s; }
-.ruler span { text-align: end; }
 .ruler b { font-weight: 440; }
 .ruler [aria-current] b { font-weight: 640; }
 .ruler [aria-current] { font-size: clamp(1.25rem, var(--row), 1.6875rem); font-weight: 640; letter-spacing: -0.02em; }
 
-/* The hem lies across the list: a row it would cross moves under it, and so do those below. */
-.near { --top: calc(var(--hi) - 34px); --head: 30px; --line: 58px; --gap: 70px; --hem: calc(var(--lo) - (var(--lo) - var(--hi)) * var(--pos) / var(--steps)); position: absolute; left: calc(var(--col) + 64px); right: var(--pad); top: var(--top); }
-.near h2 { height: var(--head); font-size: 1rem; line-height: 1.3; font-weight: 440; letter-spacing: 0; }
-.near li { translate: 0 clamp(0px, (var(--top) + var(--head) + var(--line) * (var(--i) + 1) - var(--hem)) * 99, var(--gap)); transition: translate 0.35s cubic-bezier(0.3, 1.3, 0.5, 1); }
-.near button { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 14px; align-items: baseline; width: 100%; height: var(--line); align-content: center; text-align: start; line-height: 1.3; opacity: 0.78; }
-.near span { text-align: end; font-size: 1.125rem; }
-.near b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 440; font-size: 1.125rem; }
-.near small { grid-column: 2; font-size: 1rem; }
+/* Always below the letters, so the hem never lies across it. Its columns are those of the sheet and the ruler above. */
+.band { position: absolute; left: var(--pad); right: var(--pad); top: calc(var(--foot) + 2.5rem); display: grid; grid-template: auto 1fr / calc(var(--col) - var(--pad)) minmax(0, 1fr); gap: 22px 0; }
+.near, .options { grid-area: 1 / 1 / 3 / 2; padding-inline-end: 40px; }
+.what, .go { grid-column: 2; align-content: start; }
+.near h2, .options h2 { height: 2rem; font-size: 1.0625rem; line-height: 1.4; letter-spacing: 0; }
+.near button { display: grid; grid-template-columns: 28px minmax(0, 13rem) minmax(8.5rem, 1fr); gap: 14px; align-items: center; width: 100%; height: 3rem; text-align: start; line-height: 1.3; opacity: 0.78; }
+.near :is(b, span) { font-weight: 440; font-size: 1.125rem; }
+.near :is(b, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .near [aria-pressed="true"] { opacity: 1; }
 .near [aria-pressed="true"] :is(b, span) { font-weight: 640; }
-[data-mode="voice"] .ruler li { right: auto; }
-[data-mode="voice"] .ruler b { display: none; }
-[data-mode="voice"] .grip b { display: block; }
 
-.band { position: absolute; left: var(--pad); right: var(--pad); bottom: calc(44px + var(--mini) + var(--safe-bottom)); display: flex; align-items: end; min-height: 128px; transition: bottom 0.3s; }
-.band .what { flex: 0 0 calc(var(--col) - var(--pad)); padding-inline-end: 40px; }
-.band h2 { font-size: clamp(38px, 3.5vw, 62px); }
-.band .what p { margin-top: 12px; font-size: 1.1875rem; line-height: 1.42; }
-.band small { display: block; }
+.what h2 { font-size: clamp(34px, 2.9vw, 54px); }
+.what p { margin-top: 10px; font-size: 1.125rem; line-height: 1.42; }
+.what small { display: block; }
 .go { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; }
 .start { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 64px; padding: 0 34px; border-radius: 99px; background: var(--go); color: var(--on-go); font-size: 1.25rem; font-weight: 640; transition: scale 0.2s; }
 .start svg { width: 26px; height: 26px; margin-inline-start: -6px; }
 .start:active { scale: 0.98; }
 .quiet { min-height: 44px; padding: 10px 0; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 .go .feedback-btn { display: none; }
-.options { display: flex; flex-wrap: wrap; gap: 0 30px; margin-top: 14px; }
-.options label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.options label { display: grid; grid-template-columns: 10rem auto; justify-content: start; align-items: center; min-height: 3rem; }
 .options select, .recent select { appearance: none; field-sizing: content; padding: 0 0 1px; border: 0; border-bottom: 1px solid; border-radius: 0; background: none; line-height: 1.35; font-weight: 640; cursor: pointer; }
 option { color: #111; background: #fff; }
 
@@ -279,16 +272,17 @@ body.lying :is(.top, main) { opacity: 0; }
 /* One column: the ruler is the sheet itself, and the list lives under the methods. bed/layout.ts asks the same questions. */
 @media (max-width: 1023.98px), (orientation: portrait) {
   .ruler, .hint { display: none; }
-  .near { --top: calc(var(--foot) + 18px); --head: 0px; --line: 44px; --gap: 0px; left: var(--pad); }
-  .near h2, [data-mode="voice"] .what { display: none; }
-  .near button { grid-template-columns: 28px auto minmax(0, 1fr); }
-  .near small { grid-column: auto; overflow: hidden; text-align: end; text-overflow: ellipsis; white-space: nowrap; }
+  .rest { height: max(100svh, 540px); }
+  .near h2, .options h2, [data-mode="voice"] .what { display: none; }
+  .near, .options { padding: 0; }
+  .near button { grid-template-columns: 28px auto minmax(0, 1fr); height: 44px; }
+  .near small { text-align: end; }
   .grip { padding-left: calc(50% - 22px); }
-  .grip b { display: block; }
-  .band { flex-direction: column; align-items: stretch; justify-content: space-between; pointer-events: none; gap: 20px; top: calc(var(--foot) + 26px); bottom: calc(24px + var(--mini) + var(--safe-bottom)); }
+  .band { display: flex; flex-direction: column; pointer-events: none; gap: 14px; top: calc(var(--foot) + 18px); bottom: calc(24px + var(--mini) + var(--safe-bottom)); }
   .band > * { pointer-events: auto; }
   .band .go { margin-top: auto; }
-  .band .what { flex: none; padding: 0; }
+  .options { display: flex; flex-wrap: wrap; gap: 0 30px; }
+  .options label { display: flex; gap: 8px; min-height: 44px; }
   .pair, .credits section { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .pair > :first-child { padding: 0; }
   .about { gap: 40px; padding-block: 48px 24px; }
@@ -297,18 +291,19 @@ body.lying :is(.top, main) { opacity: 0; }
   .credits section { gap: 18px; padding-top: 72px; }
   .chapters { left: var(--pad); }
 }
+@media (max-width: 760px) {
+  .top .feedback-btn { display: none; }
+  .go .feedback-btn { display: block; }
+}
 @media (max-width: 600px) {
-  .stage, .rest { height: max(100svh, 540px); }
+  .stage { height: max(100svh, 540px); }
   .stage canvas { height: max(100lvh, 540px); }
   .top { height: calc(64px + var(--safe-top)); padding-inline: calc(var(--pad) - 14px) max(var(--pad) - 10px, var(--safe-right)); }
-  .home, .top .feedback-btn { display: none; }
-  .top nav { flex: 1; justify-content: space-between; gap: 0; margin: 0; font-size: clamp(0.8rem, calc((100vw - var(--safe-right)) * 0.039), 1.0625rem); }
+  .top nav { justify-content: space-between; gap: 0; margin: 0; font-size: clamp(0.8rem, calc((100vw - var(--safe-right)) * 0.039), 1.0625rem); }
   .top nav a { margin: 0 !important; padding-inline: 6px; }
-  .band h2 { font-size: 2.375rem; }
-  .band .what p { margin-top: 10px; font-size: 1.125rem; }
+  .what h2 { font-size: 2.375rem; }
   .go { justify-content: center; }
   .go .start { width: 100%; }
-  .go .feedback-btn { display: block; }
   .app[data-mini] .go .quiet, [data-mode="timer"] .go .quiet { display: none; }
   .deck { grid-template-columns: 1fr; gap: 22px; bottom: calc(20px + var(--safe-bottom)); }
   .keys { justify-content: center; gap: 28px; }
@@ -319,8 +314,8 @@ body.lying :is(.top, main) { opacity: 0; }
 }
 @media (max-width: 1023.98px) and (max-height: 600px) {
   .chapters { display: none; }
-  .band { gap: 12px; top: calc(var(--foot) + 16px); bottom: calc(14px + var(--mini) + var(--safe-bottom)); }
-  .band h2 { font-size: 2rem; }
+  .band { gap: 10px; top: calc(var(--foot) + 16px); bottom: calc(14px + var(--mini) + var(--safe-bottom)); }
+  .what h2 { font-size: 2rem; }
 }
 /* Too low for four sessions: three, the picked one among them. */
 @media (max-width: 1023.98px) and (max-height: 600px) {
@@ -337,20 +332,24 @@ body.lying :is(.top, main) { opacity: 0; }
 /* A phone on its side: the bed on the left, everything else on the right. */
 @media (max-height: 500px) and (orientation: landscape) {
   .app[data-mini] { --mini: 0px; }
-  .stage, .rest { height: max(100svh, 340px); }
+  .stage { height: max(100svh, 340px); }
+  .rest { height: max(100svh, 340px); }
   .stage canvas { height: max(100lvh, 340px); }
   .top { height: calc(64px + var(--safe-top)); }
   .grip { padding-left: calc(36% - 22px); }
-  .grip b { display: block; }
-  .ruler, .hint, .near h2, .go .feedback-btn, [data-mode="voice"] .what { display: none; }
-  .near { --top: calc(64px + var(--safe-top)); --head: 0px; --line: 42px; --gap: 48px; left: var(--col); }
-  .near button { grid-template-columns: 28px auto minmax(0, 1fr); }
-  .near small { grid-column: auto; text-align: end; }
-  .band { flex-direction: column; align-items: stretch; justify-content: space-between; gap: 12px; left: var(--col); top: calc(68px + var(--safe-top)); bottom: calc(16px + var(--safe-bottom)); min-height: 0; }
-  .band .what { flex: none; padding: 0; }
-  .band h2 { font-size: 1.75rem; }
-  .band .what p { margin-top: 6px; font-size: 1.0625rem; }
-  .options { gap: 0 16px; margin-top: 4px; }
+  .ruler, .hint, .near h2, .options h2, .go .feedback-btn, [data-mode="voice"] .what { display: none; }
+  .near, .options { padding: 0; }
+  .near button { grid-template-columns: 28px auto minmax(0, 1fr); height: 42px; }
+  .near small { text-align: end; }
+  .band { display: flex; flex-direction: column; gap: 12px; left: var(--col); top: calc(68px + var(--safe-top)); bottom: calc(16px + var(--safe-bottom)); }
+  /* Here the hem does lie across the list: a row it would cross moves under it, and so do those below. */
+  .near { --hem: calc(var(--lo) - (var(--lo) - var(--hi)) * var(--pos) / var(--steps)); }
+  .near li { translate: 0 clamp(0px, (68px + var(--safe-top) + 42px * (var(--i) + 1) - var(--hem)) * 99, 48px); transition: translate 0.35s cubic-bezier(0.3, 1.3, 0.5, 1); }
+  .band .go { margin-top: auto; }
+  .what h2 { font-size: 1.75rem; }
+  .what p { margin-top: 6px; font-size: 1.0625rem; }
+  .options { display: flex; flex-wrap: wrap; gap: 0 16px; }
+  .options label { display: flex; gap: 8px; min-height: 44px; }
   .go { gap: 0 20px; }
   .go .start { min-height: 52px; }
   .you { padding-top: calc(84px + var(--safe-top)); }

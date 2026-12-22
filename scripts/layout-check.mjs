@@ -6,6 +6,7 @@ const viewports = [
   { name: 'small-phone', width: 360, height: 640, isMobile: true },
   { name: 'phone-side', width: 844, height: 390, isMobile: true },
   { name: 'tiny-phone', width: 320, height: 568, isMobile: true },
+  { name: 'large-phone', width: 640, height: 900, isMobile: true },
   { name: 'phone-side-low', width: 740, height: 360, isMobile: true },
   { name: 'duo', width: 466, height: 678, isMobile: true },
   { name: 'tablet', width: 768, height: 1024, isMobile: true },
@@ -42,9 +43,12 @@ await run(async ({ open, check }) => {
         const rows = [...document.querySelectorAll('.near button')], last = rows.at(-1)?.getBoundingClientRect();
         const go = start?.getBoundingClientRect();
         const covered = window.scrollY === 0 && last && go && last.bottom > go.top + 1 && last.right > go.left ? Math.round(last.bottom - go.top) : 0;
-        return { over, bad, low, covered, h1: document.querySelector('h1')?.textContent?.trim() };
+        // What there is to choose from lies under the letters, where the hem never crosses it (a phone on its side has no room for that).
+        const first = document.querySelector('.near li, .options label')?.getBoundingClientRect();
+        const crossed = window.innerHeight > 500 && first ? Math.max(0, Math.round(parseFloat(document.documentElement.style.getPropertyValue('--foot')) - first.top - window.scrollY)) : 0;
+        return { over, bad, low, covered, crossed, h1: document.querySelector('h1')?.textContent?.trim() };
       });
-      check(`${name} ${route}`, res.over <= 1 && !res.low && !res.covered, res.over > 1 || res.low || res.covered ? `overflow=${res.over} start below the screen=${res.low} list under start=${res.covered} ${res.bad.join(' | ')}` : '');
+      check(`${name} ${route}`, res.over <= 1 && !res.low && !res.covered && !res.crossed, res.over > 1 || res.low || res.covered || res.crossed ? `overflow=${res.over} start below the screen=${res.low} list under start=${res.covered} choices above the foot=${res.crossed} ${res.bad.join(' | ')}` : '');
     }
     await page.context().close();
   }

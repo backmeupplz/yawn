@@ -82,6 +82,7 @@ export function RestPage({ timing, pos, steps, minutes, pillar, near, track, pic
         >
           <i />
           <b>{minutes} min</b>
+          <span className="hint">Pull up to rest longer</span>
         </div>
 
         <ol
@@ -104,24 +105,29 @@ export function RestPage({ timing, pos, steps, minutes, pillar, near, track, pic
             .reverse()}
         </ol>
 
-        {!timing && (
-          <div className="near">
-            <h2>Closest to {spoken(minutes)}</h2>
-            <ul>
-              {near.map((t, i) => (
-                <li key={t.id} style={{ '--i': i } as CSSProperties}>
-                  <button type="button" onClick={() => pick(t)} aria-pressed={t === track}>
-                    <span>{minutesOf(t.duration)}</span>
-                    <b>{rulerName(t)}</b>
-                    <small>{t.narrator}</small>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        <div className="band">{timing ? <TimerBand begin={begin} /> : <TrackBand track={track} begin={() => begin(track)} />}</div>
+        <div className="band">
+          {timing ? (
+            <TimerBand begin={begin} />
+          ) : (
+            <>
+              <div className="near">
+                <h2>Closest to {spoken(minutes)}</h2>
+                <ul>
+                  {near.map((t, i) => (
+                    <li key={t.id} style={{ '--i': i } as CSSProperties}>
+                      <button type="button" onClick={() => pick(t)} aria-pressed={t === track}>
+                        <span>{minutesOf(t.duration)}</span>
+                        <b>{rulerName(t)}</b>
+                        <small>{t.narrator}</small>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <TrackBand track={track} begin={() => begin(track)} />
+            </>
+          )}
+        </div>
       </section>
 
       {!timing && (
@@ -218,41 +224,42 @@ function TimerBand({ begin }: { begin: () => void }) {
           {isActive ? `${formatClock(left)} left` : spoken(settings.minutes)}
         </h2>
         <p>No voice and no script. {settings.endBell ? 'The bells mark the beginning and the end.' : 'A bell marks the beginning.'}</p>
-        <div className="options">
-          <label>
-            Sound{' '}
-            <select value={settings.ambient} onChange={(e) => updateSettings({ ambient: e.target.value as AmbientKey })}>
-              <option value="none">None</option>
-              <option value="rain">Rain</option>
-              <option value="ocean">Ocean</option>
-              <option value="hum">Brown noise</option>
-            </select>
-          </label>
-          <label>
-            Bell every{' '}
-            <select
-              value={settings.intervalBell ? settings.intervalMinutes : 0}
-              onChange={(e) => {
-                const every = Number(e.target.value);
-                updateSettings(every ? { intervalBell: true, intervalMinutes: every } : { intervalBell: false });
-              }}
-            >
-              <option value={0}>Never</option>
-              {[5, 10, 15, 20, 30].map((m) => (
-                <option key={m} value={m}>
-                  {m} minutes
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Closing bell{' '}
-            <select value={settings.endBell ? 1 : 0} onChange={(e) => updateSettings({ endBell: e.target.value === '1' })}>
-              <option value={1}>On</option>
-              <option value={0}>Off</option>
-            </select>
-          </label>
-        </div>
+      </div>
+      <div className="options">
+        <h2>Sound and bells</h2>
+        <label>
+          Sound{' '}
+          <select value={settings.ambient} onChange={(e) => updateSettings({ ambient: e.target.value as AmbientKey })}>
+            <option value="none">None</option>
+            <option value="rain">Rain</option>
+            <option value="ocean">Ocean</option>
+            <option value="hum">Brown noise</option>
+          </select>
+        </label>
+        <label>
+          Bell every{' '}
+          <select
+            value={settings.intervalBell ? settings.intervalMinutes : 0}
+            onChange={(e) => {
+              const every = Number(e.target.value);
+              updateSettings(every ? { intervalBell: true, intervalMinutes: every } : { intervalBell: false });
+            }}
+          >
+            <option value={0}>Never</option>
+            {[5, 10, 15, 20, 30].map((m) => (
+              <option key={m} value={m}>
+                {m} minutes
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Closing bell{' '}
+          <select value={settings.endBell ? 1 : 0} onChange={(e) => updateSettings({ endBell: e.target.value === '1' })}>
+            <option value={1}>On</option>
+            <option value={0}>Off</option>
+          </select>
+        </label>
       </div>
       <div className="go">
         <button type="button" className="start timer-start" onClick={() => begin()} aria-label={isActive ? 'Open timer' : `Begin ${settings.minutes}-minute sit`}>

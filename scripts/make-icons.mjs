@@ -1,15 +1,25 @@
 // Draws every picture that is made from the bed: web and native icons, splash screens, the link preview and the Play
-// feature graphic. Run with: node scripts/make-icons.mjs (needs ffmpeg), then `npx @capacitor/assets generate`.
+// feature graphic. Run with: node scripts/make-icons.mjs (needs ffmpeg). It writes the app icons where they belong; only
+// new splash screens need `npx @capacitor/assets generate --ios --android --assetPath assets` after it.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createServer } from 'vite';
 import { launch } from './lib/browser.mjs';
 
 const PLAY = 'fastlane/metadata/android/en-US/images';
+const IOS = 'ios/App/App/Assets.xcassets/AppIcon.appiconset';
+const ANDROID = 'android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_background.png';
+const icon = (scale) => {
+  const middle = (y) => 256 + (y - 256) * scale;
+  return { width: 512, height: 512, shape: 'tall', unit: 36 * scale, top: middle(60), edge: middle(330), cloth: '/scripts/icon-cloth.png' };
+};
 // width, height, and the word on it: its shape, the size of half a stroke, where its top is and where the hem is.
 const PICTURES = [
-  { name: 'icon', width: 512, height: 512, shape: 'tall', unit: 12.6, top: 58, edge: 292 },
-  { name: 'maskable', width: 512, height: 512, shape: 'tall', unit: 9.4, top: 112, edge: 288 },
+  // An icon only has room for the "y". A maskable one may lose a tenth on every side, Android's a sixth.
+  { name: 'icon', ...icon(1) },
+  { name: 'night', ...icon(1), light: 'night' },
+  { name: 'maskable', ...icon(0.85) },
+  { name: 'adaptive', ...icon(2 / 3) },
   { name: 'og', width: 1200, height: 630, shape: 'wide', unit: 25, top: 62, edge: 372 },
   { name: 'feature', width: 1024, height: 500, shape: 'wide', unit: 20, top: 48, edge: 292 },
 ];
@@ -41,7 +51,10 @@ try {
     await page.setContent(`<style>body { margin: 0 } svg { display: block }</style>${html}`);
     await page.screenshot({ path: out, omitBackground: transparent });
   };
-  await draw(32, 32, fs.readFileSync('public/favicon.svg', 'utf8').replace('<svg', '<svg width="32" height="32"'), 'public/icons/favicon-32.png', true);
+  const favicon = fs.readFileSync('public/favicon.svg', 'utf8');
+  const sizes = [16, 32, 48];
+  for (const n of sizes) await draw(n, n, favicon.replace('<svg', `<svg width="${n}" height="${n}"`), from(n), true);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', ...sizes.flatMap((n) => ['-i', from(n)]), ...sizes.flatMap((_, i) => ['-map', i]), 'public/favicon.ico']);
 
   // The splash screen is what the app itself starts with: the word on the wall, before the sheet is pulled up.
   await page.goto(`${site}scripts/art.html`);
@@ -53,14 +66,15 @@ try {
       `assets/${file}`,
     );
   }
-  await draw(1024, 1024, '', 'assets/icon-foreground.png', true); // the sheet and the wall are one picture, so all of it is the background
 
   make('icon', 'public/icons/icon-512.png', ...small(512));
   make('icon', 'public/icons/icon-192.png', ...small(192));
   make('icon', 'public/icons/apple-touch-icon.png', ...small(180));
   make('maskable', 'public/icons/icon-maskable-512.png', ...small(512));
-  make('icon', 'assets/icon-only.png', ...size(1024));
-  make('icon', 'assets/icon-background.png', ...size(1024));
+  make('icon', `${IOS}/light.png`, ...size(1024), '-pix_fmt', 'rgb24'); // Apple refuses an icon with transparency
+  make('night', `${IOS}/dark.png`, ...size(1024), '-pix_fmt', 'rgb24');
+  make('night', `${IOS}/tinted.png`, '-vf', 'scale=1024:-1:flags=lanczos,format=gray,curves=all=0/0 0.55/1,format=rgb24');
+  make('adaptive', ANDROID, ...size(432));
   make('og', 'public/og.jpg', ...size(1200), '-q:v', '3');
   make('feature', `${PLAY}/featureGraphic.png`, ...size(1024));
   make('icon', `${PLAY}/icon.png`, ...size(512));

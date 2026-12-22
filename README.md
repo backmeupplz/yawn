@@ -59,7 +59,7 @@ The same web app ships as universal native apps through Capacitor 9. Every recor
 - **iOS** (`ios/App`, SwiftUI + WKWebView, iOS 16+): `TARGETED_DEVICE_FAMILY = "1,2"` (iPhone + iPad), all orientations, iPhone Duo compatible (short 466×678 viewport); `UIBackgroundModes: audio` plus `AVAudioSession(.playback)` set at launch so tracks play with the screen off; `PrivacyInfo.xcprivacy` declares no tracking and no collection; `ITSAppUsesNonExemptEncryption = false`.
 - **Android** (`android/`, Capacitor BridgeActivity, minSdk 26 / targetSdk 37): phone, 7" and 10" tablets, and foldables (inner and cover displays); no orientation lock; `configChanges` keeps state across rotation and folding. `PlaybackService` is a `mediaPlayback` foreground service with a quiet ongoing notification and partial wake lock, started/stopped from the player so audio keeps playing with the screen off; `POST_NOTIFICATIONS` is requested on first playback (playback starts even if declined). `allowBackup="false"` and `data_extraction_rules.xml` keep localStorage on the device only. Checked on `rc-phone` (1080×2160), `rc-7in` (1200×1920), `rc-tablet` (2560×1600, rotated 1600×2560), and `rc-fold` (2208×1840 inner display).
 - **Shared native glue** (`src/lib/native.ts`, `src/lib/playback.ts`): fills `window.__YAWN_NATIVE__` from `@capacitor/device` + `@capacitor/app` so feedback emails carry `Yawn iPhone/iPad/Android <version> (<build>)`, OS version, model, and language; `Send feedback…` opens the installed mail app through `mailto:` and falls back to Capacitor's native clipboard + toast when no mail app handles it. The web service worker is skipped in the native WebView. Safe-area CSS (`--safe-*` in `styles.css`) keeps everything clear of notches, the Duo status pill, and gesture bars, and the clock and battery turn light when the room goes dark.
-- **Icons and splash**: `node scripts/make-icons.mjs` renders them with the app's own bed (`assets/`, `public/icons/`, the link preview, and the Play feature graphic; needs ffmpeg), then `npx @capacitor/assets generate --ios --android --assetPath assets`.
+- **Icons and splash**: `node scripts/make-icons.mjs` (needs ffmpeg) renders them with the app's own bed. An icon only has room for the "y", so it has its own cloth, `scripts/icon-cloth.png`, simulated by `scripts/icon-cloth.mjs`. The script writes the web icons and `favicon.ico`, the iOS icon (light, dark, tinted), the Android adaptive icon, the link preview, and the Play graphics. After new splash screens in `assets/`, also run `npx @capacitor/assets generate --ios --android --assetPath assets`.
 
 Build and run:
 
@@ -177,13 +177,13 @@ scripts/
   audio/                  lib.mjs (shared), scripts.mjs, synth.mjs, build.mjs (ElevenLabs TTS), build-open.mjs, open-sources.mjs
   cf-domains.py           Cloudflare Registrar availability checker (token via vault-exec)
   e2e*.mjs, layout-check, pwa-check, live-check   headless Chrome QA (dev-only)
-  make-icons.mjs, art.html   icons, splash screens, OG image, and Play graphics, all rendered from the bed
+  make-icons.mjs, art.html, icon-cloth.*   icons, splash screens, OG image, and Play graphics, all rendered from the bed
   android_check.mjs       Android emulator QA via CDP + adb (foreground service, notification, background audio, feedback, clipboard)
   android-store-shots.mjs Android Play screenshots at native emulator sizes
   ios-store-shots.sh      App Store screenshots via XCUITest on 6.9" iPhone + 13" iPad
 public/
   audio/{guided,open,ambient,bells}
-  fonts/, icons/, favicon.svg, manifest.webmanifest, sw.js, og.jpg, robots.txt, sitemap.xml, privacy.html, support.html
+  fonts/, icons/, favicon.svg, favicon.ico, manifest.webmanifest, sw.js, og.jpg, robots.txt, sitemap.xml, privacy.html, support.html
 ios/
   App/                    Capacitor iOS project (SwiftUI, AppDelegate audio session, PrivacyInfo.xcprivacy, generated assets)
   UITests/                XcodeGen project.yml + XCUITest (navigation/timer, background playback, StoreShots)
@@ -193,7 +193,7 @@ android/
   app/src/main/res/       generated icons, splash screens, notification icon, colors/data rules
   app/build.gradle        release signing via keystore.properties; versionName 1.2.0, versionCode 3
 appstore/, fastlane/      store listings + screenshots
-assets/                   icon layers + splash screens for capacitor-assets
+assets/                   splash screens for capacitor-assets
 capacitor.config.ts, Dockerfile, Caddyfile, .dockerignore, .forgejo/workflows/ci.yml
 ```
 
@@ -254,8 +254,7 @@ node scripts/android-store-shots.mjs emulator-5554 phone fastlane/metadata/andro
 
 ## Known gaps
 
-- The stores still have 1.1.0 with the old design. 1.2.0 (the bed, sections by length, and how it felt) is on the web only; a store release needs new screenshots from the two capture scripts.
-- **Store records**: Yawn is not yet live on the App Store or Google Play. The app records do not exist, and neither store exposes an API to create them; a person with access must create them in App Store Connect (name "Yawn: NSDR, Meditation, Sleep", bundle ID `com.borodutch.yawn`, SKU `yawn-ios`) and in Google Play Console (app name "Yawn", package `com.borodutch.yawn`, free, no ads). After that, upload the IPA / AAB and submit the listing from `appstore/` and `fastlane/metadata/android/` (or run the shared release scripts). The existing Play publisher service account (`github-play@absplus-510417`) needs access to the new Play app.
+- The stores still have 1.1.0 with the old design. 1.2.0 (the bed, sections by length, how it felt, and the new icon) is on the web only; a store release needs new screenshots from the two capture scripts.
 - The 4 Spiegel-inspired sessions are AI-voiced originals, not recordings by Dr. Spiegel. They can be re-recorded with a human voice later without changing the app.
 - Web history and settings are per-browser; there is no account or sync between web and mobile.
 - Android keeps audio alive with a foreground service and ongoing notification; lock-screen transport controls come from the system media session of the WebView/Chromium build and may vary by OEM.

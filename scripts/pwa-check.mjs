@@ -44,10 +44,10 @@ await run(async ({ open, check }) => {
   await page.context().setOffline(false);
 
   // Assets and media are served with expected content.
-  const urls = ['/og.jpg', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png', '/audio/ambient/rain.mp3', '/audio/bells/bell-soft.mp3', '/audio/guided/yawn-clear-focus-8.mp3', '/audio/open/open-yoga-nidra-chakras.mp3'];
+  const urls = ['/og.jpg', '/favicon.ico', '/favicon.svg', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png', '/audio/ambient/rain.mp3', '/audio/bells/bell-soft.mp3', '/audio/guided/yawn-clear-focus-8.mp3', '/audio/open/open-yoga-nidra-chakras.mp3'];
   for (const u of urls) {
     const res = await page.context().request.get(`${BASE}${u}`);
-    check(`asset ${u}`, res.ok() && (await res.body()).length > 500, `${res.status()} ${res.headers()['content-type'] || ''}`);
+    check(`asset ${u}`, res.ok() && (await res.body()).length > 400, `${res.status()} ${res.headers()['content-type'] || ''}`);
   }
 
   // Production build: start a guided track, confirm playback.

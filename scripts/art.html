@@ -9,12 +9,23 @@
   import { createBed, SHAPES } from '/src/bed/bed.ts';
   const ask = new URLSearchParams(location.search);
   const [unit, top, edge] = ['unit', 'top', 'edge'].map((name) => Number(ask.get(name)));
-  const shape = ask.get('shape');
+  const shape = ask.get('shape'), light = ask.get('light') ?? 'day';
+  let wide = 31.5;
+  if (ask.has('cloth')) {
+    // The icon has room for one letter: its own picture of the sheet (icon-cloth.mjs), and a shader that stops after the "y".
+    wide = 6.1;
+    Object.assign(SHAPES[shape], { picture: ask.get('cloth'), area: [-11, -8, 30, 30], tall: 10.5 });
+    const { shaderSource } = WebGLRenderingContext.prototype, y = 'hook(p, X0, X1, b - R1)));';
+    WebGLRenderingContext.prototype.shaderSource = function (shader, source) {
+      if (source.includes('float letters(') && !source.includes(y)) throw new Error('sheet.frag draws the "y" differently now');
+      shaderSource.call(this, shader, source.replace(y, `${y} return d;`));
+    };
+  }
   const bed = createBed(document.querySelector('canvas'), () => {}, (view) => (document.title = view));
   bed.resize();
   bed.lie(
     {
-      light: 'day', shape, edge, word: [(innerWidth - 31.5 * unit) / 2, top, 31.5 * unit, SHAPES[shape].tall * unit],
+      light, shape, edge, word: [(innerWidth - wide * unit) / 2, top, 31.5 * unit, SHAPES[shape].tall * unit],
       calm: 0.3, dim: 1, days: [0, 0, 0, 0, 0, 0, 0], week: [0, 1, 0], pace: 1, scrolls: false,
     },
     true,

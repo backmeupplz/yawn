@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from 'react';
+import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 
 export function readStore<T>(key: string, fallback: T): T {
   if (typeof window === 'undefined') return fallback;
@@ -34,10 +34,4 @@ export function useStoredState<T>(
   }, [key, value]);
 
   return [value, setValue];
-}
-
-export function useStoredFlag(key: string, initial: boolean): [boolean, () => void, Dispatch<SetStateAction<boolean>>] {
-  const [value, setValue] = useStoredState<boolean>(key, initial);
-  const toggle = useCallback(() => setValue((v) => !v), [setValue]);
-  return [value, toggle, setValue];
 }

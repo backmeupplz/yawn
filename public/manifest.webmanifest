@@ -1,21 +1,22 @@
 {
-  "name": "Yawn — Deep rest, on demand",
+  "name": "Yawn: rest, as long as you like",
   "short_name": "Yawn",
   "description": "Guided NSDR, meditation, and Spiegel-inspired self-hypnosis. Open-licensed human recordings, an unguided timer, and no account.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F2EFE8",
-  "theme_color": "#F2EFE8",
+  "background_color": "#c4d3f7",
+  "theme_color": "#c4d3f7",
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "NSDR", "short_name": "NSDR", "url": "/#/nsdr", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Meditate", "short_name": "Meditate", "url": "/#/meditation", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Hypnosis", "short_name": "Hypnosis", "url": "/#/hypnosis", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "NSDR", "url": "/#/nsdr", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Meditate", "url": "/#/meditation", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Hypnosis", "url": "/#/hypnosis", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Timer", "url": "/#/timer", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

@@ -1,6 +1,6 @@
 export type Pillar = 'nsdr' | 'meditation' | 'hypnosis';
 
-export type View = 'today' | Pillar | 'you' | 'credits';
+export type Page = 'rest' | 'timer' | 'you' | 'credits';
 
 export type AmbientKey = 'none' | 'rain' | 'ocean' | 'hum';
 

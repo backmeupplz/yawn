@@ -21,22 +21,22 @@ interface PlayerContextValue {
   track: Track | undefined;
   isPlaying: boolean;
   isLoading: boolean;
-  currentTime: number;
   duration: number;
-  expanded: boolean;
   completed: boolean;
   error: string | null;
-  playTrack: (track: Track, opts?: { expand?: boolean }) => void;
+  playTrack: (track: Track) => void;
   togglePlay: () => void;
   pause: () => void;
   seek: (seconds: number) => void;
   skip: (delta: number) => void;
   close: () => void;
-  open: () => void;
-  closeOverlay: () => void;
+  /** Where this recording will pick up again, in seconds; 0 from the start. */
+  resumeAt: (track: Track) => number;
 }
 
 const PlayerContext = createContext<PlayerContextValue | null>(null);
+/** The clock moves four times a second, so it is kept apart: only what shows it renders with it. */
+const PlayerTimeContext = createContext(0);
 
 function setMediaMetadata(track: Track | null): void {
   if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
@@ -74,7 +74,6 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [expanded, setExpanded] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -247,6 +246,11 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     if (!audio) return;
     setError(null);
     setIsLoading(true);
+    if (audio.error) {
+      // A failed element stays failed until it loads again.
+      pendingSeekRef.current = currentTimeRef.current;
+      audio.load();
+    }
     try {
       await audio.play();
     } catch (err) {
@@ -259,12 +263,15 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const resumeAt = useCallback((t: Track) => {
+    const saved = positionsRef.current[t.id] ?? 0;
+    return saved > 8 && saved < t.duration - 8 ? saved : 0;
+  }, []);
+
   const playTrack = useCallback(
-    (nextTrack: Track, opts?: { expand?: boolean }) => {
+    (nextTrack: Track) => {
       const audio = audioRef.current;
       if (!audio) return;
-      const shouldExpand = opts?.expand ?? true;
-      if (shouldExpand) setExpanded(true);
 
       if (trackIdRef.current === nextTrack.id) {
         if (audio.ended) {
@@ -289,21 +296,20 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       setMediaMetadata(nextTrack);
       setDuration(nextTrack.duration);
 
-      const saved = positionsRef.current[nextTrack.id] ?? 0;
-      const resumeAt = saved > 8 && saved < nextTrack.duration - 8 ? saved : 0;
-      pendingSeekRef.current = resumeAt > 0 ? resumeAt : null;
-      currentTimeRef.current = resumeAt;
-      lastSavedRef.current = resumeAt;
-      setCurrentTime(resumeAt);
+      const from = resumeAt(nextTrack);
+      pendingSeekRef.current = from > 0 ? from : null;
+      currentTimeRef.current = from;
+      lastSavedRef.current = from;
+      setCurrentTime(from);
       void startPlayback();
     },
-    [startPlayback],
+    [resumeAt, startPlayback],
   );
 
   const togglePlay = useCallback(() => {
     const audio = audioRef.current;
     if (!audio || !trackIdRef.current) return;
-    if (audio.paused || audio.ended) {
+    if (audio.paused || audio.ended || audio.error) {
       if (audio.ended) {
         audio.currentTime = 0;
         currentTimeRef.current = 0;
@@ -387,27 +393,18 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     setCurrentTime(0);
     currentTimeRef.current = 0;
     setDuration(0);
-    setExpanded(false);
     setCompleted(false);
     setError(null);
     setMediaMetadata(null);
     setPlaybackState('none');
   }, []);
 
-  const open = useCallback(() => {
-    if (trackIdRef.current) setExpanded(true);
-  }, []);
-
-  const closeOverlay = useCallback(() => setExpanded(false), []);
-
   const value = useMemo<PlayerContextValue>(
     () => ({
       track,
       isPlaying,
       isLoading,
-      currentTime,
       duration: duration || track?.duration || 0,
-      expanded,
       completed,
       error,
       playTrack,
@@ -416,17 +413,19 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       seek,
       skip,
       close,
-      open,
-      closeOverlay,
+      resumeAt,
     }),
-    [
-      track, isPlaying, isLoading, currentTime, duration, expanded, completed, error,
-      playTrack, togglePlay, pause, seek, skip, close, open, closeOverlay,
-    ],
+    [track, isPlaying, isLoading, duration, completed, error, playTrack, togglePlay, pause, seek, skip, close, resumeAt],
   );
 
-  return <PlayerContext.Provider value={value}>{children}</PlayerContext.Provider>;
+  return (
+    <PlayerContext.Provider value={value}>
+      <PlayerTimeContext.Provider value={currentTime}>{children}</PlayerTimeContext.Provider>
+    </PlayerContext.Provider>
+  );
 }
+
+export const usePlayerTime = (): number => useContext(PlayerTimeContext);
 
 export function usePlayer(): PlayerContextValue {
   const ctx = useContext(PlayerContext);

@@ -27,7 +27,7 @@ try {
   browser = await chromium.launch({
     executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     headless: true,
-    args: ['--no-first-run', '--no-default-browser-check', '--autoplay-policy=no-user-gesture-required'],
+    args: ['--no-first-run', '--no-default-browser-check', '--autoplay-policy=no-user-gesture-required', '--mute-audio'],
   });
 
   /* ----------------------------- Desktop flow ---------------------------- */
@@ -42,44 +42,67 @@ try {
   });
   page.on('pageerror', (err) => report.errors.push(`desktop pageerror: ${err.message}`));
 
-  await page.goto(`${BASE}/#/hypnosis`, { waitUntil: 'networkidle' });
-  await page.addInitScript(() => {
-    try {
-      localStorage.setItem('yawn.v1.theme', '"light"');
-    } catch {}
+  await page.goto(`${BASE}/#/yawn-clear-focus-8`, { waitUntil: 'networkidle' });
+  await page.evaluate(() => {
+    localStorage.clear();
+    localStorage.setItem('yawn.v1.theme', '"light"');
   });
   await page.reload({ waitUntil: 'networkidle' });
-  await page.evaluate(() => localStorage.removeItem('yawn.v1.history'));
-  await page.reload({ waitUntil: 'networkidle' });
-  await page.waitForTimeout(300);
+  await page.locator('.stage.live').waitFor();
+  await page.waitForTimeout(900);
+  await shot(page, 'home-desktop');
 
-  // Start featured session
-  await page.locator('.featured .btn--accent').click();
-  await page.locator('.player-overlay').waitFor();
-  await shot(page, 'player-overlay-desktop');
+  // The sheet: pull it with the mouse, with the arrow keys, and pick a length from the ruler
+  const picked = () => page.locator('#rest-title').innerText();
+  const grip = await page.locator('.grip').boundingBox();
+  const hand = { x: grip.x + grip.width / 3, y: grip.y + grip.height / 2 };
+  await page.mouse.move(hand.x, hand.y);
+  await page.mouse.down();
+  await page.mouse.move(hand.x, hand.y - 150, { steps: 8 });
+  await page.mouse.up();
+  const pulled = await picked();
+  check('pulling the sheet up picks a longer rest', pulled !== 'Clear Focus', pulled);
+  await page.locator('.length').focus();
+  await page.keyboard.press('Home');
+  check('the Home key goes to the shortest rest', (await picked()) === '2-Minute Reset', await picked());
+  await page.locator('.ruler button', { hasText: 'Clear Focus' }).click();
+  check('the ruler picks a recording', (await picked()) === 'Clear Focus', await picked());
+  check('the address follows the recording', page.url().endsWith('#/yawn-clear-focus-8'), page.url());
+
+  // Start the recording
+  const time = () => page.locator('.player-times .clock').first().innerText();
+  const state = () => page.locator('.player-play').getAttribute('aria-label');
+  await page.locator('.go .start').click();
+  await page.locator('.player[open]').waitFor();
   await page.waitForTimeout(2600);
-  const timeText1 = await page.locator('.player-times span').first().innerText();
+  await shot(page, 'player-desktop');
+  const timeText1 = await time();
   check('guided audio starts playing', timeText1 !== '0:00', `time=${timeText1}`);
-  check('overlay shows chapter list', (await page.locator('.chapter-btn').count()) >= 5);
+  check('player shows chapter list', (await page.locator('.chapter-btn').count()) >= 5);
 
   // Pause / resume
   await page.locator('.player-play').click();
   await page.waitForTimeout(400);
-  const pausedCaption = await page.locator('.player-stage-caption').innerText();
-  check('pause updates state caption', /paused/i.test(pausedCaption), pausedCaption);
+  check('pause offers play', (await state()) === 'Play');
   await page.locator('.player-play').click();
   await page.waitForTimeout(500);
-  const playingCaption = await page.locator('.player-stage-caption').innerText();
-  check('resume updates state caption', /playing/i.test(playingCaption), playingCaption);
+  check('play offers pause', (await state()) === 'Pause');
+
+  // Leave it playing: the mini player takes over and brings the player back
+  await page.locator('.player-close').click();
+  await page.waitForTimeout(500);
+  check('mini player visible after closing the player', (await page.locator('.mini-player').count()) === 1);
+  await shot(page, 'home-with-mini-desktop');
+  await page.locator('.mini-main').click();
+  await page.locator('.player[open]').waitFor();
 
   // Jump to a chapter
-  const returnChapter = page.locator('.chapter-btn', { hasText: 'Return' });
-  await returnChapter.click();
+  await page.locator('.chapter-btn', { hasText: 'Return' }).click();
   await page.waitForTimeout(500);
-  const tAfterChapter = await page.locator('.player-times span').first().innerText();
+  const tAfterChapter = await time();
   check('chapter click seeks', tAfterChapter !== timeText1, `chapter time=${tAfterChapter}`);
-  const currentChapter = await page.locator('.chapter-btn.is-current .chapter-label').innerText();
-  check('active chapter updates', currentChapter === 'Return', currentChapter);
+  const currentChapter = await page.locator('.chapter-btn[aria-current]').innerText();
+  check('active chapter updates', currentChapter.includes('Return'), currentChapter.replace(/\s+/g, ' '));
 
   // Seek near the end to trigger completion and history logging
   await page.locator('.seek').evaluate((el, value) => {
@@ -90,100 +113,91 @@ try {
     input.dispatchEvent(new Event('change', { bubbles: true }));
   }, 476.5);
   await page.waitForTimeout(700);
-  // Use the skip forward button until the track ends (max 4 clicks)
+  // Use the skip forward button until the track ends (max 6 clicks)
   for (let i = 0; i < 6; i++) {
-    if (await page.locator('.player-done').count()) break;
+    if (await page.locator('.after').count()) break;
     await page.locator('.player-skip').last().click();
     await page.waitForTimeout(350);
   }
   await page.waitForTimeout(1400);
-  const done = await page.locator('.player-done').count();
+  const done = await page.locator('.player-title').innerText();
   const hist1 = await page.evaluate(() => JSON.parse(localStorage.getItem('yawn.v1.history') || '[]'));
-  check('completion state shown', done === 1, `done=${done}`);
+  check('completion state shown', done === 'That was 8 minutes', done);
   check('guided completion logged once', hist1.length === 1 && hist1[0].title === 'Clear Focus', JSON.stringify(hist1.map((h) => h.title)));
-  await shot(page, 'player-overlay-complete-desktop');
+  await shot(page, 'player-complete-desktop');
 
-  // Close overlay, mini player appears
-  await page.locator('.player-close').click();
-  await page.waitForTimeout(300);
-  check('mini player visible after closing overlay', (await page.locator('.mini-player').count()) === 1);
-  await shot(page, 'hypnosis-with-mini-desktop');
-  await page.locator('.mini-icon[aria-label="Close player"]').click();
-  await page.waitForTimeout(250);
-  check('mini player closes', (await page.locator('.mini-player').count()) === 0);
+  // Done: a finished recording leaves nothing behind
+  await page.locator('.after .start').click();
+  await page.waitForTimeout(500);
+  check('done puts the recording away', (await page.locator('.player[open], .mini-player').count()) === 0);
 
-  // Today stats should reflect the completed session
+  // The week reflects the completed session
   await page.goto(`${BASE}/#/you`, { waitUntil: 'networkidle' });
-  await page.waitForTimeout(400);
-  const statValues = await page.locator('.stat-value').allInnerTexts();
-  check('You page stats update', statValues[0]?.includes('8 min') && statValues[2] === '1', statValues.join(' | '));
+  await page.waitForTimeout(900);
+  const week = await page.locator('.you').innerText();
+  check('You page counts the session', week.includes('8 min this week') && week.includes('1 session'), week.replace(/\s+/g, ' ').slice(0, 80));
   check('recent sessions lists the track', (await page.locator('.session-title').first().innerText()) === 'Clear Focus');
   await shot(page, 'you-with-history-desktop', { fullPage: true });
 
   // Timer flow
-  await page.goto(`${BASE}/#/meditation`, { waitUntil: 'networkidle' });
-  await page.waitForTimeout(300);
-  await page.locator('#med-tab-timer').click();
-  await page.locator('.timer-idle').waitFor();
-  await shot(page, 'timer-idle-desktop', { fullPage: true });
-  await page.getByRole('button', { name: '5 min', exact: true }).click();
-  await page.locator('.ambient-btn', { hasText: 'Rain' }).click();
-  await page.locator('.switch').first().click();
+  await page.locator('nav a', { hasText: 'Timer' }).click();
+  await page.locator('.timer-start').waitFor();
+  await page.locator('.ruler button', { hasText: 'Five minutes' }).click();
+  await page.locator('.options select').first().selectOption('rain');
+  await page.locator('.options select').nth(1).selectOption('5');
+  await page.waitForTimeout(900);
+  await shot(page, 'timer-desktop');
   await page.locator('.timer-start').click();
-  await page.locator('.timer-live').waitFor();
+  await page.locator('.timer-time').waitFor();
   await page.waitForTimeout(1500);
   const t1 = await page.locator('.timer-time').innerText();
   check('timer running and counting down', t1 !== '5:00', `display=${t1}`);
-  await shot(page, 'timer-live-desktop');
+  await shot(page, 'timer-running-desktop');
 
   // pause / resume
-  await page.locator('.timer-live-controls .btn--accent').click();
+  const line = () => page.locator('.deck [role=status]').innerText();
+  await page.locator('.player-play').click();
   await page.waitForTimeout(400);
-  const pausedHeading = await page.locator('.timer-live-head .display-2').innerText();
-  check('timer pause state', /paused/i.test(pausedHeading), pausedHeading);
-  check('timer meta shows ambient', (await page.locator('.timer-live-meta').innerText()).includes('Rain'));
-  await page.locator('.timer-live-controls .btn--accent').click();
+  check('timer pause state', /paused/i.test(await line()), await line());
+  await page.locator('.player-play').click();
   await page.waitForTimeout(400);
 
-  // navigate away: timer pill appears
-  await page.locator('.side-nav-item', { hasText: 'Today' }).click();
-  await page.waitForTimeout(350);
-  check('timer pill appears on other pages', (await page.locator('.timer-pill').count()) === 1);
-  await shot(page, 'today-with-timer-pill-desktop');
-  await page.locator('.timer-pill-btn').click();
-  await page.waitForTimeout(250);
-  check('pill pauses timer', (await page.locator('.timer-pill-label').innerText()).includes('paused'));
-  await page.locator('.timer-pill-main').click();
-  await page.waitForTimeout(350);
-  check('pill opens timer tab', (await page.locator('.timer-live').count()) === 1 && (await page.locator('#med-tab-timer').getAttribute('aria-selected')) === 'true');
-  await page.locator('.timer-live-controls .btn--quiet').click();
-  await page.waitForTimeout(250);
-  check('ending timer returns to setup', (await page.locator('.timer-idle').count()) === 1);
-
-  // Guided start pauses timer: start timer again, then start a track via hash nav
-  await page.getByRole('button', { name: '5 min', exact: true }).click();
-  await page.locator('.timer-start').click();
-  await page.locator('.timer-live').waitFor();
-  await page.locator('#med-tab-guided').click();
-  await page.waitForTimeout(200);
-  check('timer pill visible on guided tab', (await page.locator('.timer-pill').count()) === 1);
-  await page.locator('.featured .btn--accent').click();
-  await page.locator('.player-overlay').waitFor();
-  await page.waitForTimeout(600);
-  // close overlay, timer should now be paused while the mini player plays
+  // navigate away: the timer follows in the mini player
+  const mini = page.locator('.mini-player');
   await page.locator('.player-close').click();
-  await page.waitForTimeout(300);
-  check('starting a guided track pauses the timer', (await page.locator('.timer-pill-label').innerText()).includes('paused'));
+  await page.locator('nav a', { hasText: 'Recordings' }).click();
+  await page.waitForTimeout(600);
+  check('mini player shows the timer on other pages', (await mini.innerText()).includes('Timer'));
+  await page.locator('.mini-play').click();
+  await page.waitForTimeout(250);
+  check('mini player pauses the timer', (await page.locator('.mini-play').getAttribute('aria-label')) === 'Play');
+  await page.locator('.mini-main').click();
+  await page.waitForTimeout(350);
+  check('mini player opens the timer', (await page.locator('.player[open] .timer-time').count()) === 1);
+  await page.getByRole('button', { name: 'End timer' }).click();
+  await page.waitForTimeout(400);
+  check('ending the timer puts it away', (await page.locator('.player[open], .mini-player').count()) === 0);
+
+  // A guided track pauses the timer: start the timer again, then a recording
+  await page.locator('nav a', { hasText: 'Timer' }).click();
+  await page.locator('.timer-start').click();
+  await page.locator('.timer-time').waitFor();
+  await page.locator('.player-close').click();
+  await page.locator('nav a', { hasText: 'Recordings' }).click();
+  await page.locator('.go .start').click();
+  await page.locator('.player[open] .player-times').waitFor();
+  await page.waitForTimeout(600);
+  await page.locator('.player-close').click();
   await page.locator('.mini-icon[aria-label="Close player"]').click();
-  await page.locator('.timer-pill-main').click();
-  await page.locator('.timer-live-controls .btn--quiet').click();
+  await page.waitForTimeout(300);
+  check('starting a guided track pauses the timer', (await mini.innerText()).includes('Timer') && (await page.locator('.mini-play').getAttribute('aria-label')) === 'Play');
+  await page.locator('.mini-icon[aria-label="End timer"]').click();
 
   // Dark theme check
-  await page.goto(`${BASE}/#/today`, { waitUntil: 'networkidle' });
   await page.locator('.theme-toggle').click();
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(1200);
   check('theme toggles to dark', (await page.evaluate(() => document.documentElement.dataset.theme)) === 'dark');
-  await shot(page, 'today-dark-desktop', { fullPage: true });
+  await shot(page, 'home-dark-desktop', { fullPage: true });
   await page.locator('.theme-toggle').click();
 
   await ctx.close();
@@ -201,43 +215,43 @@ try {
     if (msg.type() === 'error') report.errors.push(`mobile console: ${msg.text()}`);
   });
   m.on('pageerror', (err) => report.errors.push(`mobile pageerror: ${err.message}`));
-  await m.goto(`${BASE}/#/hypnosis`, { waitUntil: 'networkidle' });
+  const overflows = () => m.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  await m.goto(`${BASE}/#/yawn-clear-focus-8`, { waitUntil: 'networkidle' });
   await m.evaluate(() => {
     localStorage.clear();
     localStorage.setItem('yawn.v1.theme', '"light"');
   });
   await m.reload({ waitUntil: 'networkidle' });
-  await m.waitForTimeout(300);
-  await m.locator('.featured .btn--accent').click();
-  await m.locator('.player-overlay').waitFor();
+  await m.locator('.stage.live').waitFor();
+  await m.waitForTimeout(900);
+  await shot(m, 'home-mobile');
+  await m.locator('.go .start').tap();
+  await m.locator('.player[open]').waitFor();
   await m.waitForTimeout(1600);
-  await shot(m, 'player-overlay-mobile');
-  const mOverflow = await m.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-  check('mobile overlay has no horizontal overflow', !mOverflow);
-  await m.locator('.player-close').click();
-  await m.waitForTimeout(300);
+  await shot(m, 'player-mobile');
+  check('mobile player has no horizontal overflow', !(await overflows()));
+  await m.locator('.player-close').tap();
+  await m.waitForTimeout(500);
   check('mobile mini player visible', (await m.locator('.mini-player').count()) === 1);
-  await shot(m, 'hypnosis-with-mini-mobile');
-  await m.locator('.mini-main').click();
-  await m.locator('.player-overlay').waitFor();
-  await m.locator('.player-close').click();
-  await m.locator('.mini-icon[aria-label="Close player"]').click();
+  await shot(m, 'home-with-mini-mobile');
+  await m.locator('.mini-main').tap();
+  await m.locator('.player[open]').waitFor();
+  await m.locator('.player-close').tap();
+  await m.locator('.mini-icon[aria-label="Close player"]').tap();
 
   // Mobile timer
-  await m.goto(`${BASE}/#/meditation`, { waitUntil: 'networkidle' });
-  await m.locator('#med-tab-timer').click();
-  await m.locator('.timer-idle').waitFor();
-  await shot(m, 'timer-idle-mobile', { fullPage: true });
-  await m.locator('.ambient-btn', { hasText: 'Ocean' }).click();
-  await m.locator('.timer-start').click();
-  await m.locator('.timer-live').waitFor();
+  await m.locator('nav a', { hasText: 'Timer' }).tap();
+  await m.locator('.timer-start').waitFor();
+  await m.locator('.options select').first().selectOption('ocean');
+  await m.waitForTimeout(900);
+  await shot(m, 'timer-mobile');
+  await m.locator('.timer-start').tap();
+  await m.locator('.timer-time').waitFor();
   await m.waitForTimeout(1200);
-  await shot(m, 'timer-live-mobile');
-  const mLiveOverflow = await m.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-  check('mobile timer has no horizontal overflow', !mLiveOverflow);
-  await m.locator('.timer-live-controls .btn--quiet').click();
+  await shot(m, 'timer-running-mobile');
+  check('mobile timer has no horizontal overflow', !(await overflows()));
+  await m.getByRole('button', { name: 'End timer' }).tap();
   await mctx.close();
-  await page.close().catch(() => {});
 
   await ctxCloseAll(browser);
   console.log('\nSUMMARY', JSON.stringify({ failed, checks: report.checks.length, errors: report.errors }, null, 2));

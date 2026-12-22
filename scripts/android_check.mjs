@@ -106,10 +106,6 @@ async function waitFor(cdp, expression, timeout = 10000) {
   return false;
 }
 
-async function waitForText(cdp, text, timeout = 10000) {
-  return waitFor(cdp, `document.body?.innerText.includes(${JSON.stringify(text)}) === true`, timeout);
-}
-
 const serviceDump = () => {
   try {
     return sh('dumpsys', 'activity', 'services', PKG);
@@ -148,7 +144,7 @@ async function main() {
   await sleep(1500);
   const cdp = await connectCDP();
 
-  check('launches to Today', await waitFor(cdp, `document.querySelector('h1')?.textContent.trim() === 'Today'`, 25000));
+  check('launches to the recordings', await waitFor(cdp, `/^(Start|Resume)$/.test(document.querySelector('.go .start')?.textContent.trim())`, 25000));
   await waitFor(cdp, `!!(window.__YAWN_NATIVE__ && window.__YAWN_NATIVE__.system)`, 8000);
   const info = await cdp.eval(`JSON.stringify(window.__YAWN_NATIVE__ || null)`);
   const native = JSON.parse(info || 'null');
@@ -158,59 +154,61 @@ async function main() {
     info,
   );
   check('no service worker in the native app', (await cdp.eval(`'serviceWorker' in navigator ? navigator.serviceWorker.controller === null && !(window.__yawnSW) : true`)) === true);
-  shot('today');
+  await sleep(1200);
+  shot('home');
 
   // ---------- Navigation ----------
+  const methods = await cdp.eval(`[...document.querySelectorAll('.method h2')].map((h) => h.textContent)`);
+  check('the first page has every kind of rest', methods.join(', ') === 'Non-sleep deep rest, Meditation, Self-hypnosis', methods.join(', '));
+  const rows = await cdp.eval(`[...document.querySelectorAll('.list button')].map((b) => b.getAttribute('aria-label'))`);
+  check('it lists all 15 recordings', rows.length === 15, `rows=${rows.length}`);
+  check('it lists the 6 originals', ['10-Minute Reset', '20-Minute Deep Rest', 'Clear Focus', '2-Minute Reset', 'Softening Stress', 'Nightfall'].every((t) => rows.some((r) => r.startsWith(`Play ${t}`))));
+  check('originals name their AI voice', ['Serena', 'Lily', 'George'].every((v) => rows.some((r) => r.endsWith(`read by ${v}, an AI voice`))));
+  check('open recordings name their narrator', rows.some((r) => r.startsWith('Play Yoga Nidra') && r.includes('Amy Carr Hilton')));
   await cdp.eval(`location.hash = '#/nsdr'`);
-  check('NSDR page shows 10-Minute Reset', await waitForText(cdp, '10-Minute Reset'));
-  const nsdrText = await cdp.eval(`document.querySelector('.page').innerText`);
-  check('NSDR lists Deep Rest and Yoga Nidra', nsdrText.includes('20-Minute Deep Rest') && nsdrText.includes('Yoga Nidra: Walk Through the Chakras'));
-  check('NSDR names Serena and labels AI voice', nsdrText.includes('Serena · AI voice'));
-  check('NSDR names the open Yoga Nidra narrator', nsdrText.includes('Amy Carr Hilton'));
+  check('a link to a method scrolls to it', await waitFor(cdp, `Math.abs(document.querySelector('#nsdr').getBoundingClientRect().top) < 2`));
   shot('nsdr');
 
-  await cdp.eval(`location.hash = '#/meditation'`);
-  check('Meditate page renders', await waitFor(cdp, `!!document.querySelector('.page--pillar.pillar-meditation') && document.body.innerText.includes('3-Minute Reset')`));
-  await cdp.eval(`[...document.querySelectorAll('.tab')].find((b) => b.textContent.trim() === 'Timer').click()`);
-  check('Timer tab renders', await waitFor(cdp, `!!document.querySelector('.timer-idle')`));
+  await cdp.eval(`location.hash = '#/timer'`);
+  check('Timer page renders', await waitFor(cdp, `!!document.querySelector('.timer-start')`));
+  await sleep(1200);
   shot('timer');
   await cdp.eval(`document.querySelector('.timer-start').click()`);
   await sleep(2300);
   const timerText = await cdp.eval(`document.querySelector('.timer-time')?.textContent`);
   check('unguided timer starts and counts down', /^9:5\d$/.test(timerText || '') || timerText === '10:00', `timer=${timerText}`);
-  await cdp.eval(`document.querySelector('.timer-live .btn--ghost')?.click()`);
+  shot('timer-running');
+  await cdp.eval(`document.querySelector('[aria-label="End timer"]').click()`);
   await sleep(400);
 
-  await cdp.eval(`location.hash = '#/hypnosis'`);
-  check('Hypnosis page renders', await waitForText(cdp, 'Clear Focus'));
-  const hypText = await cdp.eval(`document.querySelector('.page').innerText`);
-  check('Hypnosis lists the 4 originals + open classic', ['2-Minute Reset', 'Softening Stress', 'Nightfall', 'Hypnosis for Stress'].every((t) => hypText.includes(t)));
-  check('Hypnosis names Lily and George', hypText.includes('Lily') && hypText.includes('George'));
-  shot('hypnosis');
-
   await cdp.eval(`location.hash = '#/you'`);
-  check('You page renders settings', await waitForText(cdp, 'Practice history'));
-  check('You page has a feedback button', (await cdp.eval(`document.querySelectorAll('.settings-block .feedback-btn').length`)) === 1);
-  await cdp.eval(`document.querySelector('.theme-seg-btn')?.click()`); // System / Light / Dark segmented control
-  const themeButtons = await cdp.eval(`[...document.querySelectorAll('.theme-seg-btn')].map((b) => b.textContent.trim())`);
-  check('theme control present', Array.isArray(themeButtons) && themeButtons.length >= 2, JSON.stringify(themeButtons));
+  check('You page renders the week', await waitFor(cdp, `document.querySelectorAll('.days li').length === 7`));
+  check('You page has a feedback button', (await cdp.eval(`document.querySelectorAll('.settings .feedback-btn').length`)) === 1);
+  const theme = () => cdp.eval(`document.documentElement.dataset.theme`);
+  const theme1 = await theme();
+  await cdp.eval(`document.querySelector('.theme-toggle').click()`);
+  await sleep(1200);
+  const theme2 = await theme();
+  check('the theme button changes the light', theme1 !== theme2, `${theme1} -> ${theme2}`);
   shot('you');
+  await cdp.eval(`document.querySelector('.theme-toggle').click()`);
 
   await cdp.eval(`location.hash = '#/credits'`);
-  check('Credits page renders', await waitForText(cdp, 'Credits & licenses') || (await waitForText(cdp, 'Open source')));
-  const creditsText = await cdp.eval(`document.querySelector('.page').innerText`);
-  check('Credits lists 9 open recordings', (await cdp.eval(`document.querySelectorAll('.credit-entry').length`)) === 9);
-  check('Credits lists 6 Yawn originals', (await cdp.eval(`document.querySelectorAll('.credit-table-row:not(.credit-table-head)').length`)) === 6);
+  check('Credits page renders', await waitFor(cdp, `!!document.querySelector('.credits')`));
+  const creditsText = await cdp.eval(`document.querySelector('.credits').innerText`);
+  check('Credits lists 9 open recordings', (await cdp.eval(`document.querySelectorAll('.credit-entry:not(.credit-entry--yawn)').length`)) === 9);
+  check('Credits lists 6 Yawn originals', (await cdp.eval(`document.querySelectorAll('.credit-entry--yawn').length`)) === 6);
   check('Credits note open source + MIT', creditsText.includes('MIT') && creditsText.includes('Forgejo') && creditsText.includes('GitHub'));
+  await sleep(800);
   shot('credits');
 
   // ---------- Playback + foreground service ----------
   await cdp.eval(`location.hash = '#/nsdr'`);
-  await waitForText(cdp, '10-Minute Reset');
-  await cdp.eval(`[...document.querySelectorAll('.featured .btn--accent')][0].click()`);
+  await waitFor(cdp, `!!document.querySelector('.list')`);
+  await cdp.eval(`document.querySelector('.list [aria-label^="Play 10-Minute Reset"]').click()`);
   check('player opens and starts playing', await waitFor(cdp, `document.querySelector('.player-play')?.getAttribute('aria-label') === 'Pause'`, 15000));
   await sleep(2500);
-  const clock = () => cdp.eval(`document.querySelector('.player-times span')?.textContent || ''`);
+  const clock = () => cdp.eval(`document.querySelector('.player-times .clock')?.textContent || ''`);
   const secs = (label) => {
     const m = /(\d+):(\d\d)/.exec(label || '');
     return m ? Number(m[1]) * 60 + Number(m[2]) : null;
@@ -251,9 +249,9 @@ async function main() {
   check('resumes after pause', secs(r1) >= secs(p2), `${p2} -> ${r1}`);
   check('PlaybackService restarts on resume', serviceRunning());
 
-  // Close overlay -> mini player -> pause -> close.
+  // Close the player -> mini player -> pause -> close.
   await cdp.eval(`document.querySelector('.player-close').click()`);
-  check('mini player shows', await waitFor(cdp, `!!document.querySelector('.mini-player') && !document.querySelector('.player-overlay')`));
+  check('mini player shows', await waitFor(cdp, `!!document.querySelector('.mini-player') && !document.querySelector('.player[open]')`));
   await cdp.eval(`document.querySelector('.mini-play').click()`);
   await sleep(800);
   check('service stops from mini pause', !serviceRunning());
@@ -261,9 +259,7 @@ async function main() {
   check('mini player closes', await waitFor(cdp, `!document.querySelector('.mini-player')`));
 
   // A second track plays from bundled assets (clear-focus, George voice).
-  await cdp.eval(`location.hash = '#/hypnosis'`);
-  await waitForText(cdp, 'Clear Focus');
-  await cdp.eval(`document.querySelector('.featured .btn--accent').click()`);
+  await cdp.eval(`document.querySelector('.list [aria-label^="Play Clear Focus"]').click()`);
   check('a second track opens', await waitFor(cdp, `document.querySelector('.player-title')?.textContent === 'Clear Focus'`, 10000));
   await sleep(2400);
   check('second track plays (George)', await waitFor(cdp, `document.querySelector('.player-play')?.getAttribute('aria-label') === 'Pause'`, 5000) && secs(await clock()) >= 2, await clock());
@@ -272,9 +268,15 @@ async function main() {
   await cdp.eval(`document.querySelector('.player-close').click()`);
 
   // ---------- Feedback: mailto opens a mail app when present; without one, details are copied ----------
-  await cdp.eval(`location.hash = '#/today'`);
-  await waitFor(cdp, `document.querySelector('h1')?.textContent.trim() === 'Today'`);
-  await cdp.eval(`document.querySelector('.today-tools .feedback-btn').click()`);
+  // The button is in the header on a tablet and under the big one on a phone.
+  const sendFeedback = async () => {
+    await cdp.eval(`location.hash = '#/today'`);
+    await waitFor(cdp, `window.scrollY === 0 && !!document.querySelector('.go .start')`);
+    await cdp.eval(`[...document.querySelectorAll('.feedback-btn')].find((b) => b.checkVisibility()).click()`);
+  };
+  await cdp.eval(`document.querySelector('.mini-icon[aria-label="Close player"]')?.click()`);
+  await sleep(400);
+  await sendFeedback();
   await sleep(1800);
   const topAfterMail = sh('dumpsys', 'activity', 'activities');
   const mailOpened = /topResumedActivity=.*(gm|mail|outlook)/i.test(topAfterMail);
@@ -294,12 +296,10 @@ async function main() {
     await sleep(700);
     sh('am', 'start', '-n', `${PKG}/.MainActivity`);
     await sleep(800);
-    await cdp.eval(`location.hash = '#/today'`);
   } else {
     check('no mail app installed; fallback runs directly', true);
   }
-  await waitFor(cdp, `document.querySelector('h1')?.textContent.trim() === 'Today'`);
-  await cdp.eval(`document.querySelector('.today-tools .feedback-btn').click()`);
+  await sendFeedback();
   const gotToast = await waitFor(cdp, `!!document.querySelector('.feedback-toast')`, 6000);
   const toast = await cdp.eval(`document.querySelector('.feedback-toast')?.textContent || ''`);
   check('feedback fallback toast appears when no mail app is available', gotToast && toast.includes('No mail app opened'), toast || 'no toast');

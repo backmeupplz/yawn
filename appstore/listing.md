@@ -21,7 +21,7 @@ Non-sleep deep rest for a tired afternoon or a restless night:
 MEDITATION
 Guided practices from 3 to 12 minutes, plus an unguided timer:
 • 3-Minute Reset, Loving Kindness, Sleep Meditation, Walking Meditation, Golden Light Qigong, Poem Meditation, and Mindfulness of the Breath
-• Timer with 5 to 45 minute presets (or any length from 1 to 120 minutes), silence, rain, ocean, or brown noise, an optional interval bell, and a closing bell
+• Timer for any length from 1 to 120 minutes, with silence, rain, ocean, or brown noise, an optional interval bell, and a closing bell
 
 HYPNOSIS
 Spiegel-inspired self-hypnosis, written for Yawn:
@@ -37,7 +37,7 @@ FEATURES
 • Works offline — every recording is inside the app
 • Plays in the background, with the screen off
 • Chapters for Yawn sessions, ±15 seconds, and resume where you left off
-• A gentle timer pill keeps your sit reachable while you browse
+• A small player keeps your recording or timer reachable while you browse
 • Light and dark themes
 • No account, no ads, no subscriptions, no tracking. Your practice history stays on your device.
 

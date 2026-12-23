@@ -1,0 +1,620 @@
+[
+  {
+    "id": "yawn-ten-minute-reset-10",
+    "pillar": "nsdr",
+    "duration": 600,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Serena",
+    "ai": true,
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "yawn-ten-minute-reset-10.7ae4522f.mp3",
+      "bytes": 9601042,
+      "sha256": "7ae4522f08cb51e53c1cde0aec6fba690f5fb2de6d9504d5b64ad71ee4320683"
+    },
+    "chapters": [
+      0,
+      109,
+      393,
+      552
+    ],
+    "license": null
+  },
+  {
+    "id": "yawn-deep-rest-20",
+    "pillar": "nsdr",
+    "duration": 1200,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Serena",
+    "ai": true,
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "yawn-deep-rest-20.09e10acd.mp3",
+      "bytes": 19201150,
+      "sha256": "09e10acd50e1f06d45ca0fe25428b98739939ddb2b2284c900a7657799179f7d"
+    },
+    "chapters": [
+      0,
+      113,
+      481,
+      1101
+    ],
+    "license": null
+  },
+  {
+    "id": "yawn-clear-focus-8",
+    "pillar": "hypnosis",
+    "duration": 480,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "George",
+    "ai": true,
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "yawn-clear-focus-8.c692e2c0.mp3",
+      "bytes": 7680933,
+      "sha256": "c692e2c0a2976bf329dfb1f72a1fcca05a1e838d37ad4369d7238435625c40e0"
+    },
+    "chapters": [
+      0,
+      46,
+      142,
+      195,
+      367,
+      444
+    ],
+    "license": null
+  },
+  {
+    "id": "yawn-two-minute-reset",
+    "pillar": "hypnosis",
+    "duration": 120,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Serena",
+    "ai": true,
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "yawn-two-minute-reset.8eb0c523.mp3",
+      "bytes": 1921041,
+      "sha256": "8eb0c5236684d4b190446f1a96e14225029f6088e4074098a6653620c740ed1b"
+    },
+    "chapters": [
+      0,
+      30,
+      74
+    ],
+    "license": null
+  },
+  {
+    "id": "yawn-softening-stress-10",
+    "pillar": "hypnosis",
+    "duration": 600,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Lily",
+    "ai": true,
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "yawn-softening-stress-10.0d141e38.mp3",
+      "bytes": 9601043,
+      "sha256": "0d141e38eb43fdca15ef5c66963b8d4154ca948dfa27e821a4e1257aa3da0ef6"
+    },
+    "chapters": [
+      0,
+      51,
+      204,
+      294,
+      451,
+      555
+    ],
+    "license": null
+  },
+  {
+    "id": "yawn-nightfall-15",
+    "pillar": "hypnosis",
+    "duration": 900,
+    "sleep": true,
+    "source": "yawn",
+    "voice": "George",
+    "ai": true,
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "yawn-nightfall-15.f1c9e54a.mp3",
+      "bytes": 14401297,
+      "sha256": "f1c9e54a9f864dc0d9d40a5c2dcc81ca8c1e4e4cd8cc723f6d9cbbb50b7cea08"
+    },
+    "chapters": [
+      0,
+      241,
+      369
+    ],
+    "license": null
+  },
+  {
+    "id": "yawn-one-minute-pause",
+    "pillar": "meditation",
+    "duration": 60,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "George",
+    "ai": true,
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "yawn-one-minute-pause.166e28b8.mp3",
+      "bytes": 960989,
+      "sha256": "166e28b8225bbeadcba4313f3736ab2f81b6090d256fd7cf7f2b117ed88e33fd"
+    },
+    "chapters": [
+      0
+    ],
+    "license": null
+  },
+  {
+    "id": "yawn-three-minute-breathing-space",
+    "pillar": "meditation",
+    "duration": 180,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Serena",
+    "ai": true,
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "yawn-three-minute-breathing-space.5c65e18c.mp3",
+      "bytes": 2881103,
+      "sha256": "5c65e18c44dcd7ca5831e417513b234ae751a443c149ea97c64b27064a75440e"
+    },
+    "chapters": [
+      0,
+      42,
+      127
+    ],
+    "license": null
+  },
+  {
+    "id": "yawn-four-minute-body-scan",
+    "pillar": "nsdr",
+    "duration": 240,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Serena",
+    "ai": true,
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "yawn-four-minute-body-scan.3e0f7180.mp3",
+      "bytes": 3841149,
+      "sha256": "3e0f71805cf13718a7ea9bfa47d20273be70ecb477e66f4655d29d4e4e77040e"
+    },
+    "chapters": [
+      0,
+      31,
+      124,
+      210
+    ],
+    "license": null
+  },
+  {
+    "id": "yawn-five-minute-grounding",
+    "pillar": "meditation",
+    "duration": 300,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Lily",
+    "ai": true,
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "yawn-five-minute-grounding.eae3cb61.mp3",
+      "bytes": 4801202,
+      "sha256": "eae3cb61ca34950f2567816106afb62b9496e9901065a90e1d0bd3a089169ae2"
+    },
+    "chapters": [
+      0,
+      63,
+      148,
+      265
+    ],
+    "license": null
+  },
+  {
+    "id": "yawn-six-minute-reset",
+    "pillar": "hypnosis",
+    "duration": 360,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Serena",
+    "ai": true,
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "yawn-six-minute-reset.cb14de9f.mp3",
+      "bytes": 5761250,
+      "sha256": "cb14de9faed5b2f13f997acae76ed0a700c97587d852c467c23fdb3787fbe7fe"
+    },
+    "chapters": [
+      0,
+      99,
+      195,
+      248,
+      303
+    ],
+    "license": null
+  },
+  {
+    "id": "yawn-seven-minute-unwind",
+    "pillar": "meditation",
+    "duration": 420,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "George",
+    "ai": true,
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "yawn-seven-minute-unwind.cd4c7578.mp3",
+      "bytes": 6721303,
+      "sha256": "cd4c7578c87b8cc4fed64fddc6386a57db691253faabf114268868faba46adf2"
+    },
+    "chapters": [
+      0,
+      109,
+      241,
+      358
+    ],
+    "license": null
+  },
+  {
+    "id": "yawn-nine-minute-reset",
+    "pillar": "nsdr",
+    "duration": 540,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Serena",
+    "ai": true,
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "yawn-nine-minute-reset.c62b25a0.mp3",
+      "bytes": 8640989,
+      "sha256": "c62b25a0123d46e9fe48833bc44912eb7d8fd3b3822abe72104dc425c3eeed06"
+    },
+    "chapters": [
+      0,
+      92,
+      311,
+      500
+    ],
+    "license": null
+  },
+  {
+    "id": "yawn-twelve-minute-open-awareness",
+    "pillar": "meditation",
+    "duration": 720,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Lily",
+    "ai": true,
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "yawn-twelve-minute-open-awareness.ec8cb4f3.mp3",
+      "bytes": 11521155,
+      "sha256": "ec8cb4f3fdfe677f0d8b425f081afea2c09b070322d72fe597479d2f57c17e34"
+    },
+    "chapters": [
+      0,
+      105,
+      257,
+      639
+    ],
+    "license": null
+  },
+  {
+    "id": "yawn-twenty-five-minute-deep-rest",
+    "pillar": "nsdr",
+    "duration": 1500,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Serena",
+    "ai": true,
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "yawn-twenty-five-minute-deep-rest.fabd603a.mp3",
+      "bytes": 24000994,
+      "sha256": "fabd603a6fd92f04e16b60cc5b6d2e3da8fea381fe6a5a0eb5c4e4ec6ae6172f"
+    },
+    "chapters": [
+      0,
+      199,
+      667,
+      1034,
+      1388
+    ],
+    "license": null
+  },
+  {
+    "id": "yawn-thirty-minute-deep-rest",
+    "pillar": "nsdr",
+    "duration": 1800,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "George",
+    "ai": true,
+    "model": "eleven_multilingual_v2",
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "yawn-thirty-minute-deep-rest.f8ae1a79.mp3",
+      "bytes": 28801255,
+      "sha256": "f8ae1a79aabe3574b4431fe297dc2e1c0f8ee4a2f943bf93c9d701467ee82d8f"
+    },
+    "chapters": [
+      0,
+      215,
+      696,
+      1705
+    ],
+    "license": null
+  },
+  {
+    "id": "open-yoga-nidra-chakras",
+    "pillar": "nsdr",
+    "duration": 2008.8,
+    "sleep": false,
+    "source": "open",
+    "voice": "Amy Carr Hilton",
+    "ai": false,
+    "model": null,
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "open-yoga-nidra-chakras.d4c62cb0.mp3",
+      "bytes": 28124294,
+      "sha256": "d4c62cb0caef66a63909f66b5117360b99a03cab11b9d3dccbb8dd736bad8217"
+    },
+    "chapters": [],
+    "license": {
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Amy Carr Hilton",
+      "sourceName": "Internet Archive",
+      "sourceUrl": "https://archive.org/details/YogaNidra-WalkThruTheChakras",
+      "modifications": "Background noise reduced (RNNoise), loudness-normalized, leading and trailing silence trimmed, re-encoded as MP3."
+    }
+  },
+  {
+    "id": "open-doggo-3-min-reset",
+    "pillar": "meditation",
+    "duration": 180.63,
+    "sleep": false,
+    "source": "open",
+    "voice": "Hello Doggo",
+    "ai": false,
+    "model": null,
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "open-doggo-3-min-reset.c2d0fc0b.mp3",
+      "bytes": 2529896,
+      "sha256": "c2d0fc0b3104b5f20073006c9e5a49a299e895d1f9efec44d3ea419164a1ba20"
+    },
+    "chapters": [],
+    "license": {
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Hello Doggo",
+      "sourceName": "Hello Doggo · The Garden",
+      "sourceUrl": "https://hellodoggo.ai/garden/",
+      "modifications": "Loudness-normalized and re-encoded as MP3."
+    }
+  },
+  {
+    "id": "open-yonten-mindfulness",
+    "pillar": "meditation",
+    "duration": 738.42,
+    "sleep": false,
+    "source": "open",
+    "voice": "Ven. Lozang Yonten",
+    "ai": false,
+    "model": null,
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "open-yonten-mindfulness.557aa67d.mp3",
+      "bytes": 10338869,
+      "sha256": "557aa67d71ace019db0e038136d7db781489f355af398e7189b4fcc9bdd180d0"
+    },
+    "chapters": [],
+    "license": {
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Venerable Lozang Yonten",
+      "sourceName": "Internet Archive",
+      "sourceUrl": "https://archive.org/details/5MinuteMindfulnessMeditation-WithShortIntroAndConclusion",
+      "modifications": "Background noise reduced (RNNoise), loudness-normalized, leading and trailing silence trimmed, re-encoded as MP3."
+    }
+  },
+  {
+    "id": "open-doggo-loving-kindness",
+    "pillar": "meditation",
+    "duration": 311.48,
+    "sleep": false,
+    "source": "open",
+    "voice": "Hello Doggo",
+    "ai": false,
+    "model": null,
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "open-doggo-loving-kindness.c774e386.mp3",
+      "bytes": 4361760,
+      "sha256": "c774e3860835e3a4ccb49fbb977cda50ad9d577d657276126ad8b7da2357b2ce"
+    },
+    "chapters": [],
+    "license": {
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Hello Doggo",
+      "sourceName": "Hello Doggo · The Garden",
+      "sourceUrl": "https://hellodoggo.ai/garden/",
+      "modifications": "Loudness-normalized and re-encoded as MP3."
+    }
+  },
+  {
+    "id": "open-doggo-sleep-meditation",
+    "pillar": "meditation",
+    "duration": 315.23,
+    "sleep": true,
+    "source": "open",
+    "voice": "Hello Doggo",
+    "ai": false,
+    "model": null,
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "open-doggo-sleep-meditation.e9fb2640.mp3",
+      "bytes": 4414423,
+      "sha256": "e9fb264008a5c6c55fbabc00208b776c899cef7602edd76e6a273dc788cd8180"
+    },
+    "chapters": [],
+    "license": {
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Hello Doggo",
+      "sourceName": "Hello Doggo · The Garden",
+      "sourceUrl": "https://hellodoggo.ai/garden/",
+      "modifications": "Loudness-normalized and re-encoded as MP3."
+    }
+  },
+  {
+    "id": "open-doggo-walking-meditation",
+    "pillar": "meditation",
+    "duration": 268.42,
+    "sleep": false,
+    "source": "open",
+    "voice": "Hello Doggo",
+    "ai": false,
+    "model": null,
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "open-doggo-walking-meditation.c554021d.mp3",
+      "bytes": 3759065,
+      "sha256": "c554021db8a92ef6c8796176f3bd1134aab3f4a681d48f3dcacec5d7d14b32e5"
+    },
+    "chapters": [],
+    "license": {
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Hello Doggo",
+      "sourceName": "Hello Doggo · The Garden",
+      "sourceUrl": "https://hellodoggo.ai/garden/",
+      "modifications": "Loudness-normalized and re-encoded as MP3."
+    }
+  },
+  {
+    "id": "open-doggo-golden-light-qigong",
+    "pillar": "meditation",
+    "duration": 413.26,
+    "sleep": false,
+    "source": "open",
+    "voice": "Hello Doggo",
+    "ai": false,
+    "model": null,
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "open-doggo-golden-light-qigong.b367b85d.mp3",
+      "bytes": 5786952,
+      "sha256": "b367b85d49ad724fec6e3860c94f58b1c1cc700861f9662d34161b84bce10b77"
+    },
+    "chapters": [],
+    "license": {
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Hello Doggo",
+      "sourceName": "Hello Doggo · The Garden",
+      "sourceUrl": "https://hellodoggo.ai/garden/",
+      "modifications": "Loudness-normalized and re-encoded as MP3."
+    }
+  },
+  {
+    "id": "open-doggo-poem-barter",
+    "pillar": "meditation",
+    "duration": 415.38,
+    "sleep": false,
+    "source": "open",
+    "voice": "Hello Doggo",
+    "ai": false,
+    "model": null,
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "open-doggo-poem-barter.fbea6a8a.mp3",
+      "bytes": 5816579,
+      "sha256": "fbea6a8ae07a7c7ee5e65aaf18910accd48423b48ea26d4f6e5b52d4133b73d2"
+    },
+    "chapters": [],
+    "license": {
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Hello Doggo (poem: Sara Teasdale, public domain)",
+      "sourceName": "Hello Doggo · The Garden",
+      "sourceUrl": "https://hellodoggo.ai/garden/",
+      "modifications": "Loudness-normalized and re-encoded as MP3."
+    }
+  },
+  {
+    "id": "open-hypnosis-for-stress",
+    "pillar": "hypnosis",
+    "duration": 1075.49,
+    "sleep": false,
+    "source": "open",
+    "voice": "Rachael Towne",
+    "ai": false,
+    "model": null,
+    "language": "en",
+    "added": "2026-12-21",
+    "audio": {
+      "file": "open-hypnosis-for-stress.8b7a0a88.mp3",
+      "bytes": 15058035,
+      "sha256": "8b7a0a88cf34abb7abb270c71ce63ceea05b6788e1495991b72f37b1d2db773b"
+    },
+    "chapters": [],
+    "license": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/licenses/publicdomain/",
+      "author": "Rachael Towne",
+      "sourceName": "Internet Archive",
+      "sourceUrl": "https://archive.org/details/HypnosisForStress18MinutesLong",
+      "modifications": "Background noise reduced (RNNoise), loudness-normalized, leading and trailing silence trimmed, re-encoded as MP3."
+    }
+  }
+]

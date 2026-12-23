@@ -1,0 +1,274 @@
+{
+  "yawn-ten-minute-reset-10": {
+    "title": "10-Minute Reset",
+    "short": "10-Minute Reset",
+    "hook": "A quick midday downshift for a tired afternoon.",
+    "description": "A gentle body scan and breath practice to take the edge off a tired afternoon. Lie down, close your eyes, and let the spotlight of attention soften.",
+    "when": "Best at the afternoon dip, or whenever your brain feels fuzzy.",
+    "chapters": [
+      "Arrive",
+      "Body scan",
+      "Rest here",
+      "Return"
+    ]
+  },
+  "yawn-deep-rest-20": {
+    "title": "20-Minute Deep Rest",
+    "short": "Deep Rest",
+    "hook": "A longer, slower descent for the days you are running on empty.",
+    "description": "A 20-minute NSDR practice for depleted days: after short sleep, a heavy week, or whenever you need a fuller reset. Serena guides you from breath to body to a still lake at dusk.",
+    "when": "Best after a short night, or on a slow weekend afternoon.",
+    "chapters": [
+      "Arrive",
+      "Body scan",
+      "Still lake",
+      "Return"
+    ]
+  },
+  "yawn-clear-focus-8": {
+    "title": "Clear Focus",
+    "short": "Clear Focus",
+    "hook": "Quiet concentration, and a clear next step.",
+    "description": "A Spiegel-inspired self-hypnosis session for focus. Roll your eyes up, let them close, float for a moment, then use a divided screen to set aside distractions and picture the next small step.",
+    "when": "Best before deep work, or when your attention feels scattered.",
+    "chapters": [
+      "Arrive",
+      "Eye-roll induction",
+      "Clear space",
+      "The split screen",
+      "Your cue",
+      "Return"
+    ]
+  },
+  "yawn-two-minute-reset": {
+    "title": "2-Minute Reset",
+    "short": "2-Minute Reset",
+    "hook": "A quick self-hypnosis refresher you can use anywhere, eyes open at the end.",
+    "description": "The eye-roll induction, condensed into two minutes. Look up, let your eyes close, float for a moment, set a cue, and come back. Use it between meetings or whenever you need to step back.",
+    "when": "Best between meetings, or before something that asks for steadiness.",
+    "chapters": [
+      "Eye-roll induction",
+      "Float",
+      "Return"
+    ]
+  },
+  "yawn-softening-stress-10": {
+    "title": "Softening Stress",
+    "short": "Softening Stress",
+    "hook": "Meet stress with a calmer body and a clearer next step.",
+    "description": "A self-hypnosis session for stressful days, inspired by the eye-roll induction and divided-screen technique popularized by Dr. David Spiegel. You will settle your body, picture a safe place, and look at one worry from a calmer distance.",
+    "when": "Best in the evening, or before a conversation you are dreading.",
+    "chapters": [
+      "Arrive",
+      "Eye-roll induction",
+      "Safe place",
+      "The split screen",
+      "Your cue",
+      "Return"
+    ]
+  },
+  "yawn-nightfall-15": {
+    "title": "Nightfall",
+    "short": "Nightfall",
+    "hook": "A slow self-hypnosis descent for the end of the day.",
+    "description": "A fifteen-minute self-hypnosis session for bedtime. There is no count back up and nothing to do at the end. Let the words grow distant, and allow sleep to take over.",
+    "when": "Best in bed, lights out, with headphones or a sleep timer.",
+    "chapters": [
+      "Settle in",
+      "The staircase",
+      "The quiet room"
+    ]
+  },
+  "yawn-one-minute-pause": {
+    "title": "1-Minute Pause",
+    "short": "1-Min Pause",
+    "hook": "One minute to arrive, right where you are.",
+    "description": "A single minute of breathing and attention for the space between things. Eyes open or closed, at a desk, on a train, or just before you walk into a room.",
+    "when": "Best between tasks, or before a meeting.",
+    "chapters": [
+      "Arrive"
+    ]
+  },
+  "yawn-three-minute-breathing-space": {
+    "title": "3-Minute Breathing Space",
+    "short": "Breathing Space",
+    "hook": "Three minutes to step out of autopilot and back into the room.",
+    "description": "A short breathing space in three movements: notice what is here, gather your attention on the breath, and widen out again. No special posture needed.",
+    "when": "Best mid-morning or mid-afternoon, sitting or standing.",
+    "chapters": [
+      "Notice",
+      "Breathe",
+      "Widen"
+    ]
+  },
+  "yawn-four-minute-body-scan": {
+    "title": "4-Minute Body Scan",
+    "short": "Body Scan",
+    "hook": "A brief, complete sweep of the body for a quick lie-down.",
+    "description": "Four minutes of guided body awareness in the NSDR style: a slow sweep from feet to face, with soft breath, for a fast reset when you can lie down or recline.",
+    "when": "Best when you can lie down for a few minutes, or recline in a chair.",
+    "chapters": [
+      "Arrive",
+      "Body scan",
+      "Soften",
+      "Return"
+    ]
+  },
+  "yawn-five-minute-grounding": {
+    "title": "5-Minute Grounding",
+    "short": "Grounding",
+    "hook": "Five minutes to come down from a busy mind and land in the senses.",
+    "description": "A steady grounding practice for scattered moments: feel the support beneath you, tune into sound and touch, and let the breath gather you back. Eyes open or closed.",
+    "when": "Best after a stressful call, or whenever you feel pulled in several directions.",
+    "chapters": [
+      "Arrive",
+      "Land",
+      "Gather",
+      "Carry"
+    ]
+  },
+  "yawn-six-minute-reset": {
+    "title": "6-Minute Reset",
+    "short": "6-Minute Reset",
+    "hook": "A longer self-hypnosis reset for the middle of the day.",
+    "description": "Six minutes of Spiegel-inspired self-hypnosis: the eye-roll induction, a safe place, a divided screen for one nagging thought, and a simple cue to carry back.",
+    "when": "Best before a difficult conversation, or when the day has scattered you.",
+    "chapters": [
+      "Eye-roll induction",
+      "Float",
+      "The split screen",
+      "Your cue",
+      "Return"
+    ]
+  },
+  "yawn-seven-minute-unwind": {
+    "title": "7-Minute Unwind",
+    "short": "Unwind",
+    "hook": "Seven minutes to put the working day down and soften into the evening.",
+    "description": "A gentle evening practice for the gap between work and home: slow breathing, a kind review of the day, and a simple letting-go into the night.",
+    "when": "Best at the end of the workday, before dinner or bed.",
+    "chapters": [
+      "Arrive",
+      "Review the day",
+      "Soften",
+      "Let go"
+    ]
+  },
+  "yawn-nine-minute-reset": {
+    "title": "9-Minute Reset",
+    "short": "9-Minute Reset",
+    "hook": "A compact NSDR reset for a tired body and a busy mind.",
+    "description": "Nine minutes of NSDR: breath, a warm body scan, and a short rest in stillness. The 10-Minute Reset is a little longer; this one fits into the gaps of a full day.",
+    "when": "Best in the late afternoon, or after a long stretch at a screen.",
+    "chapters": [
+      "Arrive",
+      "Body scan",
+      "Rest here",
+      "Return"
+    ]
+  },
+  "yawn-twelve-minute-open-awareness": {
+    "title": "12-Minute Open Awareness",
+    "short": "Open Awareness",
+    "hook": "Twelve minutes of open, unhurried awareness — no object, no effort.",
+    "description": "A longer sitting practice that moves from the breath to open awareness: resting in the space around thoughts and sounds without following any of them. Lily guides you gently out at the end.",
+    "when": "Best when you want to sit a little longer, in the morning or at dusk.",
+    "chapters": [
+      "Settle",
+      "Breath",
+      "Open awareness",
+      "Return"
+    ]
+  },
+  "yawn-twenty-five-minute-deep-rest": {
+    "title": "25-Minute Deep Rest",
+    "short": "Long Deep Rest",
+    "hook": "A long, unhurried NSDR for a real reset when you have twenty-five minutes.",
+    "description": "Twenty-five minutes of non-sleep deep rest: a slow body scan, the breath, and a long rest in a quiet garden at night. The 20-Minute Deep Rest is a little shorter; this one gives you more time to let go.",
+    "when": "Best when you need a fuller reset, or after a short night.",
+    "chapters": [
+      "Arrive",
+      "Body scan",
+      "The night garden",
+      "Rest here",
+      "Return"
+    ]
+  },
+  "yawn-thirty-minute-deep-rest": {
+    "title": "30-Minute Deep Rest",
+    "short": "30-Min Deep Rest",
+    "hook": "Half an hour of guided deep rest for the end of a long day.",
+    "description": "A thirty-minute NSDR with George: breath, body, and a slow descent to a quiet shore at dusk. Enough time for the mind to truly slow down, and a gentle return at the end.",
+    "when": "Best on a slow evening, or when you can give yourself half an hour.",
+    "chapters": [
+      "Arrive",
+      "Body scan",
+      "The shore at dusk",
+      "Return"
+    ]
+  },
+  "open-yoga-nidra-chakras": {
+    "title": "Yoga Nidra: Walk Through the Chakras",
+    "short": "Yoga Nidra",
+    "hook": "A traditional yoga nidra journey through the body and its energy centres — the original non-sleep deep rest.",
+    "description": "Amy Carr Hilton guides a full-length yoga nidra: settling into stillness, rotating awareness through the body, and travelling through the chakras with gentle imagery. Yoga nidra is the classic practice behind the modern term NSDR.",
+    "when": "Best when you have half an hour and somewhere quiet to lie down."
+  },
+  "open-doggo-3-min-reset": {
+    "title": "3-Minute Reset",
+    "short": "3-Minute Reset",
+    "hook": "A short pause you can take anywhere, sitting or standing, eyes open or closed.",
+    "description": "Feel your feet, lengthen your exhale, name what is here, and choose the next small step. A complete reset in the time it takes to boil the kettle.",
+    "when": "Best between tasks, or whenever you need to start again."
+  },
+  "open-yonten-mindfulness": {
+    "title": "Mindfulness of the Breath",
+    "short": "Mindfulness of the Breath",
+    "hook": "A calm, secular breath meditation with a short introduction and closing.",
+    "description": "Ven. Lozang Yonten guides a traditional mindfulness-of-breath practice in plain, modern language, without religious jargon. The recording is quiet and unhurried, with a short introduction and a closing bell.",
+    "when": "Best when you want to sit for a little longer."
+  },
+  "open-doggo-loving-kindness": {
+    "title": "Loving Kindness",
+    "short": "Loving Kindness",
+    "hook": "Simple wishes of kindness, offered first to yourself and then outward.",
+    "description": "A warm, unhurried loving-kindness practice. Quietly repeat a few simple phrases, beginning with yourself and widening the circle from there. Nothing needs to be forced.",
+    "when": "Best on a heavy day, or before time with people you find challenging."
+  },
+  "open-doggo-sleep-meditation": {
+    "title": "Sleep Meditation",
+    "short": "Sleep Meditation",
+    "hook": "A gentle practice for making a little room for sleep.",
+    "description": "Lie down in bed, let the pillow take the weight of your head, and follow a slow breathing and body-softening practice. If you drift off before the end, that is exactly the point.",
+    "when": "Best in bed, with the lights low or off."
+  },
+  "open-doggo-walking-meditation": {
+    "title": "Walking Meditation",
+    "short": "Walking Meditation",
+    "hook": "A slow walk along a short path, with your eyes open and your attention easy.",
+    "description": "Find a safe path of ten or fifteen steps — a hallway, a room, a garden path, or a quiet stretch of ground. Keep your eyes open, let your gaze rest a few steps ahead, and let each step bring you back.",
+    "when": "Best when sitting still feels too small."
+  },
+  "open-doggo-golden-light-qigong": {
+    "title": "Golden Light Qigong",
+    "short": "Golden Light Qigong",
+    "hook": "A gentle standing practice of slow movements and golden light.",
+    "description": "A few slow, flowing movements with the image of golden light, done standing or from the front edge of a chair. Move gently and never past the point of comfort.",
+    "when": "Best when you have been sitting for too long."
+  },
+  "open-doggo-poem-barter": {
+    "title": "Poem Meditation: Barter",
+    "short": "Poem Meditation",
+    "hook": "Sara Teasdale’s “Barter”, read slowly, then a few quiet minutes to notice what is already here.",
+    "description": "A poem, read slowly, becomes a meditation. Hello Doggo reads Sara Teasdale’s “Barter” and opens a gentle reflection on the things that make a life — and what it would mean to notice them now.",
+    "when": "Best with a cup of something warm."
+  },
+  "open-hypnosis-for-stress": {
+    "title": "Hypnosis for Stress",
+    "short": "Hypnosis for Stress",
+    "hook": "A traditional hypnosis session for deep relaxation and stress relief.",
+    "description": "Rachael Towne guides a classic eye-fixation induction, progressive relaxation from head to toe, and suggestions for calm, then counts you gently back to full alertness. A piece of classic hypnosis history, released to the public domain by its creator.",
+    "when": "Best when you can sit or lie somewhere quiet for twenty minutes.",
+    "note": "Classic eye-fixation induction — not the Spiegel eye-roll method."
+  }
+}

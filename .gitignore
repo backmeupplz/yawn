@@ -20,3 +20,5 @@ ios/UITests/YawnUITests.xcodeproj
 ios/App/DerivedData
 xcuserdata
 __pycache__
+/media/
+/public/catalogue/

@@ -49,7 +49,7 @@ How the bed is made (`src/bed/`):
 - **You** — the week, practice totals, how the latest 20 rated sessions felt, recent sessions, feedback button, links, local history reset.
 - **Credits & licenses** — 9 open recordings with creator/source/license/edits, 16 original Yawn voiceovers, sound/type/picture credits, open-source links, health disclaimer, privacy & support links.
 - **Feedback** — a **Send feedback…** button in the header (under the start button on phones), in the footer, and in You settings, matching the other Borodutch apps: opens a pre-filled email to `support@borodutch.com` with subject `Yawn feedback (<platform> <version>)` and App / System / Device / Language details. If no mail app opens, the same text is copied to the clipboard with a toast.
-- **Store badges** (`Stores.tsx`) — in the header, or after the first screen where that has no room, and in the footer; never inside the apps. Google Play is live; once Apple approves the app, set `live: true` for the App Store.
+- **Store badges** (`Stores.tsx`) — in the header, or after the first screen where that has no room, and in the footer; never inside the apps.
 - **PWA** — manifest, icons, service worker precaching the hashed build with its font and cloth (offline reload works after first visit), absolute canonical + OG/Twitter tags, 1200×630 OG image, `robots.txt`, `sitemap.xml`, `/privacy`, `/support`.
 - **Static help pages** — `public/privacy.html`, `public/support.html` (served at `/privacy` and `/support` by Caddy).
 

@@ -191,7 +191,7 @@ option { color: #111; background: #fff; }
 
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; padding: 48px var(--pad) calc(48px + var(--mini) + var(--safe-bottom)); }
 .foot p:first-child { max-width: 70ch; }
-.stores + .links { flex-basis: 100%; }
+.stores + .links, .foot .sister { flex-basis: 100%; }
 
 /* How it felt: asked at the end, charted on You. */
 .feelings { display: flex; gap: 10px; margin-top: 16px; }

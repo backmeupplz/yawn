@@ -6,6 +6,7 @@ import { BY_LENGTH, OPEN_TRACK_COUNT } from '../data/catalog';
 import { PILLARS } from '../data/pillars';
 import { follow } from '../hooks/useRoute';
 import { clamp, formatClock } from '../lib/format';
+import { isNativePlatform } from '../lib/native';
 import { MARKS } from '../lib/ruler';
 import { minutesOf, readBy, rulerName, spoken } from '../lib/tracks';
 import { usePlayer } from '../state/PlayerContext';
@@ -173,6 +174,12 @@ export function RestPage({ timing, pos, steps, minutes, pillar, near, track, pic
           <a href="/credits" onClick={follow}>Credits &amp; licenses</a>
           <FeedbackButton />
         </p>
+        {!isNativePlatform() && (
+          <p className="sister">
+            Also from Borodutch Labs: <a href="https://getplaintext.org/">Plaintext</a> is our open-source, post-quantum password manager where the server only stores ciphertext,
+            free to self-host or $3.49 a year on Plaintext Cloud.
+          </p>
+        )}
       </footer>
     </>
   );

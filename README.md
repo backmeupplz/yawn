@@ -55,7 +55,7 @@ How the bed is made (`src/bed/`):
 
 ## Native apps (iOS and Android)
 
-The same web app ships as universal native apps through Capacitor 9. Every recording, sound, font, and page is bundled inside the app, so both apps work fully offline. App ID: `com.borodutch.yawn`; 1.1.0 (build 2, Android versionCode 2) is live on Google Play and waiting for review on the App Store (released automatically once approved).
+The same web app ships as universal native apps through Capacitor 9. Every recording, sound, font, and page is bundled inside the app, so both apps work fully offline. App ID: `com.borodutch.yawn`; 1.2.0 (versionCode 3) is on the Forgejo release and Plain APK and was sent to Google Play on 2026-12-23; the App Store is still reviewing 1.1.0 (build 2, released automatically once approved).
 
 - **iOS** (`ios/App`, SwiftUI + WKWebView, iOS 16+): `TARGETED_DEVICE_FAMILY = "1,2"` (iPhone + iPad), all orientations, iPhone Duo compatible (short 466×678 viewport); `UIBackgroundModes: audio` plus `AVAudioSession(.playback)` set at launch so tracks play with the screen off; `PrivacyInfo.xcprivacy` declares no tracking and no collection; `ITSAppUsesNonExemptEncryption = false`.
 - **Android** (`android/`, Capacitor BridgeActivity, minSdk 26 / targetSdk 37): phone, 7" and 10" tablets, and foldables (inner and cover displays); no orientation lock; `configChanges` keeps state across rotation and folding. `PlaybackService` is a `mediaPlayback` foreground service with a quiet ongoing notification and partial wake lock, started/stopped from the player so audio keeps playing with the screen off; `POST_NOTIFICATIONS` is requested on first playback (playback starts even if declined). `allowBackup="false"` and `data_extraction_rules.xml` keep localStorage on the device only. Checked on `rc-phone` (1080×2160), `rc-7in` (1200×1920), `rc-tablet` (2560×1600, rotated 1600×2560), and `rc-fold` (2208×1840 inner display).
@@ -268,7 +268,8 @@ node scripts/android-store-shots.mjs emulator-5554 phone fastlane/metadata/andro
 
 ## Known gaps
 
-- The stores still have 1.1.0 with the old design. 1.2.0 (the bed, sections by length, how it felt, and the new icon) is on the web only; a store release needs new screenshots from the two capture scripts.
+- Both store listings still show the old design: they need new screenshots from the two capture scripts and new texts, sent with `listings.yml`. iOS 1.2.0 is held by `STORE_APPSTORE_PAUSED` until Apple approves 1.1.0; then remove the variable and run the Release workflow on `v1.2.0` with `appstore-only`.
+- On an emulator with the 2023 WebView 113 (the android-34 image) the bed is black: the canvas made at startup never gets a working buffer. WebView 145 (android-37.0) draws it, so check visuals there.
 - The 4 Spiegel-inspired sessions are AI-voiced originals, not recordings by Dr. Spiegel. They can be re-recorded with a human voice later without changing the app.
 - Web history and settings are per-browser; there is no account or sync between web and mobile.
 - Android keeps audio alive with a foreground service and ongoing notification; lock-screen transport controls come from the system media session of the WebView/Chromium build and may vary by OEM.

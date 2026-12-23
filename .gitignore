@@ -19,3 +19,4 @@ ios/UITests/build
 ios/UITests/YawnUITests.xcodeproj
 ios/App/DerivedData
 xcuserdata
+__pycache__

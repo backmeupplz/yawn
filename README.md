@@ -75,6 +75,18 @@ bash ios/release.sh 1.2.0 3 --no-upload      # -> ios/build/export/App.ipa
 cd android && ./gradlew assembleDebug bundleRelease
 ```
 
+### Releasing
+
+`.forgejo/workflows/release.yml` (the same pipeline as Raincity and the other apps) ships everything from one release:
+
+1. Bump `versionName`/`versionCode` in `android/app/build.gradle` and write `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (both stores show it). The iOS version and build number come from there.
+2. Merge, then `tea release create --repo backmeupplz/yawn --tag vX.Y.Z --target main --title vX.Y.Z`.
+3. The signed `yawn-X.Y.Z.apk` and `yawn.apk` land on the release, where [Plain APK](https://plainapk.com) installs and updates from; the bundle goes to Google Play and the iOS build to App Review. A version still in review is replaced.
+
+Repo variables `STORE_APPSTORE_PAUSED` / `STORE_PLAY_PAUSED` = `true` hold a store back: the release still publishes the APK. Remove the variable and run the workflow by hand on the same tag (`appstore-only`, `play-only`) to send it later. Mode `dry-run` builds everything and publishes nothing. `listings.yml` sends the store texts and screenshots. Without a `GH_MIRROR_TOKEN` secret the APK is only on the Forgejo release.
+
+The APK is signed with the upload key and Google Play's copy with Play's own, so neither updates the other: switching means uninstalling first.
+
 Store assets live in the repo in the shared Borodutch layout (`~/code/absplus/.github/scripts/listings.py` reads them):
 
 - `appstore/listing.md`, `appstore/screenshots/en-US/*.png` (6.9" iPhone 1320×2868), `appstore/screenshots/en-US/ipad-13/*.png` (13" iPad 2064×2752)
@@ -195,7 +207,8 @@ android/
   app/build.gradle        release signing via keystore.properties; versionName 1.2.0, versionCode 3
 appstore/, fastlane/      store listings + screenshots
 assets/                   splash screens for capacitor-assets
-capacitor.config.ts, Dockerfile, Caddyfile, .dockerignore, .forgejo/workflows/ci.yml
+capacitor.config.ts, Dockerfile, Caddyfile, .dockerignore, .forgejo/workflows/{ci,release,listings}.yml
+.github/scripts/          release scripts shared with the sister apps
 ```
 
 ## Audio pipeline

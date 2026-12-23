@@ -1,4 +1,4 @@
-import { BASE, run } from './lib/browser.mjs';
+import { BASE, playing, run } from './lib/browser.mjs';
 
 const viewports = [
   { name: 'phone', width: 390, height: 844, isMobile: true },
@@ -50,6 +50,30 @@ await run(async ({ open, check }) => {
       });
       check(`${name} ${route}`, res.over <= 1 && !res.low && !res.covered && !res.crossed, res.over > 1 || res.low || res.covered || res.crossed ? `overflow=${res.over} start below the screen=${res.low} list under start=${res.covered} choices above the foot=${res.crossed} ${res.bad.join(' | ')}` : '');
     }
+    // Lying down, and at the end of a session: everything in the player is on the screen, and nothing lies on anything else.
+    const lying = () =>
+      page.evaluate(() => {
+        const bad = [];
+        const seen = [...document.querySelectorAll('.player :is(button, h2, .what p, .seek, .clock)')].map((el) => ({ el, r: el.getBoundingClientRect() })).filter(({ r }) => r.width && r.height);
+        const name = (el) => (el.getAttribute('aria-label') || el.textContent).trim().slice(0, 24);
+        for (const { el, r } of seen) if (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1 || el.scrollWidth > el.clientWidth + 1) bad.push(`${name(el)} is cut off`);
+        for (const [i, a] of seen.entries())
+          for (const b of seen.slice(i + 1))
+            if (!a.el.contains(b.el) && !b.el.contains(a.el) && Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left) > 2 && Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top) > 2) bad.push(`${name(a.el)} lies on ${name(b.el)}`);
+        return bad;
+      });
+    await page.goto(`${BASE}/yawn-ten-minute-reset-10`, { waitUntil: 'networkidle' });
+    await page.locator('.go .start').first().click();
+    await playing(page);
+    const playingBad = await lying();
+    check(`${name} player`, !playingBad.length, playingBad.join(' | '));
+    await page.locator('.seek').evaluate((el) => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, el.max - 1);
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await page.locator('.after').waitFor({ timeout: 15000 });
+    const doneBad = await lying();
+    check(`${name} after a session`, !doneBad.length, doneBad.join(' | '));
     await page.context().close();
   }
 });

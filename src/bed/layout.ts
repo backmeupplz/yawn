@@ -36,7 +36,7 @@ export function layoutFor(W: number, H: number): Layout {
   return {
     W, H, phone, pad, shape,
     word: [pad, top, w, h],
-    hi: top + h * 0.06,
+    hi: top + h * (side ? 0.15 : 0.06), // beside the word is the ruler, and its first line keeps clear of the header
     lo: top + h * (side ? 0.95 : 0.86),
     foot: top + h,
     week: H * (low ? 0.72 : 0.62),

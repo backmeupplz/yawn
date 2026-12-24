@@ -1,0 +1,504 @@
+{
+  "yawn-ten-minute-reset-10": {
+    "title": "Air Surut",
+    "short": "Air Surut",
+    "hook": "Laut surut, dan membawa semua usaha bersamanya.",
+    "description": "Kamu berbaring di pantai yang luas sementara air surut dari dahimu, bahumu, tanganmu. Saat air sudah jauh, tidak ada lagi yang perlu dilakukan, di suatu tempat antara terjaga dan tidur, sampai ombak kecil pertama kembali.",
+    "when": "Paling pas saat lesu di siang hari, atau setelah lama menatap layar.",
+    "chapters": [
+      "Air mulai surut",
+      "Menjauh",
+      "Air rendah",
+      "Kembali"
+    ]
+  },
+  "yawn-deep-rest-20": {
+    "title": "Kereta yang Pelan",
+    "short": "Kereta yang Pelan",
+    "hook": "Satu ranjang untukmu sendiri di kereta malam yang tidak pernah terburu-buru.",
+    "description": "Kereta berhenti di stasiun-stasiun kecil, dan masing-masing adalah bagian dari dirimu: satu lampu di peron, lalu ia tertinggal di belakang. Setelah stasiun terakhir hanya ada padang terbuka dan istirahat yang panjang. Kamu akan dibangunkan tepat waktu.",
+    "when": "Paling pas setelah malam yang pendek, atau di sore akhir pekan yang santai.",
+    "chapters": [
+      "Gerbong tidur",
+      "Stasiun-stasiun",
+      "Padang terbuka",
+      "Tiba"
+    ]
+  },
+  "yawn-clear-focus-8": {
+    "title": "Fokus Jernih",
+    "short": "Fokus Jernih",
+    "hook": "Konsentrasi yang tenang, dan langkah berikutnya yang jelas.",
+    "description": "Sesi hipnosis diri untuk fokus, terinspirasi dari Spiegel. Arahkan mata ke atas, biarkan menutup, melayang sejenak, lalu pakai layar terbagi untuk menyisihkan gangguan dan membayangkan satu langkah kecil berikutnya.",
+    "when": "Paling pas sebelum kerja yang butuh konsentrasi, atau saat perhatianmu tercerai-berai.",
+    "chapters": [
+      "Tiba",
+      "Mata ke atas",
+      "Memberi ruang",
+      "Layar terbagi",
+      "Isyaratmu",
+      "Kembali"
+    ]
+  },
+  "yawn-two-minute-reset": {
+    "title": "Mata ke Atas",
+    "short": "Mata ke Atas",
+    "hook": "Jalan masuk terpendek, dan jalan keluar terpendek.",
+    "description": "Arahkan mata ke atas, pejamkan, melayang, lalu katakan satu hal kepada tubuhmu. Kamu pulang dengan sebuah isyarat di ujung jari untuk lain kali, dan di akhir kamu sepenuhnya terjaga.",
+    "when": "Paling pas sebelum sesuatu yang butuh tangan yang mantap.",
+    "chapters": [
+      "Mata ke atas",
+      "Melayang",
+      "Tiga, dua, satu"
+    ]
+  },
+  "yawn-softening-stress-10": {
+    "title": "Kecilkan Suaranya",
+    "short": "Kecilkan Suaranya",
+    "hook": "Ada sebuah kenop, dan tanganmu ada di atasnya.",
+    "description": "Kamu mengecilkan hari ini dari sepuluh ke dua, satu napas demi satu napas. Di layar di seberang ruangan, hal yang mengganggumu kehilangan suara dan warnanya, lalu menyusut sampai seukuran prangko, dan di sebelahnya ada hal kecil yang bisa kamu lakukan.",
+    "when": "Paling pas setelah hari yang bising, atau sebelum presentasi yang kamu takuti.",
+    "chapters": [
+      "Kebisingan",
+      "Mata ke atas",
+      "Kenop",
+      "Layar",
+      "Isyaratmu",
+      "Tiga, dua, satu"
+    ]
+  },
+  "yawn-nightfall-15": {
+    "title": "Sepuluh Selimut",
+    "short": "Sepuluh Selimut",
+    "hook": "Seseorang menghitung mundur dari sepuluh, dan setiap angka adalah satu selimut lagi.",
+    "description": "Katun, wol, kain perca, dan satu yang tidak ada beratnya. Sekitar hitungan kelima, bangun sudah terasa terlalu repot. Di akhir tidak ada hitungan untuk kembali, dan tidak ada yang perlu diingat.",
+    "when": "Paling pas di tempat tidur, dengan lampu mati.",
+    "chapters": [
+      "Naik ke ranjang",
+      "Mata ke atas",
+      "Sepuluh selimut",
+      "Di bawahnya",
+      "Hening"
+    ]
+  },
+  "yawn-one-minute-pause": {
+    "title": "Jeda 1 Menit",
+    "short": "Jeda 1 Menit",
+    "hook": "Satu menit untuk hadir, tepat di tempatmu berada.",
+    "description": "Satu menit saja untuk bernapas dan memperhatikan, di sela satu hal dan hal berikutnya. Mata terbuka atau terpejam, di meja kerja, di kereta, atau tepat sebelum masuk ke sebuah ruangan.",
+    "when": "Paling pas di sela pekerjaan, atau sebelum rapat.",
+    "chapters": [
+      "Hadir"
+    ]
+  },
+  "yawn-three-minute-breathing-space": {
+    "title": "Ruang Bernapas 3 Menit",
+    "short": "Ruang Bernapas",
+    "hook": "Tiga menit untuk keluar dari mode otomatis dan kembali ke ruangan ini.",
+    "description": "Ruang bernapas singkat dalam tiga gerak: sadari apa yang ada di sini, kumpulkan perhatian pada napas, lalu lebarkan lagi. Tidak perlu posisi khusus.",
+    "when": "Paling pas di tengah pagi atau di tengah sore, sambil duduk atau berdiri.",
+    "chapters": [
+      "Sadari",
+      "Bernapas",
+      "Lebarkan"
+    ]
+  },
+  "yawn-four-minute-body-scan": {
+    "title": "Body Scan 4 Menit",
+    "short": "Body Scan",
+    "hook": "Menyusuri seluruh tubuh dengan singkat, untuk rebahan sebentar.",
+    "description": "Empat menit kesadaran tubuh terpandu bergaya NSDR: menyusuri tubuh perlahan dari kaki sampai wajah, dengan napas yang lembut, untuk cepat segar kembali saat kamu bisa berbaring atau bersandar.",
+    "when": "Paling pas saat kamu bisa berbaring beberapa menit, atau bersandar di kursi.",
+    "chapters": [
+      "Tiba",
+      "Menyusuri tubuh",
+      "Melembut",
+      "Kembali"
+    ]
+  },
+  "yawn-five-minute-grounding": {
+    "title": "Sesuatu di Tangan",
+    "short": "Sesuatu di Tangan",
+    "hook": "Kunci, sendok, batu. Lima menit tanpa hal lain.",
+    "description": "Ambil sesuatu yang kecil dan biasa saja, lalu cari tahu seberapa beratnya, di mana dinginnya, dan ke mana tepinya berjalan. Saat pikiran tidak punya pijakan, satu ujung jari sudah cukup.",
+    "when": "Paling pas setelah telepon yang tidak enak, atau saat kamu ditarik ke banyak arah sekaligus.",
+    "chapters": [
+      "Ambil",
+      "Beratnya",
+      "Tepinya",
+      "Diam",
+      "Letakkan"
+    ]
+  },
+  "yawn-six-minute-reset": {
+    "title": "Reset 6 Menit",
+    "short": "Reset 6 Menit",
+    "hook": "Jeda hipnosis diri yang sedikit lebih panjang untuk tengah hari.",
+    "description": "Enam menit hipnosis diri yang terinspirasi dari Spiegel: induksi dengan mata ke atas, tempat yang aman, layar terbagi untuk satu pikiran yang terus mengusik, dan isyarat sederhana untuk dibawa pulang.",
+    "when": "Paling pas sebelum percakapan yang sulit, atau saat hari ini membuatmu tercerai-berai.",
+    "chapters": [
+      "Mata ke atas",
+      "Melayang",
+      "Layar terbagi",
+      "Isyaratmu",
+      "Kembali"
+    ]
+  },
+  "yawn-seven-minute-unwind": {
+    "title": "Saku Kosong",
+    "short": "Saku Kosong",
+    "hook": "Keluarkan isi hari ini ke atas meja, satu per satu.",
+    "description": "Apa yang kamu kerjakan sejam lalu, apa yang dikatakan seseorang, apa yang belum selesai: semuanya ditaruh di meja, dan tidak ada yang dibuang. Di dasar saku biasanya ada sesuatu yang baik.",
+    "when": "Paling pas di akhir hari kerja, sebelum malam dimulai.",
+    "chapters": [
+      "Meja",
+      "Mengeluarkan isi",
+      "Tangan kosong",
+      "Malam"
+    ]
+  },
+  "yawn-nine-minute-reset": {
+    "title": "Reset 9 Menit",
+    "short": "Reset 9 Menit",
+    "hook": "Jeda NSDR yang ringkas untuk tubuh yang lelah dan pikiran yang sibuk.",
+    "description": "Sembilan menit NSDR: napas, menyusuri tubuh dengan hangat, dan istirahat singkat dalam diam. Sesi 10 menit sedikit lebih panjang; yang ini muat di sela hari yang padat.",
+    "when": "Paling pas di sore hari, atau setelah lama di depan layar.",
+    "chapters": [
+      "Tiba",
+      "Menyusuri tubuh",
+      "Istirahat di sini",
+      "Kembali"
+    ]
+  },
+  "yawn-twelve-minute-open-awareness": {
+    "title": "Kesadaran Terbuka 12 Menit",
+    "short": "Kesadaran Terbuka",
+    "hook": "Dua belas menit kesadaran yang terbuka dan tidak terburu-buru: tanpa objek, tanpa usaha.",
+    "description": "Latihan duduk yang lebih panjang, dari napas menuju kesadaran terbuka: beristirahat di ruang di sekitar pikiran dan suara tanpa mengikuti satu pun. Di akhir, Lily menuntunmu keluar dengan lembut.",
+    "when": "Paling pas saat kamu ingin duduk sedikit lebih lama, di pagi hari atau saat senja.",
+    "chapters": [
+      "Menetap",
+      "Napas",
+      "Kesadaran terbuka",
+      "Kembali"
+    ]
+  },
+  "yawn-twenty-five-minute-deep-rest": {
+    "title": "Hujan di Rumah Kaca",
+    "short": "Hujan di Rumah Kaca",
+    "hook": "Ranjang di antara tanaman tomat, dan hujan di atap.",
+    "description": "Kamu menutup pintu dari hujan lalu berbaring. Pipa hangat mengelilingi rumah kaca dan mengelilingimu, dan suara itu makin lama makin jarang. Di akhir, ia tidak membangunkanmu.",
+    "when": "Paling pas di tempat tidur pada malam hari, dengan lampu mati.",
+    "chapters": [
+      "Berteduh",
+      "Embun di kaca",
+      "Pipa hangat",
+      "Hanya hujan",
+      "Makin jauh"
+    ]
+  },
+  "yawn-thirty-minute-deep-rest": {
+    "title": "Senja Biru",
+    "short": "Senja Biru",
+    "hook": "Setengah jam di lereng bukit sementara cahaya pergi.",
+    "description": "Gelap mengisi lembah lebih dulu, lalu kakimu, dan terus naik sampai cahaya terakhir meninggalkan dahimu. Lampu-lampu kecil menyala di sana-sini dalam tubuh, malamnya panjang dan hening, dan di akhir hari menjadi terang lagi.",
+    "when": "Paling pas saat kamu benar-benar lelah dan bisa meluangkan setengah jam penuh.",
+    "chapters": [
+      "Lereng bukit",
+      "Cahaya pergi",
+      "Biru",
+      "Lampu-lampu",
+      "Malam",
+      "Cahaya pertama"
+    ]
+  },
+  "nsdr-2-warm-stone": {
+    "title": "Batu Hangat",
+    "short": "Batu Hangat",
+    "hook": "Dua menit telentang di atas batu yang seharian kena matahari.",
+    "description": "Dua napas ganda dengan embusan panjang, lalu hangatnya naik dari bawah, dari tumit sampai belakang kepala. Rebahan untuk saat tidak ada waktu rebahan.",
+    "when": "Paling pas di antara dua kegiatan, di mana pun kamu bisa berbaring.",
+    "chapters": [
+      "Turun",
+      "Hangat",
+      "Naik lagi"
+    ]
+  },
+  "nsdr-5-last-one-up": {
+    "title": "Lampu Terakhir",
+    "short": "Lampu Terakhir",
+    "hook": "Kelilingi rumah tubuhmu dan matikan lampunya satu per satu.",
+    "description": "Rumah ini milikmu, dan semua lampunya menyala. Kamu mulai dari kaki, naik ke lampu terang di belakang matamu, lalu berbaring terjaga sebentar dalam gelap. Di pagi hari tirainya terbuka satu demi satu.",
+    "when": "Paling pas di siang hari, atau saat kamu baru sampai rumah dan masih tegang.",
+    "chapters": [
+      "Pintu depan",
+      "Lantai bawah",
+      "Lantai atas",
+      "Gelap",
+      "Pagi"
+    ]
+  },
+  "nsdr-7-roll-call": {
+    "title": "Dipanggil Satu per Satu",
+    "short": "Dipanggil Satu per Satu",
+    "hook": "Tanpa gambaran, tanpa cerita. Bagian tubuh bergiliran mendengar namanya.",
+    "description": "Rotasi tubuh yang sederhana: sisi kanan, sisi kiri, lalu bagian tengah. Perhatian sudah punya tugas, jadi ia berhenti mencari tugas lain, dan setelah itu ia libur di sisa waktunya.",
+    "when": "Paling pas saat pikiranmu berpacu dan kamu sedang tidak ingin membayangkan apa-apa.",
+    "chapters": [
+      "Siap",
+      "Sisi kanan",
+      "Sisi kiri",
+      "Bagian tengah",
+      "Bebas tugas",
+      "Kembali"
+    ]
+  },
+  "nsdr-15-heavy-and-light": {
+    "title": "Berat dan Ringan",
+    "short": "Berat dan Ringan",
+    "hook": "Rasakan satu hal, lalu kebalikannya, lalu tidak keduanya.",
+    "description": "Tubuhmu terisi pasir lalu kosong lagi. Hangat, lalu sejuk; pendengaranmu mendekat, lalu pergi jauh melewati atap-atap rumah. Bolak-balik di antara dua hal yang berlawanan adalah cara lama menuju keadaan antara terjaga dan tidur, dan setelahnya ada hening yang panjang.",
+    "when": "Paling pas di tengah hari, atau saat kamu terlalu tegang untuk berbaring diam.",
+    "chapters": [
+      "Tangan terbuka",
+      "Berat, ringan",
+      "Hangat, sejuk",
+      "Dekat, jauh",
+      "Tidak keduanya",
+      "Kembali"
+    ]
+  },
+  "meditation-2-while-you-wait": {
+    "title": "Sambil Menunggu",
+    "short": "Sambil Menunggu",
+    "hook": "Untuk menunggu bus, unduhan, atau orang yang terlambat.",
+    "description": "Dua menit dengan mata terbuka yang tidak akan disadari siapa pun di sekitarmu: kakimu, tiga napas, dan satu hal yang biasanya kamu lewatkan.",
+    "when": "Paling pas saat berdiri mengantre, atau duduk di ruang tunggu.",
+    "chapters": [
+      "Menunggu",
+      "Tiga napas",
+      "Lihat"
+    ]
+  },
+  "meditation-10-begin-again": {
+    "title": "Mulai Lagi",
+    "short": "Mulai Lagi",
+    "hook": "Hitung sepuluh napas. Lupa hitungannya. Mulai dari satu.",
+    "description": "Meditasi paling sederhana yang ada, dan salah satu yang tertua. Lupa hitungan memang bagian darinya: saat kamu sadar pikiranmu sudah hanyut, untuk itulah kamu di sini. Menjelang akhir angka-angkanya pergi, dan napasnya tinggal.",
+    "when": "Paling pas di pagi hari, atau kapan pun kamu ingin belajar bermeditasi.",
+    "chapters": [
+      "Duduk",
+      "Menghitung",
+      "Menyadari",
+      "Tanpa angka",
+      "Bangkit"
+    ]
+  },
+  "meditation-15-open-window": {
+    "title": "Jendela Terbuka",
+    "short": "Jendela Terbuka",
+    "hook": "Duduk diam dan biarkan suara-suara datang kepadamu.",
+    "description": "Pertama napasmu sendiri, lalu ruangan, lalu jalan dan apa pun yang ada di ujungnya. Kemudian semuanya sekaligus, dan hening di bawahnya. Tidak ada musik di sesi ini, supaya kamu bisa mendengar.",
+    "when": "Paling pas di dekat jendela, di tempat yang ada kehidupannya.",
+    "chapters": [
+      "Jendela",
+      "Yang dekat",
+      "Yang jauh",
+      "Semuanya",
+      "Di bawahnya",
+      "Kembali ke dalam"
+    ]
+  },
+  "meditation-20-a-place-at-the-table": {
+    "title": "Satu Kursi di Meja Makan",
+    "short": "Satu Kursi di Meja Makan",
+    "hook": "Siapkan kursi untuk teman, untuk dirimu, untuk orang asing, dan untuk seseorang yang sulit.",
+    "description": "Meditasi cinta kasih dalam bentuk makan malam. Setiap tamu mendapat beberapa harapan baik yang sama, dan kamu tidak harus merasakan apa-apa supaya itu berarti. Kursi yang paling sulit diisi sering kali kursimu sendiri.",
+    "when": "Paling pas di hari yang sepi, atau saat kamu kesal pada seseorang.",
+    "chapters": [
+      "Kursi kosong",
+      "Seseorang yang mudah",
+      "Kamu",
+      "Orang asing",
+      "Seseorang yang sulit",
+      "Semua orang",
+      "Saatnya pamit"
+    ]
+  },
+  "meditation-25-a-slower-walk": {
+    "title": "Berjalan Lebih Pelan",
+    "short": "Berjalan Lebih Pelan",
+    "hook": "Bawa yang ini ke luar, dengan mata terbuka.",
+    "description": "Kaki dulu, lalu pinggul dan lengan, langkah dan napas, dan cahaya pada apa pun yang kamu lewati. Suaranya lama membiarkanmu sendiri, lalu di akhir memperlambatmu sampai berhenti. Tidak ada musik; jaga volumenya cukup pelan supaya jalan tetap terdengar.",
+    "when": "Paling pas di jalan yang kamu kenal baik, saat kamu sudah terlalu lama duduk.",
+    "chapters": [
+      "Sebelum berangkat",
+      "Berangkat",
+      "Pinggul dan lengan",
+      "Napas dan langkah",
+      "Melihat",
+      "Semua sekaligus",
+      "Lebih pelan",
+      "Berdiri"
+    ]
+  },
+  "meditation-30-the-harbor": {
+    "title": "Pelabuhan",
+    "short": "Pelabuhan",
+    "hook": "Duduklah di tembok dan lihat perahu datang dan pergi.",
+    "description": "Perahu adalah apa pun yang muncul: rasa gatal, suara, kekhawatiran dengan mesin menyala. Kamu memperhatikan, tak sengaja ikut naik, lalu turun lagi. Kemudian kamu berhenti melihat dari tembok dan sebentar menjadi pelabuhannya.",
+    "when": "Paling pas di pagi hari, setelah kamu sedikit terbiasa duduk diam.",
+    "chapters": [
+      "Tembok",
+      "Air",
+      "Perahu",
+      "Alun",
+      "Seluruh pelabuhan",
+      "Air tenang",
+      "Kursi di atas batu"
+    ]
+  },
+  "hypnosis-5-the-floating-hand": {
+    "title": "Tangan yang Melayang",
+    "short": "Tangan yang Melayang",
+    "hook": "Ikatkan balon ke pergelanganmu dan lihat apa yang dilakukan tanganmu.",
+    "description": "Salah satu klasik dalam hipnosis. Kamu membayangkan satu tangan menjadi ringan, dan tubuh mendengarkan. Lalu kamu memberinya pikiran yang lebih baik untuk didengarkan. Coba sekali kalau kamu penasaran apakah hipnosis bekerja padamu.",
+    "when": "Paling pas di kursi dengan sandaran tangan, saat kamu penasaran.",
+    "chapters": [
+      "Mata ke atas",
+      "Balon",
+      "Pikiran lain",
+      "Melepaskan",
+      "Tiga, dua, satu"
+    ]
+  },
+  "hypnosis-7-before-you-go-in": {
+    "title": "Sebelum Kamu Masuk",
+    "short": "Sebelum Kamu Masuk",
+    "hook": "Untuk presentasi, ujian, atau telepon yang terus kamu tunda.",
+    "description": "Kamu kembali ke tempat di mana kamu tahu apa yang kamu lakukan, lalu membawa rasa itu ke ruangan di layar. Di sana kamu melihat sesuatu berjalan salah, dan melihat dirimu tetap melanjutkan. Lalu kamu mendapat isyarat untuk dipakai di depan pintu.",
+    "when": "Paling pas satu jam sebelumnya, atau pada malam sebelumnya.",
+    "chapters": [
+      "Di depan pintu",
+      "Mata ke atas",
+      "Tempat kamu mahir",
+      "Layar",
+      "Isyaratmu",
+      "Tiga, dua, satu"
+    ]
+  },
+  "hypnosis-20-one-lit-window": {
+    "title": "Satu Jendela Menyala",
+    "short": "Satu Jendela Menyala",
+    "hook": "Seisi kota menjadi gelap, sampai tinggal satu lampu meja.",
+    "description": "Di balik setiap jendela ada sesuatu yang ingin bicara denganmu. Lampunya padam lantai demi lantai, dan kamu duduk di bawah yang tetap menyala dan melihat dirimu bekerja. Kamu belajar kembali ke lampu itu saat cahaya lain menyala.",
+    "when": "Paling pas sebelum bekerja lama.",
+    "chapters": [
+      "Meja",
+      "Mata ke atas",
+      "Kota",
+      "Satu jendela",
+      "Di seberang jalan",
+      "Di bawah lampu",
+      "Isyaratmu",
+      "Tiga, dua, satu"
+    ]
+  },
+  "hypnosis-25-the-walled-garden": {
+    "title": "Taman di Balik Tembok",
+    "short": "Taman di Balik Tembok",
+    "hook": "Bangun tempat milikmu sendiri, dan tanam satu kata di dalamnya.",
+    "description": "Menyusuri jalan kecil, lewat pintu di tembok tua, masuk ke taman yang kamu karang sambil berjalan. Kamu menanam sesuatu yang ingin kamu miliki lebih banyak, bertemu lagi dengannya setahun kemudian, dan pulang dengan kunci di tangan, supaya jalan kembalinya pendek.",
+    "when": "Paling pas saat kamu punya waktu untuk diri sendiri, dan sebagai tempat untuk kembali.",
+    "chapters": [
+      "Tempat milikmu",
+      "Mata ke atas",
+      "Jalan kecil",
+      "Taman",
+      "Benih",
+      "Tinggal sebentar",
+      "Kunci",
+      "Tiga, dua, satu"
+    ]
+  },
+  "hypnosis-30-the-night-library": {
+    "title": "Perpustakaan Malam",
+    "short": "Perpustakaan Malam",
+    "hook": "Titipkan pikiranmu di meja depan. Besok pagi semuanya ada di rak.",
+    "description": "Perpustakaan yang hanya buka di malam hari menerima apa pun yang tidak bisa kamu letakkan. Setelah itu ada sofa dengan lekukan seukuranmu, dan buku yang sangat membosankan tentang kerikil. Tidak ada yang akan membangunkanmu.",
+    "when": "Paling pas di tempat tidur, saat isi kepalamu tidak mau berhenti bicara.",
+    "chapters": [
+      "Setelah tutup",
+      "Mata ke atas",
+      "Tangga",
+      "Pengembalian",
+      "Rak-rak",
+      "Buku membosankan",
+      "Lampu padam"
+    ]
+  },
+  "open-yoga-nidra-chakras": {
+    "title": "Yoga Nidra: Menyusuri Cakra",
+    "short": "Yoga Nidra",
+    "hook": "Perjalanan yoga nidra tradisional melalui tubuh dan pusat-pusat energinya: istirahat mendalam tanpa tidur yang asli.",
+    "description": "Amy Carr Hilton memandu yoga nidra lengkap: menetap dalam keheningan, memutar kesadaran ke seluruh tubuh, dan menyusuri cakra dengan gambaran yang lembut. Yoga nidra adalah latihan klasik di balik istilah modern NSDR.",
+    "when": "Paling pas saat kamu punya setengah jam dan tempat tenang untuk berbaring."
+  },
+  "open-doggo-3-min-reset": {
+    "title": "Reset 3 Menit",
+    "short": "Reset 3 Menit",
+    "hook": "Jeda singkat yang bisa diambil di mana saja, duduk atau berdiri, mata terbuka atau terpejam.",
+    "description": "Rasakan kakimu, panjangkan embusan napasmu, beri nama apa yang ada di sini, dan pilih satu langkah kecil berikutnya. Reset yang lengkap, selama menunggu air mendidih.",
+    "when": "Paling pas di sela pekerjaan, atau kapan pun kamu perlu mulai lagi."
+  },
+  "open-yonten-mindfulness": {
+    "title": "Menyadari Napas",
+    "short": "Menyadari Napas",
+    "hook": "Meditasi napas yang tenang dan sekuler, dengan pembukaan dan penutup singkat.",
+    "description": "Y.M. Lozang Yonten memandu latihan tradisional menyadari napas dengan bahasa yang sederhana dan masa kini, tanpa istilah keagamaan. Rekamannya hening dan tidak terburu-buru, dengan pembukaan singkat dan lonceng penutup.",
+    "when": "Paling pas saat kamu ingin duduk sedikit lebih lama."
+  },
+  "open-doggo-loving-kindness": {
+    "title": "Cinta Kasih",
+    "short": "Cinta Kasih",
+    "hook": "Harapan baik yang sederhana, pertama untuk dirimu, lalu ke luar.",
+    "description": "Latihan cinta kasih yang hangat dan tidak terburu-buru. Ulangi beberapa kalimat sederhana dalam hati, mulai dari dirimu sendiri, lalu lebarkan lingkarannya dari sana. Tidak ada yang perlu dipaksakan.",
+    "when": "Paling pas di hari yang berat, atau sebelum bertemu orang yang terasa sulit bagimu."
+  },
+  "open-doggo-sleep-meditation": {
+    "title": "Meditasi Tidur",
+    "short": "Meditasi Tidur",
+    "hook": "Latihan lembut untuk memberi sedikit ruang bagi tidur.",
+    "description": "Berbaringlah di tempat tidur, biarkan bantal menahan berat kepalamu, dan ikuti latihan napas pelan yang melembutkan tubuh. Kalau kamu terlelap sebelum selesai, memang itu tujuannya.",
+    "when": "Paling pas di tempat tidur, dengan lampu redup atau mati."
+  },
+  "open-doggo-walking-meditation": {
+    "title": "Meditasi Berjalan",
+    "short": "Meditasi Berjalan",
+    "hook": "Berjalan pelan di jalur pendek, dengan mata terbuka dan perhatian yang santai.",
+    "description": "Cari jalur aman sepanjang sepuluh atau lima belas langkah: lorong, kamar, jalan setapak di taman, atau sebidang tanah yang sepi. Biarkan mata terbuka, pandangan jatuh beberapa langkah di depan, dan setiap langkah membawamu kembali.",
+    "when": "Paling pas saat duduk diam terasa terlalu sempit."
+  },
+  "open-doggo-golden-light-qigong": {
+    "title": "Qigong Cahaya Emas",
+    "short": "Qigong Cahaya Emas",
+    "hook": "Latihan berdiri yang lembut, dengan gerakan pelan dan cahaya keemasan.",
+    "description": "Beberapa gerakan pelan dan mengalir dengan bayangan cahaya keemasan, sambil berdiri atau duduk di tepi depan kursi. Bergeraklah dengan lembut dan jangan pernah melewati batas nyaman.",
+    "when": "Paling pas saat kamu sudah terlalu lama duduk."
+  },
+  "open-doggo-poem-barter": {
+    "title": "Meditasi Puisi: Barter",
+    "short": "Meditasi Puisi",
+    "hook": "“Barter” karya Sara Teasdale, dibacakan pelan, lalu beberapa menit hening untuk menyadari apa yang sudah ada di sini.",
+    "description": "Puisi yang dibacakan pelan menjadi meditasi. Hello Doggo membacakan “Barter” karya Sara Teasdale dan membuka renungan lembut tentang hal-hal yang membentuk sebuah hidup, dan apa artinya menyadarinya sekarang.",
+    "when": "Paling pas dengan secangkir minuman hangat."
+  },
+  "open-hypnosis-for-stress": {
+    "title": "Hipnosis untuk Stres",
+    "short": "Hipnosis untuk Stres",
+    "hook": "Sesi hipnosis tradisional untuk relaksasi mendalam dan meredakan stres.",
+    "description": "Rachael Towne memandu induksi klasik dengan memusatkan pandangan pada satu titik, relaksasi bertahap dari kepala sampai kaki, dan sugesti untuk tenang, lalu menghitung dengan lembut sampai kamu terjaga penuh. Sepotong sejarah hipnosis klasik, dilepas ke domain publik oleh pembuatnya.",
+    "when": "Paling pas saat kamu bisa duduk atau berbaring di tempat tenang selama dua puluh menit.",
+    "note": "Induksi klasik dengan memusatkan pandangan, bukan metode Spiegel dengan mata ke atas."
+  }
+}

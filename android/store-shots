@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Google Play screenshots of the real app, for every size and any list of languages, into fastlane/metadata/android/.
+#   android/store-shots <serial> [language ...]        languages as in SPEC.md (default: every i18n/<lang>.json); en also writes en-GB
+# Needs an emulator with Android 17 (older ones keep their taskbar in tablet pictures) that nothing else uses: it changes the window's size, the clock and the language, and puts them back.
+# SIZES="phone 7in 10in" takes only some of the sizes. Nothing is sent anywhere.
+set -euo pipefail
+cd "$(dirname "$0")"
+serial=${1:?serial of the emulator}; shift
+app=com.borodutch.yawn
+adb="${ANDROID_HOME:?}/platform-tools/adb -s $serial"
+[ $# -gt 0 ] || set -- $(cd ../i18n && ls ./*.json | sed 's|./||; s|.json||')
+
+# SPEC.md's languages -> Google Play's folders
+play() {
+  case $1 in
+    en) echo en-US en-GB ;; de) echo de-DE ;; es) echo es-ES ;; es-MX) echo es-419 ;; fr) echo fr-FR ;; hi) echo hi-IN ;; it) echo it-IT ;; ja) echo ja-JP ;;
+    ko) echo ko-KR ;; nl) echo nl-NL ;; pl) echo pl-PL ;; ru) echo ru-RU ;; sv) echo sv-SE ;; tr) echo tr-TR ;; zh-Hans) echo zh-CN ;; zh-Hant) echo zh-TW ;; *) echo "$1" ;;
+  esac
+}
+back() {
+  $adb shell "wm size reset; wm density reset; am broadcast -a com.android.systemui.demo -e command exit; cmd uimode night auto; cmd locale set-app-locales $app --locales ''" > /dev/null
+}
+trap back EXIT
+
+./gradlew -q :app:assembleDebug :app:assembleDebugAndroidTest
+$adb install -r -g app/build/outputs/apk/debug/app-debug.apk > /dev/null
+$adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk > /dev/null
+$adb shell "settings put global sysui_demo_allowed 1; settings put system font_scale 1.0; cmd uimode night no" > /dev/null
+demo() { $adb shell "am broadcast -a com.android.systemui.demo $*" > /dev/null; }
+
+for size in ${SIZES:-phone 7in 10in}; do
+  case $size in
+    phone) window=1080x2160 density=420 folder=phoneScreenshots ;;
+    7in) window=1200x1920 density=320 folder=sevenInchScreenshots ;;
+    10in) window=1600x2560 density=320 folder=tenInchScreenshots ;;
+  esac
+  $adb shell "wm size $window; wm density $density"
+  sleep 3
+  demo -e command exit # or every size adds a Wi-Fi sign
+  demo -e command enter
+  demo -e command clock -e hhmm 0941
+  demo -e command battery -e level 100 -e plugged false
+  demo -e command network -e wifi show -e level 4 -e fully true -e mobile hide
+  demo -e command notifications -e visible false
+  for lang in "$@"; do
+    $adb shell rm -rf "/sdcard/Android/data/$app/files/store"
+    $adb shell "cmd locale set-app-locales $app --locales $lang"
+    $adb shell am instrument -w -e class "$app.StoreShots" -e store "$size-$lang" "$app.test/androidx.test.runner.AndroidJUnitRunner" | grep -q '^OK' || { echo "$size $lang failed" >&2; exit 1; }
+    for to in $(play "$lang"); do
+      out=../fastlane/metadata/android/$to/images/$folder
+      rm -rf "$out"; mkdir -p "$out"
+      $adb pull -q "/sdcard/Android/data/$app/files/store/$size-$lang/." "$out" > /dev/null
+    done
+    echo "$size $lang"
+  done
+done

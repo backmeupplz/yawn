@@ -1,13 +1,13 @@
 # One release vX.Y.Z published on git.borodutch.com ships everything: the bundle to Google Play, the iPhone and iPad app to the
 # App Store, and the signed APK as yawn-X.Y.Z.apk and yawn.apk on the release (Plain APK installs and updates from there)
 # and, once the repo has GH_MIRROR_TOKEN, on the same release on the GitHub mirror.
-# Same pipeline as Raincity, plus the web bundle: both apps are Capacitor shells around dist/.
+# Same pipeline as Raincity, plus node: both builds write the catalogue they ship with (scripts/catalogue.mjs).
 # No F-Droid step: .github/scripts/fdroid.py is shared with the sister apps and stays unused here.
 # A previous version still waiting for review or in review is replaced on both stores. To ship without touching a store,
 # set the repo variable STORE_APPSTORE_PAUSED or STORE_PLAY_PAUSED to true (dry runs ignore them); once it's gone, run
 # this by hand on the same tag to send the version that was held back.
 # Before releasing: bump versionName/versionCode in android/app/build.gradle and add
-# fastlane/metadata/android/en-US/changelogs/<versionCode>.txt, the notes Play and the App Store show.
+# fastlane/metadata/android/<language>/changelogs/<versionCode>.txt, the notes Play and the App Store show (en-US where a language has none).
 # Run by hand (Actions → Release → Run workflow): dry-run builds everything and publishes nothing, testflight-only uploads
 # the iPhone build without submitting it, play-only and appstore-only ship to one store, full is what a published release does.
 # Secrets: KEYSTORE_PROPERTIES, UPLOAD_JKS, PLAY_SERVICE_ACCOUNT_JSON, ASC_KEY_P8 (the .p8 key), GH_MIRROR_TOKEN (optional).
@@ -93,12 +93,6 @@ jobs:
         with:
           packages: platform-tools
       - uses: gradle/actions/setup-gradle@v6
-      # The web app goes inside: every recording, font and page is bundled
-      - name: Web bundle
-        run: |
-          npm ci --no-audit --no-fund
-          npm run build
-          npx cap sync android
       # storeFile is relative to android/app
       - name: Restore upload key
         working-directory: android
@@ -163,9 +157,6 @@ jobs:
         if: env.IOS
         with:
           ref: ${{ env.TAG }}
-      - name: Node modules
-        if: env.IOS
-        run: npm ci --no-audit --no-fund
       # The build number is the Android versionCode, so both stores count the same way
       - name: Archive, sign and upload
         id: upload

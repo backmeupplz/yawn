@@ -1,13 +1,12 @@
-// Draws every picture that is made from the bed: web and native icons, splash screens, the link preview and the Play
-// feature graphic. Run with: node scripts/make-icons.mjs (needs ffmpeg). It writes the app icons where they belong; only
-// new splash screens need `npx @capacitor/assets generate --ios --android --assetPath assets` after it.
+// Draws every picture that is made from the bed: web and native icons, the link preview and the Play feature graphic.
+// Run with: node scripts/make-icons.mjs (needs ffmpeg). It writes them where they belong.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createServer } from 'vite';
 import { launch } from './lib/browser.mjs';
 
 const PLAY = 'fastlane/metadata/android/en-US/images';
-const IOS = 'ios/App/App/Assets.xcassets/AppIcon.appiconset';
+const IOS = 'ios/Yawn/Assets.xcassets/AppIcon.appiconset';
 const ANDROID = 'android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_background.png';
 const icon = (scale) => {
   const middle = (y) => 256 + (y - 256) * scale;
@@ -23,7 +22,6 @@ const PICTURES = [
   { name: 'og', width: 1200, height: 630, shape: 'wide', unit: 25, top: 62, edge: 372 },
   { name: 'feature', width: 1024, height: 500, shape: 'wide', unit: 20, top: 48, edge: 292 },
 ];
-const SPLASH = { 'splash.png': ['#c4d3f7', '#e8452b'], 'splash-dark.png': ['#13070b', '#cf6f60'] };
 
 const server = await createServer({ server: { port: 5199 }, logLevel: 'error' });
 await server.listen();
@@ -55,17 +53,6 @@ try {
   const sizes = [16, 32, 48];
   for (const n of sizes) await draw(n, n, favicon.replace('<svg', `<svg width="${n}" height="${n}"`), from(n), true);
   execFileSync('ffmpeg', ['-v', 'error', '-y', ...sizes.flatMap((n) => ['-i', from(n)]), ...sizes.flatMap((_, i) => ['-map', i]), 'public/favicon.ico']);
-
-  // The splash screen is what the app itself starts with: the word on the wall, before the sheet is pulled up.
-  await page.goto(`${site}scripts/art.html`);
-  const word = await page.evaluate(async () => (await import('/src/bed/letters.ts')).letters(19.5));
-  for (const [file, [wall, ink]] of Object.entries(SPLASH)) {
-    await draw(
-      2732, 2732,
-      `<svg width="2732" height="2732" viewBox="-49.5 -55.5 130.5 130.5"><path fill="${wall}" d="M-50-56h132v132h-132z"/><path fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round" d="${word}"/></svg>`,
-      `assets/${file}`,
-    );
-  }
 
   make('icon', 'public/icons/icon-512.png', ...small(512));
   make('icon', 'public/icons/icon-192.png', ...small(192));

@@ -1,13 +1,14 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
+import { pageOf, to } from '../lib/i18n';
 
 /** Addresses were `/#/nsdr` until December 2026. Links to those still work. */
 function moveOldAddress() {
   const old = window.location.hash.match(/^#\/+([\w-]*)/)?.[1];
-  if (old !== undefined) window.history.replaceState(null, '', old === 'today' ? '/' : `/${old}`);
+  if (old !== undefined) window.history.replaceState(null, '', to(old === 'today' ? '/' : `/${old}`));
 }
 
-const read = () => ({ name: window.location.pathname.split('/')[1] });
+const read = () => ({ name: pageOf(window.location.pathname) });
 
 /** For links within the app: turns the page without loading it again. */
 export function follow(e: MouseEvent<HTMLAnchorElement>) {
@@ -18,7 +19,7 @@ export function follow(e: MouseEvent<HTMLAnchorElement>) {
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
-/** The first part of the path, '' at home. A new object on every navigation, also to the same place. */
+/** What the address leads to, '' at home. A new object on every navigation, also to the same place. */
 export function useRoute(): { name: string } {
   const [route, setRoute] = useState(() => {
     moveOldAddress();

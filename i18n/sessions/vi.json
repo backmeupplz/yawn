@@ -1,0 +1,504 @@
+{
+  "yawn-ten-minute-reset-10": {
+    "title": "Thủy triều rút",
+    "short": "Thủy triều rút",
+    "hook": "Biển lùi ra xa, mang theo mọi gắng sức.",
+    "description": "Bạn nằm trên một bãi biển rộng, nước rút dần khỏi trán, khỏi vai, khỏi đôi tay. Khi biển đã lùi thật xa, không còn gì phải làm nữa, bạn ở đâu đó giữa thức và ngủ, cho đến khi con sóng nhỏ đầu tiên quay lại.",
+    "when": "Hợp nhất vào lúc uể oải buổi chiều, hoặc sau khi nhìn màn hình quá lâu.",
+    "chapters": [
+      "Triều đổi hướng",
+      "Nước rút",
+      "Nước ròng",
+      "Nước lên"
+    ]
+  },
+  "yawn-deep-rest-20": {
+    "title": "Chuyến tàu chậm",
+    "short": "Chuyến tàu chậm",
+    "hook": "Một giường riêng trên chuyến tàu đêm không bao giờ vội.",
+    "description": "Tàu dừng ở những ga nhỏ, mỗi ga là một phần của bạn: một ngọn đèn trên sân ga, rồi lặng lẽ trôi qua. Sau ga cuối chỉ còn đồng trống và một quãng nghỉ dài. Bạn sẽ được đánh thức đúng lúc.",
+    "when": "Hợp nhất sau một đêm ngủ ít, hoặc vào một chiều cuối tuần thong thả.",
+    "chapters": [
+      "Toa giường nằm",
+      "Các ga",
+      "Đồng trống",
+      "Đến nơi"
+    ]
+  },
+  "yawn-clear-focus-8": {
+    "title": "Tâm trí trong veo",
+    "short": "Tâm trí trong veo",
+    "hook": "Sự tập trung lặng lẽ, và một bước tiếp theo rõ ràng.",
+    "description": "Một buổi tự thôi miên theo tinh thần phương pháp Spiegel, dành cho sự tập trung. Ngước mắt lên, để mắt khép lại, bồng bềnh một lát, rồi dùng màn hình chia đôi để gác lại những điều gây xao nhãng và hình dung bước nhỏ tiếp theo.",
+    "when": "Hợp nhất trước khi làm việc cần tập trung sâu, hoặc khi sự chú ý bị phân tán.",
+    "chapters": [
+      "Bắt đầu",
+      "Ngước mắt lên",
+      "Khoảng trống",
+      "Màn hình chia đôi",
+      "Tín hiệu của bạn",
+      "Trở lại"
+    ]
+  },
+  "yawn-two-minute-reset": {
+    "title": "Ngước mắt lên",
+    "short": "Ngước mắt lên",
+    "hook": "Lối vào ngắn nhất, và lối ra ngắn nhất.",
+    "description": "Ngước mắt lên, nhắm lại, bồng bềnh, và nói với cơ thể một điều. Bạn mang về một tín hiệu nơi đầu ngón tay cho lần sau, và hoàn toàn tỉnh táo khi kết thúc.",
+    "when": "Hợp nhất trước một việc cần bàn tay vững.",
+    "chapters": [
+      "Ngước mắt lên",
+      "Bồng bềnh",
+      "Ba, hai, một"
+    ]
+  },
+  "yawn-softening-stress-10": {
+    "title": "Vặn nhỏ lại",
+    "short": "Vặn nhỏ lại",
+    "hook": "Có một chiếc núm xoay, và tay bạn đang đặt trên đó.",
+    "description": "Bạn vặn nhỏ ngày hôm nay từ mười xuống hai, mỗi hơi thở một nấc. Trên màn hình phía bên kia căn phòng, điều làm bạn bận lòng mất dần âm thanh và màu sắc, thu lại bằng con tem, và bên cạnh nó là một việc nhỏ bạn có thể làm.",
+    "when": "Hợp nhất sau một ngày ồn ào, hoặc trước một cuộc nói chuyện bạn đang ngại.",
+    "chapters": [
+      "Tiếng ồn",
+      "Ngước mắt lên",
+      "Núm xoay",
+      "Màn hình",
+      "Tín hiệu của bạn",
+      "Ba, hai, một"
+    ]
+  },
+  "yawn-nightfall-15": {
+    "title": "Mười tấm chăn",
+    "short": "Mười tấm chăn",
+    "hook": "Có người đếm ngược từ mười, và mỗi con số là thêm một tấm chăn.",
+    "description": "Chăn bông, chăn len, chăn chắp vải, và một tấm chẳng nặng chút nào. Đến khoảng số năm thì bạn chẳng còn muốn ngồi dậy. Cuối buổi không đếm trở lại, và không có gì phải nhớ.",
+    "when": "Hợp nhất khi nằm trên giường, đèn đã tắt.",
+    "chapters": [
+      "Lên giường",
+      "Ngước mắt lên",
+      "Mười tấm chăn",
+      "Dưới lớp chăn",
+      "Yên lặng"
+    ]
+  },
+  "yawn-one-minute-pause": {
+    "title": "Dừng lại 1 phút",
+    "short": "Dừng lại 1 phút",
+    "hook": "Một phút để có mặt, ngay nơi bạn đang ở.",
+    "description": "Chỉ một phút thở và chú ý cho khoảng trống giữa các việc. Mở mắt hay nhắm mắt, ở bàn làm việc, trên tàu, hoặc ngay trước khi bước vào một căn phòng.",
+    "when": "Hợp nhất giữa hai việc, hoặc trước một cuộc họp.",
+    "chapters": [
+      "Có mặt"
+    ]
+  },
+  "yawn-three-minute-breathing-space": {
+    "title": "3 phút để thở",
+    "short": "3 phút để thở",
+    "hook": "Ba phút để thoát khỏi chế độ tự động và trở lại căn phòng.",
+    "description": "Một khoảng thở ngắn qua ba bước: nhận ra điều đang có ở đây, gom sự chú ý về hơi thở, rồi mở rộng ra trở lại. Không cần tư thế đặc biệt nào.",
+    "when": "Hợp nhất vào giữa buổi sáng hoặc giữa buổi chiều, ngồi hay đứng đều được.",
+    "chapters": [
+      "Nhận ra",
+      "Thở",
+      "Mở rộng"
+    ]
+  },
+  "yawn-four-minute-body-scan": {
+    "title": "Quét cơ thể 4 phút",
+    "short": "Quét cơ thể",
+    "hook": "Một lượt ngắn mà trọn vẹn qua khắp cơ thể, cho lúc ngả lưng thật nhanh.",
+    "description": "Bốn phút cảm nhận cơ thể theo kiểu NSDR: đi chậm từ bàn chân lên khuôn mặt, với hơi thở nhẹ, để làm mới nhanh khi bạn có thể nằm hoặc ngả người.",
+    "when": "Hợp nhất khi bạn có thể nằm vài phút, hoặc ngả người trên ghế.",
+    "chapters": [
+      "Bắt đầu",
+      "Quét cơ thể",
+      "Thả mềm",
+      "Trở lại"
+    ]
+  },
+  "yawn-five-minute-grounding": {
+    "title": "Một vật trong tay",
+    "short": "Một vật trong tay",
+    "hook": "Chìa khóa, cái thìa, hòn sỏi. Năm phút, không gì khác.",
+    "description": "Cầm lên một vật nhỏ và tẻ nhạt, rồi xem nó nặng chừng nào, lạnh ở chỗ nào, các cạnh của nó chạy đến đâu. Khi tâm trí không còn chỗ đứng, một đầu ngón tay là đủ.",
+    "when": "Hợp nhất sau một cuộc gọi không vui, hoặc khi bạn bị kéo về nhiều phía cùng lúc.",
+    "chapters": [
+      "Cầm lên",
+      "Sức nặng",
+      "Các cạnh",
+      "Giữ yên",
+      "Đặt xuống"
+    ]
+  },
+  "yawn-six-minute-reset": {
+    "title": "Làm mới trong 6 phút",
+    "short": "Làm mới trong 6 phút",
+    "hook": "Một buổi tự thôi miên dài hơn để làm mới giữa ngày.",
+    "description": "Sáu phút tự thôi miên theo tinh thần phương pháp Spiegel: dẫn nhập bằng cách ngước mắt, một nơi an toàn, màn hình chia đôi cho một ý nghĩ dai dẳng, và một tín hiệu đơn giản để mang về.",
+    "when": "Hợp nhất trước một cuộc trò chuyện khó, hoặc khi ngày dài làm bạn rối bời.",
+    "chapters": [
+      "Ngước mắt lên",
+      "Bồng bềnh",
+      "Màn hình chia đôi",
+      "Tín hiệu của bạn",
+      "Trở lại"
+    ]
+  },
+  "yawn-seven-minute-unwind": {
+    "title": "Những chiếc túi rỗng",
+    "short": "Những chiếc túi rỗng",
+    "hook": "Dốc cả ngày ra bàn, từng món một.",
+    "description": "Việc bạn làm một giờ trước, lời ai đó đã nói, điều còn dang dở: tất cả được đặt lên bàn, và không thứ gì bị vứt đi. Dưới đáy túi thường có một thứ gì đó tốt lành.",
+    "when": "Hợp nhất vào cuối ngày làm việc, trước khi buổi tối bắt đầu.",
+    "chapters": [
+      "Chiếc bàn",
+      "Dốc túi ra",
+      "Tay không",
+      "Buổi tối"
+    ]
+  },
+  "yawn-nine-minute-reset": {
+    "title": "Làm mới trong 9 phút",
+    "short": "Làm mới trong 9 phút",
+    "hook": "Một buổi NSDR gọn để làm mới cơ thể mệt và tâm trí bận rộn.",
+    "description": "Chín phút NSDR: hơi thở, một lượt quét cơ thể ấm áp, và một quãng nghỉ ngắn trong tĩnh lặng. “Thủy triều rút” dài hơn một chút; buổi này vừa với những khoảng trống của một ngày kín việc.",
+    "when": "Hợp nhất vào cuối buổi chiều, hoặc sau một quãng dài trước màn hình.",
+    "chapters": [
+      "Bắt đầu",
+      "Quét cơ thể",
+      "Nghỉ ở đây",
+      "Trở lại"
+    ]
+  },
+  "yawn-twelve-minute-open-awareness": {
+    "title": "Nhận biết rộng mở 12 phút",
+    "short": "Nhận biết rộng mở",
+    "hook": "Mười hai phút nhận biết rộng mở, thong thả, không đối tượng, không gắng sức.",
+    "description": "Một buổi ngồi dài hơn, đi từ hơi thở đến nhận biết rộng mở: nghỉ trong khoảng không quanh những ý nghĩ và âm thanh mà không chạy theo điều nào. Cuối buổi, Lily nhẹ nhàng đưa bạn trở ra.",
+    "when": "Hợp nhất khi bạn muốn ngồi lâu hơn một chút, buổi sáng hoặc lúc chạng vạng.",
+    "chapters": [
+      "Ngồi yên",
+      "Hơi thở",
+      "Nhận biết rộng mở",
+      "Trở lại"
+    ]
+  },
+  "yawn-twenty-five-minute-deep-rest": {
+    "title": "Mưa trên nhà kính",
+    "short": "Mưa trên nhà kính",
+    "hook": "Một chiếc giường giữa những luống cà chua, và mưa trên mái.",
+    "description": "Bạn khép cửa lại, để mưa ở bên ngoài, rồi nằm xuống. Một đường ống ấm chạy quanh nhà kính và quanh bạn, còn giọng nói thưa dần, thưa dần. Cuối buổi không ai đánh thức bạn.",
+    "when": "Hợp nhất vào ban đêm trên giường, đèn đã tắt.",
+    "chapters": [
+      "Vào khỏi cơn mưa",
+      "Hơi thở trên kính",
+      "Đường ống ấm",
+      "Chỉ còn mưa",
+      "Xa dần"
+    ]
+  },
+  "yawn-thirty-minute-deep-rest": {
+    "title": "Giờ xanh",
+    "short": "Giờ xanh",
+    "hook": "Nửa tiếng trên sườn đồi trong lúc ánh sáng tắt dần.",
+    "description": "Bóng tối dâng đầy thung lũng trước, rồi đến bàn chân bạn, và cứ thế lên cao cho đến khi chút sáng cuối cùng rời khỏi trán. Những ngọn đèn nhỏ thắp lên đây đó trong cơ thể, đêm dài và lặng, rồi cuối cùng trời lại sáng.",
+    "when": "Hợp nhất khi bạn kiệt sức và có thể dành trọn nửa tiếng.",
+    "chapters": [
+      "Sườn đồi",
+      "Ánh sáng tắt dần",
+      "Màu xanh",
+      "Những ngọn đèn",
+      "Đêm",
+      "Tia sáng đầu tiên"
+    ]
+  },
+  "nsdr-2-warm-stone": {
+    "title": "Tảng đá ấm",
+    "short": "Tảng đá ấm",
+    "hook": "Hai phút nằm ngửa trên tảng đá đã phơi nắng cả ngày.",
+    "description": "Hai lần hít kép với hơi thở ra thật dài, rồi hơi ấm dâng lên từ bên dưới, từ gót chân đến sau đầu. Một lần ngả lưng cho lúc chẳng có thì giờ ngả lưng.",
+    "when": "Hợp nhất giữa hai việc, ở bất cứ đâu bạn có thể nằm thẳng.",
+    "chapters": [
+      "Nằm xuống",
+      "Hơi ấm",
+      "Ngồi dậy"
+    ]
+  },
+  "nsdr-5-last-one-up": {
+    "title": "Người thức cuối cùng",
+    "short": "Người thức cuối cùng",
+    "hook": "Đi một vòng ngôi nhà cơ thể và tắt từng ngọn đèn.",
+    "description": "Ngôi nhà là của bạn, và mọi ngọn đèn đều đang sáng. Bạn bắt đầu từ bàn chân, lên dần đến ngọn đèn sáng nhất sau đôi mắt, rồi nằm thức một lúc trong bóng tối. Buổi sáng, từng tấm rèm mở ra.",
+    "when": "Hợp nhất vào buổi chiều, hoặc khi bạn vừa về đến nhà mà người vẫn còn căng.",
+    "chapters": [
+      "Cửa trước",
+      "Tầng dưới",
+      "Tầng trên",
+      "Bóng tối",
+      "Buổi sáng"
+    ]
+  },
+  "nsdr-7-roll-call": {
+    "title": "Điểm danh",
+    "short": "Điểm danh",
+    "hook": "Không hình ảnh, không câu chuyện. Từng phần cơ thể lần lượt nghe gọi tên mình.",
+    "description": "Một vòng đơn giản quanh cơ thể: bên phải, bên trái, dọc chính giữa. Sự chú ý đã có việc nên thôi đi tìm việc, rồi sau đó được nghỉ hết thời gian còn lại.",
+    "when": "Hợp nhất khi đầu óc chạy đua và bạn không muốn tưởng tượng gì cả.",
+    "chapters": [
+      "Sẵn sàng",
+      "Bên phải",
+      "Bên trái",
+      "Chính giữa",
+      "Hết phiên",
+      "Trở lại"
+    ]
+  },
+  "nsdr-15-heavy-and-light": {
+    "title": "Nặng và nhẹ",
+    "short": "Nặng và nhẹ",
+    "hook": "Cảm nhận một điều, rồi điều ngược lại, rồi không điều nào cả.",
+    "description": "Cơ thể đầy cát rồi lại vơi. Ấm, rồi mát; thính giác về thật gần, rồi đi xa qua những mái nhà. Đi qua đi lại giữa hai điều trái ngược là một lối xưa dẫn đến trạng thái giữa thức và ngủ, và sau đó là một quãng yên lặng dài.",
+    "when": "Hợp nhất vào giữa ngày, hoặc khi bạn quá căng để nằm yên.",
+    "chapters": [
+      "Mở bàn tay",
+      "Nặng, nhẹ",
+      "Ấm, mát",
+      "Gần, xa",
+      "Không điều nào",
+      "Trở lại"
+    ]
+  },
+  "meditation-2-while-you-wait": {
+    "title": "Trong lúc chờ",
+    "short": "Trong lúc chờ",
+    "hook": "Chờ xe buýt, chờ tải xong, chờ người đến muộn.",
+    "description": "Hai phút mở mắt mà không ai xung quanh để ý: đôi bàn chân, ba hơi thở, và một thứ bạn vẫn thường nhìn lướt qua.",
+    "when": "Hợp nhất khi đứng xếp hàng, hoặc ngồi trong phòng chờ.",
+    "chapters": [
+      "Chờ",
+      "Ba hơi thở",
+      "Nhìn"
+    ]
+  },
+  "meditation-10-begin-again": {
+    "title": "Bắt đầu lại",
+    "short": "Bắt đầu lại",
+    "hook": "Đếm mười hơi thở. Quên mất đang đếm đến đâu. Bắt đầu lại từ một.",
+    "description": "Cách thiền giản dị nhất, và là một trong những cách xưa nhất. Đếm lạc cũng là một phần của nó: khoảnh khắc bạn nhận ra mình đã lơ đãng chính là điều bạn đến đây để gặp. Gần cuối, những con số rời đi, còn hơi thở ở lại.",
+    "when": "Hợp nhất vào buổi sáng, hoặc bất cứ khi nào bạn muốn học thiền.",
+    "chapters": [
+      "Ngồi xuống",
+      "Đếm",
+      "Nhận ra",
+      "Không còn số",
+      "Đứng dậy"
+    ]
+  },
+  "meditation-15-open-window": {
+    "title": "Cửa sổ mở",
+    "short": "Cửa sổ mở",
+    "hook": "Ngồi yên và để âm thanh tự đến với bạn.",
+    "description": "Trước hết là hơi thở của bạn, rồi căn phòng, rồi con phố và những gì ở xa hơn cuối phố. Rồi tất cả cùng một lúc, và sự yên lặng bên dưới. Buổi này không có nhạc, để bạn có thể nghe.",
+    "when": "Hợp nhất bên cửa sổ, ở một nơi có chút nhịp sống.",
+    "chapters": [
+      "Cửa sổ",
+      "Gần bên",
+      "Xa xa",
+      "Tất cả",
+      "Bên dưới",
+      "Trở vào"
+    ]
+  },
+  "meditation-20-a-place-at-the-table": {
+    "title": "Một chỗ bên bàn ăn",
+    "short": "Một chỗ bên bàn ăn",
+    "hook": "Kê ghế cho một người bạn, cho chính mình, cho một người lạ, và cho một người khó gần.",
+    "description": "Thiền tâm từ dưới hình dáng một bữa tối. Mỗi vị khách nhận cùng vài lời chúc lành, và bạn không cần phải cảm thấy điều gì đặc biệt thì mới tính. Chiếc ghế khó mời ngồi nhất thường là ghế của chính bạn.",
+    "when": "Hợp nhất vào một ngày cô đơn, hoặc khi bạn đang giận ai đó.",
+    "chapters": [
+      "Những chiếc ghế trống",
+      "Một người dễ mến",
+      "Bạn",
+      "Một người lạ",
+      "Một người khó gần",
+      "Tất cả mọi người",
+      "Lấy áo khoác"
+    ]
+  },
+  "meditation-25-a-slower-walk": {
+    "title": "Đi chậm lại",
+    "short": "Đi chậm lại",
+    "hook": "Mang buổi này ra ngoài trời, và cứ mở mắt.",
+    "description": "Bàn chân trước, rồi đến hông và tay, bước chân và hơi thở, và ánh sáng trên mọi thứ bạn đi qua. Giọng nói để bạn một mình những quãng dài, rồi cuối buổi đưa bạn chậm dần đến lúc dừng. Không có nhạc; hãy để âm lượng đủ nhỏ để nghe được đường phố.",
+    "when": "Hợp nhất trên con đường bạn quen thuộc, khi đã ngồi quá lâu.",
+    "chapters": [
+      "Trước khi đi",
+      "Lên đường",
+      "Hông và tay",
+      "Hơi thở và bước chân",
+      "Nhìn",
+      "Tất cả cùng lúc",
+      "Chậm hơn",
+      "Đứng yên"
+    ]
+  },
+  "meditation-30-the-harbor": {
+    "title": "Bến cảng",
+    "short": "Bến cảng",
+    "hook": "Ngồi trên bờ kè và ngắm thuyền đến rồi đi.",
+    "description": "Thuyền là bất cứ thứ gì xuất hiện: một cơn ngứa, một âm thanh, một nỗi lo đang nổ máy. Bạn ngắm, bạn lỡ bước lên, bạn lại bước xuống. Rồi bạn thôi ngắm từ trên bờ, và trở thành bến cảng một lúc.",
+    "when": "Hợp nhất vào buổi sáng, khi bạn đã quen ngồi yên đôi chút.",
+    "chapters": [
+      "Bờ kè",
+      "Mặt nước",
+      "Những con thuyền",
+      "Sóng lừng",
+      "Cả bến cảng",
+      "Nước đứng",
+      "Ghế trên nền đá"
+    ]
+  },
+  "hypnosis-5-the-floating-hand": {
+    "title": "Bàn tay bay lên",
+    "short": "Bàn tay bay lên",
+    "hook": "Buộc một quả bóng bay vào cổ tay và xem bàn tay làm gì.",
+    "description": "Một bài kinh điển của thôi miên. Bạn tưởng tượng một bàn tay đang nhẹ dần, và cơ thể nghe theo. Rồi bạn cho nó một ý nghĩ tốt hơn để nghe theo. Hãy thử một lần nếu bạn tự hỏi thôi miên có hợp với mình không.",
+    "when": "Hợp nhất trên ghế có tay vịn, khi bạn thấy tò mò.",
+    "chapters": [
+      "Ngước mắt lên",
+      "Quả bóng bay",
+      "Một ý nghĩ khác",
+      "Buông ra",
+      "Ba, hai, một"
+    ]
+  },
+  "hypnosis-7-before-you-go-in": {
+    "title": "Trước khi bước vào",
+    "short": "Trước khi bước vào",
+    "hook": "Cho bài nói, kỳ thi, cuộc gọi mà bạn cứ hoãn mãi.",
+    "description": "Bạn trở về một nơi mà bạn biết rõ mình đang làm gì, rồi mang cảm giác ấy vào căn phòng trên màn hình. Bạn thấy có điều gì đó trục trặc ở đó, và thấy mình vẫn đi tiếp. Sau đó bạn có một tín hiệu để dùng ngay trước cửa.",
+    "when": "Hợp nhất trước đó một tiếng, hoặc vào tối hôm trước.",
+    "chapters": [
+      "Ngoài cánh cửa",
+      "Ngước mắt lên",
+      "Nơi bạn làm tốt",
+      "Màn hình",
+      "Tín hiệu của bạn",
+      "Ba, hai, một"
+    ]
+  },
+  "hypnosis-20-one-lit-window": {
+    "title": "Một ô cửa sáng đèn",
+    "short": "Một ô cửa sáng đèn",
+    "hook": "Cả thành phố tắt dần, cho đến khi chỉ còn một ngọn đèn bàn.",
+    "description": "Sau mỗi ô cửa là một điều muốn nói đôi lời với bạn. Chúng tắt dần từng tầng một, bạn ngồi xuống dưới ô cửa còn sáng và thấy mình làm việc. Bạn học cách quay về với ngọn đèn khi một ánh sáng khác bật lên.",
+    "when": "Hợp nhất trước một quãng làm việc dài.",
+    "chapters": [
+      "Bàn làm việc",
+      "Ngước mắt lên",
+      "Thành phố",
+      "Một ô cửa",
+      "Bên kia đường",
+      "Dưới ngọn đèn",
+      "Tín hiệu của bạn",
+      "Ba, hai, một"
+    ]
+  },
+  "hypnosis-25-the-walled-garden": {
+    "title": "Khu vườn sau bức tường",
+    "short": "Khu vườn sau bức tường",
+    "hook": "Dựng một nơi của riêng bạn, và gieo vào đó một từ.",
+    "description": "Đi hết con ngõ, qua cánh cửa trên bức tường cũ, vào khu vườn bạn vừa đi vừa vẽ ra. Bạn gieo điều mình muốn có nhiều hơn, gặp lại nó sau một năm, rồi ra về với chiếc chìa khóa trong tay, để lối quay lại thật ngắn.",
+    "when": "Hợp nhất khi bạn có thời gian cho mình, và khi cần một nơi để quay lại.",
+    "chapters": [
+      "Một nơi của riêng bạn",
+      "Ngước mắt lên",
+      "Con ngõ",
+      "Khu vườn",
+      "Hạt giống",
+      "Ở lại",
+      "Chìa khóa",
+      "Ba, hai, một"
+    ]
+  },
+  "hypnosis-30-the-night-library": {
+    "title": "Thư viện đêm",
+    "short": "Thư viện đêm",
+    "hook": "Gửi lại những ý nghĩ ở quầy. Sáng mai chúng sẽ nằm trên kệ.",
+    "description": "Một thư viện chỉ mở cửa ban đêm nhận giữ mọi điều bạn không đặt xuống được. Sau đó là chiếc ghế dài có chỗ lõm vừa người bạn, và một cuốn sách rất chán về sỏi. Sẽ không ai đánh thức bạn.",
+    "when": "Hợp nhất trên giường, khi đầu óc cứ nói mãi không thôi.",
+    "chapters": [
+      "Sau giờ đóng cửa",
+      "Ngước mắt lên",
+      "Cầu thang",
+      "Quầy trả sách",
+      "Những kệ sách",
+      "Một cuốn sách rất chán",
+      "Tắt đèn"
+    ]
+  },
+  "open-yoga-nidra-chakras": {
+    "title": "Yoga nidra: Đi qua các luân xa",
+    "short": "Yoga nidra",
+    "hook": "Một hành trình yoga nidra truyền thống qua cơ thể và các trung tâm năng lượng, cội nguồn của nghỉ sâu không cần ngủ.",
+    "description": "Amy Carr Hilton hướng dẫn trọn một buổi yoga nidra: lắng vào tĩnh lặng, đưa sự chú ý đi quanh cơ thể, và đi qua các luân xa với những hình ảnh nhẹ nhàng. Yoga nidra là bài thực hành cổ điển đứng sau tên gọi hiện đại NSDR.",
+    "when": "Hợp nhất khi bạn có nửa tiếng và một nơi yên tĩnh để nằm."
+  },
+  "open-doggo-3-min-reset": {
+    "title": "Làm mới trong 3 phút",
+    "short": "Làm mới trong 3 phút",
+    "hook": "Một quãng dừng ngắn ở bất cứ đâu, ngồi hay đứng, mở mắt hay nhắm mắt.",
+    "description": "Cảm nhận bàn chân, thở ra dài hơn, gọi tên điều đang có ở đây, và chọn bước nhỏ tiếp theo. Trọn một lần làm mới trong lúc chờ ấm nước sôi.",
+    "when": "Hợp nhất giữa hai việc, hoặc bất cứ khi nào bạn cần bắt đầu lại."
+  },
+  "open-yonten-mindfulness": {
+    "title": "Chánh niệm hơi thở",
+    "short": "Chánh niệm hơi thở",
+    "hook": "Một bài thiền hơi thở êm đềm, không tôn giáo, với phần mở đầu và kết thúc ngắn.",
+    "description": "Ven. Lozang Yonten hướng dẫn bài chánh niệm hơi thở truyền thống bằng ngôn ngữ giản dị, hiện đại, không thuật ngữ tôn giáo. Bản ghi yên tĩnh và thong thả, có phần mở đầu ngắn và tiếng chuông kết thúc.",
+    "when": "Hợp nhất khi bạn muốn ngồi lâu hơn một chút."
+  },
+  "open-doggo-loving-kindness": {
+    "title": "Thiền tâm từ",
+    "short": "Thiền tâm từ",
+    "hook": "Những lời chúc lành đơn giản, trước hết cho mình, rồi lan ra xung quanh.",
+    "description": "Một bài thiền tâm từ ấm áp, thong thả. Lặng lẽ lặp lại vài câu đơn giản, bắt đầu từ chính mình rồi mở rộng vòng tròn ra. Không cần gượng ép điều gì.",
+    "when": "Hợp nhất vào một ngày nặng nề, hoặc trước khi gặp những người khiến bạn thấy khó."
+  },
+  "open-doggo-sleep-meditation": {
+    "title": "Thiền cho giấc ngủ",
+    "short": "Thiền cho giấc ngủ",
+    "hook": "Một bài thực hành nhẹ nhàng, dành chút chỗ cho giấc ngủ.",
+    "description": "Nằm xuống giường, để gối đỡ lấy sức nặng của đầu, và theo một bài thở chậm, thả mềm cơ thể. Nếu bạn thiếp đi trước khi hết, thì đó chính là mục đích.",
+    "when": "Hợp nhất trên giường, đèn mờ hoặc đã tắt."
+  },
+  "open-doggo-walking-meditation": {
+    "title": "Thiền đi bộ",
+    "short": "Thiền đi bộ",
+    "hook": "Đi chậm trên một lối ngắn, mắt mở và sự chú ý thảnh thơi.",
+    "description": "Tìm một lối đi an toàn dài mười đến mười lăm bước: hành lang, căn phòng, lối vườn, hoặc một khoảng đất yên tĩnh. Cứ mở mắt, nhìn về phía trước vài bước, và để mỗi bước chân đưa bạn trở về.",
+    "when": "Hợp nhất khi ngồi yên thấy quá chật chội."
+  },
+  "open-doggo-golden-light-qigong": {
+    "title": "Khí công ánh sáng vàng",
+    "short": "Khí công ánh sáng vàng",
+    "hook": "Một bài tập đứng nhẹ nhàng với động tác chậm và ánh sáng vàng.",
+    "description": "Vài động tác chậm, uyển chuyển cùng hình ảnh ánh sáng vàng, tập khi đứng hoặc ngồi ở mép ghế. Hãy cử động nhẹ nhàng và đừng vượt quá mức thoải mái.",
+    "when": "Hợp nhất khi bạn đã ngồi quá lâu."
+  },
+  "open-doggo-poem-barter": {
+    "title": "Thiền cùng thơ: Barter",
+    "short": "Thiền cùng thơ",
+    "hook": "Bài thơ “Barter” của Sara Teasdale, đọc thật chậm, rồi vài phút yên lặng để nhận ra điều đã có sẵn ở đây.",
+    "description": "Một bài thơ đọc chậm sẽ thành một bài thiền. Hello Doggo đọc “Barter” của Sara Teasdale và mở ra một lần suy ngẫm nhẹ nhàng về những điều làm nên cuộc sống, và về việc nhận ra chúng ngay lúc này sẽ ra sao.",
+    "when": "Hợp nhất cùng một tách gì đó ấm."
+  },
+  "open-hypnosis-for-stress": {
+    "title": "Thôi miên khi căng thẳng",
+    "short": "Thôi miên khi căng thẳng",
+    "hook": "Một buổi thôi miên truyền thống để thư giãn sâu và vơi bớt căng thẳng.",
+    "description": "Rachael Towne hướng dẫn cách dẫn nhập cổ điển bằng nhìn cố định, thư giãn dần từ đầu đến chân, và những lời gợi ý cho sự bình yên, rồi nhẹ nhàng đếm đưa bạn trở lại hoàn toàn tỉnh táo. Một mảnh lịch sử của thôi miên cổ điển, được chính tác giả đưa vào phạm vi công cộng.",
+    "when": "Hợp nhất khi bạn có thể ngồi hoặc nằm ở nơi yên tĩnh trong hai mươi phút.",
+    "note": "Dẫn nhập cổ điển bằng nhìn cố định, không phải phương pháp ngước mắt của Spiegel."
+  }
+}

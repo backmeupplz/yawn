@@ -1,13 +1,16 @@
 // Smoke-test the production site through Cloudflare. Uses a pinned Cloudflare
 // edge IP via host-resolver-rules so a cold local DNS cache doesn't matter.
 import { execFileSync } from 'node:child_process';
+import { catalogue } from './catalogue.mjs';
 import { DESKTOP, playing, run } from './lib/browser.mjs';
 
 const edgeIp = process.env.EDGE_IP || execFileSync('dig', ['+short', 'A', 'useyawn.com', '@1.1.1.1']).toString().trim().split('\n')[0];
 const BASE = 'https://useyawn.com';
+const { sessions } = catalogue('en');
+const count = (which) => sessions.filter(which).length;
 
 await run(
-  async ({ open, check }) => {
+  async ({ open, check, setOffline }) => {
     const page = await open(DESKTOP);
     const origins = new Set();
     const badResponses = [];
@@ -61,20 +64,19 @@ await run(
     check('home renders, bed included', await page.locator('.stage.live').waitFor({ timeout: 8000 }).then(() => true, () => false));
     const homeText = await page.locator('#main').innerText();
     check('home notes open source + MIT', homeText.includes('open source (MIT)'));
-    check('home states open + original counts', homeText.includes('9 human-voiced recordings') && homeText.includes('16 original Yawn voiceovers'));
     check('home has a Send feedback button', (await page.locator('.top .feedback-btn').innerText()).includes('Send feedback'));
     check('no removed Learn to Relax track', !(await page.content()).includes('Learn to Relax'));
 
-    // Credits page: 9 open recordings, 16 originals, commercial wording.
+    // Credits page: every recording, commercial wording.
     await page.goto(`${BASE}/credits`, { waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
     const openEntries = await page.locator('.credit-entry:not(.credit-entry--yawn)').count();
     const yawnRows = await page.locator('.credit-entry--yawn').count();
     const creditsText = await page.locator('.credits').innerText();
-    check('credits lists 9 open recordings', openEntries === 9, `entries=${openEntries}`);
-    check('credits lists 16 Yawn originals', yawnRows === 16, `rows=${yawnRows}`);
+    check('credits list the open recordings', openEntries === count((s) => s.source === 'open'), `entries=${openEntries}`);
+    check('credits list the Yawn originals', yawnRows === count((s) => s.source === 'yawn'), `rows=${yawnRows}`);
     check('credits state commercial-use clearance', creditsText.includes('free for commercial use'));
-    check('credits name the new AI voices', ['George', 'Lily', 'Serena'].every((v) => creditsText.includes(v)));
+    check('credits name the new AI voices', ['Theo', 'Rowan', 'Renee', 'Rainbird', 'Charlotte', 'George', 'Lily', 'Serena'].every((v) => creditsText.includes(v)));
     check('credits still exclude removed track', !creditsText.includes('Learn to Relax') && !creditsText.includes('Larry Reitz'));
 
     // Every address is a page of its own, also before any script runs.
@@ -86,15 +88,14 @@ await run(
     const list = async (section) => {
       await page.goto(`${BASE}/${section}`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(300);
-      return page.locator('.list button').evaluateAll((rows) => rows.map((row) => row.getAttribute('aria-label')));
+      return page.locator('.list li > :first-child').evaluateAll((rows) => rows.map((row) => row.getAttribute('aria-label')));
     };
-    const counts = { nsdr: 7, meditation: 12, hypnosis: 6 };
-    for (const [section, count] of Object.entries(counts)) {
-      const rows = await list(section);
-      check(`${section} lists ${count} recordings`, rows.length === count, String(rows.length));
+    for (const section of ['nsdr', 'meditation', 'hypnosis']) {
+      const rows = await list(section), all = count((s) => s.pillar === section);
+      check(`${section} lists its ${all} recordings`, rows.length === all, String(rows.length));
     }
     const nsdr = await list('nsdr');
-    check('NSDR has the short and long ladder and Yoga Nidra', ['4-Minute Body Scan', '10-Minute Reset', '30-Minute Deep Rest', 'Yoga Nidra'].every((name) => nsdr.some((row) => row.includes(name))), nsdr.join(' | '));
+    check('NSDR has the short and long ladder and Yoga Nidra', ['4-Minute Body Scan', 'Low Tide', 'Blue Hour', 'Yoga Nidra'].every((name) => nsdr.some((row) => row.includes(name))), nsdr.join(' | '));
     check('NSDR keeps the note', (await page.locator('.method').innerText()).includes('You may fall asleep'));
 
     // Play the open yoga nidra recording through Cloudflare and verify time advances.
@@ -111,7 +112,7 @@ await run(
       if (!('serviceWorker' in navigator)) return { ok: false };
       const reg = await navigator.serviceWorker.ready;
       const keys = await caches.keys();
-      const cache = await caches.open(keys[0]);
+      const cache = await caches.open(keys.findLast((key) => key.startsWith('yawn-shell-')));
       const cached = (await cache.keys()).map((r) => new URL(r.url).pathname);
       return { ok: !!reg.active, cached };
     });
@@ -119,7 +120,7 @@ await run(
     check('live app shell cached', sw.cached.includes('/index.html') && sw.cached.some((p) => p.endsWith('.js')) && sw.cached.some((p) => p.endsWith('.css')));
 
     // Offline reload.
-    await page.context().setOffline(true);
+    await setOffline(page, true);
     let offlineOk = false;
     try {
       await page.reload({ waitUntil: 'domcontentloaded', timeout: 10000 });
@@ -129,7 +130,7 @@ await run(
       console.log('offline reload error:', e.message.split('\n')[0]);
     }
     check('live site works offline after first visit', offlineOk);
-    await page.context().setOffline(false);
+    await setOffline(page, false);
 
     // A missing file is a 404, not the app under a wrong name. A new name each time, or Cloudflare may answer from its cache.
     const missing = await page.request.get(`${BASE}/assets/nope-${Date.now()}.js`);

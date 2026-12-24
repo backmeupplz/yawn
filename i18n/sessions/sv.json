@@ -1,0 +1,504 @@
+{
+  "yawn-ten-minute-reset-10": {
+    "title": "Ebb",
+    "short": "Ebb",
+    "hook": "Havet drar sig tillbaka och tar ansträngningen med sig.",
+    "description": "Du ligger på en vid strand medan vattnet drar sig bort från pannan, axlarna, händerna. När det är långt ute finns inget kvar att göra, någonstans mellan vaken och sovande, tills den första lilla vågen kommer tillbaka.",
+    "when": "Bäst i eftermiddagssvackan, eller när du har stirrat länge på en skärm.",
+    "chapters": [
+      "Tidvattnet vänder",
+      "Utåt",
+      "Lågvatten",
+      "In igen"
+    ]
+  },
+  "yawn-deep-rest-20": {
+    "title": "Det långsamma tåget",
+    "short": "Det långsamma tåget",
+    "hook": "En egen sovkupé på ett nattåg som aldrig har bråttom.",
+    "description": "Tåget stannar vid små stationer, och var och en är en del av dig: en lampa på en perrong, sedan glider den förbi. Efter sista stationen finns bara öppna landskap och en lång vila. Du blir väckt i god tid.",
+    "when": "Bäst efter en kort natt, eller en långsam eftermiddag på helgen.",
+    "chapters": [
+      "Sovvagnen",
+      "Stationer",
+      "Öppna landskap",
+      "Framme"
+    ]
+  },
+  "yawn-clear-focus-8": {
+    "title": "Klart fokus",
+    "short": "Klart fokus",
+    "hook": "Stilla koncentration och ett tydligt nästa steg.",
+    "description": "Självhypnos för fokus, inspirerad av Spiegels metod. Rulla upp ögonen, låt dem falla ihop och sväva en stund. Sedan hjälper en delad skärm dig att lägga undan det som stör och se nästa lilla steg framför dig.",
+    "when": "Bäst före arbete som kräver koncentration, eller när uppmärksamheten är utspridd.",
+    "chapters": [
+      "Kom fram",
+      "Ögonrullningen",
+      "Fritt utrymme",
+      "Den delade skärmen",
+      "Ditt tecken",
+      "Tillbaka"
+    ]
+  },
+  "yawn-two-minute-reset": {
+    "title": "Blicken uppåt",
+    "short": "Blicken uppåt",
+    "hook": "Den kortaste vägen in, och den kortaste vägen ut.",
+    "description": "Rulla upp ögonen, slut dem, sväva och säg en sak till kroppen. Du får med dig ett tecken i fingertopparna till nästa gång, och är helt vaken när det är slut.",
+    "when": "Bäst före något som kräver en stadig hand.",
+    "chapters": [
+      "Blicken uppåt",
+      "Sväva",
+      "Tre, två, ett"
+    ]
+  },
+  "yawn-softening-stress-10": {
+    "title": "Skruva ner",
+    "short": "Skruva ner",
+    "hook": "Det finns ett vred, och din hand ligger på det.",
+    "description": "Du skruvar ner dagen från tio till två, ett andetag i taget. På en skärm tvärs över rummet tappar det som stör dig sitt ljud och sin färg och krymper till ett frimärke. Bredvid finns något litet som du kan göra.",
+    "when": "Bäst efter en högljudd dag, eller före ett samtal du bävar för.",
+    "chapters": [
+      "Oväsendet",
+      "Blicken uppåt",
+      "Vredet",
+      "Skärmen",
+      "Ditt tecken",
+      "Tre, två, ett"
+    ]
+  },
+  "yawn-nightfall-15": {
+    "title": "Tio filtar",
+    "short": "Tio filtar",
+    "hook": "Någon räknar ner från tio, och varje siffra är en filt till.",
+    "description": "Bomull, ylle, lappteknik och en som inte väger något. Någonstans kring fem blir det för besvärligt att gå upp. Ingen räknar tillbaka på slutet, och du behöver inte minnas något.",
+    "when": "Bäst i sängen, med lamporna släckta.",
+    "chapters": [
+      "Ner i sängen",
+      "Blicken uppåt",
+      "Tio filtar",
+      "Under dem",
+      "Tystnad"
+    ]
+  },
+  "yawn-one-minute-pause": {
+    "title": "1 minuts paus",
+    "short": "1 minuts paus",
+    "hook": "En minut för att landa, precis där du är.",
+    "description": "En enda minut av andning och uppmärksamhet för utrymmet mellan saker. Med öppna eller slutna ögon, vid skrivbordet, på tåget eller strax innan du går in i ett rum.",
+    "when": "Bäst mellan två uppgifter, eller före ett möte.",
+    "chapters": [
+      "Landa"
+    ]
+  },
+  "yawn-three-minute-breathing-space": {
+    "title": "3 minuters andrum",
+    "short": "Andrum",
+    "hook": "Tre minuter för att kliva ur autopiloten och tillbaka in i rummet.",
+    "description": "Ett kort andrum i tre steg: lägg märke till det som är här, samla uppmärksamheten vid andningen och vidga den igen. Du behöver inte sitta på något särskilt sätt.",
+    "when": "Bäst mitt på förmiddagen eller eftermiddagen, sittande eller stående.",
+    "chapters": [
+      "Lägg märke till",
+      "Andas",
+      "Vidga"
+    ]
+  },
+  "yawn-four-minute-body-scan": {
+    "title": "4 minuters kroppsskanning",
+    "short": "Kroppsskanning",
+    "hook": "Ett kort varv genom hela kroppen, för en snabb stund på rygg.",
+    "description": "Fyra minuters guidad kroppsnärvaro i NSDR-stil: långsamt från fötterna till ansiktet, med mjuk andning. En snabb omstart när du kan lägga dig eller luta dig bakåt.",
+    "when": "Bäst när du kan ligga ner några minuter, eller luta dig bakåt i en stol.",
+    "chapters": [
+      "Landa",
+      "Kroppsskanning",
+      "Mjukna",
+      "Tillbaka"
+    ]
+  },
+  "yawn-five-minute-grounding": {
+    "title": "Något i handen",
+    "short": "Något i handen",
+    "hook": "En nyckel, en sked, en sten. Fem minuter av inget annat.",
+    "description": "Ta upp något litet och vardagligt och ta reda på hur tungt det är, var det är kallt och var kanterna går. När tankarna inte har något att stå på räcker det med en fingertopp.",
+    "when": "Bäst efter ett jobbigt telefonsamtal, eller när det dras i dig från flera håll.",
+    "chapters": [
+      "Ta upp det",
+      "Tyngd",
+      "Kanter",
+      "Håll stilla",
+      "Lägg ner det"
+    ]
+  },
+  "yawn-six-minute-reset": {
+    "title": "6 minuters omstart",
+    "short": "6 minuters omstart",
+    "hook": "En lite längre självhypnos mitt på dagen.",
+    "description": "Sex minuters självhypnos inspirerad av Spiegels metod: ögonrullningen, en trygg plats, en delad skärm för en tanke som gnager och ett enkelt tecken att ta med tillbaka.",
+    "when": "Bäst före ett svårt samtal, eller när dagen har spritt ut dig.",
+    "chapters": [
+      "Ögonrullningen",
+      "Sväva",
+      "Den delade skärmen",
+      "Ditt tecken",
+      "Tillbaka"
+    ]
+  },
+  "yawn-seven-minute-unwind": {
+    "title": "Tomma fickor",
+    "short": "Tomma fickor",
+    "hook": "Töm ut dagen på ett bord, en sak i taget.",
+    "description": "Det du gjorde för en timme sedan, det någon sa, det som inte är klart: allt får ligga på bordet, och inget kastas bort. Längst ner i fickan brukar det finnas något bra.",
+    "when": "Bäst när arbetsdagen är slut, innan kvällen börjar.",
+    "chapters": [
+      "Bordet",
+      "Töm fickorna",
+      "Tomma händer",
+      "Kväll"
+    ]
+  },
+  "yawn-nine-minute-reset": {
+    "title": "9 minuters omstart",
+    "short": "9 minuters omstart",
+    "hook": "En kompakt NSDR för en trött kropp och ett fullt huvud.",
+    "description": "Nio minuters NSDR: andning, en varm kroppsskanning och en kort vila i stillhet. ”Ebb” är lite längre, den här ryms i luckorna under en full dag.",
+    "when": "Bäst sent på eftermiddagen, eller efter lång tid vid en skärm.",
+    "chapters": [
+      "Landa",
+      "Kroppsskanning",
+      "Vila här",
+      "Tillbaka"
+    ]
+  },
+  "yawn-twelve-minute-open-awareness": {
+    "title": "12 minuters öppen närvaro",
+    "short": "Öppen närvaro",
+    "hook": "Tolv minuters öppen närvaro, utan brådska, utan mål och utan ansträngning.",
+    "description": "En längre sittande övning som går från andningen till öppen närvaro: du vilar i rummet runt tankar och ljud utan att följa något av dem. På slutet leder Lily dig varsamt ut igen.",
+    "when": "Bäst när du vill sitta lite längre, på morgonen eller i skymningen.",
+    "chapters": [
+      "Kom till ro",
+      "Andning",
+      "Öppen närvaro",
+      "Tillbaka"
+    ]
+  },
+  "yawn-twenty-five-minute-deep-rest": {
+    "title": "Regn på växthuset",
+    "short": "Regn på växthuset",
+    "hook": "En säng bland tomatplantorna, och regn på taket.",
+    "description": "Du stänger dörren om regnet och lägger dig ner. Ett varmt rör löper runt växthuset och runt dig, och rösten kommer allt mer sällan. Den väcker dig inte på slutet.",
+    "when": "Bäst i sängen på natten, med lamporna släckta.",
+    "chapters": [
+      "In från regnet",
+      "Andedräkt på glas",
+      "Det varma röret",
+      "Bara regnet",
+      "Längre bort"
+    ]
+  },
+  "yawn-thirty-minute-deep-rest": {
+    "title": "Blå timmen",
+    "short": "Blå timmen",
+    "hook": "En halvtimme på en sluttning medan ljuset försvinner.",
+    "description": "Mörkret fyller först dalen, sedan dina fötter, och stiger tills det sista ljuset lämnar pannan. Små lampor tänds här och där i kroppen, natten är lång och tyst, och till slut blir det ljust igen.",
+    "when": "Bäst när du är helt slut och kan avvara hela halvtimmen.",
+    "chapters": [
+      "Sluttningen",
+      "Ljuset försvinner",
+      "Blått",
+      "Lampor",
+      "Natt",
+      "Första ljuset"
+    ]
+  },
+  "nsdr-2-warm-stone": {
+    "title": "Varm sten",
+    "short": "Varm sten",
+    "hook": "Två minuter raklång på rygg, på en klippa som har legat i solen hela dagen.",
+    "description": "Två dubbla andetag med långa suckar, sedan kommer värmen underifrån, från hälarna till bakhuvudet. En stund på rygg för dig som inte har tid att lägga dig.",
+    "when": "Bäst mellan två saker, var som helst där du kan ligga plant.",
+    "chapters": [
+      "Ner",
+      "Värme",
+      "Upp igen"
+    ]
+  },
+  "nsdr-5-last-one-up": {
+    "title": "Sist uppe släcker",
+    "short": "Sist uppe släcker",
+    "hook": "Gå genom huset som är din kropp och släck lamporna.",
+    "description": "Huset är ditt och det lyser i varje rum. Du börjar med fötterna, klättrar upp till den starka lampan bakom ögonen och ligger vaken en stund i mörkret. På morgonen öppnas gardinerna, en i taget.",
+    "when": "Bäst på eftermiddagen, eller när du just har kommit hem och fortfarande är uppe i varv.",
+    "chapters": [
+      "Ytterdörren",
+      "Nedervåningen",
+      "Övervåningen",
+      "Mörker",
+      "Morgon"
+    ]
+  },
+  "nsdr-7-roll-call": {
+    "title": "Upprop",
+    "short": "Upprop",
+    "hook": "Inga bilder, ingen berättelse. Den ena kroppsdelen efter den andra hör sitt namn.",
+    "description": "En enkel runda genom kroppen: höger sida, vänster sida, ner längs mitten. Uppmärksamheten har ett jobb, så den slutar leta efter ett, och sedan får den ledigt.",
+    "when": "Bäst när tankarna rusar och du inte har lust med inre bilder.",
+    "chapters": [
+      "Redo",
+      "Höger sida",
+      "Vänster sida",
+      "Ner längs mitten",
+      "Ledig",
+      "Tillbaka"
+    ]
+  },
+  "nsdr-15-heavy-and-light": {
+    "title": "Tungt och lätt",
+    "short": "Tungt och lätt",
+    "hook": "Känn en sak, sedan motsatsen, sedan ingetdera.",
+    "description": "Kroppen fylls med sand och töms igen. Den är varm, sedan sval. Hörseln kommer nära och går sedan ut över taken. Att gå fram och tillbaka mellan motsatser är en gammal väg till tillståndet mellan vakenhet och sömn, och efteråt följer en lång tystnad.",
+    "when": "Bäst mitt på dagen, eller när du är för spänd för att ligga stilla.",
+    "chapters": [
+      "Öppna händer",
+      "Tungt, lätt",
+      "Varmt, svalt",
+      "Nära, långt bort",
+      "Ingetdera",
+      "Tillbaka"
+    ]
+  },
+  "meditation-2-while-you-wait": {
+    "title": "Medan du väntar",
+    "short": "Medan du väntar",
+    "hook": "På bussen, på nedladdningen, på den som är sen.",
+    "description": "Två minuter med öppna ögon som ingen runt dig märker: fötterna, tre andetag och en sak som du annars hade tittat förbi.",
+    "when": "Bäst i en kö, eller i ett väntrum.",
+    "chapters": [
+      "Vänta",
+      "Tre andetag",
+      "Titta"
+    ]
+  },
+  "meditation-10-begin-again": {
+    "title": "Börja om",
+    "short": "Börja om",
+    "hook": "Räkna tio andetag. Tappa räkningen. Börja på ett.",
+    "description": "Den enklaste meditation som finns, och en av de äldsta. Att tappa räkningen hör till: stunden när du märker att du har drivit iväg är den du är här för. Mot slutet försvinner siffrorna, och andningen blir kvar.",
+    "when": "Bäst på morgonen, eller när du vill lära dig att meditera.",
+    "chapters": [
+      "Sätt dig",
+      "Räkna",
+      "Märka",
+      "Utan siffror",
+      "Res dig"
+    ]
+  },
+  "meditation-15-open-window": {
+    "title": "Öppet fönster",
+    "short": "Öppet fönster",
+    "hook": "Sitt stilla och låt ljuden komma till dig.",
+    "description": "Först din egen andning, sedan rummet, sedan gatan och det som finns bortom den. Sedan allt på en gång, och tystnaden under. Det finns ingen musik i det här passet, så att du kan höra.",
+    "when": "Bäst vid ett fönster, på en plats med lite liv.",
+    "chapters": [
+      "Fönstret",
+      "Nära",
+      "Långt bort",
+      "Alltihop",
+      "Under",
+      "In igen"
+    ]
+  },
+  "meditation-20-a-place-at-the-table": {
+    "title": "En plats vid bordet",
+    "short": "En plats vid bordet",
+    "hook": "Ställ fram en stol till en vän, till dig själv, till en främling och till någon besvärlig.",
+    "description": "Kärleksfull vänlighet som en middag. Varje gäst får samma goda önskningar, och du behöver inte känna något särskilt för att det ska räknas. Den svåraste stolen att fylla är ofta din egen.",
+    "when": "Bäst en ensam dag, eller när du är arg på någon.",
+    "chapters": [
+      "Tomma stolar",
+      "Någon enkel",
+      "Du",
+      "En främling",
+      "Någon besvärlig",
+      "Alla",
+      "Rockar"
+    ]
+  },
+  "meditation-25-a-slower-walk": {
+    "title": "En långsammare promenad",
+    "short": "En långsammare promenad",
+    "hook": "Ta med det här passet ut, med ögonen öppna.",
+    "description": "Först fötterna, sedan höfter och armar, steg och andning, och ljuset på det du går förbi. Rösten lämnar dig i fred långa stunder och saktar in dig till stillastående på slutet. Det finns ingen musik. Håll volymen så låg att du hör gatan.",
+    "when": "Bäst på en väg du känner väl, när du har suttit för länge.",
+    "chapters": [
+      "Innan du går",
+      "Ge dig av",
+      "Höfter och armar",
+      "Andning och steg",
+      "Titta",
+      "Allt på en gång",
+      "Långsammare",
+      "Stå"
+    ]
+  },
+  "meditation-30-the-harbor": {
+    "title": "Hamnen",
+    "short": "Hamnen",
+    "hook": "Sätt dig på kajen och se båtarna komma och gå.",
+    "description": "En båt är allt som dyker upp: en klåda, ett ljud, ett bekymmer med motorn i gång. Du tittar på, kliver ombord av misstag, kliver av igen. Sedan slutar du titta från kajen och är själv hamnen en stund.",
+    "when": "Bäst på morgonen, när du har suttit stilla några gånger förut.",
+    "chapters": [
+      "Kajen",
+      "Vattnet",
+      "Båtar",
+      "Dyning",
+      "Hela hamnen",
+      "Stilla vatten",
+      "Stolar mot sten"
+    ]
+  },
+  "hypnosis-5-the-floating-hand": {
+    "title": "Handen som svävar",
+    "short": "Handen som svävar",
+    "hook": "Knyt en ballong runt handleden och se vad handen gör.",
+    "description": "En av hypnosens klassiker. Du föreställer dig att en hand blir lätt, och kroppen lyssnar. Sedan ger du den en bättre tanke att lyssna på. Prova en gång om du undrar om hypnos fungerar för dig.",
+    "when": "Bäst i en stol med armstöd, när du är nyfiken.",
+    "chapters": [
+      "Blicken uppåt",
+      "Ballongen",
+      "En annan tanke",
+      "Släpp taget",
+      "Tre, två, ett"
+    ]
+  },
+  "hypnosis-7-before-you-go-in": {
+    "title": "Innan du går in",
+    "short": "Innan du går in",
+    "hook": "För föredraget, provet, samtalet du har skjutit upp.",
+    "description": "Du går tillbaka till en plats där du vet vad du gör och tar med dig den känslan in i rummet på skärmen. Du ser något gå fel där, och ser dig själv fortsätta. Sedan får du ett tecken att använda vid dörren.",
+    "when": "Bäst en timme innan, eller kvällen före.",
+    "chapters": [
+      "Utanför dörren",
+      "Blicken uppåt",
+      "Där du är bra",
+      "Skärmen",
+      "Ditt tecken",
+      "Tre, två, ett"
+    ]
+  },
+  "hypnosis-20-one-lit-window": {
+    "title": "Ett tänt fönster",
+    "short": "Ett tänt fönster",
+    "hook": "En hel stad släcks, tills bara en skrivbordslampa är kvar.",
+    "description": "Bakom varje fönster finns något som vill dig något. De släcks våning för våning, och du sätter dig vid det enda som fortfarande lyser och ser dig själv arbeta. Du lär dig att vända tillbaka till lampan när ett annat ljus tänds.",
+    "when": "Bäst före ett långt arbetspass.",
+    "chapters": [
+      "Skrivbordet",
+      "Blicken uppåt",
+      "Staden",
+      "Ett fönster",
+      "Tvärs över gatan",
+      "Under lampan",
+      "Ditt tecken",
+      "Tre, två, ett"
+    ]
+  },
+  "hypnosis-25-the-walled-garden": {
+    "title": "Trädgården bakom muren",
+    "short": "Trädgården bakom muren",
+    "hook": "Bygg en plats som är din, och plantera ett ord i den.",
+    "description": "Längs en stig, genom en dörr i en gammal mur och in i en trädgård som du hittar på medan du går. Du planterar något du vill ha mer av, möter det ett år äldre och går därifrån med nyckeln i handen, så att vägen tillbaka är kort.",
+    "when": "Bäst när du har tid för dig själv, och som något att komma tillbaka till.",
+    "chapters": [
+      "En egen plats",
+      "Blicken uppåt",
+      "Stigen",
+      "Trädgården",
+      "Fröet",
+      "Stanna",
+      "Nyckeln",
+      "Tre, två, ett"
+    ]
+  },
+  "hypnosis-30-the-night-library": {
+    "title": "Nattbiblioteket",
+    "short": "Nattbiblioteket",
+    "hook": "Lämna in dina tankar vid disken. De står på hyllan i morgon bitti.",
+    "description": "Ett bibliotek som bara har öppet på natten tar emot allt du inte kan lägga ifrån dig. Sedan finns det en soffa med en grop i din storlek och en mycket tråkig bok om grus. Ingen kommer att väcka dig.",
+    "when": "Bäst i sängen, när huvudet inte vill sluta prata.",
+    "chapters": [
+      "Efter stängning",
+      "Blicken uppåt",
+      "Trappan",
+      "Återlämning",
+      "Hyllorna",
+      "En mycket tråkig bok",
+      "Lamporna släcks"
+    ]
+  },
+  "open-yoga-nidra-chakras": {
+    "title": "Yoga nidra: vandring genom chakrana",
+    "short": "Yoga nidra",
+    "hook": "En traditionell yoga nidra genom kroppen och dess energicentra – den ursprungliga djupa vilan utan sömn.",
+    "description": "Amy Carr Hilton leder en yoga nidra i full längd: du kommer till stillhet, låter uppmärksamheten vandra genom kroppen och färdas genom chakrana med milda bilder. Yoga nidra är den klassiska övningen bakom det moderna begreppet NSDR.",
+    "when": "Bäst när du har en halvtimme och en lugn plats att ligga på."
+  },
+  "open-doggo-3-min-reset": {
+    "title": "3 minuters omstart",
+    "short": "3 minuters omstart",
+    "hook": "En kort paus du kan ta var som helst, sittande eller stående, med öppna eller slutna ögon.",
+    "description": "Känn fötterna, förläng utandningen, sätt ord på det som är här och välj nästa lilla steg. En hel omstart på den tid det tar att koka tevatten.",
+    "when": "Bäst mellan två uppgifter, eller när du behöver börja om."
+  },
+  "open-yonten-mindfulness": {
+    "title": "Närvaro i andningen",
+    "short": "Närvaro i andningen",
+    "hook": "En lugn, sekulär andningsmeditation med en kort inledning och avslutning.",
+    "description": "Ven. Lozang Yonten leder en traditionell övning i medveten andning på ett enkelt, modernt språk, utan religiösa termer. Inspelningen är stilla och utan brådska, med en kort inledning och en gong på slutet.",
+    "when": "Bäst när du vill sitta lite längre."
+  },
+  "open-doggo-loving-kindness": {
+    "title": "Kärleksfull vänlighet",
+    "short": "Kärleksfull vänlighet",
+    "hook": "Enkla goda önskningar, först till dig själv och sedan utåt.",
+    "description": "En varm övning i kärleksfull vänlighet, utan brådska. Upprepa tyst några enkla meningar, börja med dig själv och vidga cirkeln därifrån. Inget behöver tvingas fram.",
+    "when": "Bäst en tung dag, eller innan du träffar människor du tycker är svåra."
+  },
+  "open-doggo-sleep-meditation": {
+    "title": "Sömnmeditation",
+    "short": "Sömnmeditation",
+    "hook": "En varsam övning som ger sömnen lite plats.",
+    "description": "Lägg dig i sängen, låt kudden bära huvudets tyngd och följ en långsam övning där andningen lugnar sig och kroppen mjuknar. Om du glider bort före slutet är det precis det som är meningen.",
+    "when": "Bäst i sängen, med svagt ljus eller inget alls."
+  },
+  "open-doggo-walking-meditation": {
+    "title": "Gående meditation",
+    "short": "Gående meditation",
+    "hook": "En långsam promenad längs en kort sträcka, med öppna ögon och lätt uppmärksamhet.",
+    "description": "Hitta en säker sträcka på tio eller femton steg – en hall, ett rum, en trädgårdsgång eller en lugn bit mark. Håll ögonen öppna, låt blicken vila några steg framåt och låt varje steg föra dig tillbaka.",
+    "when": "Bäst när det känns för trångt att sitta still."
+  },
+  "open-doggo-golden-light-qigong": {
+    "title": "Qigong i gyllene ljus",
+    "short": "Qigong i gyllene ljus",
+    "hook": "En mjuk stående övning med långsamma rörelser och gyllene ljus.",
+    "description": "Några långsamma, flytande rörelser med bilden av gyllene ljus, stående eller längst fram på en stol. Rör dig mjukt och aldrig längre än det känns bra.",
+    "when": "Bäst när du har suttit för länge."
+  },
+  "open-doggo-poem-barter": {
+    "title": "Diktmeditation: Barter",
+    "short": "Diktmeditation",
+    "hook": "Sara Teasdales ”Barter”, långsamt uppläst, och sedan några tysta minuter för det som redan är här.",
+    "description": "En dikt som läses långsamt blir en meditation. Hello Doggo läser ”Barter” av Sara Teasdale och öppnar för en stilla eftertanke om det som utgör ett liv – och vad det skulle betyda att lägga märke till det nu.",
+    "when": "Bäst med en kopp av något varmt."
+  },
+  "open-hypnosis-for-stress": {
+    "title": "Hypnos mot stress",
+    "short": "Hypnos mot stress",
+    "hook": "Ett traditionellt hypnospass för djup avslappning och för att släppa stress.",
+    "description": "Rachael Towne leder en klassisk induktion med fäst blick, stegvis avslappning från huvud till tå och suggestioner för lugn, och räknar dig sedan varsamt tillbaka tills du är helt vaken. Ett stycke klassisk hypnoshistoria, släppt som public domain av upphovspersonen.",
+    "when": "Bäst när du kan sitta eller ligga någonstans i lugn och ro i tjugo minuter.",
+    "note": "Klassisk induktion med fäst blick – inte Spiegels metod med ögonrullning."
+  }
+}

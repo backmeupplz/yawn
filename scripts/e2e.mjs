@@ -1,5 +1,11 @@
 // End-to-end smoke test on a desktop and a phone. Captures screenshots into scripts/.shots.
+import { catalogue } from './catalogue.mjs';
 import { BASE, DESKTOP, PHONE, fresh, playing, run, shot } from './lib/browser.mjs';
+
+/** The lengths a section offers for this many minutes, whatever the catalogue holds. */
+const closest = (pillar, minutes) =>
+  catalogue('en').sessions.filter((s) => s.pillar === pillar).sort((a, b) => a.duration - b.duration)
+    .sort((a, b) => Math.abs(a.duration - minutes * 60) - Math.abs(b.duration - minutes * 60)).slice(0, 4).map((s) => Math.max(1, Math.round(s.duration / 60))).join();
 
 await run(async ({ open, check }) => {
   /* ----------------------------- Desktop flow ---------------------------- */
@@ -21,7 +27,8 @@ await run(async ({ open, check }) => {
   check('pulling the sheet up picks a longer rest', pulled !== 'Clear Focus', pulled);
   await page.locator('.length').focus();
   await page.keyboard.press('Home');
-  check('the Home key goes to the shortest rest', (await picked()) === '2-Minute Reset', await picked());
+  check('the Home key goes to the shortest rest', (await page.locator('.grip b').innerText()) === '1 min', await page.locator('.grip b').innerText());
+  await page.locator('.ruler button', { hasText: '7' }).click();
   await page.locator('.near button', { hasText: 'Clear Focus' }).click();
   check('the list picks a recording', (await picked()) === 'Clear Focus', await picked());
   check('the address follows the recording', page.url().endsWith('/yawn-clear-focus-8'), page.url());
@@ -30,10 +37,10 @@ await run(async ({ open, check }) => {
   const offered = () => page.locator('.near span').allInnerTexts();
   await page.locator('nav a', { hasText: 'NSDR' }).click();
   await page.locator('.ruler button', { hasText: '20' }).click();
-  check('the closest session comes first', (await offered()).join() === '20,25,10,30', (await offered()).join());
+  check('the closest session comes first', (await offered()).join() === closest('nsdr', 20), (await offered()).join());
   await page.locator('nav a', { hasText: 'Meditation' }).click();
   await page.waitForTimeout(500);
-  check('another section keeps the length', (await page.locator('.near h2').innerText()) === 'Closest to 20 minutes' && (await offered())[0] === '12', (await offered()).join());
+  check('another section keeps the length', (await page.locator('.near h2').innerText()) === 'Closest to 20 minutes' && (await offered()).join() === closest('meditation', 20), (await offered()).join());
   await page.goto(`${BASE}/you`);
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
   check('section and length are remembered', (await page.locator('nav [aria-current]').innerText()) === 'Meditation' && (await page.locator('.near h2').innerText()) === 'Closest to 20 minutes', page.url());
@@ -41,6 +48,7 @@ await run(async ({ open, check }) => {
   // Every page has an address of its own; the old ones with a # still lead there.
   await page.goto(`${BASE}/#/timer`);
   await page.waitForURL(`${BASE}/timer`, { timeout: 3000 }).catch(() => {});
+  await page.waitForFunction(() => document.title === 'Timer · Yawn', null, { timeout: 3000 }).catch(() => {});
   check('an old address moves to the new one', new URL(page.url()).href === `${BASE}/timer` && (await page.title()) === 'Timer · Yawn', page.url());
   await page.evaluate(() => (window.here = true));
   await page.locator('nav a', { hasText: 'You' }).click();
@@ -169,7 +177,7 @@ await run(async ({ open, check }) => {
   await page.locator('.mini-main').click();
   await page.waitForTimeout(350);
   check('mini player opens the timer', (await page.locator('.player[open] .timer-time').count()) === 1);
-  await page.getByRole('button', { name: 'End timer' }).click();
+  await page.getByRole('button', { name: 'End', exact: true }).click();
   await page.waitForTimeout(400);
   check('ending the timer puts it away', (await page.locator('.player[open], .mini-player').count()) === 0);
 
@@ -186,7 +194,7 @@ await run(async ({ open, check }) => {
   await page.locator('.mini-icon[aria-label="Close player"]').click();
   await page.waitForTimeout(300);
   check('starting a guided track pauses the timer', (await mini.innerText()).includes('Timer') && (await page.locator('.mini-play').getAttribute('aria-label')) === 'Play');
-  await page.locator('.mini-icon[aria-label="End timer"]').click();
+  await page.locator('.mini-icon[aria-label="End"]').click();
 
   // Dark theme check
   await page.locator('.theme-toggle').click();
@@ -227,5 +235,5 @@ await run(async ({ open, check }) => {
   await m.waitForTimeout(1200);
   await shot(m, 'timer-running-mobile');
   check('mobile timer has no horizontal overflow', !(await overflows()));
-  await m.getByRole('button', { name: 'End timer' }).tap();
+  await m.getByRole('button', { name: 'End', exact: true }).tap();
 });

@@ -2,10 +2,10 @@ name: CI
 
 # Only pull requests: they are squash-merged as checked, so a run on main would do the same work again. New
 # dependencies are the exception: only what main caches reaches every pull request.
-# The apps, the store texts and the scripts are not part of what is checked here.
+# The apps, the store texts and the audio scripts are not part of what is checked here.
 on:
   pull_request:
-    paths-ignore: ['android/**', 'ios/**', 'appstore/**', 'fastlane/**', 'assets/**', 'scripts/**', '*.md']
+    paths-ignore: ['android/**', 'ios/**', 'appstore/**', 'fastlane/**', 'scripts/audio/**', '*.md']
   push:
     branches: [main]
     paths: [package-lock.json, .forgejo/workflows/ci.yml]
@@ -19,14 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      # Without the recordings: 230 MB that no check reads.
       - uses: actions/checkout@v4
-        with:
-          filter: blob:none
-          sparse-checkout: |
-            /*
-            !/public/audio/
-          sparse-checkout-cone-mode: false
 
       # The runner's image already has Node 24.
       - uses: actions/cache@v4

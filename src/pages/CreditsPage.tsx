@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react';
 import { BY_LENGTH } from '../data/catalog';
-import { PILLARS, PILLAR_ORDER } from '../data/pillars';
-import { minutesOf } from '../lib/tracks';
+import { PILLARS } from '../data/pillars';
+import { formatMinutes } from '../lib/format';
+import { t } from '../lib/i18n';
+import { minutesOf, voiceOf } from '../lib/tracks';
 
-const ordered = PILLAR_ORDER.flatMap((id) => BY_LENGTH.filter((t) => t.pillar === id));
-const open = ordered.filter((t) => t.source === 'open');
-const originals = ordered.filter((t) => t.source === 'yawn');
+const ordered = PILLARS.flatMap((id) => BY_LENGTH.filter((s) => s.pillar === id));
+const open = ordered.filter((s) => s.source === 'open');
+const originals = ordered.filter((s) => s.source === 'yawn');
 
 function Out({ href, children }: { href?: string; children: ReactNode }) {
   return (
@@ -19,14 +21,15 @@ export function CreditsPage() {
   return (
     <article className="credits">
       <header>
-        <h1 tabIndex={-1}>Credits &amp; licenses</h1>
-        <p className="lead">
+        <h1 tabIndex={-1}>{t('you.credits')}</h1>
+        {/* Names, licenses and legal words: in English in every language. */}
+        <p className="lead" lang="en" dir="ltr">
           Every recording here is either openly licensed, in the public domain, or original to Yawn. Below is who made it, how it may be reused, and what
           changed.
         </p>
       </header>
 
-      <section>
+      <section lang="en" dir="ltr">
         <h2>{open.length} open recordings</h2>
         <div>
           <p>
@@ -39,7 +42,7 @@ export function CreditsPage() {
               <li key={track.id} className="credit-entry">
                 <b>{track.title}</b>
                 <span>
-                  {track.license?.author}, {minutesOf(track.duration)} min. <Out href={track.license?.url}>{track.license?.name}</Out>, from{' '}
+                  {track.license?.author}, {formatMinutes(minutesOf(track.duration))}. <Out href={track.license?.url}>{track.license?.name}</Out>, from{' '}
                   <Out href={track.license?.sourceUrl}>{track.license?.sourceName}</Out>. {track.license?.modifications} {track.note}
                 </span>
               </li>
@@ -48,7 +51,7 @@ export function CreditsPage() {
         </div>
       </section>
 
-      <section>
+      <section lang="en" dir="ltr">
         <h2>{originals.length} original Yawn voiceovers</h2>
         <div>
           <p>
@@ -63,7 +66,7 @@ export function CreditsPage() {
               <li key={track.id} className="credit-entry credit-entry--yawn">
                 <b>{track.title}</b>
                 <span>
-                  {minutesOf(track.duration)} min. {PILLARS[track.pillar].name}. {track.narrator}.
+                  {formatMinutes(minutesOf(track.duration))}. {t(`pillar.${track.pillar}.name`)}. {voiceOf(track)}.
                 </span>
               </li>
             ))}
@@ -77,25 +80,25 @@ export function CreditsPage() {
         </div>
       </section>
 
-      <section>
+      <section lang="en" dir="ltr">
         <h2>Sound, type, and picture</h2>
         <div>
           <p>
             <b>Ambient beds and timer sound.</b> Rain, ocean, brown noise, and singing-bowl chimes are synthesized locally for Yawn.
           </p>
           <p>
-            <b>The bed.</b> The letters are drawn for Yawn. The sheet is a cloth simulation made for Yawn. No third-party images or samples.
+            <b>The bed.</b> The letters are drawn for Yawn. The sheet is a cloth simulation made for Yawn.
           </p>
           <p>
             <b>Typeface.</b> Yawn Sans, cut down from Mona Sans by GitHub. Self-hosted under the <Out href="https://openfontlicense.org">SIL Open Font License 1.1</Out>.
           </p>
           <p>
-            <b>Your data.</b> Stored only in this browser or app’s local storage. No accounts, no analytics, no third-party requests.
+            <b>Your data.</b> Stored only in this browser or app. No accounts, no analytics. The recordings come from our own server, through Cloudflare.
           </p>
         </div>
       </section>
 
-      <section>
+      <section lang="en" dir="ltr">
         <h2>Open source</h2>
         <div>
           <p>
@@ -106,7 +109,7 @@ export function CreditsPage() {
         </div>
       </section>
 
-      <section>
+      <section lang="en" dir="ltr">
         <h2>Please read</h2>
         <div>
           <p>

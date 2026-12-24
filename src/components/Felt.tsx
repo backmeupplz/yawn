@@ -1,4 +1,5 @@
-import { formatSessionTime } from '../lib/progress';
+import { t } from '../lib/i18n';
+import { formatSessionTime, titleOf } from '../lib/progress';
 import { useProgress } from '../state/ProgressContext';
 import type { Feeling } from '../types';
 import { FEELINGS } from './Feelings';
@@ -13,10 +14,10 @@ export function Felt() {
 
   return (
     <section className="felt" aria-labelledby="felt-title">
-      <h2 id="felt-title">How it felt</h2>
+      <h2 id="felt-title">{t('you.felt')}</h2>
       {rated.length ? (
         <>
-          <p>{rated.length === 1 ? 'Your latest answer.' : `Your latest ${rated.length} answers, oldest first.`}</p>
+          <p>{t('you.felt_latest', { n: rated.length })}</p>
           <div className="felt-chart" style={{ gridTemplateColumns: `auto repeat(${SHOWN}, minmax(0, 1fr)) auto` }}>
             {ROWS.map((row, y) => (
               <div key={row} className="felt-row" style={{ gridRow: y + 1 }}>
@@ -26,7 +27,7 @@ export function Felt() {
             ))}
             <ol>
               {rated.map((entry, x) => {
-                const what = `${FEELINGS[entry.feeling!]}: ${entry.title}, ${formatSessionTime(entry.completedAt)}`;
+                const what = `${FEELINGS[entry.feeling!]}: ${titleOf(entry)}, ${formatSessionTime(entry.completedAt)}`;
                 return (
                   <li key={entry.id} title={what} style={{ gridRow: ROWS.indexOf(entry.feeling!) + 1, gridColumn: x + 2 }}>
                     <span className="sr">{what}</span>
@@ -37,7 +38,7 @@ export function Felt() {
           </div>
         </>
       ) : (
-        <p>When a session ends, say whether it was bad, OK, or great. Your answers are charted here.</p>
+        <p>{t('you.felt_none')}</p>
       )}
     </section>
   );

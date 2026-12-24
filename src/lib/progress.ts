@@ -1,4 +1,6 @@
+import { getTrack } from '../data/catalog';
 import type { HistoryEntry } from '../types';
+import { locale, t } from './i18n';
 
 export function dateKey(date: Date): string {
   const y = date.getFullYear();
@@ -79,12 +81,14 @@ export function formatSessionTime(iso: string, now: Date = new Date()): string {
   const today = startOfDay(now).getTime();
   const that = startOfDay(date).getTime();
   const dayDiff = Math.round((today - that) / 86400000);
-  const time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' }).format(date);
-  if (dayDiff === 0) return `Today, ${time}`;
-  if (dayDiff === 1) return `Yesterday, ${time}`;
-  const day = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(date);
-  return `${day}, ${time}`;
+  const time = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }).format(date);
+  if (dayDiff === 0) return t('you.today', { time });
+  if (dayDiff === 1) return t('you.yesterday', { time });
+  return new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(date);
 }
+
+/** Its title in the language of today. A recording that is gone keeps the one it was written down with. */
+export const titleOf = (entry: HistoryEntry) => (entry.kind === 'timer' ? t('timer.label') : (getTrack(entry.trackId)?.title ?? entry.title));
 
 export function recentSessions(history: HistoryEntry[], limit = 8): HistoryEntry[] {
   return [...history]

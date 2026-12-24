@@ -1,11 +1,14 @@
-import { BY_LENGTH } from './catalog';
-import { PILLARS, PILLAR_ORDER } from './pillars';
+import type { Key } from '../lib/i18n';
+import type { Track } from '../types';
+import { PILLARS } from './pillars';
 
-/** Every address of the app but home. The build writes a page for each, so any other one is a real 404. */
-export const ADDRESSES: Record<string, { title: string; description?: string }> = {
-  ...Object.fromEntries(PILLAR_ORDER.map((id) => [id, { title: `${PILLARS[id].name} · Yawn`, description: PILLARS[id].summary }])),
-  timer: { title: 'Timer · Yawn', description: 'A meditation timer with no voice: from one minute to two hours, with rain, ocean, or brown noise, and bells if you want them.' },
-  you: { title: 'Your week · Yawn' },
-  credits: { title: 'Credits & licenses · Yawn', description: 'Who made each recording, how it may be reused, and what was changed.' },
-  ...Object.fromEntries(BY_LENGTH.map((t) => [t.id, { title: `${t.title} · Yawn`, description: t.description }])),
-};
+/** Every address of the app but home. The build writes a page for each in every language, so any other one is a real 404. */
+export function addresses(t: (key: Key) => string, sessions: Track[]): Record<string, { title: string; description?: string }> {
+  return {
+    ...Object.fromEntries(PILLARS.map((id) => [id, { title: `${t(`pillar.${id}.name`)} · Yawn`, description: t(`pillar.${id}.summary`) }])),
+    timer: { title: `${t('nav.timer')} · Yawn`, description: t('seo.timer') },
+    you: { title: `${t('seo.you')} · Yawn` },
+    credits: { title: `${t('you.credits')} · Yawn`, description: t('seo.credits') },
+    ...Object.fromEntries(sessions.map((s) => [s.id, { title: `${s.title} · Yawn`, description: s.description }])),
+  };
+}

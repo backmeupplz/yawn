@@ -1,22 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { MARKS, lightAt, markOf, minutesAt } from './ruler';
+import { lightAt, markOf, minutesAt, TIMER_MARKS, VOICE_MARKS } from './ruler';
 
-describe('the timer ruler', () => {
-  it('puts every length it can show back in the same place', () => {
-    const lengths = [...Array(20).keys()].map((i) => i + 1).concat([25, 30, 35, 45, 60, 75, 90, 105, 120]);
-    for (const minutes of lengths) expect(minutesAt(markOf(minutes))).toBe(minutes);
-    MARKS.forEach((minutes, i) => expect(markOf(minutes)).toBe(i));
+describe('the rulers', () => {
+  it('put every length they can show back in the same place', () => {
+    const upTo20 = [...Array(20).keys()].map((i) => i + 1);
+    for (const minutes of [...upTo20, 25, 30, 35, 45, 60, 75, 90, 105, 120, 150, 180, 210, 240]) expect(minutesAt(markOf(minutes, TIMER_MARKS), TIMER_MARKS)).toBe(minutes);
+    for (const minutes of [...upTo20, 25, 30]) expect(minutesAt(markOf(minutes, VOICE_MARKS), VOICE_MARKS)).toBe(minutes);
+    for (const marks of [TIMER_MARKS, VOICE_MARKS]) marks.forEach((minutes, i) => expect(markOf(minutes, marks)).toBe(i));
   });
 
-  it('stops at both ends', () => {
-    expect(minutesAt(-3)).toBe(1);
-    expect(minutesAt(99)).toBe(120);
-    expect(markOf(500)).toBe(MARKS.length - 1);
+  it('stop at both ends, also for a timer that is longer', () => {
+    expect(minutesAt(-3, TIMER_MARKS)).toBe(1);
+    expect(minutesAt(99, TIMER_MARKS)).toBe(240);
+    expect(markOf(5999, TIMER_MARKS)).toBe(TIMER_MARKS.length - 1);
   });
 
-  it('lets the sheet down past the first mark in the last minute', () => {
-    expect(markOf(0.5)).toBe(-0.5);
-    expect(markOf(0)).toBe(-1);
+  it('let the sheet down past the first mark in the last minute', () => {
+    expect(markOf(0.5, TIMER_MARKS)).toBe(-0.5);
+    expect(markOf(0, TIMER_MARKS)).toBe(-1);
   });
 });
 

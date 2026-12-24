@@ -38,8 +38,10 @@ float rested(float x) {                 // how high the week lifts the sheet her
   return y;
 }
 float hem(float x) {
-  float X = x / sqrt(res.x * res.y) * dpr, y = mix(edge.x, edge.y, smoothstep(0., .75, abs(x * dpr / res.x - .36)));
-  y += (.0076 * sin(X * 5.4 + 4.) + .0046 * sin(X * 12.2 + 6.) + .0019 * sin(X * 27.6 + 3.)) * sqrt(res.x * res.y) / dpr * (1. - .7 * smoothstep(.62, .74, x * dpr / res.x) * step(1., word.w));
+  float at = x * dpr / res.x;
+  if ((word.x + word.z * .5) * dpr / res.x > .55) at = 1. - at; // the word lies on the right in a language that starts there
+  float X = x / sqrt(res.x * res.y) * dpr, y = mix(edge.x, edge.y, smoothstep(0., .75, abs(at - .36)));
+  y += (.0076 * sin(X * 5.4 + 4.) + .0046 * sin(X * 12.2 + 6.) + .0019 * sin(X * 27.6 + 3.)) * sqrt(res.x * res.y) / dpr * (1. - .7 * smoothstep(.62, .74, at) * step(1., word.w));
   return y - rested(x) - lift;
 }
 vec3 shade(float t) {

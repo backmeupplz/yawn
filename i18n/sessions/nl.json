@@ -1,0 +1,504 @@
+{
+  "yawn-ten-minute-reset-10": {
+    "title": "Eb",
+    "short": "Eb",
+    "hook": "De zee trekt zich terug en neemt de inspanning mee.",
+    "description": "Je ligt op een breed strand terwijl het water wegtrekt van je voorhoofd, je schouders, je handen. Als het ver weg is, hoef je niets meer te doen, ergens tussen waken en slapen, tot de eerste kleine golf terugkomt.",
+    "when": "Het fijnst tijdens de middagdip, of als je lang naar een scherm hebt gestaard.",
+    "chapters": [
+      "Het tij keert",
+      "Het water trekt weg",
+      "Laagwater",
+      "Terug naar het strand"
+    ]
+  },
+  "yawn-deep-rest-20": {
+    "title": "De langzame trein",
+    "short": "De langzame trein",
+    "hook": "Een slaapcoupé voor jou alleen, in een nachttrein die nooit haast heeft.",
+    "description": "De trein stopt op kleine stations, en elk daarvan is een deel van jou: één lamp op een perron, en dan glijdt die voorbij. Na de laatste halte is er alleen nog open land en een lange rust. Je wordt op tijd gewekt.",
+    "when": "Het fijnst na een korte nacht, of op een trage middag in het weekend.",
+    "chapters": [
+      "De slaapwagen",
+      "Stations",
+      "Open land",
+      "Aankomst"
+    ]
+  },
+  "yawn-clear-focus-8": {
+    "title": "Heldere focus",
+    "short": "Heldere focus",
+    "hook": "Rustige concentratie en een duidelijke volgende stap.",
+    "description": "Zelfhypnose voor meer focus, geïnspireerd op de methode van Spiegel. Rol je ogen omhoog, laat ze dichtvallen en zweef even. Daarna leg je op een gedeeld scherm de afleiding opzij en stel je je de volgende kleine stap voor.",
+    "when": "Het fijnst voor geconcentreerd werk, of als je aandacht alle kanten op gaat.",
+    "chapters": [
+      "Aankomen",
+      "Oogrol-inductie",
+      "Vrije ruimte",
+      "Het gedeelde scherm",
+      "Jouw teken",
+      "Terug"
+    ]
+  },
+  "yawn-two-minute-reset": {
+    "title": "Ogen omhoog",
+    "short": "Ogen omhoog",
+    "hook": "De kortste weg naar binnen, en de kortste weg naar buiten.",
+    "description": "Rol je ogen omhoog, sluit ze, zweef, en vertel je lichaam één ding. Je neemt een teken mee in je vingertoppen voor de volgende keer, en aan het eind ben je helemaal wakker.",
+    "when": "Het fijnst voor iets waar je een vaste hand voor nodig hebt.",
+    "chapters": [
+      "Ogen omhoog",
+      "Zweven",
+      "Drie, twee, een"
+    ]
+  },
+  "yawn-softening-stress-10": {
+    "title": "Zet het zachter",
+    "short": "Zet het zachter",
+    "hook": "Er is een draaiknop, en jouw hand ligt erop.",
+    "description": "Je draait de dag van tien naar twee, ademhaling voor ademhaling. Op een scherm aan de overkant van de kamer verliest het ding dat je dwarszit zijn geluid en zijn kleur, tot het zo klein is als een postzegel. Ernaast staat iets kleins dat je kunt doen.",
+    "when": "Het fijnst na een lawaaiige dag, of voor een gesprek waar je tegen opziet.",
+    "chapters": [
+      "Het lawaai",
+      "Ogen omhoog",
+      "De draaiknop",
+      "Het scherm",
+      "Jouw teken",
+      "Drie, twee, een"
+    ]
+  },
+  "yawn-nightfall-15": {
+    "title": "Tien dekens",
+    "short": "Tien dekens",
+    "hook": "Iemand telt af vanaf tien, en elk getal is nog een deken.",
+    "description": "Katoen, wol, patchwork, en één die niets weegt. Ergens rond de vijf wordt opstaan te veel moeite. Aan het eind telt niemand terug, en je hoeft niets te onthouden.",
+    "when": "Het fijnst in bed, met het licht uit.",
+    "chapters": [
+      "In bed",
+      "Ogen omhoog",
+      "Tien dekens",
+      "Eronder",
+      "Stilte"
+    ]
+  },
+  "yawn-one-minute-pause": {
+    "title": "1 minuut pauze",
+    "short": "1 minuut pauze",
+    "hook": "Eén minuut om aan te komen, precies waar je bent.",
+    "description": "Eén minuut ademen en aandacht, voor de ruimte tussen de dingen. Met je ogen open of dicht, aan je bureau, in de trein, of vlak voor je ergens naar binnen loopt.",
+    "when": "Het fijnst tussen twee taken, of voor een vergadering.",
+    "chapters": [
+      "Aankomen"
+    ]
+  },
+  "yawn-three-minute-breathing-space": {
+    "title": "3 minuten ademruimte",
+    "short": "Ademruimte",
+    "hook": "Drie minuten om van de automatische piloot af te stappen en er weer te zijn.",
+    "description": "Een korte ademruimte in drie stappen: merk op wat er is, verzamel je aandacht bij je adem, en maak haar weer wijd. Je hoeft niet op een speciale manier te zitten.",
+    "when": "Het fijnst halverwege de ochtend of de middag, zittend of staand.",
+    "chapters": [
+      "Opmerken",
+      "Ademen",
+      "Verruimen"
+    ]
+  },
+  "yawn-four-minute-body-scan": {
+    "title": "4 minuten bodyscan",
+    "short": "Bodyscan",
+    "hook": "Eén keer kort je hele lichaam langs, voor als je even gaat liggen.",
+    "description": "Vier minuten begeleide lichaamsaandacht in de stijl van NSDR: langzaam van je voeten naar je gezicht, met een zachte adem. Een snelle herstart voor als je kunt liggen of achterover kunt leunen.",
+    "when": "Het fijnst als je een paar minuten kunt liggen, of achterover kunt leunen in een stoel.",
+    "chapters": [
+      "Aankomen",
+      "Bodyscan",
+      "Verzachten",
+      "Terug"
+    ]
+  },
+  "yawn-five-minute-grounding": {
+    "title": "Iets in je hand",
+    "short": "Iets in je hand",
+    "hook": "Een sleutel, een lepel, een steen. Vijf minuten niets anders.",
+    "description": "Pak iets kleins en gewoons, en ontdek hoe zwaar het is, waar het koud is en waar de randen lopen. Als je hoofd nergens op kan staan, is een vingertop genoeg.",
+    "when": "Het fijnst na een naar telefoontje, of als er van alle kanten aan je getrokken wordt.",
+    "chapters": [
+      "Pak het op",
+      "Gewicht",
+      "Randen",
+      "Stilhouden",
+      "Leg het neer"
+    ]
+  },
+  "yawn-six-minute-reset": {
+    "title": "6 minuten herstart",
+    "short": "6 minuten herstart",
+    "hook": "Een wat langere zelfhypnose voor midden op de dag.",
+    "description": "Zes minuten zelfhypnose, geïnspireerd op de methode van Spiegel: de oogrol-inductie, een veilige plek, een gedeeld scherm voor één zeurende gedachte, en een eenvoudig teken om mee terug te nemen.",
+    "when": "Het fijnst voor een lastig gesprek, of als de dag je versnipperd heeft.",
+    "chapters": [
+      "Oogrol-inductie",
+      "Zweven",
+      "Het gedeelde scherm",
+      "Jouw teken",
+      "Terug"
+    ]
+  },
+  "yawn-seven-minute-unwind": {
+    "title": "Lege zakken",
+    "short": "Lege zakken",
+    "hook": "Leg de dag op tafel, één ding tegelijk.",
+    "description": "Wat je een uur geleden deed, wat iemand zei, wat nog niet af is: alles gaat op tafel, en niets wordt weggegooid. Onder in je zak zit meestal nog iets goeds.",
+    "when": "Het fijnst aan het eind van de werkdag, voordat de avond begint.",
+    "chapters": [
+      "De tafel",
+      "Leegmaken",
+      "Lege handen",
+      "Avond"
+    ]
+  },
+  "yawn-nine-minute-reset": {
+    "title": "9 minuten herstart",
+    "short": "9 minuten herstart",
+    "hook": "Een compacte NSDR voor een moe lichaam en een druk hoofd.",
+    "description": "Negen minuten NSDR: adem, een warme bodyscan en een korte rust in stilte. ‘Eb’ duurt iets langer, deze past in de gaten van een volle dag.",
+    "when": "Het fijnst aan het eind van de middag, of na een lange tijd achter een scherm.",
+    "chapters": [
+      "Aankomen",
+      "Bodyscan",
+      "Hier rusten",
+      "Terug"
+    ]
+  },
+  "yawn-twelve-minute-open-awareness": {
+    "title": "12 minuten open aandacht",
+    "short": "Open aandacht",
+    "hook": "Twaalf minuten open aandacht, zonder haast, zonder doel en zonder moeite.",
+    "description": "Een langere zitmeditatie die van de adem naar open aandacht gaat: je rust in de ruimte rond gedachten en geluiden, zonder er een te volgen. Aan het eind leidt Lily je zachtjes weer naar buiten.",
+    "when": "Het fijnst als je wat langer wilt zitten, in de ochtend of in de schemering.",
+    "chapters": [
+      "Tot rust komen",
+      "Adem",
+      "Open aandacht",
+      "Terug"
+    ]
+  },
+  "yawn-twenty-five-minute-deep-rest": {
+    "title": "Regen op de kas",
+    "short": "Regen op de kas",
+    "hook": "Een bed tussen de tomatenplanten, en regen op het dak.",
+    "description": "Je doet de deur dicht, de regen blijft buiten, en je gaat liggen. Een warme buis loopt rond de kas en rond jou, en de stem komt steeds minder vaak. Aan het eind maakt die je niet wakker.",
+    "when": "Het fijnst ’s nachts in bed, met het licht uit.",
+    "chapters": [
+      "Uit de regen",
+      "Adem op glas",
+      "De warme buis",
+      "Alleen de regen",
+      "Verder weg"
+    ]
+  },
+  "yawn-thirty-minute-deep-rest": {
+    "title": "Het blauwe uur",
+    "short": "Het blauwe uur",
+    "hook": "Een half uur op een heuvel terwijl het licht verdwijnt.",
+    "description": "Het donker vult eerst het dal, dan je voeten, en klimt tot het laatste licht je voorhoofd verlaat. Hier en daar gaan er lampjes aan in je lichaam, de nacht is lang en stil, en aan het eind wordt het weer licht.",
+    "when": "Het fijnst als je uitgeput bent en het hele half uur kunt missen.",
+    "chapters": [
+      "De heuvel",
+      "Het licht verdwijnt",
+      "Blauw",
+      "Lampjes",
+      "Nacht",
+      "Eerste licht"
+    ]
+  },
+  "nsdr-2-warm-stone": {
+    "title": "Warme steen",
+    "short": "Warme steen",
+    "hook": "Twee minuten plat op je rug, op een rots waar de zon de hele dag op heeft geschenen.",
+    "description": "Twee dubbele ademhalingen met lange zuchten, en dan komt de warmte van onderen, van je hielen tot je achterhoofd. Even liggen voor als er geen tijd is om te gaan liggen.",
+    "when": "Het fijnst tussen twee dingen door, overal waar je plat kunt liggen.",
+    "chapters": [
+      "Omlaag",
+      "Warmte",
+      "Weer omhoog"
+    ]
+  },
+  "nsdr-5-last-one-up": {
+    "title": "De laatste doet het licht uit",
+    "short": "Laatste doet het licht uit",
+    "hook": "Loop door het huis van je lichaam en doe de lampen uit.",
+    "description": "Het huis is van jou, en overal brandt licht. Je begint bij je voeten, klimt naar de felle lamp achter je ogen, en ligt een tijdje wakker in het donker. In de ochtend gaan de gordijnen open, één voor één.",
+    "when": "Het fijnst in de middag, of als je net thuis bent en nog vol spanning zit.",
+    "chapters": [
+      "De voordeur",
+      "Beneden",
+      "Boven",
+      "Donker",
+      "Ochtend"
+    ]
+  },
+  "nsdr-7-roll-call": {
+    "title": "Is iedereen er?",
+    "short": "Is iedereen er?",
+    "hook": "Geen beelden, geen verhaal. Het ene lichaamsdeel na het andere hoort zijn naam.",
+    "description": "Een eenvoudige ronde door het lichaam: rechterkant, linkerkant, door het midden omlaag. Je aandacht heeft een taak, dus zoekt ze er geen, en daarna heeft ze vrij.",
+    "when": "Het fijnst als je gedachten razen en je geen zin hebt in beelden.",
+    "chapters": [
+      "Klaar",
+      "Rechterkant",
+      "Linkerkant",
+      "Door het midden",
+      "Vrij",
+      "Terug"
+    ]
+  },
+  "nsdr-15-heavy-and-light": {
+    "title": "Zwaar en licht",
+    "short": "Zwaar en licht",
+    "hook": "Voel het ene, dan het tegendeel, dan geen van beide.",
+    "description": "Je lichaam vult zich met zand en loopt weer leeg. Het is warm, dan koel. Je gehoor komt dichtbij en gaat dan naar buiten, over de daken. Heen en weer gaan tussen tegendelen is een oude weg naar de staat tussen waken en slapen, en daarna volgt een lange stilte.",
+    "when": "Het fijnst midden op de dag, of als je te gespannen bent om stil te liggen.",
+    "chapters": [
+      "Open handen",
+      "Zwaar, licht",
+      "Warm, koel",
+      "Dichtbij, ver weg",
+      "Geen van beide",
+      "Terug"
+    ]
+  },
+  "meditation-2-while-you-wait": {
+    "title": "Terwijl je wacht",
+    "short": "Terwijl je wacht",
+    "hook": "Op de bus, de download, degene die te laat is.",
+    "description": "Twee minuten met je ogen open waar niemand om je heen iets van merkt: je voeten, drie ademhalingen, en één ding waar je normaal overheen kijkt.",
+    "when": "Het fijnst in een rij, of in een wachtkamer.",
+    "chapters": [
+      "Wachten",
+      "Drie ademhalingen",
+      "Kijken"
+    ]
+  },
+  "meditation-10-begin-again": {
+    "title": "Begin opnieuw",
+    "short": "Begin opnieuw",
+    "hook": "Tel tien ademhalingen. Raak de tel kwijt. Begin bij één.",
+    "description": "De eenvoudigste meditatie die er is, en een van de oudste. De tel kwijtraken hoort erbij: het moment waarop je merkt dat je bent afgedwaald, daar gaat het om. Tegen het eind verdwijnen de getallen, en de adem blijft.",
+    "when": "Het fijnst in de ochtend, of wanneer je maar wilt leren mediteren.",
+    "chapters": [
+      "Gaan zitten",
+      "Tellen",
+      "Opmerken",
+      "Zonder getallen",
+      "Opstaan"
+    ]
+  },
+  "meditation-15-open-window": {
+    "title": "Open raam",
+    "short": "Open raam",
+    "hook": "Zit stil en laat de geluiden naar je toe komen.",
+    "description": "Eerst je eigen adem, dan de kamer, dan de straat en wat daar nog voorbij ligt. Dan alles tegelijk, en de stilte eronder. Deze heeft geen muziek, zodat je kunt horen.",
+    "when": "Het fijnst bij een raam, op een plek met wat leven.",
+    "chapters": [
+      "Het raam",
+      "Dichtbij",
+      "Ver weg",
+      "Alles samen",
+      "Eronder",
+      "Weer naar binnen"
+    ]
+  },
+  "meditation-20-a-place-at-the-table": {
+    "title": "Een plek aan tafel",
+    "short": "Een plek aan tafel",
+    "hook": "Zet een stoel klaar voor een vriend, voor jezelf, voor een vreemde en voor een lastig iemand.",
+    "description": "Liefdevolle vriendelijkheid als een etentje. Elke gast krijgt dezelfde paar goede wensen, en je hoeft er niets bijzonders bij te voelen om het te laten tellen. De moeilijkste stoel om te vullen is vaak die van jezelf.",
+    "when": "Het fijnst op een eenzame dag, of als je boos bent op iemand.",
+    "chapters": [
+      "Lege stoelen",
+      "Een makkelijk iemand",
+      "Jij",
+      "Een vreemde",
+      "Een lastig iemand",
+      "Iedereen",
+      "Jassen"
+    ]
+  },
+  "meditation-25-a-slower-walk": {
+    "title": "Langzamer lopen",
+    "short": "Langzamer lopen",
+    "hook": "Neem deze mee naar buiten, met je ogen open.",
+    "description": "Eerst je voeten, dan je heupen en armen, stappen en adem, en het licht op alles waar je langskomt. De stem laat je lange stukken alleen en brengt je aan het eind langzaam tot stilstand. Er is geen muziek. Houd het volume zo laag dat je de straat nog hoort.",
+    "when": "Het fijnst op een route die je goed kent, als je te lang hebt gezeten.",
+    "chapters": [
+      "Voor je vertrekt",
+      "Vertrekken",
+      "Heupen en armen",
+      "Adem en stappen",
+      "Kijken",
+      "Alles tegelijk",
+      "Langzamer",
+      "Staan"
+    ]
+  },
+  "meditation-30-the-harbor": {
+    "title": "De haven",
+    "short": "De haven",
+    "hook": "Ga op de kade zitten en kijk hoe de boten komen en gaan.",
+    "description": "Een boot is alles wat opduikt: jeuk, een geluid, een zorg met draaiende motor. Je kijkt, stapt per ongeluk aan boord, stapt er weer af. Dan kijk je niet meer vanaf de kade, maar ben je een tijdje de haven.",
+    "when": "Het fijnst in de ochtend, als je al een beetje weet hoe stilzitten is.",
+    "chapters": [
+      "De kade",
+      "Het water",
+      "Boten",
+      "Deining",
+      "De hele haven",
+      "Stil water",
+      "Stoelen op steen"
+    ]
+  },
+  "hypnosis-5-the-floating-hand": {
+    "title": "De zwevende hand",
+    "short": "De zwevende hand",
+    "hook": "Bind een ballon aan je pols en kijk wat je hand doet.",
+    "description": "Een klassieker uit de hypnose. Je stelt je voor dat een hand licht wordt, en je lichaam luistert. Dan geef je het een betere gedachte om naar te luisteren. Probeer het eens als je je afvraagt of hypnose bij jou werkt.",
+    "when": "Het fijnst in een stoel met een armleuning, als je nieuwsgierig bent.",
+    "chapters": [
+      "Ogen omhoog",
+      "De ballon",
+      "Een andere gedachte",
+      "Loslaten",
+      "Drie, twee, een"
+    ]
+  },
+  "hypnosis-7-before-you-go-in": {
+    "title": "Voor je naar binnen gaat",
+    "short": "Voor je naar binnen gaat",
+    "hook": "Voor de presentatie, het examen, het telefoontje dat je steeds uitstelt.",
+    "description": "Je gaat terug naar een plek waar je weet wat je doet, en neemt dat gevoel mee naar de kamer op het scherm. Je ziet daar iets misgaan, en ziet jezelf doorgaan. Daarna krijg je een teken om bij de deur te gebruiken.",
+    "when": "Het fijnst een uur van tevoren, of de avond ervoor.",
+    "chapters": [
+      "Voor de deur",
+      "Ogen omhoog",
+      "Waar je goed in bent",
+      "Het scherm",
+      "Jouw teken",
+      "Drie, twee, een"
+    ]
+  },
+  "hypnosis-20-one-lit-window": {
+    "title": "Eén verlicht raam",
+    "short": "Eén verlicht raam",
+    "hook": "Een hele stad wordt donker, tot er één bureaulamp over is.",
+    "description": "Achter elk raam zit iets dat je even wil spreken. Verdieping na verdieping gaan ze uit, en jij gaat zitten bij het ene raam dat licht blijft en ziet jezelf werken. Je leert terug te keren naar de lamp als er ergens anders licht aangaat.",
+    "when": "Het fijnst voor een lange tijd werken.",
+    "chapters": [
+      "Het bureau",
+      "Ogen omhoog",
+      "De stad",
+      "Eén raam",
+      "Aan de overkant",
+      "Onder de lamp",
+      "Jouw teken",
+      "Drie, twee, een"
+    ]
+  },
+  "hypnosis-25-the-walled-garden": {
+    "title": "De ommuurde tuin",
+    "short": "De ommuurde tuin",
+    "hook": "Maak een plek die van jou is, en plant er één woord.",
+    "description": "Een laantje door, een deur in een oude muur, en dan een tuin die je al lopend verzint. Je plant iets waar je meer van wilt, ziet het terug als het een jaar ouder is, en vertrekt met de sleutel in je hand, zodat de weg terug kort is.",
+    "when": "Het fijnst als je tijd voor jezelf hebt, en om naar terug te komen.",
+    "chapters": [
+      "Een plek voor jezelf",
+      "Ogen omhoog",
+      "Het laantje",
+      "De tuin",
+      "Het zaadje",
+      "Blijven",
+      "De sleutel",
+      "Drie, twee, een"
+    ]
+  },
+  "hypnosis-30-the-night-library": {
+    "title": "De nachtbibliotheek",
+    "short": "De nachtbibliotheek",
+    "hook": "Lever je gedachten in bij de balie. Morgenochtend staan ze op de plank.",
+    "description": "Een bibliotheek die alleen ’s nachts open is, neemt alles aan wat jij niet kunt wegleggen. Daarna is er een bank met een kuil in jouw maat, en een heel saai boek over grind. Niemand maakt je wakker.",
+    "when": "Het fijnst in bed, als je hoofd niet ophoudt met praten.",
+    "chapters": [
+      "Na sluitingstijd",
+      "Ogen omhoog",
+      "De trap",
+      "Inleveren",
+      "De planken",
+      "Een heel saai boek",
+      "Lampen uit"
+    ]
+  },
+  "open-yoga-nidra-chakras": {
+    "title": "Yoga nidra: een wandeling langs de chakra’s",
+    "short": "Yoga nidra",
+    "hook": "Een traditionele yoga nidra langs het lichaam en zijn energiecentra – de oorspronkelijke diepe rust zonder slaap.",
+    "description": "Amy Carr Hilton begeleidt een yoga nidra van volledige lengte: tot stilte komen, je aandacht door het lichaam laten gaan, en met zachte beelden langs de chakra’s reizen. Yoga nidra is de klassieke oefening achter de moderne term NSDR.",
+    "when": "Het fijnst als je een half uur hebt en een rustige plek om te liggen."
+  },
+  "open-doggo-3-min-reset": {
+    "title": "3 minuten herstart",
+    "short": "3 minuten herstart",
+    "hook": "Een korte pauze voor overal, zittend of staand, met je ogen open of dicht.",
+    "description": "Voel je voeten, adem langer uit, benoem wat er is, en kies de volgende kleine stap. Een hele herstart in de tijd die een ketel nodig heeft om te koken.",
+    "when": "Het fijnst tussen twee taken, of wanneer je opnieuw moet beginnen."
+  },
+  "open-yonten-mindfulness": {
+    "title": "Aandacht voor de adem",
+    "short": "Aandacht voor de adem",
+    "hook": "Een rustige, seculiere ademmeditatie met een korte inleiding en afsluiting.",
+    "description": "Ven. Lozang Yonten begeleidt een traditionele oefening met aandacht voor de adem, in gewone, moderne taal en zonder religieuze termen. De opname is rustig en zonder haast, met een korte inleiding en een gong aan het eind.",
+    "when": "Het fijnst als je wat langer wilt zitten."
+  },
+  "open-doggo-loving-kindness": {
+    "title": "Liefdevolle vriendelijkheid",
+    "short": "Liefdevol en vriendelijk",
+    "hook": "Eenvoudige goede wensen, eerst voor jezelf en dan voor anderen.",
+    "description": "Een warme oefening in liefdevolle vriendelijkheid, zonder haast. Herhaal in stilte een paar eenvoudige zinnen, begin bij jezelf en maak de kring van daaruit groter. Je hoeft niets te forceren.",
+    "when": "Het fijnst op een zware dag, of voor je mensen ziet die je lastig vindt."
+  },
+  "open-doggo-sleep-meditation": {
+    "title": "Slaapmeditatie",
+    "short": "Slaapmeditatie",
+    "hook": "Een zachte oefening om wat ruimte te maken voor slaap.",
+    "description": "Ga in bed liggen, laat het kussen het gewicht van je hoofd dragen, en volg een langzame oefening die je adem rustig en je lichaam zacht maakt. Als je voor het einde wegzakt, is dat precies de bedoeling.",
+    "when": "Het fijnst in bed, met weinig licht of helemaal geen."
+  },
+  "open-doggo-walking-meditation": {
+    "title": "Loopmeditatie",
+    "short": "Loopmeditatie",
+    "hook": "Langzaam een kort pad lopen, met je ogen open en je aandacht losjes.",
+    "description": "Zoek een veilig pad van tien of vijftien stappen – een gang, een kamer, een tuinpad of een rustig stuk grond. Houd je ogen open, laat je blik een paar stappen voor je rusten, en laat elke stap je terugbrengen.",
+    "when": "Het fijnst als stilzitten te krap voelt."
+  },
+  "open-doggo-golden-light-qigong": {
+    "title": "Qigong in gouden licht",
+    "short": "Qigong in gouden licht",
+    "hook": "Een zachte staande oefening met langzame bewegingen en gouden licht.",
+    "description": "Een paar langzame, vloeiende bewegingen met het beeld van gouden licht, staand of op het puntje van een stoel. Beweeg zacht en nooit verder dan prettig voelt.",
+    "when": "Het fijnst als je te lang hebt gezeten."
+  },
+  "open-doggo-poem-barter": {
+    "title": "Gedichtmeditatie: Barter",
+    "short": "Gedichtmeditatie",
+    "hook": "‘Barter’ van Sara Teasdale, langzaam voorgelezen, en dan een paar stille minuten voor wat er al is.",
+    "description": "Een gedicht, langzaam gelezen, wordt een meditatie. Hello Doggo leest ‘Barter’ van Sara Teasdale en staat daarna zacht stil bij de dingen die een leven maken – en bij wat het zou betekenen om ze nu op te merken.",
+    "when": "Het fijnst met een kop van iets warms."
+  },
+  "open-hypnosis-for-stress": {
+    "title": "Hypnose bij stress",
+    "short": "Hypnose bij stress",
+    "hook": "Een traditionele hypnosesessie om diep te ontspannen en stress los te laten.",
+    "description": "Rachael Towne begeleidt een klassieke inductie met gefixeerde blik, stapsgewijze ontspanning van hoofd tot voeten en suggesties voor rust, en telt je dan zachtjes terug tot je helemaal wakker bent. Een stukje klassieke hypnosegeschiedenis, door de maker in het publieke domein uitgebracht.",
+    "when": "Het fijnst als je twintig minuten ergens rustig kunt zitten of liggen.",
+    "note": "Klassieke inductie met gefixeerde blik – niet de oogrolmethode van Spiegel."
+  }
+}

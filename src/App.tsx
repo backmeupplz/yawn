@@ -4,13 +4,14 @@ import { Edges } from './components/Edges';
 import { Mini } from './components/Mini';
 import { Player } from './components/Player';
 import { Top } from './components/Top';
-import { getTrack, nearest } from './data/catalog';
+import { BY_LENGTH, getTrack, nearest } from './data/catalog';
 import { PILLARS } from './data/pillars';
-import { ADDRESSES } from './data/addresses';
+import { addresses } from './data/addresses';
 import { useRoute } from './hooks/useRoute';
 import { useStoredState } from './hooks/useStoredState';
 import { useTheme } from './hooks/useTheme';
-import { LONGEST_RECORDING, MARKS, markOf, minutesAt } from './lib/ruler';
+import { pageOf, t, to } from './lib/i18n';
+import { markOf, minutesAt, TIMER_MARKS, VOICE_MARKS } from './lib/ruler';
 import { minutesOf } from './lib/tracks';
 import { CreditsPage } from './pages/CreditsPage';
 import { RestPage } from './pages/RestPage';
@@ -21,7 +22,7 @@ import { TimerProvider, useTimer, useTimerTime } from './state/TimerContext';
 import type { Page, Pillar, Track } from './types';
 
 const PAGES: Record<string, Page> = { timer: 'timer', you: 'you', credits: 'credits' };
-const HOME = 'Yawn: rest, as long as you like';
+const ADDRESSES = addresses(t, BY_LENGTH);
 
 function AppInner() {
   const route = useRoute();
@@ -35,24 +36,24 @@ function AppInner() {
   // What you want: a kind of rest, how long, and one of the recordings closest to that. The length is the timer's too.
   const [pillar, setPillar] = useStoredState<Pillar>('yawn.v1.pillar', 'nsdr');
   const [picked, setPicked] = useState<Track>();
-  const minutes = Math.min(timer.settings.minutes, LONGEST_RECORDING);
-  const near = nearest(pillar, minutes);
+  const minutes = Math.min(timer.settings.minutes, VOICE_MARKS[VOICE_MARKS.length - 1]);
+  const near = nearest(pillar, minutes, picked);
 
   const [hand, setHand] = useState<number | null>(null); // where the sheet is while you hold it
   const [hover, setHover] = useState<number | null>(null);
   const [lying, setLying] = useState(false);
   const grip = useRef<HTMLDivElement>(null);
-  const pos = hand ?? markOf(timing ? left / 60 : minutes);
-  const steps = timing ? MARKS.length - 1 : MARKS.indexOf(LONGEST_RECORDING);
+  const marks = timing ? TIMER_MARKS : VOICE_MARKS, steps = marks.length - 1;
+  const pos = hand ?? (timing && timer.open ? steps : markOf(timing ? left / 60 : minutes, marks));
 
   const setMinutes = (next: number) => {
     if (timing && timer.isActive) timer.setLeft(next * 60);
-    else timer.updateSettings({ minutes: next });
+    else timer.updateSettings(timing ? { minutes: next, open: false } : { minutes: next });
     if (!timing) setPicked(undefined);
   };
   const choose = (next: number, settled = true) => {
     setHand(settled ? null : next);
-    setMinutes(minutesAt(next));
+    setMinutes(minutesAt(next, marks));
   };
   const pick = (next: Track) => {
     setPillar(next.pillar);
@@ -86,7 +87,7 @@ function AppInner() {
   useLayoutEffect(() => {
     const chosen = getTrack(route.name);
     if (chosen) pick(chosen);
-    else if (route.name in PILLARS) {
+    else if (PILLARS.includes(route.name as Pillar)) {
       setPillar(route.name as Pillar);
       setPicked(undefined);
     }
@@ -103,8 +104,8 @@ function AppInner() {
   // The address follows what is picked, so it can be shared.
   useEffect(() => {
     const { pathname } = window.location;
-    if (page === 'rest' && (picked || pathname !== '/')) window.history.replaceState(null, '', `/${picked?.id ?? pillar}`);
-    document.title = ADDRESSES[window.location.pathname.slice(1)]?.title ?? HOME;
+    if (page === 'rest' && (picked || pageOf(pathname))) window.history.replaceState(null, '', to(`/${picked?.id ?? pillar}`));
+    document.title = ADDRESSES[pageOf(window.location.pathname)]?.title ?? t('seo.title');
   }, [route, page, picked, pillar]);
 
   const mini = lying ? undefined : track ? !completed && 'voice' : timer.isActive && 'timer';
@@ -112,19 +113,19 @@ function AppInner() {
   return (
     <div className="app" data-page={page} data-mini={mini || undefined}>
       <a className="skip" href="#main">
-        Skip to content
+        {t('nav.skip')}
       </a>
       <Stage page={page} pos={hover ?? pos} steps={steps} lying={lying} theme={theme} grip={grip} />
       <Top page={page} pillar={pillar} theme={theme} toggleTheme={toggleTheme} />
       <main id="main" tabIndex={-1}>
-        {page === 'you' && <YouPage />}
+        {page === 'you' && <YouPage begin={begin} />}
         {page === 'credits' && <CreditsPage />}
         {(page === 'rest' || timing) && (
           <RestPage
             timing={timing}
             pos={pos}
-            steps={steps}
-            minutes={timing ? Math.max(1, Math.ceil(left / 60)) : minutes}
+            marks={marks}
+            minutes={!timing ? minutes : timer.open ? undefined : Math.max(1, Math.ceil(left / 60))}
             pillar={pillar}
             near={near}
             track={picked ?? near[0]}

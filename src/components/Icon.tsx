@@ -12,6 +12,10 @@ const ICONS = {
       <path d="M12 2.6v1.8m0 15.2v1.8M2.6 12h1.8m15.2 0h1.8M5.4 5.4l1.2 1.2m10.8 10.8 1.2 1.2m0-13.2-1.2 1.2M6.6 17.4l-1.2 1.2" {...line} strokeWidth="2.2" />
     </>
   ),
+  heart: <path d="M12 19.6C5.6 15 3.6 12 3.6 8.9a4.4 4.4 0 0 1 8.4-1.8 4.4 4.4 0 0 1 8.4 1.8c0 3.1-2 6.1-8.4 10.7z" {...line} strokeWidth="2.2" />,
+  loved: <path d="M12 19.6C5.6 15 3.6 12 3.6 8.9a4.4 4.4 0 0 1 8.4-1.8 4.4 4.4 0 0 1 8.4 1.8c0 3.1-2 6.1-8.4 10.7z" {...line} fill="currentColor" strokeWidth="2.2" />,
+  save: <path d="M12 4v11m-4.6-4.4L12 15.2l4.6-4.6M5 19.8h14" {...line} strokeWidth="2.2" />,
+  saved: <path d="m6.4 10.2 4.2 4.4 7.2-8.4M5 19.8h14" {...line} strokeWidth="2.2" />,
   back: <Fifteen d="M11.5 5.5H16A11 11 0 1 1 5.6 13M15.5 1.5l-4 4 4 4" />,
   ahead: <Fifteen d="M20.5 5.5H16A11 11 0 1 0 26.4 13M16.5 1.5l4 4-4 4" />,
 };

@@ -4,9 +4,7 @@ const SUPPORT_EMAIL = 'support@borodutch.com';
 export interface FeedbackAbout {
   platform: string;
   version: string;
-  build?: string;
   system?: string;
-  device?: string;
   language: string;
 }
 
@@ -25,11 +23,10 @@ function encodeRfc3986(value: string): string {
 export function feedbackEmail(about: FeedbackAbout): FeedbackEmail {
   const version = about.version ? ` ${about.version}` : '';
   const subject = `Yawn feedback (${about.platform}${version})`;
-  const app = `Yawn ${about.platform}${version}${about.build ? ` (${about.build})` : ''}`;
+  const app = `Yawn ${about.platform}${version}`;
   const details = [
     ['App', app],
     ['System', about.system],
-    ['Device', about.device],
     ['Language', about.language],
   ]
     .filter(([, value]) => value)
@@ -53,6 +50,5 @@ function describeWebSystem(): string {
 }
 
 export function getFeedbackAbout(): FeedbackAbout {
-  const about = window.__YAWN_NATIVE__ ?? { platform: 'Web', version: __APP_VERSION__, system: describeWebSystem() };
-  return { ...about, language: navigator.language || 'en-US' };
+  return { platform: 'Web', version: __APP_VERSION__, system: describeWebSystem(), language: navigator.language || 'en-US' };
 }

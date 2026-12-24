@@ -1,0 +1,35 @@
+What is new in 2.0
+The app is now native (SwiftUI) with a new design: a bed sheet you pull up to choose how long to rest. Recordings are streamed from our own server and can be downloaded for offline use, instead of being bundled. Favorites, 24 new sessions, a timer without the 2-hour limit, and 23 languages.
+
+Purpose and audience
+Yawn plays guided rest sessions: NSDR (non-sleep deep rest), meditation and self-hypnosis, plus an unguided meditation timer. It is for people who want to rest, calm down, focus or fall asleep more easily. Every session is free and needs no account. Sessions run from 1 to 33 minutes.
+
+Setup and access
+No login, demo account, sample files or setup are needed. Every feature is available at first launch.
+- Guided session: NSDR > drag the edge of the sheet to a length > pick one of the sessions under it > Start. The player has chapters, a scrubber and 15-second skips.
+- Background audio: lock the screen or leave the app while a session plays. The sound continues.
+- Timer: Timer > drag the sheet or tap Another length > choose a sound and bells > Start. It runs as long as it is set to with the screen locked: its bells, and its rain, ocean or brown noise if chosen, are the reason for background audio.
+- Downloads: the arrow on a session, or Download all in this section. The list is on You, with Download on Wi-Fi only.
+- Favorites: the heart on a session. The list is on You.
+- History: You. It is stored only on the device.
+- Licenses and creators of all recordings: You > Credits & licenses.
+- Feedback: Send feedback... opens a pre-filled email to support@borodutch.com.
+
+External services
+The app downloads the list of sessions and the recordings from our own site, useyawn.com, without any identifier. There are no analytics, ads, authentication, payment or AI services. Links to our source code, license pages and recording sources open only when tapped.
+31 of the 40 recordings are our own scripts, voiced in advance with ElevenLabs text-to-speech under a paid plan that permits commercial use. They are labelled as AI voices in the app. The app itself generates nothing.
+
+Regional differences
+None. The app and its content are the same in every region where it is available. The texts are translated, the recordings are in English.
+
+Regulated industry and third-party material
+Yawn is a general wellbeing app. It is not a medical device or therapy, does not diagnose or treat any condition and makes no medical claims. The app says so on its Hypnosis and Credits pages.
+The other 9 recordings are by third parties, who released them under CC0 1.0 or into the public domain, which permits commercial use without further permission. Sources:
+- Yoga Nidra: Walk Through the Chakras, Amy Carr Hilton, CC0: https://archive.org/details/YogaNidra-WalkThruTheChakras
+- Mindfulness of the Breath, Ven. Lozang Yonten, CC0: https://archive.org/details/5MinuteMindfulnessMeditation-WithShortIntroAndConclusion
+- 3-Minute Reset, Loving Kindness, Sleep Meditation, Walking Meditation, Golden Light Qigong and Poem Meditation: Barter, Hello Doggo, CC0: https://hellodoggo.ai/garden/
+- Hypnosis for Stress, Rachael Towne, public domain: https://archive.org/details/HypnosisForStress18MinutesLong
+The self-hypnosis scripts are original. Yawn is not affiliated with Dr. David Spiegel, Stanford, Reveri or Huberman Lab and uses none of their text or recordings.
+
+In-App Purchase
+None. The app is free, with no purchases, subscriptions or paid content. It also has no accounts and no user-generated content.

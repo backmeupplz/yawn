@@ -15,23 +15,26 @@ interface LicenseInfo {
   modifications: string;
 }
 
+/** A session as the catalogue lists it (scripts/catalogue.mjs, SPEC.md). */
 export interface Track {
   id: string;
   pillar: Pillar;
+  duration: number;
+  sleep: boolean;
+  source: 'yawn' | 'open';
+  voice: string;
+  ai: boolean;
+  /** What is spoken in it. */
+  language: string;
+  audio: { url: string; bytes: number; sha256: string };
   title: string;
-  shortTitle: string;
+  short: string;
   hook: string;
   description: string;
   when: string;
-  duration: number;
-  audio: string;
   chapters: { t: number; label: string }[];
-  sleep: boolean;
-  source: 'yawn' | 'open';
-  narrator: string;
-  voiceName?: string;
-  note?: string | null;
-  license?: LicenseInfo;
+  license: LicenseInfo | null;
+  note: string | null;
 }
 
 export interface HistoryEntry {

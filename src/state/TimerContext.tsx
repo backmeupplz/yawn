@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { readStore, writeStore } from '../hooks/useStoredState';
 import { clamp } from '../lib/format';
+import { t } from '../lib/i18n';
+import { inTime, LONGEST, rings, secondsLeft, wake, type TimerSession } from '../lib/timer';
 import type { AmbientKey } from '../types';
 import { usePlayer } from './PlayerContext';
 import { useProgress } from './ProgressContext';
@@ -9,24 +11,19 @@ const TIMER_KEY = 'yawn.v1.timer';
 
 interface TimerSettings {
   minutes: number;
+  /** No end: it counts up until you stop it. */
+  open: boolean;
   ambient: AmbientKey;
   intervalBell: boolean;
   intervalMinutes: number;
   endBell: boolean;
 }
 
-interface TimerSession {
-  status: 'idle' | 'running' | 'paused' | 'finished';
-  durationSec: number;
-  /** When a running timer ends. */
-  endAt: number;
-  /** What a timer that is not running has left. */
-  remainingSec: number;
-}
-
 interface TimerState {
   settings: TimerSettings;
   session: TimerSession;
+  /** When the page was last on the screen. */
+  seen?: number;
 }
 
 interface TimerContextValue {
@@ -34,38 +31,31 @@ interface TimerContextValue {
   status: TimerSession['status'];
   durationSec: number;
   isActive: boolean;
+  /** Counts up, or will. */
+  open: boolean;
   start: () => void;
   pause: () => void;
   resume: () => void;
   addFive: () => void;
   /** Changes how long the running or paused timer still has. */
   setLeft: (seconds: number) => void;
+  /** Puts the timer away. One without an end is over then, if it ran for a minute: says whether it is. */
+  end: () => boolean;
   reset: () => void;
   updateSettings: (patch: Partial<TimerSettings>) => void;
 }
 
-const DEFAULTS: TimerSettings = { minutes: 10, ambient: 'none', intervalBell: false, intervalMinutes: 5, endBell: true };
+const DEFAULTS: TimerSettings = { minutes: 10, open: false, ambient: 'none', intervalBell: false, intervalMinutes: 5, endBell: true };
 
-const idle = ({ minutes }: TimerSettings): TimerSession => ({ status: 'idle', durationSec: minutes * 60, endAt: 0, remainingSec: minutes * 60 });
-
-const secondsLeft = (session: TimerSession, now: number) =>
-  session.status === 'running' ? Math.max(0, (session.endAt - now) / 1000) : session.remainingSec;
+const idle = ({ minutes, open }: TimerSettings): TimerSession => {
+  const seconds = open ? 0 : minutes * 60;
+  return { status: 'idle', open, durationSec: seconds, endAt: 0, remainingSec: seconds };
+};
 
 function initialState(): TimerState {
   const stored = readStore<Partial<TimerState>>(TIMER_KEY, {});
   const settings = { ...DEFAULTS, ...stored.settings };
-  const session = { ...idle(settings), ...stored.session };
-  // A reload cannot resume the sound without a tap, so a running session
-  // returns as paused at the correct remaining time.
-  const remainingSec = Math.round(secondsLeft(session, Date.now()));
-  const waiting = (session.status === 'running' || session.status === 'paused') && remainingSec > 0;
-  return { settings, session: waiting ? { ...session, status: 'paused', remainingSec } : idle(settings) };
-}
-
-function playBell(file: string, volume: number): void {
-  const bell = new Audio(`/audio/bells/${file}`);
-  bell.volume = volume;
-  bell.play().catch(() => {}); // a blocked bell does not stop the timer
+  return { settings, session: (stored.session && wake(stored.session, Date.now(), stored.seen)) ?? idle(settings) };
 }
 
 /** Rain, ocean or noise that fades in when it is made and out when it is stopped. */
@@ -75,7 +65,7 @@ function playAmbient(key: AmbientKey) {
   audio.loop = true;
   audio.volume = 0;
   audio.play().catch(() => {}); // if playback is blocked, the timer still runs silently
-  let fading = 0;
+  let fading = 0, stopped = false;
   const fade = (to: number, ms: number) => {
     clearInterval(fading);
     const from = audio.volume, start = performance.now();
@@ -88,11 +78,20 @@ function playAmbient(key: AmbientKey) {
     }, 40);
   };
   fade(0.55, 1400);
-  return { stop: () => fade(0, 250) };
+  return {
+    stop: () => {
+      stopped = true;
+      fade(0, 250);
+    },
+    /** A phone call or a sleeping computer may have stopped it. */
+    goOn: () => {
+      if (audio.paused && !stopped) audio.play().catch(() => {});
+    },
+  };
 }
 
 const TimerContext = createContext<TimerContextValue | null>(null);
-/** Whole seconds left, apart from the rest for the same reason as the player's clock. */
+/** Whole seconds left, or gone by if there is no end. Apart from the rest for the same reason as the player's clock. */
 const TimerTimeContext = createContext(0);
 
 export function TimerProvider({ children }: { children: ReactNode }) {
@@ -105,6 +104,7 @@ export function TimerProvider({ children }: { children: ReactNode }) {
   const latest = useRef(state);
   const lastElapsed = useRef(0);
   const sound = useRef<ReturnType<typeof playAmbient>>(null);
+  const bell = useRef<HTMLAudioElement>(null);
 
   const update = useCallback((patch: Partial<TimerState>) => {
     latest.current = { ...latest.current, ...patch };
@@ -116,6 +116,13 @@ export function TimerProvider({ children }: { children: ReactNode }) {
 
   const { settings, session } = state;
   const { status, durationSec } = session;
+
+  const ring = useCallback((file: string, volume: number) => {
+    if (!bell.current) return;
+    bell.current.src = `/audio/bells/${file}`;
+    bell.current.volume = volume;
+    bell.current.play().catch(() => {}); // a blocked bell does not stop the timer
+  }, []);
 
   // Called from the tap itself, or Safari does not let it play.
   const startSound = useCallback(() => {
@@ -131,15 +138,20 @@ export function TimerProvider({ children }: { children: ReactNode }) {
       setNow(start);
       updateSession({ status: 'running', durationSec: duration, endAt: start + left * 1000 });
       startSound();
+      // Safari lets an element play later if it was loaded in a tap, so every bell rings on this one.
+      bell.current ??= new Audio();
+      bell.current.src = '/audio/bells/bell-soft.mp3';
+      bell.current.load();
     },
     [closePlayer, startSound, updateSession],
   );
 
   const start = useCallback(() => {
-    const duration = latest.current.settings.minutes * 60;
-    run(duration, duration);
-    playBell('bell-soft.mp3', 0.6);
-  }, [run]);
+    const next = idle(latest.current.settings);
+    updateSession(next);
+    run(next.durationSec, next.durationSec);
+    ring('bell-soft.mp3', 0.6);
+  }, [ring, run, updateSession]);
 
   const resume = useCallback(() => {
     const cur = latest.current.session;
@@ -153,12 +165,28 @@ export function TimerProvider({ children }: { children: ReactNode }) {
 
   const reset = useCallback(() => update({ session: idle(latest.current.settings) }), [update]);
 
+  const finish = useCallback(
+    (durationSec: number, at: number) => {
+      updateSession({ status: 'finished', durationSec, remainingSec: 0 });
+      logSession({ title: t('timer.label'), pillar: 'meditation', durationSec: Math.round(durationSec), kind: 'timer', completedAt: new Date(at).toISOString() });
+    },
+    [logSession, updateSession],
+  );
+
+  const end = useCallback(() => {
+    const cur = latest.current.session, at = Date.now(), elapsed = cur.durationSec - secondsLeft(cur, at);
+    const counts = !!cur.open && elapsed >= 60;
+    if (counts) finish(elapsed, at);
+    else reset();
+    return counts;
+  }, [finish, reset]);
+
   const setLeft = useCallback(
     (seconds: number) => {
       const cur = latest.current.session;
       const at = Date.now();
       setNow(at);
-      updateSession({ durationSec: cur.durationSec + seconds - secondsLeft(cur, at), endAt: at + seconds * 1000, remainingSec: seconds });
+      updateSession({ open: false, durationSec: cur.durationSec + seconds - secondsLeft(cur, at), endAt: at + seconds * 1000, remainingSec: seconds });
     },
     [updateSession],
   );
@@ -168,7 +196,7 @@ export function TimerProvider({ children }: { children: ReactNode }) {
     (patch: Partial<TimerSettings>) => {
       const cur = latest.current;
       const next = { ...cur.settings, ...patch };
-      next.minutes = clamp(Math.round(next.minutes), 1, 120);
+      next.minutes = clamp(Math.round(next.minutes), 1, LONGEST);
       update({ settings: next, session: cur.session.status === 'idle' ? idle(next) : cur.session });
       if (patch.ambient && cur.session.status === 'running') startSound();
     },
@@ -178,8 +206,14 @@ export function TimerProvider({ children }: { children: ReactNode }) {
   // Drive the countdown while running.
   useEffect(() => {
     if (status !== 'running') return;
-    const id = window.setInterval(() => setNow(Date.now()), 250);
-    return () => clearInterval(id);
+    const tick = () => setNow(Date.now());
+    const id = window.setInterval(tick, 250);
+    const worker = new Worker(new URL('../lib/tick.ts', import.meta.url), { type: 'module' });
+    worker.onmessage = tick;
+    return () => {
+      clearInterval(id);
+      worker.terminate();
+    };
   }, [status]);
 
   // Bells and completion, checked on every tick while running.
@@ -188,23 +222,28 @@ export function TimerProvider({ children }: { children: ReactNode }) {
     if (status !== 'running' || cur.status !== 'running') return;
     const { intervalBell, intervalMinutes, endBell } = latest.current.settings;
     const left = secondsLeft(cur, now), elapsed = cur.durationSec - left;
-    const bells = (seconds: number) => Math.floor((seconds + 0.05) / (intervalMinutes * 60));
-    if (intervalBell && left > 0.35 && bells(elapsed) > bells(lastElapsed.current)) playBell('bell-soft.mp3', 0.5);
+    const over = !cur.open && left <= 0.04;
+    if (intervalBell && !over && rings(lastElapsed.current, elapsed, intervalMinutes * 60)) ring('bell-soft.mp3', 0.5);
     lastElapsed.current = elapsed;
-    if (left > 0.04) return;
-    if (endBell) playBell('bell-double.mp3', 0.8);
-    updateSession({ status: 'finished', remainingSec: 0 });
-    logSession({
-      title: `Unguided meditation · ${Math.max(1, Math.round(cur.durationSec / 60))} min`,
-      pillar: 'meditation',
-      durationSec: Math.round(cur.durationSec),
-      kind: 'timer',
-    });
-  }, [now, status, logSession, updateSession]);
+    if (!over) return;
+    if (endBell && inTime(cur, now)) ring('bell-double.mp3', 0.8);
+    finish(cur.durationSec, Math.min(cur.endAt, now));
+  }, [now, status, finish, ring]);
 
   // The sound ends with the run, however it ends.
   useEffect(() => {
     if (status === 'running') return () => sound.current?.stop();
+  }, [status]);
+
+  // Where a timer without an end stops, should the page never come back.
+  useEffect(() => {
+    if (status !== 'running') return;
+    const leave = () => {
+      if (document.visibilityState === 'visible') sound.current?.goOn();
+      else writeStore(TIMER_KEY, { ...latest.current, seen: Date.now() });
+    };
+    document.addEventListener('visibilitychange', leave);
+    return () => document.removeEventListener('visibilitychange', leave);
   }, [status]);
 
   // The screen stays on while the timer runs, where that is supported. The browser lets go of it in a hidden tab, so ask again on return.
@@ -235,13 +274,14 @@ export function TimerProvider({ children }: { children: ReactNode }) {
   }, [isPlaying, pause]);
 
   const value = useMemo<TimerContextValue>(
-    () => ({ settings, status, durationSec, isActive: status === 'running' || status === 'paused', start, pause, resume, addFive, setLeft, reset, updateSettings }),
-    [settings, status, durationSec, start, pause, resume, addFive, setLeft, reset, updateSettings],
+    () => ({ settings, status, durationSec, isActive: status === 'running' || status === 'paused', open: !!session.open, start, pause, resume, addFive, setLeft, end, reset, updateSettings }),
+    [settings, status, durationSec, session.open, start, pause, resume, addFive, setLeft, end, reset, updateSettings],
   );
 
+  const left = secondsLeft(session, now);
   return (
     <TimerContext.Provider value={value}>
-      <TimerTimeContext.Provider value={Math.ceil(secondsLeft(session, now))}>{children}</TimerTimeContext.Provider>
+      <TimerTimeContext.Provider value={session.open ? Math.floor(-left) : Math.ceil(left)}>{children}</TimerTimeContext.Provider>
     </TimerContext.Provider>
   );
 }

@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
-import { formatClock } from '../lib/format';
-import { minutesOf, spoken } from '../lib/tracks';
+import { formatClock, spoken } from '../lib/format';
+import { t } from '../lib/i18n';
+import { minutesOf } from '../lib/tracks';
 import { usePlayer, usePlayerTime } from '../state/PlayerContext';
 import { useProgress } from '../state/ProgressContext';
 import { useTimer, useTimerTime } from '../state/TimerContext';
 import { Edges } from './Edges';
 import { Feelings } from './Feelings';
 import { Icon } from './Icon';
+import { Heart, Save } from './Keep';
 
 /** Lying down: a recording or the timer, with everything else out of the way. */
 export function Player({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -72,16 +74,16 @@ export function Player({ open, onClose }: { open: boolean; onClose: () => void }
     return () => window.removeEventListener('keydown', onKey);
   }, [open, done, toggle, track, skip]);
 
-  let title = track ? track.shortTitle : formatClock(left);
+  let title = track ? track.short : formatClock(left);
   let line = '';
   if (done) {
-    title = `That was ${spoken(minutesOf(total))}`;
-    line = track?.sleep ? 'There is nothing to do. Good night.' : latest?.feeling ? 'Noted. Stay a little longer if you like.' : 'How did it feel?';
+    title = t('done.title', { length: spoken(minutesOf(total)) });
+    line = t(track?.sleep ? 'done.good_night' : latest?.feeling ? 'done.noted' : 'feel.ask');
   } else if (error) line = error;
-  else if (isLoading) line = 'Loading';
-  else if (!track) line = running ? 'Nothing to achieve. When the mind wanders, notice, and come back to the next breath.' : 'Paused. Take your time.';
-  else if (track.sleep && time < 20) line = 'For sleep. Let the screen dim; there is nothing to do at the end.';
-  else line = chapter?.label ?? `With ${track.narrator}`;
+  else if (isLoading) line = t('player.loading');
+  else if (!track) line = t(running ? 'timer.running' : 'timer.paused');
+  else if (track.sleep && time < 20) line = t('player.sleep_note');
+  else line = chapter?.label ?? t('player.with', { name: track.voice });
 
   return (
     <dialog
@@ -93,12 +95,20 @@ export function Player({ open, onClose }: { open: boolean; onClose: () => void }
       onFocus={wake}
       onPointerMove={(e) => e.pointerType !== 'touch' && wake()}
     >
-      <button type="button" className="player-close" onClick={onClose} aria-label="Close player">
-        <Icon name="down" />
-      </button>
+      <div className="corner">
+        {track && !done && (
+          <>
+            <Heart track={track} />
+            <Save track={track} />
+          </>
+        )}
+        <button type="button" className="player-close" onClick={onClose} aria-label={t('player.close')}>
+          <Icon name="down" />
+        </button>
+      </div>
 
       {!done && chapters.length > 0 && (
-        <ol className="chapters" aria-label="In this session">
+        <ol className="chapters" aria-label={t('session.chapters')}>
           {chapters.map((c) => (
             <li key={c.t}>
               <button type="button" className="chapter-btn" onClick={() => seek(c.t)} aria-current={c === chapter ? 'true' : undefined}>
@@ -122,48 +132,42 @@ export function Player({ open, onClose }: { open: boolean; onClose: () => void }
         {done ? (
           <div className="after">
             <button type="button" className="start" onClick={onClose}>
-              Done
+              {t('done.done')}
             </button>
             <button type="button" className="quiet" onClick={track ? togglePlay : timer.start}>
-              Again
+              {t('done.again')}
             </button>
           </div>
         ) : (
-          <div className="keys">
+          <div className="keys" dir={track && 'ltr'}>
             {track ? (
-              <button type="button" className="player-skip" onClick={() => skip(-15)} aria-label="Back 15 seconds">
+              <button type="button" className="player-skip" onClick={() => skip(-15)} aria-label={t('player.back', { n: 15 })}>
                 <Icon name="back" />
               </button>
             ) : (
-              <button
-                type="button"
-                className="quiet"
-                onClick={() => {
-                  timer.reset();
-                  onClose();
-                }}
-                aria-label="End timer"
-              >
-                End
+              <button type="button" className="quiet" onClick={() => timer.end() || onClose()}>
+                {t('timer.end')}
               </button>
             )}
-            <button ref={play} type="button" className="player-play" onClick={toggle} aria-label={running ? 'Pause' : 'Play'}>
+            <button ref={play} type="button" className="player-play" onClick={toggle} aria-label={t(running ? 'player.pause' : 'player.play')}>
               <Icon name={running ? 'pause' : 'play'} />
             </button>
             {track ? (
-              <button type="button" className="player-skip" onClick={() => skip(15)} aria-label="Forward 15 seconds">
+              <button type="button" className="player-skip" onClick={() => skip(15)} aria-label={t('player.ahead', { n: 15 })}>
                 <Icon name="ahead" />
               </button>
+            ) : timer.open ? (
+              <span className="quiet" />
             ) : (
-              <button type="button" className="quiet" onClick={timer.addFive} aria-label="Add 5 minutes">
-                +5 min
+              <button type="button" className="quiet" onClick={timer.addFive} aria-label={t('timer.add_five_label')}>
+                {t('timer.add_five')}
               </button>
             )}
           </div>
         )}
 
         {track && !done && (
-          <div className="player-times">
+          <div className="player-times" dir="ltr">
             <input
               type="range"
               className="seek"
@@ -172,12 +176,12 @@ export function Player({ open, onClose }: { open: boolean; onClose: () => void }
               step={1}
               value={Math.min(time, total)}
               onChange={(e) => seek(Number(e.target.value))}
-              aria-label="Seek"
-              aria-valuetext={`${formatClock(time)} of ${formatClock(total)}`}
+              aria-label={t('player.seek')}
+              aria-valuetext={t('player.position', { time: formatClock(time), total: formatClock(total) })}
               style={{ '--at': `${(time / total) * 100}%` } as CSSProperties}
             />
             <span className="clock">{formatClock(time)}</span>
-            <span className="clock">{formatClock(total - Math.floor(time))} left</span>
+            <span className="clock" dir="auto">{t('player.left', { time: formatClock(total - Math.floor(time)) })}</span>
           </div>
         )}
       </div>

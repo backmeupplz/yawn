@@ -1,4 +1,4 @@
-// What the three audio builds share.
+// What the audio builds share.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -8,7 +8,7 @@ export const CACHE = path.join(import.meta.dirname, '.cache');
 export const SR = 44100;
 
 export const flag = (name) => process.argv.includes(`--${name}`);
-const only = (process.argv.find((a) => a.startsWith('--only=')) ?? '--only=').slice(7).split(',').filter(Boolean);
+export const only = (process.argv.find((a) => a.startsWith('--only=')) ?? '--only=').slice(7).split(',').filter(Boolean);
 
 export const ffmpeg = (args) => execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], { stdio: ['ignore', 'pipe', 'inherit'] });
 

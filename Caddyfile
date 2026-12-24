@@ -19,6 +19,54 @@
 	}
 	header @hashed Cache-Control "public, max-age=31536000, immutable"
 
+	# Names carry the hash of the recording. Open to every origin: the apps and local builds read them too.
+	@media {
+		path /media/*
+		file
+	}
+	header @media {
+		Cache-Control "public, max-age=31536000, immutable"
+		Access-Control-Allow-Origin "*"
+	}
+
+	# Where 1.x had them. Pages and service workers of that time still ask, for exactly these recordings.
+	map {file.base} {hash} {
+		yawn-clear-focus-8 c692e2c0
+		yawn-deep-rest-20 09e10acd
+		yawn-five-minute-grounding eae3cb61
+		yawn-four-minute-body-scan 3e0f7180
+		yawn-nightfall-15 f1c9e54a
+		yawn-nine-minute-reset c62b25a0
+		yawn-one-minute-pause 166e28b8
+		yawn-seven-minute-unwind cd4c7578
+		yawn-six-minute-reset cb14de9f
+		yawn-softening-stress-10 0d141e38
+		yawn-ten-minute-reset-10 7ae4522f
+		yawn-thirty-minute-deep-rest f8ae1a79
+		yawn-three-minute-breathing-space 5c65e18c
+		yawn-twelve-minute-open-awareness ec8cb4f3
+		yawn-twenty-five-minute-deep-rest fabd603a
+		yawn-two-minute-reset 8eb0c523
+		open-doggo-3-min-reset c2d0fc0b
+		open-doggo-golden-light-qigong b367b85d
+		open-doggo-loving-kindness c774e386
+		open-doggo-poem-barter fbea6a8a
+		open-doggo-sleep-meditation e9fb2640
+		open-doggo-walking-meditation c554021d
+		open-hypnosis-for-stress 8b7a0a88
+		open-yoga-nidra-chakras d4c62cb0
+		open-yonten-mindfulness 557aa67d
+		default ""
+	}
+	@moved {
+		path /audio/guided/*.mp3 /audio/open/*.mp3
+		not vars {hash} ""
+	}
+	redir @moved /media/{file.base}.{hash}.mp3 permanent
+
+	# The apps ask again with the ETag.
+	header /catalogue/* Cache-Control "public, max-age=300, must-revalidate"
+
 	@week {
 		path /audio/* /fonts/*
 		file
@@ -28,7 +76,7 @@
 	@fresh path_regexp ^/([^.]*|index\.html|sw\.js|manifest\.webmanifest|favicon\.\w+|icons/.+)$
 	header @fresh Cache-Control "no-cache"
 
-	# The build writes a page for every address of the app, so anything that is not a file is a real 404.
+	# The build writes a page for every address of the app in every language, so anything that is not a file is a real 404.
 	try_files {path} {path}.html
 	file_server
 }

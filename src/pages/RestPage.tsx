@@ -1,33 +1,35 @@
-import { useRef, type CSSProperties, type PointerEvent, type RefObject } from 'react';
+import { useRef, useState, type CSSProperties, type PointerEvent, type RefObject } from 'react';
 import { FeedbackButton } from '../components/FeedbackButton';
 import { Icon } from '../components/Icon';
+import { Heart, Save } from '../components/Keep';
+import { Sessions } from '../components/Sessions';
 import { Stores } from '../components/Stores';
-import { BY_LENGTH, OPEN_TRACK_COUNT } from '../data/catalog';
-import { PILLARS } from '../data/pillars';
+import { BY_LENGTH } from '../data/catalog';
+import { useOnline } from '../hooks/useOnline';
 import { follow } from '../hooks/useRoute';
-import { clamp, formatClock } from '../lib/format';
-import { isNativePlatform } from '../lib/native';
-import { MARKS } from '../lib/ruler';
-import { minutesOf, readBy, rulerName, spoken } from '../lib/tracks';
+import { clamp, formatClock, formatMinutes, spoken } from '../lib/format';
+import { canDownload, download, useDownloads } from '../lib/downloads';
+import { lang, rich, t, to } from '../lib/i18n';
+import type { Marks } from '../lib/ruler';
+import { LONGEST } from '../lib/timer';
+import { factsOf, minutesOf, rulerName, voiceOf } from '../lib/tracks';
 import { usePlayer } from '../state/PlayerContext';
 import { useTimer, useTimerTime } from '../state/TimerContext';
 import type { AmbientKey, Pillar, Track } from '../types';
 
-const SPOKEN: Record<number, string> = {
-  1: 'One minute', 3: 'Three minutes', 5: 'Five minutes', 10: 'Ten minutes', 15: 'A quarter of an hour', 20: 'Twenty minutes',
-  30: 'Half an hour', 45: 'Three quarters', 60: 'An hour', 90: 'An hour and a half', 120: 'Two hours',
-};
+const BELLS = [5, 10, 15, 20, 30, 45, 60];
 
 interface Props {
   timing: boolean;
   /** Where the sheet is on the ruler. In the hand it moves freely; let go and it settles on a whole length. */
   pos: number;
-  steps: number;
-  minutes: number;
+  marks: Marks;
+  /** Undefined for a timer without an end. */
+  minutes?: number;
   pillar: Pillar;
   /** The recordings closest to that length, and the one that Start plays. */
   near: Track[];
-  track: Track;
+  track?: Track;
   pick: (track: Track) => void;
   choose: (pos: number, settled?: boolean) => void;
   setHover: (pos: number | null) => void;
@@ -36,8 +38,9 @@ interface Props {
   grip: RefObject<HTMLDivElement | null>;
 }
 
-export function RestPage({ timing, pos, steps, minutes, pillar, near, track, pick, choose, setHover, setMinutes, begin, grip }: Props) {
-  const method = PILLARS[pillar];
+export function RestPage({ timing, pos, marks, minutes, pillar, near, track, pick, choose, setHover, setMinutes, begin, grip }: Props) {
+  const steps = marks.length - 1, online = useOnline(), downloads = useDownloads();
+  const own = BY_LENGTH.filter((s) => s.pillar === pillar);
   const held = useRef<{ id: number; y: number; pos: number; step: number; now?: number } | null>(null);
 
   const drop = (e: PointerEvent) => {
@@ -50,17 +53,17 @@ export function RestPage({ timing, pos, steps, minutes, pillar, near, track, pic
   return (
     <>
       <section className="rest" data-mode={timing ? 'timer' : 'voice'} aria-labelledby="rest-title" style={{ '--steps': steps, '--pos': pos } as CSSProperties}>
-        <h1 className="sr" tabIndex={-1}>{timing ? 'Timer' : method.name}</h1>
+        <h1 className="sr" tabIndex={-1}>{t(timing ? 'nav.timer' : `pillar.${pillar}.name`)}</h1>
 
         <input
           type="range"
           className="length sr"
-          aria-label="How long to rest"
+          aria-label={t('rest.how_long')}
           aria-orientation="vertical"
-          aria-valuetext={spoken(minutes)}
+          aria-valuetext={minutes ? spoken(minutes) : t('timer.open')}
           min={1}
-          max={MARKS[steps]}
-          value={minutes}
+          max={marks[steps]}
+          value={minutes ?? marks[steps]}
           onChange={(e) => setMinutes(Number(e.target.value))}
         />
         <div
@@ -84,8 +87,8 @@ export function RestPage({ timing, pos, steps, minutes, pillar, near, track, pic
           onPointerCancel={drop}
         >
           <i />
-          <b>{minutes} min</b>
-          <span className="hint">Pull up to rest longer</span>
+          <b>{minutes ? formatMinutes(minutes) : t('timer.open')}</b>
+          <span className="hint">{t('rest.pull')}</span>
         </div>
 
         <ol
@@ -96,12 +99,12 @@ export function RestPage({ timing, pos, steps, minutes, pillar, near, track, pic
           }}
           onPointerLeave={() => setHover(null)}
         >
-          {MARKS.slice(0, steps + 1)
+          {marks
             .map((mark, i) => (
               <li key={mark} data-at={i} className={i < pos ? 'under' : undefined} style={{ '--i': i / steps } as CSSProperties}>
-                <button type="button" onClick={() => choose(i)} aria-label={spoken(mark)} aria-current={Math.abs(i - pos) < 0.01 ? 'true' : undefined}>
+                <button type="button" onClick={() => choose(i)} aria-label={spoken(mark)} aria-current={minutes && Math.abs(i - pos) < 0.01 ? 'true' : undefined}>
                   <span>{mark}</span>
-                  <b>{SPOKEN[mark]}</b>
+                  <b>{t(`length.${mark}`)}</b>
                 </button>
               </li>
             ))
@@ -114,20 +117,20 @@ export function RestPage({ timing, pos, steps, minutes, pillar, near, track, pic
           ) : (
             <>
               <div className="near">
-                <h2>Closest to {spoken(minutes)}</h2>
+                <h2>{t('rest.closest', { length: spoken(minutes!) })}</h2>
                 <ul>
-                  {near.map((t, i) => (
-                    <li key={t.id} style={{ '--i': i } as CSSProperties}>
-                      <button type="button" onClick={() => pick(t)} aria-pressed={t === track}>
-                        <span>{minutesOf(t.duration)}</span>
-                        <b>{rulerName(t)}</b>
-                        <small>{t.narrator}</small>
+                  {near.map((session, i) => (
+                    <li key={session.id} style={{ '--i': i } as CSSProperties}>
+                      <button type="button" className={online || downloads[session.id]?.file ? undefined : 'away'} onClick={() => pick(session)} aria-pressed={session === track}>
+                        <span>{minutesOf(session.duration)}</span>
+                        <b>{rulerName(session)}</b>
+                        <small>{voiceOf(session)}</small>
                       </button>
                     </li>
                   ))}
                 </ul>
               </div>
-              <TrackBand track={track} begin={() => begin(track)} />
+              {track && <TrackBand track={track} begin={() => begin(track)} />}
             </>
           )}
         </div>
@@ -136,50 +139,43 @@ export function RestPage({ timing, pos, steps, minutes, pillar, near, track, pic
 
       {!timing && (
         <>
-          <About track={track} />
+          {track && <About track={track} />}
           <article id={pillar} className="method pair" aria-labelledby="method-title">
             <div>
-              <h2 id="method-title">{method.name}</h2>
-              <p className="lead">{method.summary}</p>
+              <h2 id="method-title">{t(`pillar.${pillar}.name`)}</h2>
+              <p className="lead">{t(`pillar.${pillar}.summary`)}</p>
               <p>
-                {method.how} {pillar === 'meditation' && <a href="/timer" onClick={follow}>Open the timer</a>}
+                {t(`pillar.${pillar}.how`)} {pillar === 'meditation' && <a href={to('/timer')} onClick={follow}>{t('rest.timer')}</a>}
               </p>
-              <p className="small">{method.footnote}</p>
+              <p className="small">{t(`pillar.${pillar}.footnote`)}</p>
             </div>
-            <ul className="list">
-              {BY_LENGTH.filter((t) => t.pillar === pillar).map((t) => (
-                <li key={t.id}>
-                  <button type="button" onClick={() => begin(t)} aria-label={`Play ${t.title}, ${spoken(minutesOf(t.duration))}, ${readBy(t)}`}>
-                    <span>{minutesOf(t.duration)}</span>
-                    <b>{rulerName(t)}</b>
-                    <small>{readBy(t)}</small>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <div>
+              {!online && <p>{t('offline.now')}</p>}
+              <Sessions tracks={own} play={begin} />
+              {canDownload && online && own.some((s) => !downloads[s.id]) && (
+                <button type="button" className="quiet all" onClick={() => own.filter((s) => !downloads[s.id]?.file).forEach(download)}>
+                  {t('download.all')}
+                </button>
+              )}
+            </div>
           </article>
         </>
       )}
 
       <footer className="foot">
-        <p>
-          No account. No ads. Everything stays on this device. {OPEN_TRACK_COUNT} human-voiced recordings are CC0 or public domain. {BY_LENGTH.length - OPEN_TRACK_COUNT}{' '}
-          original Yawn voiceovers are voiced by AI and labelled. The app is open source (MIT).
-        </p>
+        <p>{t('foot.about')}</p>
         <Stores />
         <p className="links">
           <a href="https://github.com/backmeupplz/yawn" target="_blank" rel="noreferrer">
-            Code on GitHub
+            {t('foot.code')}
           </a>
-          <a href="/credits" onClick={follow}>Credits &amp; licenses</a>
+          <a href={to('/credits')} onClick={follow}>{t('you.credits')}</a>
           <FeedbackButton />
         </p>
-        {!isNativePlatform() && (
-          <p className="sister">
-            Also from Borodutch Labs: <a href="https://getplaintext.org/">Plaintext</a> is our open-source, post-quantum password manager where the server only stores ciphertext,
-            free to self-host or $3.49 a year on Plaintext Cloud.
-          </p>
-        )}
+        {/* Plaintext counts visits by referring host, so this link keeps its referrer. */}
+        <p className="sister">
+          {rich('foot.sister', { plaintext: <a href={`https://getplaintext.org/${lang === 'en' ? '' : `${lang === 'es-MX' ? 'es' : lang.toLowerCase()}/`}`}>Plaintext</a> })}
+        </p>
       </footer>
     </>
   );
@@ -193,19 +189,17 @@ function TrackBand({ track, begin }: { track: Track; begin: () => void }) {
     <>
       <div className="what">
         <h2 id="rest-title" tabIndex={-1}>
-          {track.shortTitle}
+          {track.short}
         </h2>
         <p>
           {track.hook}{' '}
-          <small>
-            {spoken(minutesOf(track.duration))}, {readBy(track)}.
-          </small>
+          <small>{factsOf(track)}</small>
         </p>
       </div>
       <div className="go">
-        <button type="button" className="start" onClick={begin} aria-label={`Play ${track.title}`}>
+        <button type="button" className="start" onClick={begin} aria-label={t('session.play', { title: track.title })}>
           <Icon name="play" />
-          {on && player.isPlaying ? 'Open' : player.resumeAt(track) ? 'Resume' : 'Start'}
+          {t(on && player.isPlaying ? 'rest.open' : player.resumeAt(track) ? 'rest.resume' : 'rest.start')}
         </button>
         <button
           type="button"
@@ -216,7 +210,7 @@ function TrackBand({ track, begin }: { track: Track; begin: () => void }) {
             about?.focus({ preventScroll: true });
           }}
         >
-          About this recording
+          {t('rest.about')}
         </button>
         <FeedbackButton />
       </div>
@@ -225,30 +219,62 @@ function TrackBand({ track, begin }: { track: Track; begin: () => void }) {
 }
 
 function TimerBand({ begin }: { begin: () => void }) {
-  const { settings, status, isActive, updateSettings } = useTimer();
-  const left = useTimerTime();
+  const { settings, status, isActive, open, updateSettings } = useTimer();
+  const time = useTimerTime();
+  const [typing, setTyping] = useState(false);
+  const about = open ? 'timer.about_open' : settings.endBell ? 'timer.about_both' : 'timer.about_start';
 
   return (
     <>
       <div className="what">
         <h2 id="rest-title" tabIndex={-1} className={isActive ? 'clock' : undefined}>
-          {isActive ? `${formatClock(left)} left` : spoken(settings.minutes)}
+          {isActive ? (open ? formatClock(time) : t('player.left', { time: formatClock(time) })) : open ? t('timer.open') : spoken(settings.minutes)}
         </h2>
-        <p>No voice and no script. {settings.endBell ? 'The bells mark the beginning and the end.' : 'A bell marks the beginning.'}</p>
+        <p>{t(about)}</p>
+        {!isActive &&
+          (typing ? (
+            <form
+              className="lengths"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const asked = new FormData(e.currentTarget), minutes = Number(asked.get('h')) * 60 + Number(asked.get('m'));
+                if (minutes) updateSettings({ minutes: clamp(minutes, 1, LONGEST), open: false });
+                setTyping(false);
+              }}
+            >
+              <label>
+                <input name="h" type="number" inputMode="numeric" min={0} max={99} defaultValue={Math.floor(settings.minutes / 60)} onFocus={(e) => e.target.select()} /> {t('timer.hours')}
+              </label>
+              <label>
+                <input name="m" type="number" inputMode="numeric" min={0} max={59} defaultValue={settings.minutes % 60} onFocus={(e) => e.target.select()} autoFocus /> {t('timer.minutes')}
+              </label>
+              <button className="quiet">{t('timer.set')}</button>
+            </form>
+          ) : (
+            <div className="lengths">
+              <button type="button" className="quiet" onClick={() => setTyping(true)}>
+                {t('timer.custom')}
+              </button>
+              <button type="button" className="quiet" aria-pressed={open} onClick={() => updateSettings({ open: !open })}>
+                {t('timer.open')}
+              </button>
+            </div>
+          ))}
       </div>
       <div className="options">
-        <h2>Sound and bells</h2>
+        <h2>{t('timer.options')}</h2>
         <label>
-          Sound{' '}
+          {t('timer.sound')}{' '}
           <select value={settings.ambient} onChange={(e) => updateSettings({ ambient: e.target.value as AmbientKey })}>
-            <option value="none">None</option>
-            <option value="rain">Rain</option>
-            <option value="ocean">Ocean</option>
-            <option value="hum">Brown noise</option>
+            {(['none', 'rain', 'ocean', 'hum'] as const).map((key) => (
+              <option key={key} value={key}>
+                {t(`timer.sound.${key}`)}
+              </option>
+            ))}
           </select>
         </label>
         <label>
-          Bell every{' '}
+          {t('timer.bell_every')}{' '}
           <select
             value={settings.intervalBell ? settings.intervalMinutes : 0}
             onChange={(e) => {
@@ -256,26 +282,28 @@ function TimerBand({ begin }: { begin: () => void }) {
               updateSettings(every ? { intervalBell: true, intervalMinutes: every } : { intervalBell: false });
             }}
           >
-            <option value={0}>Never</option>
-            {[5, 10, 15, 20, 30].map((m) => (
+            <option value={0}>{t('timer.never')}</option>
+            {BELLS.map((m) => (
               <option key={m} value={m}>
-                {m} minutes
+                {spoken(m)}
               </option>
             ))}
           </select>
         </label>
-        <label>
-          Closing bell{' '}
-          <select value={settings.endBell ? 1 : 0} onChange={(e) => updateSettings({ endBell: e.target.value === '1' })}>
-            <option value={1}>On</option>
-            <option value={0}>Off</option>
-          </select>
-        </label>
+        {!open && (
+          <label>
+            {t('timer.closing_bell')}{' '}
+            <select value={settings.endBell ? 1 : 0} onChange={(e) => updateSettings({ endBell: e.target.value === '1' })}>
+              <option value={1}>{t('timer.on')}</option>
+              <option value={0}>{t('timer.off')}</option>
+            </select>
+          </label>
+        )}
       </div>
       <div className="go">
-        <button type="button" className="start timer-start" onClick={() => begin()} aria-label={isActive ? 'Open timer' : `Begin ${settings.minutes}-minute sit`}>
+        <button type="button" className="start timer-start" onClick={() => begin()}>
           <Icon name="play" />
-          {status === 'running' ? 'Open' : isActive ? 'Resume' : 'Start'}
+          {t(status === 'running' ? 'rest.open' : isActive ? 'rest.resume' : 'rest.start')}
         </button>
         <FeedbackButton />
       </div>
@@ -285,33 +313,26 @@ function TimerBand({ begin }: { begin: () => void }) {
 
 function About({ track }: { track: Track }) {
   const { license } = track;
+  const out = (href: string, name: string) => (
+    <a href={href} target="_blank" rel="noreferrer">
+      {name}
+    </a>
+  );
   return (
     <section id="about" className="about pair" aria-labelledby="about-title" tabIndex={-1}>
       <div>
-        <h2 id="about-title">About {track.shortTitle}</h2>
+        <h2 id="about-title">{t('session.about', { title: track.short })}</h2>
         <p className="lead">{track.description}</p>
         <p>{track.when}</p>
+        <p className="links">
+          <Heart track={track} words />
+          <Save track={track} words />
+        </p>
       </div>
       <div>
-        {license ? (
+        {track.chapters.length > 0 && (
           <>
-            <h3>The recording</h3>
-            <p>
-              {track.narrator} made this recording and released it under{' '}
-              <a href={license.url} target="_blank" rel="noreferrer">
-                {license.name}
-              </a>
-              . It comes from{' '}
-              <a href={license.sourceUrl} target="_blank" rel="noreferrer">
-                {license.sourceName}
-              </a>
-              .
-            </p>
-            {track.note && <p>{track.note}</p>}
-          </>
-        ) : (
-          <>
-            <h3>In this session</h3>
+            <h3>{t('session.chapters')}</h3>
             <ol>
               {track.chapters.map((c) => (
                 <li key={c.t}>
@@ -320,12 +341,18 @@ function About({ track }: { track: Track }) {
                 </li>
               ))}
             </ol>
-            <p className="small">
-              {track.pillar === 'hypnosis' ? 'An original Yawn session in the Spiegel-inspired tradition' : 'Written for Yawn'}, voiced by {track.voiceName}, an AI voice.
-            </p>
           </>
         )}
-        <p className="small">A wellness practice, not medical care. Do not listen while driving or operating machinery.</p>
+        {license ? (
+          <>
+            <h3>{t('session.recording')}</h3>
+            <p>{rich('session.licensed', { name: track.voice, license: out(license.url, license.name), source: out(license.sourceUrl, license.sourceName) })}</p>
+            {track.note && <p>{track.note}</p>}
+          </>
+        ) : (
+          <p className="small">{t(track.pillar === 'hypnosis' ? 'session.written_hypnosis' : 'session.written_for_yawn', { name: track.voice })}</p>
+        )}
+        <p className="small">{t('session.not_medical')}</p>
       </div>
     </section>
   );

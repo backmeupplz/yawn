@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { feedbackEmail, getFeedbackAbout } from '../lib/feedback';
-import { copyText } from '../lib/native';
+import { t } from '../lib/i18n';
 
 /**
  * Prominent "Send feedback…" button, matching the other Borodutch apps: opens
@@ -24,12 +24,13 @@ export function FeedbackButton() {
   };
 
   const copyFallback = async (text: string) => {
-    const copied = await copyText(text);
-    showToast(
-      copied
-        ? 'No mail app opened, so the address and details were copied. Paste them into an email.'
-        : 'No mail app opened. Write to support@borodutch.com with your feedback.',
-    );
+    let copied = true;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      copied = false;
+    }
+    showToast(t(copied ? 'feedback.copied' : 'feedback.not_copied'));
   };
 
   const send = () => {
@@ -59,7 +60,7 @@ export function FeedbackButton() {
   return (
     <>
       <button type="button" className="feedback-btn quiet" onClick={send}>
-        Send feedback…
+        {t('feedback.send')}
       </button>
       {toast && (
         <div className="feedback-toast" role="status">

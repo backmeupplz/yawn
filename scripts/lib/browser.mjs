@@ -35,10 +35,11 @@ export async function playing(page) {
   return clock.innerText();
 }
 
-/** Runs the checks in `body`; anything a page logs as an error fails them too. */
+/** Runs the checks in `body`; anything a page logs as an error fails them too, but for a missing connection after setOffline. */
 export async function run(body, options) {
   let failed = 0;
   const errors = [];
+  let offline = false;
   const check = (name, ok, extra = '') => {
     console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? ` — ${extra}` : ''}`);
     if (!ok) failed += 1;
@@ -48,10 +49,14 @@ export async function run(body, options) {
     const open = async (context) => {
       const page = await (await browser.newContext(context)).newPage();
       page.on('pageerror', (e) => errors.push(e.message));
-      page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+      page.on('console', (m) => m.type() === 'error' && !(offline && m.text().includes('net::ERR_')) && errors.push(m.text()));
       return page;
     };
-    await body({ open, check });
+    const setOffline = async (page, on) => {
+      offline = true; // also for what is still on its way when it ends
+      await page.context().setOffline(on);
+    };
+    await body({ open, check, setOffline });
     check('no console errors', !errors.length, errors.slice(0, 3).join(' | '));
   } finally {
     await browser.close();

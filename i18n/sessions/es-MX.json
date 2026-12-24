@@ -1,0 +1,504 @@
+{
+  "yawn-ten-minute-reset-10": {
+    "title": "Marea baja",
+    "short": "Marea baja",
+    "hook": "El mar se retira y se lleva el esfuerzo consigo.",
+    "description": "Te acuestas en una playa ancha mientras el agua se retira de tu frente, de tus hombros, de tus manos. Cuando ya está lejos no queda nada que hacer, en algún punto entre la vigilia y el sueño, hasta que vuelve la primera ola pequeña.",
+    "when": "Ideal para el bajón de la tarde, o cuando llevas mucho tiempo viendo una pantalla.",
+    "chapters": [
+      "Cambia la marea",
+      "El mar se va",
+      "Aguas bajas",
+      "El mar vuelve"
+    ]
+  },
+  "yawn-deep-rest-20": {
+    "title": "El tren lento",
+    "short": "El tren lento",
+    "hook": "Una litera toda para ti en un tren nocturno que nunca tiene prisa.",
+    "description": "El tren para en estaciones pequeñas, y cada una es una parte de ti: un farol en un andén, y luego se queda atrás. Después de la última parada solo hay campo abierto y un largo descanso. Te despiertan con tiempo de sobra.",
+    "when": "Ideal después de una noche corta, o en una tarde lenta de fin de semana.",
+    "chapters": [
+      "El vagón dormitorio",
+      "Estaciones",
+      "Campo abierto",
+      "La llegada"
+    ]
+  },
+  "yawn-clear-focus-8": {
+    "title": "Atención clara",
+    "short": "Atención clara",
+    "hook": "Concentración tranquila y un siguiente paso claro.",
+    "description": "Una sesión de autohipnosis para concentrarte, inspirada en Spiegel. Lleva los ojos hacia arriba, deja que se cierren, flota un momento y usa una pantalla dividida para apartar las distracciones e imaginar el siguiente paso, por pequeño que sea.",
+    "when": "Ideal antes de un trabajo que pide concentración, o cuando tu atención está dispersa.",
+    "chapters": [
+      "Llegar",
+      "Inducción con los ojos",
+      "Hacer espacio",
+      "La pantalla dividida",
+      "Tu señal",
+      "Volver"
+    ]
+  },
+  "yawn-two-minute-reset": {
+    "title": "Ojos arriba",
+    "short": "Ojos arriba",
+    "hook": "El camino más corto para entrar, y el más corto para salir.",
+    "description": "Lleva los ojos hacia arriba, ciérralos, flota y dile a tu cuerpo una sola cosa. Te vas con una señal en la punta de los dedos para la próxima vez, y al final despiertas del todo.",
+    "when": "Ideal antes de algo que pide pulso firme.",
+    "chapters": [
+      "Ojos arriba",
+      "Flotar",
+      "Tres, dos, uno"
+    ]
+  },
+  "yawn-softening-stress-10": {
+    "title": "Baja el volumen",
+    "short": "Baja el volumen",
+    "hook": "Hay una perilla, y tienes la mano puesta en ella.",
+    "description": "Bajas el día del diez al dos, una respiración cada vez. En una pantalla al otro lado del cuarto, lo que te preocupa pierde el sonido y el color y encoge hasta el tamaño de una estampilla; a su lado hay algo pequeño que puedes hacer.",
+    "when": "Ideal después de un día ruidoso, o antes de una charla que te da miedo.",
+    "chapters": [
+      "El ruido",
+      "Ojos arriba",
+      "La perilla",
+      "La pantalla",
+      "Tu señal",
+      "Tres, dos, uno"
+    ]
+  },
+  "yawn-nightfall-15": {
+    "title": "Diez cobijas",
+    "short": "Diez cobijas",
+    "hook": "Alguien cuenta hacia atrás desde diez, y cada número es otra cobija.",
+    "description": "Algodón, lana, retazos y una que no pesa nada. Más o menos en el cinco, ya da demasiada flojera levantarse. Al final no hay cuenta de vuelta ni nada que recordar.",
+    "when": "Ideal en la cama, con la luz apagada.",
+    "chapters": [
+      "A la cama",
+      "Ojos arriba",
+      "Diez cobijas",
+      "Debajo",
+      "Silencio"
+    ]
+  },
+  "yawn-one-minute-pause": {
+    "title": "Pausa de 1 minuto",
+    "short": "Pausa de 1 minuto",
+    "hook": "Un minuto para llegar, justo donde estás.",
+    "description": "Un solo minuto de respiración y atención para el hueco entre una cosa y otra. Con los ojos abiertos o cerrados, en el escritorio, en el tren o justo antes de entrar en una sala.",
+    "when": "Ideal entre tareas, o antes de una reunión.",
+    "chapters": [
+      "Llegar"
+    ]
+  },
+  "yawn-three-minute-breathing-space": {
+    "title": "Un respiro de 3 minutos",
+    "short": "Un respiro",
+    "hook": "Tres minutos para salir del piloto automático y volver al cuarto.",
+    "description": "Un respiro breve en tres movimientos: nota lo que hay, reúne la atención en la respiración y vuelve a abrirla. No hace falta ninguna postura especial.",
+    "when": "Ideal a media mañana o a media tarde, en una silla o de pie.",
+    "chapters": [
+      "Notar",
+      "Respirar",
+      "Abrir"
+    ]
+  },
+  "yawn-four-minute-body-scan": {
+    "title": "Escaneo corporal de 4 minutos",
+    "short": "Escaneo corporal",
+    "hook": "Un recorrido breve y completo por el cuerpo, para acostarte un momento.",
+    "description": "Cuatro minutos de atención guiada al cuerpo, al estilo NSDR: un recorrido lento de los pies a la cara, con la respiración suave, para recuperarte rápido cuando puedas acostarte o recostarte.",
+    "when": "Ideal cuando puedes acostarte unos minutos, o recostarte en una silla.",
+    "chapters": [
+      "Llegar",
+      "Recorrer el cuerpo",
+      "Aflojar",
+      "Volver"
+    ]
+  },
+  "yawn-five-minute-grounding": {
+    "title": "Algo en la mano",
+    "short": "Algo en la mano",
+    "hook": "Una llave, una cuchara, una piedra. Cinco minutos y nada más.",
+    "description": "Toma algo pequeño y común, y averigua cuánto pesa, dónde está frío y por dónde van sus bordes. Cuando la mente no tiene dónde apoyarse, basta con la yema de un dedo.",
+    "when": "Ideal después de una mala llamada, o cuando te jalan de varios lados a la vez.",
+    "chapters": [
+      "Tómalo",
+      "El peso",
+      "Los bordes",
+      "Quieto",
+      "Déjalo"
+    ]
+  },
+  "yawn-six-minute-reset": {
+    "title": "Reinicio de 6 minutos",
+    "short": "Reinicio de 6 minutos",
+    "hook": "Una pausa de autohipnosis algo más larga para la mitad del día.",
+    "description": "Seis minutos de autohipnosis inspirada en Spiegel: la inducción con los ojos hacia arriba, un lugar seguro, una pantalla dividida para ese pensamiento que no te suelta y una señal sencilla que llevarte de vuelta.",
+    "when": "Ideal antes de una conversación difícil, o cuando el día te dispersó.",
+    "chapters": [
+      "Inducción con los ojos",
+      "Flotar",
+      "La pantalla dividida",
+      "Tu señal",
+      "Volver"
+    ]
+  },
+  "yawn-seven-minute-unwind": {
+    "title": "Bolsillos vacíos",
+    "short": "Bolsillos vacíos",
+    "hook": "Vacía el día sobre una mesa, cosa por cosa.",
+    "description": "Lo que hacías hace una hora, lo que dijo alguien, lo que está sin terminar: todo va a la mesa, y nada se tira. En el fondo del bolsillo suele haber algo bueno.",
+    "when": "Ideal al terminar el día de trabajo, antes de que empiece la noche.",
+    "chapters": [
+      "La mesa",
+      "Vaciar",
+      "Manos vacías",
+      "La noche"
+    ]
+  },
+  "yawn-nine-minute-reset": {
+    "title": "Reinicio de 9 minutos",
+    "short": "Reinicio de 9 minutos",
+    "hook": "Una pausa NSDR compacta para un cuerpo cansado y una mente ocupada.",
+    "description": "Nueve minutos de NSDR: respiración, un recorrido cálido por el cuerpo y un breve descanso en quietud. La sesión de 10 minutos es un poco más larga; esta cabe en los huecos de un día lleno.",
+    "when": "Ideal al final de la tarde, o después de muchas horas ante la pantalla.",
+    "chapters": [
+      "Llegar",
+      "Recorrer el cuerpo",
+      "Descansa aquí",
+      "Volver"
+    ]
+  },
+  "yawn-twelve-minute-open-awareness": {
+    "title": "Atención abierta, 12 minutos",
+    "short": "Atención abierta",
+    "hook": "Doce minutos de atención abierta y sin prisa: sin objeto, sin esfuerzo.",
+    "description": "Una práctica sentada más larga que va de la respiración a la atención abierta: descansar en el espacio que rodea los pensamientos y los sonidos sin seguir ninguno. Al final, Lily te acompaña con suavidad hacia fuera.",
+    "when": "Ideal cuando quieres sentarte un poco más, por la mañana o al anochecer.",
+    "chapters": [
+      "Asentarse",
+      "La respiración",
+      "Atención abierta",
+      "Volver"
+    ]
+  },
+  "yawn-twenty-five-minute-deep-rest": {
+    "title": "Lluvia en el invernadero",
+    "short": "Lluvia en el invernadero",
+    "hook": "Una cama entre las matas de tomate, y lluvia en el techo.",
+    "description": "Cierras la puerta a la lluvia y te acuestas. Una tubería caliente rodea el invernadero y te rodea a ti, y la voz llega cada vez menos. Al final no te despierta.",
+    "when": "Ideal en la cama, de noche, con la luz apagada.",
+    "chapters": [
+      "A cubierto",
+      "Vaho en el cristal",
+      "La tubería caliente",
+      "Solo la lluvia",
+      "Más lejos"
+    ]
+  },
+  "yawn-thirty-minute-deep-rest": {
+    "title": "La hora azul",
+    "short": "La hora azul",
+    "hook": "Media hora en una ladera mientras se va la luz.",
+    "description": "La oscuridad llena primero el valle, luego tus pies, y sube hasta que la última luz deja tu frente. Se encienden lamparitas aquí y allá por el cuerpo, la noche es larga y callada, y al final vuelve a clarear.",
+    "when": "Ideal cuando ya no puedes más y puedes regalarte la media hora entera.",
+    "chapters": [
+      "La ladera",
+      "Se va la luz",
+      "Azul",
+      "Lámparas",
+      "La noche",
+      "Primera luz"
+    ]
+  },
+  "nsdr-2-warm-stone": {
+    "title": "Piedra al sol",
+    "short": "Piedra al sol",
+    "hook": "Dos minutos boca arriba sobre una roca a la que le dio el sol todo el día.",
+    "description": "Dos respiraciones dobles con suspiros largos, y luego el calor sube desde abajo, de los talones a la nuca. Un rato acostado para cuando no hay tiempo de acostarse.",
+    "when": "Ideal entre una cosa y otra, en cualquier lugar donde puedas acostarte.",
+    "chapters": [
+      "Abajo",
+      "El calor",
+      "Arriba otra vez"
+    ]
+  },
+  "nsdr-5-last-one-up": {
+    "title": "La última luz",
+    "short": "La última luz",
+    "hook": "Recorre la casa de tu cuerpo y ve apagando las lámparas.",
+    "description": "La casa es tuya, y tiene todas las luces encendidas. Empiezas por los pies, subes hasta la más brillante, detrás de los ojos, y te quedas un rato a oscuras, sin dormir. Por la mañana las cortinas se abren una a una.",
+    "when": "Ideal por la tarde, o cuando acabas de llegar a casa y aún vienes acelerado.",
+    "chapters": [
+      "La puerta de casa",
+      "Planta baja",
+      "Planta alta",
+      "A oscuras",
+      "La mañana"
+    ]
+  },
+  "nsdr-7-roll-call": {
+    "title": "Pasar lista",
+    "short": "Pasar lista",
+    "hook": "Sin imágenes, sin historia. Una parte del cuerpo tras otra oye su nombre.",
+    "description": "Una rotación sencilla por el cuerpo: lado derecho, lado izquierdo, por el centro. La atención tiene un trabajo, así que deja de buscarse otro, y después tiene el resto del tiempo libre.",
+    "when": "Ideal cuando la cabeza te va a mil y no estás para imaginar cosas.",
+    "chapters": [
+      "Listos",
+      "Lado derecho",
+      "Lado izquierdo",
+      "Por el centro",
+      "Fuera de servicio",
+      "De vuelta"
+    ]
+  },
+  "nsdr-15-heavy-and-light": {
+    "title": "Pesado y ligero",
+    "short": "Pesado y ligero",
+    "hook": "Siente una cosa, luego la contraria, luego ninguna.",
+    "description": "Tu cuerpo se llena de arena y se vacía otra vez. Está caliente, luego fresco; el oído se acerca y luego sale por encima de los techos. Ir y venir entre opuestos es un camino antiguo hacia el estado entre la vigilia y el sueño, y después llega un largo rato de silencio.",
+    "when": "Ideal a mitad del día, o cuando la tensión no te deja estar en reposo.",
+    "chapters": [
+      "Manos abiertas",
+      "Pesado, ligero",
+      "Caliente, fresco",
+      "Cerca, lejos",
+      "Ninguno",
+      "De vuelta"
+    ]
+  },
+  "meditation-2-while-you-wait": {
+    "title": "Mientras esperas",
+    "short": "Mientras esperas",
+    "hook": "Para el autobús, la descarga, la persona que llega tarde.",
+    "description": "Dos minutos con los ojos abiertos que nadie a tu alrededor notará: tus pies, tres respiraciones y una cosa que normalmente pasarías por alto.",
+    "when": "Ideal de pie en una fila, o en una sala de espera.",
+    "chapters": [
+      "La espera",
+      "Tres respiraciones",
+      "Mira"
+    ]
+  },
+  "meditation-10-begin-again": {
+    "title": "Volver a empezar",
+    "short": "Volver a empezar",
+    "hook": "Cuenta diez respiraciones. Pierde la cuenta. Empieza por el uno.",
+    "description": "La meditación más sencilla que existe, y una de las más antiguas. Perder la cuenta forma parte de ella: el momento en que notas que te has ido es justo el que buscas. Hacia el final los números se van y la respiración se queda.",
+    "when": "Ideal por la mañana, o siempre que quieras aprender a meditar.",
+    "chapters": [
+      "Sentarse",
+      "Contar",
+      "Darse cuenta",
+      "Sin números",
+      "Levantarse"
+    ]
+  },
+  "meditation-15-open-window": {
+    "title": "La ventana abierta",
+    "short": "La ventana abierta",
+    "hook": "No te muevas y deja que los sonidos vengan a ti.",
+    "description": "Primero tu propia respiración, luego el cuarto, luego la calle y lo que haya más allá. Después todo a la vez, y el silencio que hay debajo. Esta sesión no tiene música, para que puedas oír.",
+    "when": "Ideal junto a una ventana, en un lugar con algo de vida.",
+    "chapters": [
+      "La ventana",
+      "Cerca",
+      "Lejos",
+      "Todo a la vez",
+      "Debajo",
+      "Volver adentro"
+    ]
+  },
+  "meditation-20-a-place-at-the-table": {
+    "title": "Un lugar en la mesa",
+    "short": "Un lugar en la mesa",
+    "hook": "Pon una silla para un amigo, para ti, para un desconocido y para alguien difícil.",
+    "description": "La bondad amorosa en forma de cena. Cada invitado recibe los mismos buenos deseos, y no hace falta que sientas nada en particular para que cuente. A menudo, la silla más difícil de ocupar es la tuya.",
+    "when": "Ideal en un día de soledad, o cuando alguien te hizo enojar.",
+    "chapters": [
+      "Sillas vacías",
+      "Alguien fácil",
+      "Tú",
+      "Un desconocido",
+      "Alguien difícil",
+      "Todos",
+      "Los abrigos"
+    ]
+  },
+  "meditation-25-a-slower-walk": {
+    "title": "Una caminata más lenta",
+    "short": "Una caminata más lenta",
+    "hook": "Llévate esta a la calle, con los ojos abiertos.",
+    "description": "Primero los pies, luego las caderas y los brazos, los pasos y la respiración, y la luz sobre lo que te vayas encontrando. La voz te deja solo durante largos ratos y al final te va frenando hasta que te detienes. No hay música; deja el volumen lo bastante bajo para oír la calle.",
+    "when": "Ideal por un camino que conoces bien, cuando llevas demasiado tiempo en la silla.",
+    "chapters": [
+      "Antes de salir",
+      "En marcha",
+      "Caderas y brazos",
+      "Respiración y pasos",
+      "Mirar",
+      "Todo a la vez",
+      "Más despacio",
+      "De pie"
+    ]
+  },
+  "meditation-30-the-harbor": {
+    "title": "El puerto",
+    "short": "El puerto",
+    "hook": "Siéntate en el muro y mira cómo van y vienen los barcos.",
+    "description": "Un barco es cualquier cosa que aparezca: una comezón, un sonido, una preocupación con el motor en marcha. Miras, te subes a bordo sin querer, vuelves a bajarte. Luego dejas de mirar desde el muro y durante un rato eres el puerto.",
+    "when": "Ideal por la mañana, cuando ya sabes un poco lo que es sentarse en quietud.",
+    "chapters": [
+      "El muro",
+      "El agua",
+      "Barcos",
+      "Oleaje",
+      "Todo el puerto",
+      "Agua en calma",
+      "Sillas sobre piedra"
+    ]
+  },
+  "hypnosis-5-the-floating-hand": {
+    "title": "La mano que flota",
+    "short": "La mano que flota",
+    "hook": "Átate un globo a la muñeca y mira qué hace tu mano.",
+    "description": "Uno de los clásicos de la hipnosis. Imaginas que una mano se vuelve ligera, y el cuerpo escucha. Después le das un pensamiento mejor al que escuchar. Pruébala una vez si te preguntas si la hipnosis funciona contigo.",
+    "when": "Ideal en una silla con descansabrazos, cuando tienes curiosidad.",
+    "chapters": [
+      "Ojos arriba",
+      "El globo",
+      "Otro pensamiento",
+      "Soltar",
+      "Tres, dos, uno"
+    ]
+  },
+  "hypnosis-7-before-you-go-in": {
+    "title": "Antes de entrar",
+    "short": "Antes de entrar",
+    "hook": "Para la charla, el examen, la llamada que llevas días posponiendo.",
+    "description": "Vuelves a un lugar donde sabes lo que haces y te llevas esa sensación a la sala de la pantalla. Allí ves que algo sale mal, y te ves seguir adelante. Luego recibes una señal para usar en la puerta.",
+    "when": "Ideal una hora antes, o la noche anterior.",
+    "chapters": [
+      "Ante la puerta",
+      "Ojos arriba",
+      "Donde te sale bien",
+      "La pantalla",
+      "Tu señal",
+      "Tres, dos, uno"
+    ]
+  },
+  "hypnosis-20-one-lit-window": {
+    "title": "Una ventana encendida",
+    "short": "Una ventana encendida",
+    "hook": "Una ciudad entera se apaga, hasta que solo queda una lámpara de escritorio.",
+    "description": "Detrás de cada ventana hay algo que quiere hablar contigo. Se apagan piso por piso, y te sientas bajo la que sigue encendida y te ves trabajar. Aprendes a volver a la lámpara cuando se enciende otra luz.",
+    "when": "Ideal antes de un buen rato de trabajo.",
+    "chapters": [
+      "La mesa",
+      "Ojos arriba",
+      "La ciudad",
+      "Una ventana",
+      "Al otro lado",
+      "Bajo la lámpara",
+      "Tu señal",
+      "Tres, dos, uno"
+    ]
+  },
+  "hypnosis-25-the-walled-garden": {
+    "title": "El jardín tras el muro",
+    "short": "El jardín tras el muro",
+    "hook": "Construye un lugar que sea tuyo y planta en él una palabra.",
+    "description": "Por un sendero, a través de una puerta en un muro viejo, hasta un jardín que vas inventando por el camino. Plantas algo que quieres tener más, lo encuentras un año después y te vas con la llave en la mano, para que el camino de vuelta sea corto.",
+    "when": "Ideal cuando tienes tiempo para ti, y como un lugar al que volver.",
+    "chapters": [
+      "Un lugar tuyo",
+      "Ojos arriba",
+      "El sendero",
+      "El jardín",
+      "La semilla",
+      "Quedarse",
+      "La llave",
+      "Tres, dos, uno"
+    ]
+  },
+  "hypnosis-30-the-night-library": {
+    "title": "La biblioteca nocturna",
+    "short": "La biblioteca nocturna",
+    "hook": "Entrega tus pensamientos en el mostrador. Por la mañana estarán en el estante.",
+    "description": "Una biblioteca que solo abre de noche acepta todo lo que no consigues soltar. Después hay un sillón con un hueco de tu tamaño y un libro aburridísimo sobre la grava. Nadie te despertará.",
+    "when": "Ideal en la cama, cuando la cabeza no para de hablar.",
+    "chapters": [
+      "Después del cierre",
+      "Ojos arriba",
+      "La escalera",
+      "Devoluciones",
+      "Los estantes",
+      "Un libro aburridísimo",
+      "Lámparas apagadas"
+    ]
+  },
+  "open-yoga-nidra-chakras": {
+    "title": "Yoga nidra: un paseo por los chakras",
+    "short": "Yoga nidra",
+    "hook": "Un viaje tradicional de yoga nidra por el cuerpo y sus centros de energía: el descanso profundo sin dormir original.",
+    "description": "Amy Carr Hilton guía un yoga nidra completo: asentarse en la quietud, llevar la atención por todo el cuerpo y recorrer los chakras con imágenes suaves. El yoga nidra es la práctica clásica que hay detrás del término moderno NSDR.",
+    "when": "Ideal cuando tienes media hora y un lugar tranquilo donde acostarte."
+  },
+  "open-doggo-3-min-reset": {
+    "title": "Reinicio de 3 minutos",
+    "short": "Reinicio de 3 minutos",
+    "hook": "Una pausa corta para cualquier lugar, en una silla o de pie, con los ojos abiertos o cerrados.",
+    "description": "Siente los pies, alarga la espiración, ponle nombre a lo que hay y elige el siguiente paso, por pequeño que sea. Un reinicio completo en lo que tarda en hervir el agua.",
+    "when": "Ideal entre tareas, o siempre que necesites empezar de nuevo."
+  },
+  "open-yonten-mindfulness": {
+    "title": "Atención a la respiración",
+    "short": "Atención a la respiración",
+    "hook": "Una meditación serena y laica sobre la respiración, con una breve introducción y un cierre.",
+    "description": "El Ven. Lozang Yonten guía una práctica tradicional de atención a la respiración con un lenguaje sencillo y actual, sin jerga religiosa. La grabación es tranquila y pausada, con una breve introducción y una campana final.",
+    "when": "Ideal cuando quieres sentarte un rato más largo."
+  },
+  "open-doggo-loving-kindness": {
+    "title": "Bondad amorosa",
+    "short": "Bondad amorosa",
+    "hook": "Deseos sencillos de bondad, primero para ti y luego hacia fuera.",
+    "description": "Una práctica de bondad amorosa, cálida y sin prisa. Repite en silencio unas pocas frases sencillas, empezando por ti y ampliando el círculo desde ahí. No hay que forzar nada.",
+    "when": "Ideal en un día pesado, o antes de estar con personas que te cuestan."
+  },
+  "open-doggo-sleep-meditation": {
+    "title": "Meditación para dormir",
+    "short": "Meditación para dormir",
+    "hook": "Una práctica suave para hacerle un poco de lugar al sueño.",
+    "description": "Acuéstate en la cama, deja que la almohada sostenga el peso de tu cabeza y sigue una práctica lenta de respiración que va ablandando el cuerpo. Si te duermes antes del final, de eso se trata.",
+    "when": "Ideal en la cama, con la luz baja o apagada."
+  },
+  "open-doggo-walking-meditation": {
+    "title": "Meditación caminando",
+    "short": "Meditación caminando",
+    "hook": "Una caminata lenta por un tramo corto, con los ojos abiertos y la atención suelta.",
+    "description": "Busca un recorrido seguro de diez o quince pasos: un pasillo, una habitación, un sendero del jardín o un trozo de suelo tranquilo. Mantén los ojos abiertos, posa la mirada unos pasos por delante y deja que cada paso te traiga de vuelta.",
+    "when": "Ideal cuando la quietud se te queda pequeña."
+  },
+  "open-doggo-golden-light-qigong": {
+    "title": "Qigong de la luz dorada",
+    "short": "Qigong de la luz dorada",
+    "hook": "Una práctica suave de pie, con movimientos lentos y luz dorada.",
+    "description": "Unos pocos movimientos lentos y fluidos con la imagen de una luz dorada, de pie o desde el borde de una silla. Muévete con suavidad y nunca más allá de lo cómodo.",
+    "when": "Ideal cuando llevas demasiado tiempo en la silla."
+  },
+  "open-doggo-poem-barter": {
+    "title": "Meditación con un poema: Barter",
+    "short": "Meditación con un poema",
+    "hook": "“Barter”, de Sara Teasdale, leído despacio, y luego unos minutos tranquilos para notar lo que ya está aquí.",
+    "description": "Un poema leído despacio se convierte en meditación. Hello Doggo lee “Barter”, de Sara Teasdale, y abre una reflexión suave sobre las cosas que hacen una vida, y sobre lo que sería notarlas ahora.",
+    "when": "Ideal con una taza de algo caliente."
+  },
+  "open-hypnosis-for-stress": {
+    "title": "Hipnosis para el estrés",
+    "short": "Hipnosis para el estrés",
+    "hook": "Una sesión de hipnosis tradicional para relajarte a fondo y aliviar el estrés.",
+    "description": "Rachael Towne guía una inducción clásica por fijación de la mirada, una relajación progresiva de la cabeza a los pies y sugestiones de calma, y luego cuenta con suavidad hasta devolverte a la plena vigilia. Un trozo de la historia de la hipnosis clásica, cedido al dominio público por su autora.",
+    "when": "Ideal cuando puedes sentarte o acostarte veinte minutos en un lugar tranquilo.",
+    "note": "Inducción clásica por fijación de la mirada; no es el método de Spiegel con los ojos hacia arriba."
+  }
+}

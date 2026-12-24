@@ -29,7 +29,7 @@ function hemLine(W: number, H: number, { word, days, week }: Lie): string {
   return range(121).map((i) => {
     const x = (W * i) / 120, X = x / S;
     let y = (0.0076 * Math.sin(X * 5.4 + 4) + 0.0046 * Math.sin(X * 12.2 + 6) + 0.0019 * Math.sin(X * 27.6 + 3)) * S;
-    if (word[3] > 1) y *= 1 - 0.7 * smooth(0.62, 0.74, x / W);
+    if (word[3] > 1) y *= 1 - 0.7 * smooth(0.62, 0.74, word[0] + word[2] / 2 > 0.55 * W ? 1 - x / W : x / W);
     days.forEach((day, n) => {
       const d = (x - week[0]) / week[1] - n;
       if (Math.abs(d) < 1) y -= day * Math.cos((d * Math.PI) / 2) ** 2;

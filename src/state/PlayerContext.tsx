@@ -1,7 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { readStore, writeStore } from '../hooks/useStoredState';
 import { clamp } from '../lib/format';
-import { syncNativePlayback } from '../lib/playback';
+import { fileOf } from '../lib/downloads';
+import { t } from '../lib/i18n';
+import { voiceOf } from '../lib/tracks';
 import type { Track } from '../types';
 import { useProgress } from './ProgressContext';
 
@@ -40,7 +42,7 @@ function showOnSystem(track: Track | null): void {
     session.metadata = track
       ? new MediaMetadata({
           title: track.title,
-          artist: track.narrator,
+          artist: voiceOf(track),
           album: 'Yawn',
           artwork: [512, 192].map((n) => ({ src: `/icons/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })),
         })
@@ -48,6 +50,8 @@ function showOnSystem(track: Track | null): void {
     if (!track) session.playbackState = 'none';
   });
 }
+
+const why = () => t(navigator.onLine ? 'player.error' : 'offline.needs_download');
 
 export function PlayerProvider({ children }: { children: ReactNode }) {
   const { logSession } = useProgress();
@@ -66,9 +70,6 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const savedTime = useRef(0);
   const pendingSeek = useRef(0);
 
-  // On Android, mirror playback into a foreground service so audio survives backgrounding.
-  useEffect(() => syncNativePlayback(isPlaying, track), [isPlaying, track]);
-
   const showTime = useCallback((seconds: number) => {
     timeRef.current = seconds;
     setCurrentTime(seconds);
@@ -83,9 +84,9 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     writeStore(POS_KEY, positions.current);
   }, []);
 
-  const resumeAt = useCallback((t: Track) => {
-    const saved = positions.current[t.id] ?? 0;
-    return saved > 8 && saved < t.duration - 8 ? saved : 0;
+  const resumeAt = useCallback((track: Track) => {
+    const saved = positions.current[track.id] ?? 0;
+    return saved > 10 && saved < track.duration - 15 ? saved : 0;
   }, []);
 
   const play = useCallback(async () => {
@@ -111,7 +112,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       if ((err as Error | null)?.name === 'AbortError') return;
       setIsLoading(false);
       setIsPlaying(false);
-      setError('Audio could not start. Tap play to try again.');
+      setError(why());
     }
   }, [showTime]);
 
@@ -185,7 +186,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       if (!trackRef.current) return;
       setIsPlaying(false);
       setIsLoading(false);
-      setError('This recording could not be loaded. Check your connection and try again.');
+      setError(why());
     });
     window.addEventListener('pagehide', save, { signal });
 
@@ -215,7 +216,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       if (!audio) return;
       if (trackRef.current !== next) {
         audio.pause();
-        audio.src = next.audio;
+        audio.src = fileOf(next);
         audio.load();
         trackRef.current = next;
         const from = resumeAt(next);

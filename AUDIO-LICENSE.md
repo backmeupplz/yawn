@@ -4,7 +4,7 @@ Yawn's **source code** (everything needed to build and run the app) is licensed 
 
 ## Original Yawn scripts and voiceovers
 
-The original scripts in `scripts/audio/scripts.mjs` and the recordings generated from them in `public/audio/guided/yawn-*.mp3` — Clear Focus, 2-Minute Reset, Softening Stress, Nightfall, 10-Minute Reset, and 20-Minute Deep Rest — are © 2026 Borodutch Labs Inc. and released under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**: https://creativecommons.org/licenses/by/4.0/
+The original scripts in `scripts/audio/scripts.mjs` and the recordings made from them (every session with `"source": "yawn"` in `catalogue/sessions.json`) are © 2026 Borodutch Labs Inc. and released under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**: https://creativecommons.org/licenses/by/4.0/
 
 You may share and adapt them for any purpose, including commercially, with credit to "Yawn by Borodutch Labs Inc." and a link to https://useyawn.com/.
 

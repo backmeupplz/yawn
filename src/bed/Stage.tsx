@@ -1,15 +1,15 @@
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import type { Theme } from '../hooks/useTheme';
-import { setSystemBars } from '../lib/native';
+import { rtl } from '../lib/i18n';
 import { weekBuckets } from '../lib/progress';
-import { lightAt, MARKS, markOf } from '../lib/ruler';
+import { lightAt, markOf, TIMER_MARKS } from '../lib/ruler';
 import { usePlayer, usePlayerTime } from '../state/PlayerContext';
 import { useProgress } from '../state/ProgressContext';
 import { useTimer, useTimerTime } from '../state/TimerContext';
 import type { Page } from '../types';
 import { createBed, LIGHTS, SHAPES, type Bed, type Lie, type View } from './bed';
 import { Drawn } from './Drawn';
-import { layoutFor, type Layout } from './layout';
+import { layoutFor, SIDE, type Layout } from './layout';
 import { letters } from './letters';
 
 interface Props {
@@ -39,7 +39,7 @@ function useHour() {
 export function Stage({ page, pos, steps, lying, theme, grip }: Props) {
   const { track, completed } = usePlayer();
   const played = usePlayerTime();
-  const { status } = useTimer();
+  const { status, open } = useTimer();
   const left = useTimerTime();
   const { history } = useProgress();
   const hour = useHour();
@@ -48,6 +48,7 @@ export function Stage({ page, pos, steps, lying, theme, grip }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const bed = useRef<Bed | null>(null);
   const laid = useRef<Layout | null>(null);
+  const room = useRef({ screen: '', px: 0 });
   const [at, setAt] = useState<Layout | null>(null);
   const [view, setView] = useState<View | null>(null);
 
@@ -76,7 +77,7 @@ export function Stage({ page, pos, steps, lying, theme, grip }: Props) {
       next.calm = 0.1;
       if (p < 0.01) next.pace = 0.55;
     } else if (lying) {
-      next.edge = height(markOf(left / 60), MARKS.length - 1);
+      next.edge = height(open ? TIMER_MARKS.length - 1 : markOf(left / 60, TIMER_MARKS), TIMER_MARKS.length - 1);
       next.dim = 0.85;
       next.calm = 0.1;
     } else if (page === 'rest' || page === 'timer') next.edge = height(pos, steps);
@@ -89,6 +90,7 @@ export function Stage({ page, pos, steps, lying, theme, grip }: Props) {
         next.edge = g.week;
         next.week = [side + column / 2, column, 1];
         next.days = minutes.map((m) => (m ? 18 + (m / most) * height : 0));
+        if (rtl) next.days.reverse();
       }
       next.word = [0, 0, Math.max(g.W * 0.65, g.H * 0.9), 0];
     }
@@ -101,20 +103,35 @@ export function Stage({ page, pos, steps, lying, theme, grip }: Props) {
     if (!light) return;
     document.documentElement.dataset.light = light;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', `#${LIGHTS[light].top}`);
-    setSystemBars(light === 'night');
   }, [light]);
 
+  const measure = useCallback(() => {
+    if (!stage.current) return;
+    const heights = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)].map((el) => el.offsetHeight);
+    const [top = 0] = heights('.top'), W = stage.current.clientWidth, H = stage.current.clientHeight, { style } = document.documentElement;
+    // How much room there has to be under the word: for two columns, or for one that is stretched to the bottom of the screen.
+    // A smaller word makes the column beside it wider, so on one page and screen it only ever gets smaller, or it would go back and forth.
+    const screen = `${document.querySelector<HTMLElement>('.app')?.dataset.page} ${W} ${H}`;
+    if (screen !== room.current.screen) room.current = { screen, px: 0 };
+    if (style.getPropertyValue('--col')) // before that nothing is where it will be
+      room.current.px = Math.max(room.current.px, matchMedia(SIDE).matches ? (heights('.band')[0] ?? 0) + 64 : heights('.band > *').reduce((sum, height) => sum + height + 14, 28));
+    const g = layoutFor(W, H, top, room.current.px);
+    for (const [name, px] of Object.entries({ top, pad: g.pad, hi: g.hi, lo: g.lo, foot: g.foot, week: g.week, roll: g.roll, col: g.col, grip: g.grip }))
+      style.setProperty(`--${name}`, `${px}px`);
+    setAt((old) => (JSON.stringify(old) === JSON.stringify(g) ? old : g));
+  }, []);
   useLayoutEffect(() => {
-    const measure = () => {
-      if (!stage.current) return;
-      const g = layoutFor(stage.current.clientWidth, stage.current.clientHeight);
-      for (const [name, px] of Object.entries({ pad: g.pad, hi: g.hi, lo: g.lo, foot: g.foot, week: g.week, roll: g.roll, col: g.col, grip: g.grip }))
-        document.documentElement.style.setProperty(`--${name}`, `${px}px`);
-      setAt(g);
-    };
     measure();
     const watch = new ResizeObserver(measure);
+    for (const el of document.querySelectorAll('.band > *')) watch.observe(el);
+    return () => watch.disconnect();
+  }, [measure, page]);
+
+  useLayoutEffect(() => {
+    const header = document.querySelector('.top');
+    const watch = new ResizeObserver(measure);
     if (stage.current) watch.observe(stage.current);
+    if (header) watch.observe(header); // its links may need a second line
     // iOS may report its safe areas after the first layout, with the stage's size unchanged.
     if (insets.current) watch.observe(insets.current);
 
@@ -140,11 +157,11 @@ export function Stage({ page, pos, steps, lying, theme, grip }: Props) {
       watch.disconnect();
       made?.destroy();
     };
-  }, [grip]);
+  }, [grip, measure]);
 
   useLayoutEffect(() => {
     if (!at || !next) return;
-    if (laid.current !== at) {
+    if (laid.current?.W !== at.W || laid.current.H !== at.H) {
       bed.current?.resize();
       // The first time, the sheet is pulled up as you arrive.
       bed.current?.lie(laid.current ? next : { ...next, edge: at.H * 1.04 }, true);

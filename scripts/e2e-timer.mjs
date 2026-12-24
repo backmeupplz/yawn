@@ -18,7 +18,6 @@ await run(async ({ open, check }) => {
   await page.locator('.length').focus();
   for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowDown');
   check('arrow keys reach one minute', (await picked()) === '1 minute', await picked());
-  check('begin button copy updates', (await page.getByRole('button', { name: 'Begin 1-minute sit' }).count()) === 1);
 
   await page.locator('.options select').first().selectOption('ocean');
   await page.locator('.timer-start').click();
@@ -44,13 +43,66 @@ await run(async ({ open, check }) => {
   await page.waitForTimeout(300);
   const week = await page.locator('.you').innerText();
   check('You counts the timer minute', week.includes('1 min this week') && week.includes('1 session'), week.replace(/\s+/g, ' ').slice(0, 80));
-  check('recent list shows timer entry', (await page.locator('.session-title').first().innerText()).includes('Unguided meditation'));
+  check('recent list shows timer entry', (await page.locator('.session-title').first().innerText()).includes('Meditation timer'));
+
+  // No limit: any length, no end at all, and bells for hours.
+  const bells = () => page.evaluate(() => window.rung);
+  await page.evaluate(() => {
+    window.rung = 0;
+    const { play } = HTMLMediaElement.prototype;
+    HTMLMediaElement.prototype.play = function () {
+      if (this.src.includes('/bells/')) window.rung++;
+      return play.call(this);
+    };
+  });
+  await page.locator('nav a', { hasText: 'Timer' }).click();
+  await page.getByRole('button', { name: 'Another length' }).click();
+  await page.locator('.lengths input').first().fill('8');
+  await page.locator('.lengths input').last().fill('30');
+  await page.getByRole('button', { name: 'Set' }).click();
+  check('a length can be typed', (await picked()) === '8 h 30 min', await picked());
+  await page.locator('.options select').first().selectOption('none');
+  await page.locator('.options select').nth(1).selectOption('60');
+  await page.locator('.timer-start').click();
+  for (let i = 0; i < 8; i++) {
+    await page.clock.fastForward(3600_000);
+    await page.waitForTimeout(300);
+  }
+  check('a bell every hour for eight hours', (await bells()) === 9, `${await bells()} with the one at the start`);
+  // The clock also runs while this script does.
+  const about = (seconds, clock) => Math.abs(clock.split(':').reduce((sum, part) => sum * 60 + Number(part), 0) - seconds) < 12;
+  check('and it is still exact', about(1800, await page.locator('.timer-time').innerText()), await page.locator('.timer-time').innerText());
+  await page.reload({ waitUntil: 'networkidle' });
+  check('a reload waits at the right time', about(1800, await page.locator('.mini-main .clock').innerText()), await page.locator('.mini-main .clock').innerText());
+  await page.locator('.mini-icon').click();
+
+  // The controls have gone to sleep: a key wakes them.
+  const end = async () => {
+    await page.keyboard.press('Shift');
+    await page.getByRole('button', { name: 'End', exact: true }).click();
+  };
+  await page.getByRole('button', { name: 'Open-ended' }).click();
+  check('no end to pick', (await picked()) === 'Open-ended', await picked());
+  await page.locator('.timer-start').click();
+  await page.locator('.timer-time').waitFor();
+  await page.clock.fastForward(5 * 3600_000 + 125_000);
+  await page.waitForTimeout(400);
+  check('it counts up', about(5 * 3600 + 125, await page.locator('.timer-time').innerText()), await page.locator('.timer-time').innerText());
+  await end();
+  check('it is over when you say so', (await page.locator('.player-title').innerText()) === 'That was 5 h 2 min', await page.locator('.player-title').innerText());
+  await page.locator('.after .start').click();
+  await page.locator('.timer-start').click();
+  await page.clock.fastForward(30_000);
+  await page.waitForTimeout(400);
+  await end();
+  check('less than a minute does not count', (await page.locator('.player[open]').count()) === 0 && (await page.evaluate(() => JSON.parse(localStorage.getItem('yawn.v1.history')).length)) === 2);
+  await page.locator('nav a', { hasText: 'You' }).click();
 
   // Clearing the history asks first.
   const logged = () => page.evaluate(() => JSON.parse(localStorage.getItem('yawn.v1.history') || '[]').length);
   await page.locator('.reset').click();
   await page.getByRole('button', { name: 'Keep them' }).click();
-  check('keeping the history keeps it', (await logged()) === 1);
+  check('keeping the history keeps it', (await logged()) === 2);
   await page.locator('.reset').click();
   await page.getByRole('button', { name: 'Clear everything' }).click();
   await page.waitForTimeout(250);

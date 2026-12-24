@@ -96,32 +96,36 @@ Store assets live in the repo in the shared Borodutch layout (`~/code/absplus/.g
 
 ## Voiceovers and recordings
 
-All original Yawn voiceovers are made with the ElevenLabs Creator plan (commercial use permitted) using calm, contrasting voices instead of the earlier deep male "trailer" voice: **Serena** (gentle female — NSDR, meditation, and resets), **Lily** (velvety British female — grounding, open awareness, and softening stress), **George** (warm British male — pauses, unwinding, focus, sleep, and the 30-minute rest). Every AI-voiced track is labelled in the UI.
+Every Yawn original is written for Yawn and read by an AI voice, and says so in the apps. The list is `catalogue/sessions.json` (length, voice, model, file), the words around it are `i18n/sessions/en.json`, and what is said is `scripts/audio/scripts.mjs`.
 
-### Original Yawn voiceovers (16, CC BY 4.0)
+### The 24 sessions of 2026-12-23 (CC BY 4.0)
 
-The ladder covers **every integer length from 1 to 10 minutes**, plus **12, 15, 20, 25 and 30 minutes**:
+One per section and length, read by ElevenLabs' `eleven_v4` (Creator plan, commercial use permitted). Five library voices, all slow, low and soft. Every session has its own idea, its own opening and its own text:
 
-| Session | Pillar | Length | Voice | Script |
-| --- | --- | --- | --- | --- |
-| 1-Minute Pause | Meditation | 1 min | George · AI voice | original |
-| 2-Minute Reset | Hypnosis | 2 min | Serena · AI voice | original, Spiegel-inspired |
-| 3-Minute Breathing Space | Meditation | 3 min | Serena · AI voice | original |
-| 4-Minute Body Scan | NSDR | 4 min | Serena · AI voice | original |
-| 5-Minute Grounding | Meditation | 5 min | Lily · AI voice | original |
-| 6-Minute Reset | Hypnosis | 6 min | Serena · AI voice | original, Spiegel-inspired |
-| 7-Minute Unwind | Meditation | 7 min | George · AI voice | original |
-| Clear Focus | Hypnosis | 8 min | George · AI voice | original, Spiegel-inspired |
-| 9-Minute Reset | NSDR | 9 min | Serena · AI voice | original |
-| 10-Minute Reset | NSDR | 10 min | Serena · AI voice | original |
-| Softening Stress | Hypnosis | 10 min | Lily · AI voice | original, Spiegel-inspired |
-| 12-Minute Open Awareness | Meditation | 12 min | Lily · AI voice | original |
-| Nightfall | Hypnosis | 15 min | George · AI voice | original, sleep, no count-up |
-| 20-Minute Deep Rest | NSDR | 20 min | Serena · AI voice | original |
-| 25-Minute Deep Rest | NSDR | 25 min | Serena · AI voice | original |
-| 30-Minute Deep Rest | NSDR | 30 min | George · AI voice | original |
+| Minutes | NSDR | Meditation | Hypnosis |
+| --- | --- | --- | --- |
+| 2 | Warm Stone · Charlotte | While You Wait · Renee | Eyes Up · Theo |
+| 5 | Last One Up · Theo | Something in Your Hand · Rainbird | The Floating Hand · Charlotte |
+| 7 | Roll Call · Renee | Empty Pockets · Theo | Before You Go In · Rowan |
+| 10 | Low Tide · Rainbird | Begin Again · Charlotte | Turn It Down · Renee |
+| 15 | Heavy and Light · Rowan | Open Window · Rowan | Ten Blankets 🌙 · Charlotte |
+| 20 | The Slow Train · Renee | A Place at the Table · Renee | One Lit Window · Theo |
+| 25 | Rain on the Glasshouse 🌙 · Charlotte | A Slower Walk · Rainbird | The Walled Garden · Rainbird |
+| 30 | Blue Hour · Theo | The Harbor · Theo | The Night Library 🌙 · Rowan |
 
-Scripts live in `scripts/audio/scripts.mjs`. The hypnosis sessions follow the eye-roll induction / floating / divided-screen / 3-2-1 return structure popularized by Dr. David Spiegel; no text is copied from Spiegel, Reveri, or Huberman Lab, and no recording by them is used. Every Yawn original is labelled as an AI voice in the UI.
+🌙 is for falling asleep: the voice comes less and less often and does not bring you back. Every other hypnosis session counts back 3-2-1 to fully awake.
+
+| Voice | On ElevenLabs | |
+| --- | --- | --- |
+| Theo | Theo Silk | British man, very low |
+| Rowan | Rowan | British man, breathy |
+| Renee | Renee | American woman, low and level |
+| Rainbird | Rainbird | British woman, velvety |
+| Charlotte | Charlotte | Australian woman, soft and dark |
+
+NSDR is a body rotation, long exhales and a rest between waking and sleep. Hypnosis follows the public outline of self-hypnosis: eyes rolled up, floating, a scene or a divided screen, a cue to keep. No text of Dr. Spiegel, Reveri or the Huberman Lab is used, and nothing medical is promised.
+
+The seven originals still from 2026-12-21 (1, 3, 4, 6, 8, 9 and 12 minutes) use `eleven_multilingual_v2`; their scripts are in `scripts/audio/scripts.mjs` at commit `ed53d44`.
 
 ### Human-voiced open recordings (9, CC0 1.0 or public domain)
 
@@ -187,7 +191,7 @@ src/
   styles.css              the four lights, type, layout
 scripts/
   lib/                    what the checks share: browser.mjs (headless Chrome), android.mjs (adb + DevTools)
-  audio/                  lib.mjs (shared), scripts.mjs, synth.mjs, build.mjs (ElevenLabs TTS), build-open.mjs, open-sources.mjs
+  audio/                  scripts.mjs (what is said), build.mjs (ElevenLabs), check.py (Whisper), synth.mjs, build-open.mjs, open-sources.mjs, lib.mjs (shared)
   cf-domains.py           Cloudflare Registrar availability checker (token via vault-exec)
   e2e*.mjs, layout-check, pwa-check, live-check   headless Chrome QA (dev-only)
   make-icons.mjs, art.html, icon-cloth.*   icons, splash screens, OG image, and Play graphics, all rendered from the bed
@@ -216,17 +220,23 @@ capacitor.config.ts, Dockerfile, Caddyfile, .dockerignore, .forgejo/workflows/{c
 ```bash
 npm run audio:synth   # beds, ambience, bells
 npm run audio:open    # download, RNNoise-denoise noisy human tracks, normalize, encode the 9 open recordings
-npm run audio:build   # ElevenLabs TTS for the 16 Yawn originals
-```
 
-`audio:build` needs `ELEVENLABS_API_KEY`, injected on this Mac with:
-
-```bash
+# The Yawn originals: scripts.mjs -> ElevenLabs -> media/<id>.<hash>.m4a and catalogue/sessions.json (on a Mac)
+node scripts/audio/build.mjs --dry                      # what is not recorded yet, in characters (0.44 credits each in December 2026)
 node ~/code/ops/bin/vault-exec.mjs --item 'ElevenLabs API key' --field password \
-  --env ELEVENLABS_API_KEY -- node scripts/audio/build.mjs --skip-synth
+  --env ELEVENLABS_API_KEY -- node scripts/audio/build.mjs --only=nsdr-2-warm-stone
+uv run scripts/audio/check.py nsdr-2-warm-stone         # Whisper listens: words, pace, pitch, level of every line
+scripts/media-push.sh                                   # uploads media/
 ```
 
-Output: 44.1 kHz stereo MP3 (112–128 kbps); Yawn originals sit around −18.4 to −19.6 LUFS with peaks at −1.1 to −2.7 dBFS, the open tracks around −19.4 LUFS with peaks below −1 dBFS. TTS segments are cached by content hash.
+- **A session** is a `text` in `scripts.mjs`: `# Chapter`, one thought per line, `~12` for about twelve seconds of silence. Its title, description and chapter names go into `i18n/sessions/en.json`, in the same order.
+- **A chapter is one request**, with the last thought before it and the first one after it as context, so that the voice carries on instead of starting again with every sentence. The answer is cut in the pauses at the empty lines, found by matching its timestamps with the silences in it.
+- **Pace:** v4 has no speed setting and no `<break>`, and tags like `[slow, sleepy]` made it whisper and lose quality. So every thought is slowed down to the same number of letters a second (`atempo`, never below 0.76) and its own pauses are made longer: about 100 to 115 words a minute inside a thought. The silences are then stretched alike until the length is exact.
+- **Another take:** `# Chapter @2` records that chapter again with another seed. Answers are cached in `scripts/audio/.cache/tts` (git-ignored) by content, and nothing is paid for twice.
+- **Voices:** a library voice costs its `rate` (`GET /v1/shared-voices`) times as many credits; all of ours are ×1. Eryn is ×3, Jerry ×2.
+- **Output:** AAC-LC, 44.1 kHz stereo, 96 kb/s, `+faststart`; the voice at -20 LUFS, the bed 17 dB below it, true peak under -2 dB. Open Window and A Slower Walk have no bed, because the world outside is what you listen to.
+
+The seven older originals and the open recordings are MP3.
 
 ## QA
 
@@ -270,7 +280,6 @@ node scripts/android-store-shots.mjs emulator-5554 phone fastlane/metadata/andro
 
 - Both store listings still show the old design: they need new screenshots from the two capture scripts and new texts, sent with `listings.yml`. iOS 1.2.0 is held by `STORE_APPSTORE_PAUSED` until Apple approves 1.1.0; then remove the variable and run the Release workflow on `v1.2.0` with `appstore-only`.
 - On an emulator with the 2023 WebView 113 (the android-34 image) the bed is black: the canvas made at startup never gets a working buffer. WebView 145 (android-37.0) draws it, so check visuals there.
-- The 4 Spiegel-inspired sessions are AI-voiced originals, not recordings by Dr. Spiegel. They can be re-recorded with a human voice later without changing the app.
 - Web history and settings are per-browser; there is no account or sync between web and mobile.
 - Android keeps audio alive with a foreground service and ongoing notification; lock-screen transport controls come from the system media session of the WebView/Chromium build and may vary by OEM.
 - Self-hypnosis is a wellness practice, not medical care. See the in-app "Please read" section and `/support`.

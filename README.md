@@ -121,10 +121,10 @@ The APK is signed with the upload key and Google Play's copy with Play's own, so
 
 Store assets live in the repo in the shared Borodutch layout (`~/code/absplus/.github/scripts/listings.py` reads them):
 
-- `appstore/listing.md`, `appstore/screenshots/en-US/*.png` (6.9" iPhone 1320×2868), `appstore/screenshots/en-US/ipad-13/*.png` (13" iPad 2064×2752)
-- `fastlane/metadata/android/en-US/{title,short_description,full_description}.txt`, `changelogs/1.txt`, and `images/{featureGraphic.png (1024×500), icon.png (512), phoneScreenshots (1080×2160), sevenInchScreenshots (1200×1920), tenInchScreenshots (1600×2560)}`
+- `appstore/[<locale>/]listing.md`, `appstore/screenshots/<locale>/*.jpg` (6.9" iPhone 1320×2868) and in it `ipad-13/` (2064×2752), `duo-outer/` (1398×2034), `duo-inner/` (2853×2007)
+- `fastlane/metadata/android/<language>/{title,short_description,full_description}.txt`, `changelogs/<versionCode>.txt`, and `images/{featureGraphic.png (1024×500), icon.png (512), phoneScreenshots (1080×2160), sevenInchScreenshots (1200×1920), tenInchScreenshots (1600×2560)}`
 
-**Store status:** App Store app ID `6850418415`, bundle ID `com.borodutch.yawn`; Google Play package `com.borodutch.yawn` (app id `4972029984072383783`), live at https://play.google.com/store/apps/details?id=com.borodutch.yawn. The Play publisher service account `github-play@absplus-510417` now has Admin access to the app. App Store submission 1.1.0 (build 2) is waiting for review (1.0.0 was replaced before review; released automatically once approved); China mainland is excluded from App Store availability because the China-specific security-assessment and AIGC-service declarations are not needed for a free, non-AIGC-service wellness app distributed there. Google Play 1.1.0 (versionCode 2) is live with the 10 new sessions and updated listing; 1.0.0 (versionCode 1) was the first release.
+**Store status (2026-12-24):** App Store app ID `6850418415`, bundle ID `com.borodutch.yawn`: 1.1.0 is live, 2.0.0 (build 5) with all 24 listings waits for review and is released once approved. China mainland is excluded, since it asks for security-assessment and AIGC-service declarations. Google Play package `com.borodutch.yawn` (app id `4972029984072383783`): 2.0.0 (versionCode 5) is live at https://play.google.com/store/apps/details?id=com.borodutch.yawn with listings and release notes in 24 languages. The service account `github-play@absplus-510417` has Admin access to the app.
 
 ## Voiceovers and recordings
 

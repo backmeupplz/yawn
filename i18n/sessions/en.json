@@ -1,28 +1,28 @@
 {
   "yawn-ten-minute-reset-10": {
-    "title": "10-Minute Reset",
-    "short": "10-Minute Reset",
-    "hook": "A quick midday downshift for a tired afternoon.",
-    "description": "A gentle body scan and breath practice to take the edge off a tired afternoon. Lie down, close your eyes, and let the spotlight of attention soften.",
-    "when": "Best at the afternoon dip, or whenever your brain feels fuzzy.",
+    "title": "Low Tide",
+    "short": "Low Tide",
+    "hook": "The sea goes out, and takes the effort with it.",
+    "description": "You lie on a wide beach as the water draws back from your forehead, your shoulders, your hands. When it is far out there is nothing left to do, somewhere between awake and asleep, until the first small wave comes back.",
+    "when": "Best in the afternoon dip, or when you have been staring at a screen.",
     "chapters": [
-      "Arrive",
-      "Body scan",
-      "Rest here",
-      "Return"
+      "The tide turns",
+      "Going out",
+      "Low water",
+      "Coming in"
     ]
   },
   "yawn-deep-rest-20": {
-    "title": "20-Minute Deep Rest",
-    "short": "Deep Rest",
-    "hook": "A longer, slower descent for the days you are running on empty.",
-    "description": "A 20-minute NSDR practice for depleted days: after short sleep, a heavy week, or whenever you need a fuller reset. Serena guides you from breath to body to a still lake at dusk.",
+    "title": "The Slow Train",
+    "short": "The Slow Train",
+    "hook": "A berth to yourself on a night train that never hurries.",
+    "description": "The train stops at small stations, and each of them is a part of you: one lamp on a platform, and then it slides away. After the last stop there is only open country and a long rest. You are woken in good time.",
     "when": "Best after a short night, or on a slow weekend afternoon.",
     "chapters": [
-      "Arrive",
-      "Body scan",
-      "Still lake",
-      "Return"
+      "The sleeping car",
+      "Stations",
+      "Open country",
+      "Arriving"
     ]
   },
   "yawn-clear-focus-8": {
@@ -41,42 +41,44 @@
     ]
   },
   "yawn-two-minute-reset": {
-    "title": "2-Minute Reset",
-    "short": "2-Minute Reset",
-    "hook": "A quick self-hypnosis refresher you can use anywhere, eyes open at the end.",
-    "description": "The eye-roll induction, condensed into two minutes. Look up, let your eyes close, float for a moment, set a cue, and come back. Use it between meetings or whenever you need to step back.",
-    "when": "Best between meetings, or before something that asks for steadiness.",
+    "title": "Eyes Up",
+    "short": "Eyes Up",
+    "hook": "The shortest way in, and the shortest way out.",
+    "description": "Roll your eyes up, close them, float, and tell your body one thing. You leave with a cue in your fingertips for the next time, and you are fully awake at the end.",
+    "when": "Best before something that asks for a steady hand.",
     "chapters": [
-      "Eye-roll induction",
-      "Float",
-      "Return"
+      "Eyes up",
+      "Floating",
+      "Three, two, one"
     ]
   },
   "yawn-softening-stress-10": {
-    "title": "Softening Stress",
-    "short": "Softening Stress",
-    "hook": "Meet stress with a calmer body and a clearer next step.",
-    "description": "A self-hypnosis session for stressful days, inspired by the eye-roll induction and divided-screen technique popularized by Dr. David Spiegel. You will settle your body, picture a safe place, and look at one worry from a calmer distance.",
-    "when": "Best in the evening, or before a conversation you are dreading.",
+    "title": "Turn It Down",
+    "short": "Turn It Down",
+    "hook": "There is a dial, and your hand is on it.",
+    "description": "You turn the day down from ten to two, one breath at a time. On a screen across the room, the thing that bothers you loses its sound and its color and shrinks to the size of a stamp, and next to it is something small you can do.",
+    "when": "Best after a loud day, or before a talk you are dreading.",
     "chapters": [
-      "Arrive",
-      "Eye-roll induction",
-      "Safe place",
-      "The split screen",
+      "The noise",
+      "Eyes up",
+      "The dial",
+      "The screen",
       "Your cue",
-      "Return"
+      "Three, two, one"
     ]
   },
   "yawn-nightfall-15": {
-    "title": "Nightfall",
-    "short": "Nightfall",
-    "hook": "A slow self-hypnosis descent for the end of the day.",
-    "description": "A fifteen-minute self-hypnosis session for bedtime. There is no count back up and nothing to do at the end. Let the words grow distant, and allow sleep to take over.",
-    "when": "Best in bed, lights out, with headphones or a sleep timer.",
+    "title": "Ten Blankets",
+    "short": "Ten Blankets",
+    "hook": "Someone counts down from ten, and each number is another blanket.",
+    "description": "Cotton, wool, patchwork, and one that weighs nothing. Somewhere around five it becomes too much trouble to get up. There is no counting back at the end, and nothing to remember.",
+    "when": "Best in bed, with the lights off.",
     "chapters": [
-      "Settle in",
-      "The staircase",
-      "The quiet room"
+      "Into bed",
+      "Eyes up",
+      "Ten blankets",
+      "Under them",
+      "Quiet"
     ]
   },
   "yawn-one-minute-pause": {
@@ -115,16 +117,17 @@
     ]
   },
   "yawn-five-minute-grounding": {
-    "title": "5-Minute Grounding",
-    "short": "Grounding",
-    "hook": "Five minutes to come down from a busy mind and land in the senses.",
-    "description": "A steady grounding practice for scattered moments: feel the support beneath you, tune into sound and touch, and let the breath gather you back. Eyes open or closed.",
-    "when": "Best after a stressful call, or whenever you feel pulled in several directions.",
+    "title": "Something in Your Hand",
+    "short": "Something in Your Hand",
+    "hook": "A key, a spoon, a stone. Five minutes of nothing else.",
+    "description": "Pick up something small and dull, and find out how heavy it is, where it is cold, and where its edges go. When the mind has nothing to stand on, a fingertip will do.",
+    "when": "Best after a bad phone call, or when you are being pulled several ways at once.",
     "chapters": [
-      "Arrive",
-      "Land",
-      "Gather",
-      "Carry"
+      "Pick it up",
+      "Weight",
+      "Edges",
+      "Hold still",
+      "Put it down"
     ]
   },
   "yawn-six-minute-reset": {
@@ -142,16 +145,16 @@
     ]
   },
   "yawn-seven-minute-unwind": {
-    "title": "7-Minute Unwind",
-    "short": "Unwind",
-    "hook": "Seven minutes to put the working day down and soften into the evening.",
-    "description": "A gentle evening practice for the gap between work and home: slow breathing, a kind review of the day, and a simple letting-go into the night.",
-    "when": "Best at the end of the workday, before dinner or bed.",
+    "title": "Empty Pockets",
+    "short": "Empty Pockets",
+    "hook": "Turn the day out onto a table, one thing at a time.",
+    "description": "What you were doing an hour ago, what somebody said, what is not finished: each goes on the table, and none of it is thrown away. At the bottom of the pocket there is usually something good.",
+    "when": "Best at the end of the working day, before the evening begins.",
     "chapters": [
-      "Arrive",
-      "Review the day",
-      "Soften",
-      "Let go"
+      "The table",
+      "Turning out",
+      "Empty hands",
+      "Evening"
     ]
   },
   "yawn-nine-minute-reset": {
@@ -181,30 +184,257 @@
     ]
   },
   "yawn-twenty-five-minute-deep-rest": {
-    "title": "25-Minute Deep Rest",
-    "short": "Long Deep Rest",
-    "hook": "A long, unhurried NSDR for a real reset when you have twenty-five minutes.",
-    "description": "Twenty-five minutes of non-sleep deep rest: a slow body scan, the breath, and a long rest in a quiet garden at night. The 20-Minute Deep Rest is a little shorter; this one gives you more time to let go.",
-    "when": "Best when you need a fuller reset, or after a short night.",
+    "title": "Rain on the Glasshouse",
+    "short": "Rain on the Glasshouse",
+    "hook": "A bed among the tomato plants, and rain on the roof.",
+    "description": "You shut the door on the rain and lie down. A warm pipe runs round the glasshouse and round you, and the voice comes less and less often. It does not wake you at the end.",
+    "when": "Best in bed at night, with the lights off.",
     "chapters": [
-      "Arrive",
-      "Body scan",
-      "The night garden",
-      "Rest here",
-      "Return"
+      "In from the rain",
+      "Breath on glass",
+      "The warm pipe",
+      "Only the rain",
+      "Further off"
     ]
   },
   "yawn-thirty-minute-deep-rest": {
-    "title": "30-Minute Deep Rest",
-    "short": "30-Min Deep Rest",
-    "hook": "Half an hour of guided deep rest for the end of a long day.",
-    "description": "A thirty-minute NSDR with George: breath, body, and a slow descent to a quiet shore at dusk. Enough time for the mind to truly slow down, and a gentle return at the end.",
-    "when": "Best on a slow evening, or when you can give yourself half an hour.",
+    "title": "Blue Hour",
+    "short": "Blue Hour",
+    "hook": "Half an hour on a hillside while the light goes.",
+    "description": "Darkness fills the valley first, then your feet, and climbs until the last light leaves your forehead. Small lamps come on here and there in the body, the night is long and quiet, and at the end it gets light again.",
+    "when": "Best when you are worn out and can spare the whole half hour.",
     "chapters": [
-      "Arrive",
-      "Body scan",
-      "The shore at dusk",
-      "Return"
+      "The hillside",
+      "The light goes",
+      "Blue",
+      "Lamps",
+      "Night",
+      "First light"
+    ]
+  },
+  "nsdr-2-warm-stone": {
+    "title": "Warm Stone",
+    "short": "Warm Stone",
+    "hook": "Two minutes flat on your back, on a rock that has had the sun on it all day.",
+    "description": "Two double breaths with long sighs, then the warmth comes up from below, from your heels to the back of your head. A lie-down for when there is no time for a lie-down.",
+    "when": "Best between two things, anywhere you can lie flat.",
+    "chapters": [
+      "Down",
+      "Warmth",
+      "Up again"
+    ]
+  },
+  "nsdr-5-last-one-up": {
+    "title": "Last One Up",
+    "short": "Last One Up",
+    "hook": "Go round the house of your body and switch off the lamps.",
+    "description": "The house is yours, and every light in it is on. You start with the feet, climb to the bright one behind your eyes, and lie awake for a while in the dark. In the morning the curtains open one at a time.",
+    "when": "Best in the afternoon, or when you have just come in and are still wound up.",
+    "chapters": [
+      "The front door",
+      "Downstairs",
+      "Upstairs",
+      "Dark",
+      "Morning"
+    ]
+  },
+  "nsdr-7-roll-call": {
+    "title": "Roll Call",
+    "short": "Roll Call",
+    "hook": "No pictures, no story. One part of the body after another hears its name.",
+    "description": "A plain body rotation: right side, left side, down the middle. Attention has a job, so it stops looking for one, and then it gets the rest of the time off.",
+    "when": "Best when your mind is racing and you are in no mood for imagery.",
+    "chapters": [
+      "Ready",
+      "Right side",
+      "Left side",
+      "Down the middle",
+      "Off duty",
+      "Back"
+    ]
+  },
+  "nsdr-15-heavy-and-light": {
+    "title": "Heavy and Light",
+    "short": "Heavy and Light",
+    "hook": "Feel one thing, then its opposite, then neither.",
+    "description": "Your body fills with sand and empties again. It is warm, then cool; your hearing comes close, then goes out over the roofs. Going back and forth between opposites is an old way to the state between waking and sleep, and a long stretch of quiet follows.",
+    "when": "Best in the middle of the day, or when you are too tense to lie still.",
+    "chapters": [
+      "Open hands",
+      "Heavy, light",
+      "Warm, cool",
+      "Near, far",
+      "Neither",
+      "Back"
+    ]
+  },
+  "meditation-2-while-you-wait": {
+    "title": "While You Wait",
+    "short": "While You Wait",
+    "hook": "For the bus, the download, the person who is late.",
+    "description": "Two minutes with your eyes open that nobody around you will notice: your feet, three breaths, and one thing you would usually look past.",
+    "when": "Best standing in a queue, or sitting in a waiting room.",
+    "chapters": [
+      "Waiting",
+      "Three breaths",
+      "Look"
+    ]
+  },
+  "meditation-10-begin-again": {
+    "title": "Begin Again",
+    "short": "Begin Again",
+    "hook": "Count ten breaths. Lose count. Start at one.",
+    "description": "The plainest meditation there is, and one of the oldest. Losing count is part of it: the moment you notice you have drifted is the one you are here for. Towards the end the numbers go, and the breath stays.",
+    "when": "Best in the morning, or whenever you want to learn how to meditate.",
+    "chapters": [
+      "Sitting down",
+      "Counting",
+      "Noticing",
+      "No numbers",
+      "Getting up"
+    ]
+  },
+  "meditation-15-open-window": {
+    "title": "Open Window",
+    "short": "Open Window",
+    "hook": "Sit still and let the sounds come to you.",
+    "description": "First your own breath, then the room, then the street and whatever is past the end of it. Then all of it at once, and the quiet underneath. There is no music in this one, so that you can hear.",
+    "when": "Best by a window, in a place with some life in it.",
+    "chapters": [
+      "The window",
+      "Close by",
+      "Far off",
+      "All of it",
+      "Underneath",
+      "Coming in"
+    ]
+  },
+  "meditation-20-a-place-at-the-table": {
+    "title": "A Place at the Table",
+    "short": "A Place at the Table",
+    "hook": "Set a chair for a friend, for yourself, for a stranger, and for someone difficult.",
+    "description": "Loving-kindness as a dinner. Each guest gets the same few kind wishes, and you do not have to feel anything in particular for it to count. The hardest chair to fill is often your own.",
+    "when": "Best on a lonely day, or when you are cross with somebody.",
+    "chapters": [
+      "Empty chairs",
+      "Someone easy",
+      "You",
+      "A stranger",
+      "Someone difficult",
+      "Everyone",
+      "Coats"
+    ]
+  },
+  "meditation-25-a-slower-walk": {
+    "title": "A Slower Walk",
+    "short": "A Slower Walk",
+    "hook": "Take this one outside, with your eyes open.",
+    "description": "Feet first, then hips and arms, steps and breath, and the light on whatever you pass. The voice leaves you alone for long stretches and slows you to a stop at the end. There is no music; keep the volume low enough to hear the street.",
+    "when": "Best on a path you know well, when you have been sitting too long.",
+    "chapters": [
+      "Before you set off",
+      "Setting off",
+      "Hips and arms",
+      "Breath and steps",
+      "Looking",
+      "All at once",
+      "Slower",
+      "Standing"
+    ]
+  },
+  "meditation-30-the-harbor": {
+    "title": "The Harbor",
+    "short": "The Harbor",
+    "hook": "Sit on the wall and watch the boats come and go.",
+    "description": "A boat is anything that turns up: an itch, a sound, a worry with its engine running. You watch, you climb aboard by mistake, you step off again. Then you stop watching from the wall and are the harbor for a while.",
+    "when": "Best in the morning, once you know a little about sitting still.",
+    "chapters": [
+      "The wall",
+      "The water",
+      "Boats",
+      "Swell",
+      "The whole harbor",
+      "Slack water",
+      "Chairs on stone"
+    ]
+  },
+  "hypnosis-5-the-floating-hand": {
+    "title": "The Floating Hand",
+    "short": "The Floating Hand",
+    "hook": "Tie a balloon to your wrist and see what your hand does.",
+    "description": "One of the classics of hypnosis. You imagine that a hand is getting light, and the body listens. Then you give it a better thought to listen to. Try it once if you wonder whether hypnosis works for you.",
+    "when": "Best in a chair with an armrest, when you are curious.",
+    "chapters": [
+      "Eyes up",
+      "The balloon",
+      "Another thought",
+      "Letting go",
+      "Three, two, one"
+    ]
+  },
+  "hypnosis-7-before-you-go-in": {
+    "title": "Before You Go In",
+    "short": "Before You Go In",
+    "hook": "For the talk, the exam, the call you have been putting off.",
+    "description": "You go back to a place where you know what you are doing, and take that feeling into the room on the screen. You see something go wrong there, and see yourself carry on. Then you get a cue to use at the door.",
+    "when": "Best an hour before, or on the evening before.",
+    "chapters": [
+      "Outside the door",
+      "Eyes up",
+      "Where you're good",
+      "The screen",
+      "Your cue",
+      "Three, two, one"
+    ]
+  },
+  "hypnosis-20-one-lit-window": {
+    "title": "One Lit Window",
+    "short": "One Lit Window",
+    "hook": "A whole city goes dark, until one desk lamp is left.",
+    "description": "Behind every window is something that wants a word with you. They go out floor by floor, and you sit down under the one that stays lit and see yourself work. You learn to turn back to the lamp when another light comes on.",
+    "when": "Best before a long stretch of work.",
+    "chapters": [
+      "The desk",
+      "Eyes up",
+      "The city",
+      "One window",
+      "Across the street",
+      "Under the lamp",
+      "Your cue",
+      "Three, two, one"
+    ]
+  },
+  "hypnosis-25-the-walled-garden": {
+    "title": "The Walled Garden",
+    "short": "The Walled Garden",
+    "hook": "Build a place that is yours, and plant one word in it.",
+    "description": "Down a lane, through a door in an old wall, and into a garden you make up as you go. You plant something you want more of, meet it a year older, and leave with the key in your hand, so the way back is short.",
+    "when": "Best when you have time for yourself, and as something to come back to.",
+    "chapters": [
+      "Somewhere of your own",
+      "Eyes up",
+      "The lane",
+      "The garden",
+      "The seed",
+      "Staying",
+      "The key",
+      "Three, two, one"
+    ]
+  },
+  "hypnosis-30-the-night-library": {
+    "title": "The Night Library",
+    "short": "The Night Library",
+    "hook": "Hand in your thoughts at the desk. They will be on the shelf in the morning.",
+    "description": "A library that only opens at night takes in whatever you cannot put down. After that there is a couch with a dent your size, and a very dull book about gravel. Nobody will wake you.",
+    "when": "Best in bed, when your head will not stop talking.",
+    "chapters": [
+      "After closing",
+      "Eyes up",
+      "The stairs",
+      "Returns",
+      "The shelves",
+      "A very dull book",
+      "Lamps out"
     ]
   },
   "open-yoga-nidra-chakras": {

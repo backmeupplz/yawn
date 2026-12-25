@@ -28,7 +28,7 @@ await run(async ({ open, check, setOffline }) => {
 
   // Assets and media are served with expected content.
   const media = new URL(FOCUS.audio.url).pathname;
-  for (const u of ['/og.jpg', '/favicon.ico', '/favicon.svg', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png', '/audio/ambient/rain.mp3', '/audio/bells/bell-soft.mp3', '/privacy.html', '/support.html']) {
+  for (const u of ['/og.jpg', '/favicon.ico', '/favicon.svg', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png', '/audio/loops/rain.mp3', '/audio/bells/bell-soft.mp3', '/privacy.html', '/support.html']) {
     const res = await get(u);
     check(`asset ${u}`, res.ok() && (await res.body()).length > 400, `${res.status()} ${res.headers()['content-type'] || ''}`);
   }
@@ -41,6 +41,8 @@ await run(async ({ open, check, setOffline }) => {
   if (caddy) {
     const old = await get('/audio/guided/yawn-clear-focus-8.mp3', { maxRedirects: 0 }), open = await get('/audio/open/open-yoga-nidra-chakras.mp3', { headers: { range: 'bytes=0-9' } });
     check('1.x still finds its recordings', old.status() === 301 && old.headers().location === '/media/yawn-clear-focus-8.c692e2c0.mp3' && open.status() === 206, `${old.status()} ${old.headers().location}`);
+    const ocean = await get('/audio/ambient/ocean.mp3', { maxRedirects: 0 });
+    check('2.0.0 still finds the sounds of its timer', ocean.status() === 301 && ocean.headers().location === '/audio/loops/ocean.mp3', `${ocean.status()} ${ocean.headers().location}`);
     check('anything else is not found', (await get('/audio/guided/nope.mp3')).status() === 404 && (await get('/nope')).status() === 404 && (await get('/assets/nope.js')).status() === 404);
     check('recordings are kept forever, open to the apps', piece.headers()['cache-control'].includes('immutable') && piece.headers()['access-control-allow-origin'] === '*');
   }
@@ -52,7 +54,7 @@ await run(async ({ open, check, setOffline }) => {
     return { active: !!reg.active, cached: await kept() };
   });
   check('service worker active', sw.active);
-  check('app shell cached, with its language and the sounds of the timer', ['/index.html', '/manifest.webmanifest', '/assets/lang/en.', '/assets/tick-', '/audio/ambient/rain.mp3'].every((start) => sw.cached.some((path) => path.startsWith(start))), sw.cached.join(', '));
+  check('app shell cached, with its language and the sounds of the timer', ['/index.html', '/manifest.webmanifest', '/assets/lang/en.', '/assets/tick-', '/audio/loops/rain.mp3'].every((start) => sw.cached.some((path) => path.startsWith(start))), sw.cached.join(', '));
 
   // Start a recording, then keep it: heart and download.
   await page.goto(`${BASE}/yawn-clear-focus-8`, { waitUntil: 'networkidle' });

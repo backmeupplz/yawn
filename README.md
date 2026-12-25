@@ -232,7 +232,7 @@ scripts/
   e2e*.mjs, layout-check, pwa-check, live-check   headless Chrome QA (dev-only)
   make-icons.mjs, art.html, icon-cloth.*   icons, OG image, and Play graphics, all rendered from the bed
   cf-domains.py           Cloudflare Registrar availability checker (token via vault-exec)
-public/                   audio/{ambient,bells}, fonts/, icons/, manifest.webmanifest, og.jpg, robots.txt, privacy.html, support.html
+public/                   audio/{loops,bells}, fonts/, icons/, manifest.webmanifest, og.jpg, robots.txt, privacy.html, support.html
 ios/, android/            the native apps
 appstore/, fastlane/      store listings + screenshots
 Dockerfile, Caddyfile, .dockerignore, .forgejo/workflows/{ci,release,listings}.yml
@@ -283,6 +283,7 @@ Never run the feedback test without its anchor-click stub: the scripts never fir
 - Yawn's own sessions are AI-voiced originals, not recordings by Dr. Spiegel or anybody else. Seven older ones (1, 3, 4, 6, 8, 9 and 12 minutes) still have the voices of an older model.
 - The translations are by AI; no native speaker has read them.
 - Downloads on the web go on only while a page is open, start again if they break off, and cannot tell Wi-Fi from mobile data. A browser may delete them if space runs out and it did not grant persistent storage.
+- The timer's sounds have no seam: the last mp3 frame of a file in `public/audio/loops` goes on in its first (`encodeAmbient` in `synth.mjs`), so copies played in a row are one sound. Do not re-encode or tag them. A player that repeats a file is silent in between (0.4 s in Safari, 25 ms in Chrome, 10 ms in ExoPlayer), so the web plays ten hours of copies as one blob (on a slow connection the file itself first, with one short join), Android an endless one (`SoundTest` listens to it), and iOS lays the end over the beginning.
 - On an iPhone, Safari suspends a silent page when the screen is locked: with sound “None” the web timer rings its bells only while the screen is on (it keeps it on where it can).
 - Web history and settings are per-browser; there is no account or sync between web and mobile.
 - Self-hypnosis is a wellness practice, not medical care. See the in-app "Please read" section and `/support`.

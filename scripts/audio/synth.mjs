@@ -6,18 +6,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CACHE, ROOT, SR, ffmpeg, wav } from './lib.mjs';
+import { CACHE, ROOT, SR, ffmpeg, loudness, wav } from './lib.mjs';
 
 const SYNTH_DIR = path.join(CACHE, 'synth');
 const PUBLIC_BELLS = path.join(ROOT, 'public/audio/bells');
-const PUBLIC_AMBIENT = path.join(ROOT, 'public/audio/ambient');
+const PUBLIC_LOOPS = path.join(ROOT, 'public/audio/loops');
+/** Samples in one frame of an mp3. */
+const FRAME = 1152;
 
 const TAU = Math.PI * 2;
 let FORCE = process.argv.includes('--force');
 
 fs.mkdirSync(SYNTH_DIR, { recursive: true });
 fs.mkdirSync(PUBLIC_BELLS, { recursive: true });
-fs.mkdirSync(PUBLIC_AMBIENT, { recursive: true });
+fs.mkdirSync(PUBLIC_LOOPS, { recursive: true });
 
 function mulberry32(seed) {
   let a = seed >>> 0;
@@ -62,8 +64,9 @@ function normalize(left, right, peak = 0.6) {
 }
 
 // Render `seconds + fade` of raw audio, then crossfade the tail over the head
-// so the resulting buffer loops without a seam.
-function looped(seconds, fade, fill) {
+// so the resulting buffer loops without a seam. Noise needs `power`: unlike a
+// tone, its two halves do not add up, and a straight crossfade dips by 3 dB.
+function looped(seconds, fade, fill, power = 1) {
   const L = Math.round(seconds * SR);
   const F = Math.round(fade * SR);
   const rawL = new Float32Array(L + F);
@@ -73,8 +76,8 @@ function looped(seconds, fade, fill) {
   const outR = new Float32Array(L);
   for (let i = 0; i < L; i++) {
     if (i < F) {
-      const a = i / F;
-      const b = 1 - a;
+      const a = (i / F) ** power;
+      const b = (1 - i / F) ** power;
       outL[i] = rawL[i] * a + rawL[L + i] * b;
       outR[i] = rawR[i] * a + rawR[L + i] * b;
     } else {
@@ -234,7 +237,8 @@ function renderAmbient(name, seconds, fade, peak, fill) {
   const rawFile = path.join(SYNTH_DIR, `ambient-${name}.wav`);
   if (fs.existsSync(rawFile) && !FORCE) return rawFile;
   console.log(`[synth] ambient ${name}`);
-  const { left, right } = looped(seconds, fade, fill);
+  // A whole number of mp3 frames, or the file could not end where it begins.
+  const { left, right } = looped((Math.round((seconds * SR) / FRAME) * FRAME) / SR, fade, fill, 0.5);
   normalize(left, right, peak);
   writeWav(rawFile, left, right);
   return rawFile;
@@ -320,10 +324,10 @@ function oceanFill(rawL, rawR) {
     HL.a2 += HL.a * (HL.a1 - HL.a2);
     HR.a1 += HR.a * (wr - HR.a1);
     HR.a2 += HR.a * (HR.a1 - HR.a2);
-    // Two overlapping swell cycles so the tide never feels mechanical.
+    // Two overlapping swell cycles so the tide never feels mechanical. Both fit into the loop's 81 seconds.
     const s1 = Math.pow(0.5 - 0.5 * Math.cos((TAU * (t + 1.2)) / 9.0), 1.7);
     const s2 = Math.pow(0.5 - 0.5 * Math.cos((TAU * (t + 3.4)) / 13.5), 2.2) * 0.45;
-    const swell = 0.26 + 0.74 * Math.min(1, s1 + s2);
+    const swell = 0.34 + 0.66 * Math.min(1, s1 + s2);
     const foam = Math.pow(Math.max(0, s1 - 0.45) / 0.55, 2);
     rawL[i] = FL.a2 * 2.4 * swell + HL.a2 * 0.65 * foam;
     rawR[i] = FR.a2 * 2.4 * swell + HR.a2 * 0.65 * foam;
@@ -353,15 +357,23 @@ function humFill(rawL, rawR) {
   }
 }
 
+/**
+ * An mp3 whose last frame goes on in its first, so any number of copies in a row is one unbroken sound. The loop is
+ * encoded three times over and only the frames of the middle one are kept: nothing of the encoder's start or end is in
+ * them. No header or tag either, which would be a hole at every repeat, and no bits borrowed from the frame before.
+ * One gain for the whole loop, as a normalizer that follows the sound ends on another level than it begins with.
+ */
 function encodeAmbient(name, rawFile) {
-  const out = path.join(PUBLIC_AMBIENT, `${name}.mp3`);
+  const out = path.join(PUBLIC_LOOPS, `${name}.mp3`);
   if (fs.existsSync(out) && !FORCE) return;
+  const { lufs, peak } = loudness(['-i', rawFile]);
+  const frames = (fs.statSync(rawFile).size - 44) / 4 / FRAME;
   ffmpeg([
-    '-i', rawFile,
-    '-af', 'loudnorm=I=-22:TP=-2.5:LRA=7',
-    '-ar', '44100',
-    '-c:a', 'libmp3lame', '-b:a', '112k',
-    '-metadata', `title=Yawn ambient - ${name}`,
+    '-stream_loop', '2', '-i', rawFile,
+    '-af', `volume=${Math.min(-22 - lufs, -2.5 - peak)}dB`,
+    '-c:a', 'libmp3lame', '-b:a', '112k', '-reservoir', '0',
+    '-bsf:a', `noise=drop=lt(n\\,${frames})+gte(n\\,${2 * frames})`,
+    '-map_metadata', '-1', '-write_xing', '0', '-id3v2_version', '0',
     out,
   ]);
 }
@@ -446,7 +458,7 @@ export function buildSounds({ force = FORCE } = {}) {
   for (const name of Object.keys(BEDS)) beds[name] = renderBed(name);
   const ambient = {
     rain: encodeAmbient('rain', renderAmbient('rain', 60, 5, 0.7, rainFill)),
-    ocean: encodeAmbient('ocean', renderAmbient('ocean', 72, 6, 0.7, oceanFill)),
+    ocean: encodeAmbient('ocean', renderAmbient('ocean', 81, 6, 0.7, oceanFill)),
     hum: encodeAmbient('hum', renderAmbient('hum', 60, 5, 0.65, humFill)),
   };
   const bellSingle = path.join(SYNTH_DIR, 'bell-single.wav');

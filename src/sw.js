@@ -2,7 +2,8 @@
    cache of its own: a page never gets the parts of two builds. */
 const BUILD = self.BUILD; // { id, files, languages: { de: '/assets/lang/de.x.js' }, sounds }
 const SHELL = `yawn-shell-${BUILD.id}`;
-const SOUNDS = 'yawn-sounds-1'; // one higher when a sound changes
+const SOUNDS = 'yawn-sounds-2'; // one higher when a sound changes
+const OLD_SOUNDS = 'yawn-sounds-1';
 const MEDIA = 'yawn-media-1'; // filled by src/lib/downloads.ts
 
 self.addEventListener('install', (event) => event.waitUntil(install().then(() => self.skipWaiting())));
@@ -22,6 +23,8 @@ async function install() {
     await caches.delete(SHELL);
     throw new Error('The page is of another build');
   }
+  // The page that is open has asked the worker before this one for the sounds, and activating throws those away.
+  if ((await caches.keys()).includes(OLD_SOUNDS)) await keep(SOUNDS, BUILD.sounds);
 }
 
 const shells = async () => (await caches.keys()).filter((key) => key.startsWith('yawn-shell-') && key !== SHELL);
@@ -31,6 +34,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     shells()
       .then((old) => Promise.all(old.slice(0, -1).map((key) => caches.delete(key))))
+      .then(() => caches.delete(OLD_SOUNDS))
       .then(() => self.clients.claim()),
   );
 });
@@ -44,7 +48,8 @@ async function keep(name, urls) {
 }
 
 self.addEventListener('fetch', (event) => {
-  const { request } = event, { origin, pathname } = new URL(request.url);
+  const { request } = event, { origin, pathname: asked } = new URL(request.url);
+  const pathname = asked.replace('/audio/ambient/', '/audio/loops/'); // where a page of 2.0.0 that is still open looks
   if (request.method !== 'GET' || origin !== self.location.origin) return;
   if (pathname.startsWith('/media/')) event.respondWith(sound(request, MEDIA, pathname));
   else if (BUILD.sounds.includes(pathname)) event.respondWith(sound(request, SOUNDS, pathname));

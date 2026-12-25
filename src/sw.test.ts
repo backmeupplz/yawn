@@ -126,6 +126,14 @@ describe('an update', () => {
     expect([...stores.keys()].filter((key) => key.includes('shell'))).toEqual(['yawn-shell-b2', 'yawn-shell-b3']);
   });
 
+  it('has the new sounds before it throws the old ones away', async () => {
+    await (await caches.open('yawn-sounds-1')).put('/audio/bells/bell-soft.mp3', new Response('old'));
+    await worker(1).start();
+    online = false;
+    expect([...stores.keys()]).not.toContain('yawn-sounds-1');
+    expect(await (await worker(1).get('/audio/bells/bell-soft.mp3'))!.text()).toBe('0123456789');
+  });
+
   it('waits when the server still has the old page', async () => {
     files = { ...server(2), '/index.html': server(1)['/index.html'] };
     await expect(worker(2).start()).rejects.toThrow('another build');

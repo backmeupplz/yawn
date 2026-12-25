@@ -1,7 +1,7 @@
 // What the audio builds share.
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 
 export const ROOT = path.resolve(import.meta.dirname, '../..');
 export const CACHE = path.join(import.meta.dirname, '.cache');
@@ -13,6 +13,13 @@ export const only = (process.argv.find((a) => a.startsWith('--only=')) ?? '--onl
 export const ffmpeg = (args) => execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], { stdio: ['ignore', 'pipe', 'inherit'] });
 
 export const duration = (file) => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file], { encoding: 'utf8' }));
+
+/** Integrated loudness and true peak; a mono signal is measured the way it will sound, from both speakers. */
+export function loudness(args, input) {
+  const { stderr } = spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...args, '-af', 'aformat=channel_layouts=stereo,pan=stereo|c0=c0|c1=c1,ebur128=peak=true', '-f', 'null', '-'], { input, encoding: 'utf8', maxBuffer: 2 ** 28 });
+  const summary = stderr.slice(stderr.lastIndexOf('Summary:'));
+  return { lufs: Number(summary.match(/I:\s+(-?[\d.]+)/)[1]), peak: Number(summary.match(/Peak:\s+(-?[\d.]+)/)[1]) };
+}
 
 export const megabytes = (file) => `${(fs.statSync(file).size / 1048576).toFixed(1)} MB`;
 

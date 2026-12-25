@@ -9,7 +9,7 @@
 		Referrer-Policy "strict-origin-when-cross-origin"
 		X-Frame-Options "DENY"
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
-		Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-//ASXOzVweHxd+pYYlVO7LWr3XSbGm5N3lMNBd7hEFw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-//ASXOzVweHxd+pYYlVO7LWr3XSbGm5N3lMNBd7hEFw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
 		-Server
 	}
 
@@ -63,6 +63,10 @@
 		not vars {hash} ""
 	}
 	redir @moved /media/{file.base}.{hash}.mp3 permanent
+
+	# Where the sounds of the timer were up to 2.0.0. Pages of that time may still be open.
+	@loops path_regexp loop ^/audio/ambient/(rain|ocean|hum)\.mp3$
+	redir @loops /audio/loops/{re.loop.1}.mp3 permanent
 
 	# The apps ask again with the ETag.
 	header /catalogue/* Cache-Control "public, max-age=300, must-revalidate"

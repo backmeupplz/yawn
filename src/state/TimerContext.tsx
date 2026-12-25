@@ -58,14 +58,19 @@ function initialState(): TimerState {
   return { settings, session: (stored.session && wake(stored.session, Date.now(), stored.seen)) ?? idle(settings) };
 }
 
-/** Rain, ocean or noise that fades in when it is made and out when it is stopped. */
+/**
+ * Rain, ocean or noise that fades in when it is made and out when it is stopped.
+ * An element that loops is silent for a moment at every repeat. The end of these files goes on in their beginning
+ * (scripts/audio/synth.mjs), so many copies in a row are one long sound without a seam.
+ */
 function playAmbient(key: AmbientKey) {
   if (key === 'none') return null;
-  const audio = new Audio(`/audio/ambient/${key}.mp3`);
+  const file = `/audio/loops/${key}.mp3`;
+  const audio = new Audio();
   audio.loop = true;
   audio.volume = 0;
-  audio.play().catch(() => {}); // if playback is blocked, the timer still runs silently
-  let fading = 0, stopped = false;
+  audio.load(); // in the tap itself, or Safari does not let it play later
+  let fading = 0, stopped = false, url = '';
   const fade = (to: number, ms: number) => {
     clearInterval(fading);
     const from = audio.volume, start = performance.now();
@@ -74,10 +79,42 @@ function playAmbient(key: AmbientKey) {
       audio.volume = from + (to - from) * p;
       if (p < 1) return;
       clearInterval(fading);
-      if (!to) audio.pause();
+      if (to) return;
+      audio.pause();
+      URL.revokeObjectURL(url);
     }, 40);
   };
-  fade(0.55, 1400);
+  audio.addEventListener('playing', () => !stopped && fade(0.55, 1400), { once: true });
+  const play = () => {
+    audio.src = url || `${file}?now`; // Chrome lets a second request for the same address wait for the first
+    audio.play().catch(() => {}); // if playback is blocked, the timer still runs silently
+  };
+  const copies = async () => {
+    const res = await fetch(file);
+    if (!res.ok) throw new Error(String(res.status));
+    const one = await res.blob();
+    // ponytail: ten hours and more, then the element's own moment of silence. Two elements taking turns if that is ever heard.
+    if (!stopped) url = URL.createObjectURL(new Blob(Array(601).fill(one), { type: 'audio/mpeg' }));
+  };
+  const begin = async () => {
+    const ready = copies();
+    await Promise.race([ready.catch(() => {}), new Promise((done) => setTimeout(done, 1000))]);
+    if (stopped) return;
+    play();
+    if (url) return;
+    // A slow connection: the file plays while it loads, and the copies take over where it ends.
+    await ready;
+    if (stopped) return;
+    if (audio.error) return play();
+    audio.loop = false;
+    audio.onended = audio.onerror = () => {
+      if (stopped) return;
+      audio.onended = audio.onerror = null;
+      audio.loop = true;
+      play();
+    };
+  };
+  begin().catch(() => {}); // not loaded: the element does what it can on its own
   return {
     stop: () => {
       stopped = true;

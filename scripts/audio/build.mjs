@@ -10,9 +10,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { SESSIONS, VOICES } from './scripts.mjs';
-import { CACHE, ROOT, SR, duration, ffmpeg, flag, megabytes, only } from './lib.mjs';
+import { CACHE, ROOT, SR, duration, ffmpeg, flag, loudness, megabytes, only } from './lib.mjs';
 import { buildSounds } from './synth.mjs';
 
 const TTS = path.join(CACHE, 'tts');
@@ -77,12 +77,6 @@ const pcm = (args, input) => {
   const out = execFileSync('ffmpeg', ['-v', 'error', ...args, ...RAW, '-'], { input: input && Buffer.from(input.buffer, input.byteOffset, input.byteLength), maxBuffer: 2 ** 30 });
   return new Float32Array(out.buffer.slice(out.byteOffset, out.byteOffset + out.byteLength));
 };
-/** Integrated loudness and true peak; a mono signal is measured the way it will sound, from both speakers. */
-function loudness(args, input) {
-  const { stderr } = spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...args, '-af', 'aformat=channel_layouts=stereo,pan=stereo|c0=c0|c1=c1,ebur128=peak=true', '-f', 'null', '-'], { input, encoding: 'utf8', maxBuffer: 2 ** 28 });
-  const summary = stderr.slice(stderr.lastIndexOf('Summary:'));
-  return { lufs: Number(summary.match(/I:\s+(-?[\d.]+)/)[1]), peak: Number(summary.match(/Peak:\s+(-?[\d.]+)/)[1]) };
-}
 const loudnessOf = (samples) => loudness(['-f', 'f32le', '-ar', String(SR), '-ac', '2', '-i', '-'], Buffer.from(Float32Array.from({ length: samples.length * 2 }, (_, i) => samples[i >> 1]).buffer));
 
 const HOP = Math.round(SR / 100);

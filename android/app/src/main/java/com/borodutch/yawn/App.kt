@@ -54,7 +54,7 @@ class App : Application() {
 
     private val stream by lazy {
         val cache = SimpleCache(File(cacheDir, "stream"), LeastRecentlyUsedCacheEvictor(300L shl 20), StandaloneDatabaseProvider(this))
-        // Only the network goes through the cache; files and the sounds inside the app do not.
+        // Only the network goes through the cache; files do not.
         DefaultDataSource.Factory(this, CacheDataSource.Factory().setCache(cache).setUpstreamDataSourceFactory(androidx.media3.datasource.DefaultHttpDataSource.Factory()).setFlags(CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR))
     }
     /** ExoPlayer with only what a voice in an .mp3 or .m4a needs, which keeps the app small. */

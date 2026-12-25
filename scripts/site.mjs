@@ -96,7 +96,7 @@ export const pages = () => ({
     const build = {
       files: [entry, ...own.filter((name) => name !== entry), ...files].map((name) => `/${name}`),
       languages: words,
-      sounds: ['rain', 'ocean', 'hum'].map((name) => `/audio/ambient/${name}.mp3`).concat('/audio/bells/bell-soft.mp3', '/audio/bells/bell-double.mp3'),
+      sounds: ['rain', 'ocean', 'hum'].map((name) => `/audio/loops/${name}.mp3`).concat('/audio/bells/bell-soft.mp3', '/audio/bells/bell-double.mp3'),
     };
     const parts = crypto.createHash('sha256').update(JSON.stringify(build)).update(String(home.source));
     for (const name of files.slice(1)) parts.update(fs.readFileSync(`public/${name}`));

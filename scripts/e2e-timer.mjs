@@ -3,6 +3,13 @@ import { BASE, DESKTOP, PHONE, fresh, run } from './lib/browser.mjs';
 await run(async ({ open, check }) => {
   const page = await open(DESKTOP);
   await page.clock.install({ time: new Date('2026-12-21T15:00:00') });
+  await page.addInitScript(() => {
+    const { play } = HTMLMediaElement.prototype;
+    HTMLMediaElement.prototype.play = function () {
+      if (!this.src.includes('/bells/')) window.ambience = this;
+      return play.call(this);
+    };
+  });
   await page.goto(`${BASE}/timer`, { waitUntil: 'networkidle' });
   await page.evaluate(() => {
     localStorage.removeItem('yawn.v1.history');
@@ -22,6 +29,8 @@ await run(async ({ open, check }) => {
   await page.locator('.options select').first().selectOption('ocean');
   await page.locator('.timer-start').click();
   await page.locator('.timer-time').waitFor();
+  const ocean = await page.waitForFunction(() => window.ambience?.duration && [window.ambience.duration, window.ambience.paused]).then((h) => h.jsonValue());
+  check('the ocean goes on for ten hours without a repeat', ocean[0] > 36000 && !ocean[1], JSON.stringify(ocean));
   await page.clock.fastForward(10_000);
   await page.waitForTimeout(300);
 

@@ -2,6 +2,7 @@ package com.borodutch.yawn
 
 import android.content.Context
 import android.media.MediaPlayer
+import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
@@ -16,11 +17,18 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
 import androidx.media3.common.SimpleBasePlayer
+import androidx.media3.datasource.BaseDataSource
+import androidx.media3.datasource.DataSpec
+import androidx.media3.exoplayer.source.MediaSource
+import androidx.media3.exoplayer.source.ProgressiveMediaSource
+import androidx.media3.extractor.ExtractorsFactory
+import androidx.media3.extractor.mp3.Mp3Extractor
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import org.json.JSONObject
 import kotlin.math.floor
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.roundToInt
 
 data class TimerSettings(
@@ -63,6 +71,29 @@ fun writeTimer(s: TimerSettings, now: Sitting, at: Long): String = JSONObject()
     .put("settings", JSONObject().put("minutes", s.minutes).put("open", s.open).put("ambient", s.ambient.name).put("intervalBell", s.every > 0).put("intervalMinutes", if (s.every > 0) s.every else 5).put("endBell", s.endBell))
     .put("session", JSONObject().put("status", now.status.name).put("durationSec", now.duration).put("remainingSec", now.left).put("endAt", at + (now.left * 1000).toLong()).put("open", now.open))
     .toString()
+
+/** A file over and over, without an end. The last frame of these sounds goes on in their first (scripts/audio/synth.mjs), so this
+ *  has no seam, while a player that repeats one starts the decoder anew and is silent for 10 ms. */
+private class Endless(private val file: ByteArray) : BaseDataSource(false) {
+    private var at = 0
+    override fun open(spec: DataSpec): Long {
+        at = (spec.position % file.size).toInt()
+        return C.LENGTH_UNSET.toLong()
+    }
+    override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
+        val n = min(length, file.size - at)
+        file.copyInto(buffer, offset, at, at + n)
+        at = (at + n) % file.size
+        return n
+    }
+    override fun getUri(): Uri = Uri.EMPTY
+    override fun close() {}
+}
+fun endless(context: Context, sound: Ambient): MediaSource {
+    val name = "${sound.name}.mp3"
+    val file = context.assets.open(name).use { it.readBytes() }
+    return ProgressiveMediaSource.Factory({ Endless(file) }, ExtractorsFactory { arrayOf(Mp3Extractor()) }).createMediaSource(MediaItem.fromUri("asset:///$name"))
+}
 
 /** The meditation timer. To Android it is a player like any other, so it gets the media notification, the headset's button and
  *  a foreground service; that, and a wake lock while it runs, keep the bells on time with the screen off for as long as it takes. */
@@ -201,7 +232,6 @@ class Timer(private val app: App) : SimpleBasePlayer(Looper.getMainLooper()) {
             app.exo().apply {
                 setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), true)
                 setHandleAudioBecomingNoisy(true)
-                repeatMode = Player.REPEAT_MODE_ONE
                 addListener(events)
             }
         }
@@ -211,7 +241,7 @@ class Timer(private val app: App) : SimpleBasePlayer(Looper.getMainLooper()) {
         fun start(key: Ambient) {
             if (key == Ambient.none) return stop()
             used = true
-            player.setMediaItem(MediaItem.fromUri("asset:///${key.name}.mp3"))
+            player.setMediaSource(endless(app, key))
             player.volume = 0f
             player.prepare()
             player.play()

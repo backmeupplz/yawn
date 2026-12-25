@@ -1,0 +1,2 @@
+• Thêm các buổi đã hoàn thành vào Health Connect dưới dạng số phút chánh niệm, nếu bạn muốn (Android 14 trở lên)
+• Âm thanh của hẹn giờ nay lặp lại liền mạch

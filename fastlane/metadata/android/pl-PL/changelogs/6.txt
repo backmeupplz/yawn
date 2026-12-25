@@ -1,0 +1,2 @@
+• Jeśli chcesz, dodawaj ukończone sesje do Health Connect jako minuty uważności (Android 14 lub nowszy)
+• Dźwięki timera powtarzają się teraz płynnie, bez przerw

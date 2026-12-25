@@ -16,8 +16,8 @@ android {
         minSdk = 26
         targetSdk = 37
         // .forgejo/workflows/release.yml reads these two lines
-        versionCode 5
-        versionName "2.0.0"
+        versionCode 6
+        versionName "2.1.0"
         testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
         // -Pbase=http://127.0.0.1:8787 (after adb reverse tcp:8787 tcp:8787) points a debug build at a local catalogue and recordings
         buildConfigField 'String', 'BASE', '"https://useyawn.com"'

@@ -1,0 +1,7 @@
+Yawn ist von Grund auf neu gebaut: kleiner, schneller, in 23 Sprachen.
+• 24 neue Sessions mit neuen Stimmen, 2 bis 30 Minuten in jedem Bereich
+• Sessions herunterladen und offline hören
+• Favoriten in einer Liste sammeln
+• Der Timer läuft, so lange du magst, mit oder ohne Ende
+• Passt auf jeden Bildschirm: iPhone, iPhone Duo und iPad
+• Trag abgeschlossene Sessions als Achtsamkeitsminuten in Apple Health ein, wenn du magst

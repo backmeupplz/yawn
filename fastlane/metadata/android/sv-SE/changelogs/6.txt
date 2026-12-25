@@ -1,0 +1,2 @@
+• Lägg till avslutade pass i Health Connect som mindfulnessminuter, om du vill (Android 14 eller senare)
+• Timerns ljud upprepas nu utan avbrott

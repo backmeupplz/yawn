@@ -8,6 +8,8 @@
 # this by hand on the same tag to send the version that was held back.
 # Before releasing: bump versionName/versionCode in android/app/build.gradle and add
 # fastlane/metadata/android/<language>/changelogs/<versionCode>.txt, the notes Play and the App Store show (en-US where a language has none).
+# Notes of its own for the App Store go to appstore/whats-new/<same language folder>/changelogs/<versionCode>.txt
+# (en-US is needed; a language without a file there gets that one).
 # Run by hand (Actions → Release → Run workflow): dry-run builds everything and publishes nothing, testflight-only uploads
 # the iPhone build without submitting it, play-only and appstore-only ship to one store, full is what a published release does.
 # Secrets: KEYSTORE_PROPERTIES, UPLOAD_JKS, PLAY_SERVICE_ACCOUNT_JSON, ASC_KEY_P8 (the .p8 key), GH_MIRROR_TOKEN (optional).
@@ -180,7 +182,10 @@ jobs:
       # App Review (with whatever screenshots were left out going on with the next release)
       - name: App Review
         if: ${{ !cancelled() && steps.upload.outcome == 'success' && env.IOS && env.APP_STORE_APP_ID && env.MODE != 'testflight-only' }}
-        run: python3 .github/scripts/appstore.py "$VERSION" "$CODE" "$NOTES_DIR/$CODE.txt" ${{ env.MODE == 'dry-run' && '--dry-run' || '' }}
+        run: |
+          notes=appstore/whats-new/en-US/changelogs/$CODE.txt
+          [ -s "$notes" ] || notes=$NOTES_DIR/$CODE.txt
+          python3 .github/scripts/appstore.py "$VERSION" "$CODE" "$notes" ${{ env.MODE == 'dry-run' && '--dry-run' || '' }}
       - name: Remove the key
         if: always() && env.API_PRIVATE_KEYS_DIR
         run: rm -rf "$API_PRIVATE_KEYS_DIR"

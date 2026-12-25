@@ -1,0 +1,2 @@
+• Trag abgeschlossene Sessions als Achtsamkeitsminuten in Health Connect ein, wenn du magst (ab Android 14)
+• Die Klänge des Timers wiederholen sich jetzt ohne Lücke

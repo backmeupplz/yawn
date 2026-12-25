@@ -1,0 +1,2 @@
+• Adiciona as sessões terminadas ao Health Connect como minutos de atenção plena, se quiseres (Android 14 ou mais recente)
+• Os sons do temporizador repetem-se agora sem interrupções

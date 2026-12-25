@@ -77,7 +77,7 @@ How the bed is made (`src/bed/`):
 xcodebuild -project ios/Yawn.xcodeproj -scheme Yawn -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build/dd build
 node ios/serve.mjs <folder with the recordings>     # stands in for useyawn.com; SLOW=200000 for a slow line
 SIM=<udid> ios/sim.sh home -page nsdr -minutes 20   # -> ios/build/shots/home.png
-bash ios/release.sh 2.0.0 5 --no-upload             # -> ios/build/export/Yawn.ipa; without --no-upload it goes to App Store Connect
+bash ios/release.sh 2.1.0 6 --no-upload             # -> ios/build/export/Yawn.ipa; without --no-upload it goes to App Store Connect
 # iOS: unit tests, then a walk through every screen that fails on anything cut off, off the screen or on top of something else
 node ios/serve.mjs <folder with the recordings> &
 xcodebuild -project ios/Yawn.xcodeproj -scheme Yawn -destination "id=<udid>" -derivedDataPath ios/build/dd -only-testing:YawnTests test
@@ -113,7 +113,7 @@ adb shell am instrument -w -e class com.borodutch.yawn.LayoutTest [-e only table
 
 `.forgejo/workflows/release.yml` (the same pipeline as Raincity and the other apps) ships everything from one release:
 
-1. Bump `versionName`/`versionCode` in `android/app/build.gradle` and write `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (both stores show it). The iOS version and build number come from there.
+1. Bump `versionName`/`versionCode` in `android/app/build.gradle` and write `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (both stores show it, unless the App Store has its own in `appstore/whats-new/en-US/changelogs/<versionCode>.txt`: Apple refuses texts that name Android; other languages sit next to `en-US`). The iOS version and build number come from there.
 2. Merge, then `tea release create --repo backmeupplz/yawn --tag vX.Y.Z --target main --title vX.Y.Z`.
 3. The signed `yawn-X.Y.Z.apk` and `yawn.apk` land on the release, where [Plain APK](https://plainapk.com) installs and updates from; the bundle goes to Google Play and the iOS build to App Review. A version still in review is replaced.
 
@@ -126,7 +126,7 @@ Store assets live in the repo in the shared Borodutch layout (`~/code/absplus/.g
 - `appstore/[<locale>/]listing.md`, `appstore/screenshots/<locale>/*.jpg` (6.9" iPhone 1320×2868) and in it `ipad-13/` (2064×2752), `duo-outer/` (1398×2034), `duo-inner/` (2853×2007)
 - `fastlane/metadata/android/<language>/{title,short_description,full_description}.txt`, `changelogs/<versionCode>.txt`, and `images/{featureGraphic.png (1024×500), icon.png (512), phoneScreenshots (1080×2160), sevenInchScreenshots (1200×1920), tenInchScreenshots (1600×2560)}`
 
-**Store status (2026-12-24):** App Store app ID `6850418415`, bundle ID `com.borodutch.yawn`: 1.1.0 is live, 2.0.0 (build 5) with all 24 listings waits for review and is released once approved. China mainland is excluded, since it asks for security-assessment and AIGC-service declarations. Google Play package `com.borodutch.yawn` (app id `4972029984072383783`): 2.0.0 (versionCode 5) is live at https://play.google.com/store/apps/details?id=com.borodutch.yawn with listings and release notes in 24 languages. The service account `github-play@absplus-510417` has Admin access to the app.
+**Store status (2026-12-25):** App Store app ID `6850418415`, bundle ID `com.borodutch.yawn`: 1.1.0 is live; 2.0.0 (build 5) was still waiting for review when 2.1.0 (build 6) was prepared to replace it, which is why its App Store notes cover both. China mainland is excluded, since it asks for security-assessment and AIGC-service declarations. Google Play package `com.borodutch.yawn` (app id `4972029984072383783`): 2.0.0 (versionCode 5) is live at https://play.google.com/store/apps/details?id=com.borodutch.yawn with listings and release notes in 24 languages. The service account `github-play@absplus-510417` has Admin access to the app.
 
 ## Voiceovers and recordings
 

@@ -1,0 +1,7 @@
+Yawn är ombyggd från grunden: mindre, snabbare, på 23 språk.
+• 24 nya pass med nya röster, 2 till 30 minuter i varje del
+• Ladda ner pass och lyssna offline
+• Samla dina favoriter i en lista
+• Timern går så länge du vill, med eller utan slut
+• Passar alla skärmar: iPhone, iPhone Duo och iPad
+• Lägg till avslutade pass i appen Hälsa (Apple Health) som mindfulnessminuter, om du vill

@@ -1,0 +1,2 @@
+• Add finished sessions to Health Connect as mindful minutes, if you like (Android 14 or newer)
+• The timer’s sounds now repeat without a gap

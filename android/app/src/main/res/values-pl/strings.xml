@@ -201,6 +201,10 @@
     <string name="you_clear_keep">Zachowaj</string>
     <string name="you_clear_yes">Usuń wszystko</string>
     <string name="you_language">Język</string>
+    <string name="health_save">Zapisuj w %1$s</string>
+    <string name="health_note">Yawn dodaje każdą ukończoną sesję do %1$s jako minuty uważności. Niczego stamtąd nie odczytuje.</string>
+    <string name="health_denied">Yawn nie ma zgody na zapis w %1$s. Zezwól na to w ustawieniach %1$s, a potem włącz tę opcję ponownie.</string>
+    <string name="health_apple">aplikacji Zdrowie</string>
     <string name="feedback_send">Wyślij opinię…</string>
     <string name="feedback_copied">Nie otworzyła się żadna aplikacja pocztowa, więc adres i szczegóły zostały skopiowane. Wklej je do e-maila.</string>
     <string name="feedback_not_copied">Nie otworzyła się żadna aplikacja pocztowa. Napisz swoją opinię na adres support@borodutch.com.</string>

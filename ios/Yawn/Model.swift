@@ -25,6 +25,8 @@ nonisolated enum Page: Hashable { case rest(Pillar), timer, you, credits }
     /// A download that waits for an answer about mobile data.
     var asking: [Session]?
 
+    /// The question about Apple Health is open: there is no answer yet, whatever happens to the app meanwhile.
+    @ObservationIgnored private var askingHealth = false
     @ObservationIgnored private var interrupted: (() -> Void)?
     @ObservationIgnored private var toasting: Task<Void, Never>?
     @ObservationIgnored private var artwork: MPMediaItemArtwork?
@@ -164,6 +166,24 @@ nonisolated enum Page: Hashable { case rest(Pillar), timer, you, credits }
         let missing = sessions.filter { if case .none = downloads.state($0.id) { true } else if case .failed = downloads.state($0.id) { true } else { false } }
         guard !missing.isEmpty else { return }
         if downloads.wouldWait { asking = missing } else { downloads.start(missing) }
+    }
+
+    /// Turning it on asks for permission first.
+    func health(_ on: Bool) {
+        library.settings.health = on
+        guard on else { return }
+        askingHealth = true
+        Task {
+            await Health.ask()
+            askingHealth = false
+            checkHealth()
+        }
+    }
+    /// Without the permission, never given or taken back in the Health app, the switch goes off and says where to give it.
+    func checkHealth() {
+        guard library.settings.health == true, !askingHealth, !Health.isAllowed else { return }
+        library.settings.health = false
+        say(toast: Yawn.say("health.denied", Health.name))
     }
 
     func say(toast text: String) {

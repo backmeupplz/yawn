@@ -187,6 +187,10 @@
     <string name="you_clear_keep">Giữ lại</string>
     <string name="you_clear_yes">Xóa tất cả</string>
     <string name="you_language">Ngôn ngữ</string>
+    <string name="health_save">Lưu vào %1$s</string>
+    <string name="health_note">Yawn thêm mỗi buổi bạn hoàn thành vào %1$s dưới dạng số phút chánh niệm. Ứng dụng không đọc gì từ đó.</string>
+    <string name="health_denied">Yawn chưa được phép lưu vào %1$s. Hãy cho phép trong phần cài đặt của %1$s, rồi bật lại mục này.</string>
+    <string name="health_apple">ứng dụng Sức khỏe</string>
     <string name="feedback_send">Gửi góp ý…</string>
     <string name="feedback_copied">Không mở được ứng dụng thư, nên địa chỉ và thông tin đã được sao chép. Hãy dán vào một email.</string>
     <string name="feedback_not_copied">Không mở được ứng dụng thư. Hãy gửi góp ý tới support@borodutch.com.</string>

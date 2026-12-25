@@ -35,6 +35,7 @@ IPHONE VE IPAD’İN İÇİN
 • Ekran kapalıyken de çalar, kilit ekranından kontrol edilir
 • iPhone, iPhone Duo ve iPad’e her yönde uyar
 • Seansın nasıl geldiğini söyle, haftanı gör
+• İstersen bitirdiğin seansları farkındalık dakikaları olarak Sağlık uygulamasına (Apple Health) ekle
 • 23 dil, açık ve koyu tema
 • Hesap yok, reklam yok, abonelik yok, takip yok
 

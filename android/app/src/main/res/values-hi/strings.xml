@@ -187,6 +187,10 @@
     <string name="you_clear_keep">रहने दें</string>
     <string name="you_clear_yes">सब मिटाएँ</string>
     <string name="you_language">भाषा</string>
+    <string name="health_save">%1$s में सेव करें</string>
+    <string name="health_note">आप जो भी सेशन पूरा करते हैं, Yawn उसे %1$s में माइंडफ़ुलनेस के मिनटों के रूप में जोड़ता है। वहाँ से कुछ पढ़ता नहीं है।</string>
+    <string name="health_denied">Yawn को %1$s में सेव करने की अनुमति नहीं है। %1$s की सेटिंग में अनुमति दें, फिर इसे दोबारा चालू करें।</string>
+    <string name="health_apple">सेहत ऐप</string>
     <string name="feedback_send">अपनी राय भेजें…</string>
     <string name="feedback_copied">कोई मेल ऐप नहीं खुला, इसलिए पता और जानकारी कॉपी कर दी गई है। इन्हें किसी ईमेल में पेस्ट करें।</string>
     <string name="feedback_not_copied">कोई मेल ऐप नहीं खुला। अपनी राय support@borodutch.com पर लिखें।</string>

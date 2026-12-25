@@ -35,6 +35,7 @@ HECHA PARA TU IPHONE Y TU IPAD
 • Suena con la pantalla apagada, con controles en la pantalla de bloqueo
 • Se adapta al iPhone, al iPhone Duo y al iPad, en cualquier orientación
 • Di cómo te sentiste en una sesión y mira tu semana
+• Agrega las sesiones terminadas a la app Salud (Apple Health) como minutos de atención plena, si quieres
 • 23 idiomas, tema claro y oscuro
 • Sin cuenta, sin anuncios, sin suscripción, sin rastreo
 

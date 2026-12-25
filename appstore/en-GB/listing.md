@@ -35,6 +35,7 @@ MADE FOR YOUR IPHONE AND IPAD
 • Plays with the screen off, with controls on the lock screen
 • Fits iPhone, iPhone Duo, and iPad, any side up
 • Say how a session felt and see your week
+• Add finished sessions to Apple Health as mindful minutes, if you like
 • 23 languages, light and dark
 • No account, no ads, no subscription, no tracking
 

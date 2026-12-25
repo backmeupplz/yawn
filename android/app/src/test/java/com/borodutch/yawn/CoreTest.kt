@@ -68,6 +68,9 @@ class CoreTest {
         val open = Sitting(Sitting.Status.running, 0.0, -3000.0, true)
         val back = readTimer(writeTimer(settings, open, 5_000), 65_000).second
         assertEquals(3060.0, back.elapsed, .01)
+        // The minute without the app is not rest, also after it was put away again.
+        assertEquals(3000.0, back.rested, .01)
+        assertEquals(3000.0, readTimer(writeTimer(settings, back, 70_000), 900_000).second.rested, .01)
         assertEquals(TimerSettings() to idle(TimerSettings()), readTimer(null, 0))
     }
 

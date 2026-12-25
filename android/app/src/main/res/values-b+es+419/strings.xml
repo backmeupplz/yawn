@@ -194,6 +194,10 @@
     <string name="you_clear_keep">Conservarlo</string>
     <string name="you_clear_yes">Borrar todo</string>
     <string name="you_language">Idioma</string>
+    <string name="health_save">Guardar en la app %1$s</string>
+    <string name="health_note">Yawn agrega cada sesión que terminas a la app %1$s como minutos de atención plena. No lee nada de ahí.</string>
+    <string name="health_denied">Yawn no tiene permiso para guardar en la app %1$s. Permítelo en la configuración de %1$s y vuelve a activar esta opción.</string>
+    <string name="health_apple">Salud</string>
     <string name="feedback_send">Enviar comentarios…</string>
     <string name="feedback_copied">No se abrió ninguna app de correo, así que copiamos la dirección y los detalles. Pégalos en un correo.</string>
     <string name="feedback_not_copied">No se abrió ninguna app de correo. Escribe a support@borodutch.com con tus comentarios.</string>

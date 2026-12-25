@@ -4,6 +4,7 @@ import android.app.PendingIntent
 import android.content.Intent
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.view.KeyEvent
 import androidx.annotation.OptIn
 import androidx.compose.runtime.getValue
@@ -48,6 +49,10 @@ class Deck(private val app: App) : Player.Listener {
     /** Seconds into the recording. It moves all the time, so whoever shows it asks. */
     val time: Double get() = session?.let { if (completed) it.duration else (exo.currentPosition / 1000.0).coerceIn(0.0, it.duration) } ?: 0.0
 
+    /** How long it was heard, in milliseconds, without what plays right now, and since when that plays (0: it does not). */
+    private var heard = 0L
+    private var since = 0L
+
     fun play(next: Session) {
         load(next)
         play()
@@ -62,6 +67,8 @@ class Deck(private val app: App) : Player.Listener {
         val about = MediaMetadata.Builder().setTitle(next.title).setArtist(app.voice(next)).setAlbumTitle("Yawn").setArtworkData(app.artwork, MediaMetadata.PICTURE_TYPE_FRONT_COVER).build()
         exo.setMediaItem(MediaItem.Builder().setMediaId(next.id).setUri(app.downloads.play(next)).setMediaMetadata(about).build(), (store.resumeAt(next) * 1000).toLong())
         exo.prepare()
+        heard = 0
+        since = 0
     }
     fun play() {
         if (session == null) return
@@ -112,6 +119,10 @@ class Deck(private val app: App) : Player.Listener {
         loading = on && player.playbackState == Player.STATE_BUFFERING
     }
     override fun onIsPlayingChanged(isPlaying: Boolean) {
+        val now = SystemClock.elapsedRealtime()
+        if (since > 0) heard += now - since
+        since = if (isPlaying) now else 0
+        if (isPlaying && exo.currentPosition / 1000.0 < (session?.duration ?: 0.0) - 1) completed = false // played again from the lock screen, which asks exo and not `play`
         handler.removeCallbacks(saver)
         if (isPlaying) handler.postDelayed(saver, 3000) else savePosition()
     }
@@ -120,7 +131,10 @@ class Deck(private val app: App) : Player.Listener {
         if (state != Player.STATE_ENDED || completed) return
         completed = true
         store.savePosition(ended.id, 0.0)
-        store.log(ended, ended.title, ended.duration.roundToInt())
+        val rested = heard + if (since > 0) SystemClock.elapsedRealtime() - since else 0
+        store.log(ended, ended.title, ended.duration.roundToInt(), (rested / 1000.0).roundToInt())
+        heard = 0
+        since = 0
     }
     override fun onPlayerError(error: PlaybackException) {
         savePosition()

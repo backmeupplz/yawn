@@ -39,7 +39,8 @@ android {
     bundle { language { enableSplit = false } } // any language can be picked for the app, not only the phone's
     buildTypes {
         debug {
-            if (project.hasProperty('base')) buildConfigField 'String', 'BASE', "\"${project.base}\""
+            // not project.base: that is Gradle's own extension
+            if (providers.gradleProperty('base').present) buildConfigField 'String', 'BASE', "\"${providers.gradleProperty('base').get()}\""
         }
         release {
             minifyEnabled = true

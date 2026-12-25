@@ -187,6 +187,10 @@
     <string name="you_clear_keep">Kalsın</string>
     <string name="you_clear_yes">Hepsini sil</string>
     <string name="you_language">Dil</string>
+    <string name="health_save">%1$s uygulamasına kaydet</string>
+    <string name="health_note">Yawn, bitirdiğin her seansı %1$s uygulamasına farkındalık dakikaları olarak ekler. Oradan hiçbir şey okumaz.</string>
+    <string name="health_denied">Yawn’ın %1$s uygulamasına kaydetme izni yok. %1$s ayarlarından izin ver, sonra bunu yeniden aç.</string>
+    <string name="health_apple">Sağlık</string>
     <string name="feedback_send">Geri bildirim gönder…</string>
     <string name="feedback_copied">E-posta uygulaması açılmadı, bu yüzden adres ve ayrıntılar kopyalandı. Bir e-postaya yapıştır.</string>
     <string name="feedback_not_copied">E-posta uygulaması açılmadı. Geri bildirimini support@borodutch.com adresine yaz.</string>

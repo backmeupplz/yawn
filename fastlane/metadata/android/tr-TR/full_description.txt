@@ -23,6 +23,7 @@ TELEFONUN VE TABLETİN İÇİN
 • Ekran kapalıyken de çalar, kilit ekranından kontrol edilir
 • Telefonlara, tabletlere ve katlanabilir cihazlara her yönde uyar
 • Seansın nasıl geldiğini söyle, haftanı gör
+• İstersen bitirdiğin seansları farkındalık dakikaları olarak Health Connect’e ekle (Android 14 veya üzeri)
 • 23 dil, açık ve koyu tema
 • Hesap yok, reklam yok, abonelik yok, takip yok
 

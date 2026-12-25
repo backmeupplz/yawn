@@ -215,6 +215,10 @@
     <string name="you_clear_keep">الاحتفاظ بها</string>
     <string name="you_clear_yes">مسح كل شيء</string>
     <string name="you_language">اللغة</string>
+    <string name="health_save">الحفظ في %1$s</string>
+    <string name="health_note">يضيف Yawn كل جلسة تُكملها إلى %1$s كدقائق تأمل. ولا يقرأ أي شيء منه.</string>
+    <string name="health_denied">لا يُسمح لـ Yawn بالحفظ في %1$s. اسمح بذلك في إعدادات %1$s، ثم شغّل هذا الخيار مجددًا.</string>
+    <string name="health_apple">تطبيق صحتي</string>
     <string name="feedback_send">إرسال ملاحظات…</string>
     <string name="feedback_copied">لم يُفتح أي تطبيق بريد، فنُسخ العنوان والتفاصيل. الصقها في رسالة بريد إلكتروني.</string>
     <string name="feedback_not_copied">لم يُفتح أي تطبيق بريد. أرسل ملاحظاتك إلى support@borodutch.com.</string>

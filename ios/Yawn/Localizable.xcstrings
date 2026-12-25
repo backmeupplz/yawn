@@ -25948,6 +25948,578 @@
         }
       }
     },
+    "health.save": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save to %1$@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحفظ في %1$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In %1$@ speichern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar en la app %1$@"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar en la app %1$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer dans l’app %1$@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ में सेव करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan ke aplikasi %1$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva nell’app %1$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@に保存"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@에 저장"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaren in de app %1$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisuj w %1$@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvar no %1$@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar na app %1$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранять в %1$@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spara i appen %1$@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกลงใน %1$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ uygulamasına kaydet"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберігати в %1$@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu vào %1$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存到 %1$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存到 %1$@"
+          }
+        }
+      }
+    },
+    "health.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn adds each session you finish to %1$@ as mindful minutes. It reads nothing from there."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يضيف Yawn كل جلسة تُكملها إلى %1$@ كدقائق تأمل. ولا يقرأ أي شيء منه."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn trägt jede Session, die du abschließt, als Achtsamkeitsminuten in %1$@ ein. Gelesen wird dort nichts."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn añade cada sesión que terminas a la app %1$@ como minutos de atención plena. No lee nada de ahí."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn agrega cada sesión que terminas a la app %1$@ como minutos de atención plena. No lee nada de ahí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn ajoute chaque séance terminée à l’app %1$@ sous forme de minutes de pleine conscience. Il n’y lit rien."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप जो भी सेशन पूरा करते हैं, Yawn उसे %1$@ में माइंडफ़ुलनेस के मिनटों के रूप में जोड़ता है। वहाँ से कुछ पढ़ता नहीं है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn menambahkan setiap sesi yang kamu selesaikan ke aplikasi %1$@ sebagai menit mindfulness. Tidak ada yang dibaca dari sana."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn aggiunge ogni sessione che finisci all’app %1$@ come minuti di mindfulness. Da lì non legge nulla."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最後まで終えたセッションを、Yawnがマインドフルネスの時間として%1$@に追加します。%1$@から読み取ることはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "끝까지 마친 세션을 Yawn이 %1$@에 마음 챙기기 시간으로 추가해요. 거기서 읽어 오는 것은 없어요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn zet elke sessie die je afmaakt als mindfulnessminuten in de app %1$@. Er wordt daar niets gelezen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn dodaje każdą ukończoną sesję do %1$@ jako minuty uważności. Niczego stamtąd nie odczytuje."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Yawn adiciona cada sessão que você termina ao %1$@ como minutos de atenção plena. Ele não lê nada de lá."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Yawn adiciona cada sessão que terminas à app %1$@ como minutos de atenção plena. Não lê nada de lá."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn добавляет каждый завершённый сеанс в %1$@ как минуты осознанности. Оттуда приложение ничего не читает."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn lägger till varje pass du slutför i appen %1$@ som mindfulnessminuter. Ingenting läses därifrån."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn จะเพิ่มทุกเซสชันที่คุณทำจนจบลงใน %1$@ เป็นนาทีการเจริญสติ และไม่อ่านข้อมูลใดๆ จากที่นั่น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn, bitirdiğin her seansı %1$@ uygulamasına farkındalık dakikaları olarak ekler. Oradan hiçbir şey okumaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn додає кожен завершений сеанс до %1$@ як хвилини усвідомленості. Звідти застосунок нічого не читає."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn thêm mỗi buổi bạn hoàn thành vào %1$@ dưới dạng số phút chánh niệm. Ứng dụng không đọc gì từ đó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你每完成一次练习，Yawn 都会把它作为正念分钟数添加到 %1$@，不会从中读取任何内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你每完成一次練習，Yawn 都會把它當作正念分鐘數加入 %1$@，不會從中讀取任何內容。"
+          }
+        }
+      }
+    },
+    "health.denied": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn is not allowed to save to %1$@. Allow it in the settings of %1$@, then turn this on again."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يُسمح لـ Yawn بالحفظ في %1$@. اسمح بذلك في إعدادات %1$@، ثم شغّل هذا الخيار مجددًا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn darf nicht in %1$@ speichern. Erlaube es in den Einstellungen von %1$@ und schalte es dann wieder ein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn no tiene permiso para guardar en la app %1$@. Permítelo en los ajustes de %1$@ y vuelve a activar esta opción."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn no tiene permiso para guardar en la app %1$@. Permítelo en la configuración de %1$@ y vuelve a activar esta opción."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn n’est pas autorisé à enregistrer dans l’app %1$@. Autorisez-le dans les réglages de %1$@, puis réactivez cette option."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn को %1$@ में सेव करने की अनुमति नहीं है। %1$@ की सेटिंग में अनुमति दें, फिर इसे दोबारा चालू करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn tidak diizinkan menyimpan ke aplikasi %1$@. Izinkan di pengaturan %1$@, lalu nyalakan lagi opsi ini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn non ha il permesso di salvare nell’app %1$@. Consentilo nelle impostazioni dell’app %1$@, poi riattiva questa opzione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawnには%1$@への保存が許可されていません。%1$@の設定で許可してから、もう一度オンにしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn이 %1$@에 저장할 수 있는 권한이 없어요. %1$@ 설정에서 허용한 다음 다시 켜 주세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn mag niets in de app %1$@ bewaren. Sta het toe in de instellingen van %1$@ en zet dit dan weer aan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn nie ma zgody na zapis w %1$@. Zezwól na to w ustawieniach %1$@, a potem włącz tę opcję ponownie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Yawn não tem permissão para salvar no %1$@. Permita isso nos ajustes do %1$@ e ative esta opção de novo."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Yawn não tem permissão para guardar na app %1$@. Permite-o nas definições da app %1$@ e volta a ligar esta opção."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У Yawn нет разрешения сохранять в %1$@. Разрешите это в %1$@ и включите снова."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn får inte spara i appen %1$@. Tillåt det i inställningarna för %1$@ och slå sedan på det här igen."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn ไม่ได้รับอนุญาตให้บันทึกลงใน %1$@ โปรดอนุญาตในการตั้งค่าของ %1$@ แล้วเปิดตัวเลือกนี้อีกครั้ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn’ın %1$@ uygulamasına kaydetme izni yok. %1$@ ayarlarından izin ver, sonra bunu yeniden aç."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn не має дозволу зберігати в %1$@. Дозвольте це в налаштуваннях %1$@ й увімкніть знову."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn chưa được phép lưu vào %1$@. Hãy cho phép trong phần cài đặt của %1$@, rồi bật lại mục này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn 没有保存到 %1$@ 的权限。请在 %1$@ 的设置中允许，然后重新打开此选项。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn 沒有儲存到 %1$@ 的權限。請在 %1$@ 的設定中允許，然後重新開啟這個選項。"
+          }
+        }
+      }
+    },
+    "health.apple": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Health"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيق صحتي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Health"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salud"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Santé"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सेहत ऐप"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kesehatan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salute"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヘルスケア"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "건강 앱"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gezondheid"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aplikacji Zdrowie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "app Saúde"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saúde"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Здоровье»"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hälsa"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอปสุขภาพ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlık"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Здоров’я»"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ứng dụng Sức khỏe"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“健康”App"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「健康」App"
+          }
+        }
+      }
+    },
     "feedback.send": {
       "extractionState": "manual",
       "localizations": {

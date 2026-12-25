@@ -35,6 +35,7 @@ FEITO PARA O SEU IPHONE E IPAD
 • Toca com a tela apagada, com controles na tela bloqueada
 • Cabe no iPhone, no iPhone Duo e no iPad, em qualquer posição
 • Diga como foi uma sessão e veja a sua semana
+• Adicione as sessões concluídas ao app Saúde (Apple Health) como minutos de atenção plena, se quiser
 • 23 idiomas, tema claro e escuro
 • Sem conta, sem anúncios, sem assinatura, sem rastreamento
 

@@ -180,6 +180,10 @@
     <string name="you_clear_keep">Simpan saja</string>
     <string name="you_clear_yes">Hapus semuanya</string>
     <string name="you_language">Bahasa</string>
+    <string name="health_save">Simpan ke aplikasi %1$s</string>
+    <string name="health_note">Yawn menambahkan setiap sesi yang kamu selesaikan ke aplikasi %1$s sebagai menit mindfulness. Tidak ada yang dibaca dari sana.</string>
+    <string name="health_denied">Yawn tidak diizinkan menyimpan ke aplikasi %1$s. Izinkan di pengaturan %1$s, lalu nyalakan lagi opsi ini.</string>
+    <string name="health_apple">Kesehatan</string>
     <string name="feedback_send">Kirim masukan…</string>
     <string name="feedback_copied">Tidak ada aplikasi email yang terbuka, jadi alamat dan detailnya sudah disalin. Tempelkan ke sebuah email.</string>
     <string name="feedback_not_copied">Tidak ada aplikasi email yang terbuka. Kirim masukanmu ke support@borodutch.com.</string>

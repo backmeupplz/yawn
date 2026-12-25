@@ -188,6 +188,10 @@
     <string name="you_clear_keep">Keep them</string>
     <string name="you_clear_yes">Clear everything</string>
     <string name="you_language">Language</string>
+    <string name="health_save">Save to %1$s</string>
+    <string name="health_note">Yawn adds each session you finish to %1$s as mindful minutes. It reads nothing from there.</string>
+    <string name="health_denied">Yawn is not allowed to save to %1$s. Allow it in the settings of %1$s, then turn this on again.</string>
+    <string name="health_apple">Apple Health</string>
     <string name="feedback_send">Send feedback…</string>
     <string name="feedback_copied">No mail app opened, so the address and details were copied. Paste them into an email.</string>
     <string name="feedback_not_copied">No mail app opened. Write to support@borodutch.com with your feedback.</string>

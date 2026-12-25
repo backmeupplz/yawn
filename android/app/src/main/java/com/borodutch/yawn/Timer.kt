@@ -37,10 +37,12 @@ data class TimerSettings(
     val every: Int = 0, val endBell: Boolean = true,
 )
 
-/** One sitting. What is left of an open-ended one is negative: it counts up from a length of nothing. */
-data class Sitting(val status: Status, val duration: Double, val left: Double, val open: Boolean) {
+/** One sitting. What is left of an open-ended one is negative: it counts up from a length of nothing.
+ *  `away`: seconds of it that passed while the app was not there. They count here, but nobody rested, so not for Health Connect. */
+data class Sitting(val status: Status, val duration: Double, val left: Double, val open: Boolean, val away: Double = 0.0) {
     enum class Status { idle, running, paused, finished }
     val elapsed get() = duration - left
+    val rested get() = elapsed - away
 }
 
 fun idle(s: TimerSettings) = (if (s.open) 0.0 else s.minutes * 60.0).let { Sitting(Sitting.Status.idle, it, it, s.open) }
@@ -62,14 +64,15 @@ fun readTimer(text: String?, now: Long): Pair<TimerSettings, Sitting> {
     )
     val was = root.optJSONObject("session") ?: return settings to idle(settings)
     val open = was.optBoolean("open")
-    val left = if (was.optString("status") == "running") (was.optLong("endAt") - now) / 1000.0 else was.optDouble("remainingSec", 0.0)
+    val kept = was.optDouble("remainingSec", 0.0)
+    val left = if (was.optString("status") == "running") (was.optLong("endAt") - now) / 1000.0 else kept
     val waiting = was.optString("status") in setOf("running", "paused") && (open || left > 0)
-    return settings to if (waiting) Sitting(Sitting.Status.paused, was.optDouble("durationSec", 0.0), left, open) else idle(settings)
+    return settings to if (waiting) Sitting(Sitting.Status.paused, was.optDouble("durationSec", 0.0), left, open, was.optDouble("awaySec", 0.0) + max(0.0, kept - left)) else idle(settings)
 }
 
 fun writeTimer(s: TimerSettings, now: Sitting, at: Long): String = JSONObject()
     .put("settings", JSONObject().put("minutes", s.minutes).put("open", s.open).put("ambient", s.ambient.name).put("intervalBell", s.every > 0).put("intervalMinutes", if (s.every > 0) s.every else 5).put("endBell", s.endBell))
-    .put("session", JSONObject().put("status", now.status.name).put("durationSec", now.duration).put("remainingSec", now.left).put("endAt", at + (now.left * 1000).toLong()).put("open", now.open))
+    .put("session", JSONObject().put("status", now.status.name).put("durationSec", now.duration).put("remainingSec", now.left).put("endAt", at + (now.left * 1000).toLong()).put("open", now.open).put("awaySec", now.away))
     .toString()
 
 /** A file over and over, without an end. The last frame of these sounds goes on in their first (scripts/audio/synth.mjs), so this
@@ -118,7 +121,8 @@ class Timer(private val app: App) : SimpleBasePlayer(Looper.getMainLooper()) {
     fun load() {
         val (s, was) = readTimer(store.prefs.getString("timer", null), System.currentTimeMillis())
         settings = s
-        if (status == Sitting.Status.idle) become(was)
+        // With nothing stored there is nothing to write either: the timer of 1.x is only taken where there is none.
+        if (status == Sitting.Status.idle && store.prefs.contains("timer")) become(was)
     }
 
     /** After the process was ended under a running timer: on it goes, the time in between counts. */
@@ -132,9 +136,18 @@ class Timer(private val app: App) : SimpleBasePlayer(Looper.getMainLooper()) {
     private fun become(next: Sitting) {
         sitting = next
         since = SystemClock.elapsedRealtime()
-        store.prefs.edit { putString("timer", writeTimer(settings, next, System.currentTimeMillis())) }
+        keep.run()
         schedule()
         invalidateState()
+    }
+
+    /** Once a minute while it runs, so that after the app was ended it is known how long it was there. */
+    private val keep = object : Runnable {
+        override fun run() {
+            store.prefs.edit { putString("timer", writeTimer(settings, now(), System.currentTimeMillis())) }
+            handler.removeCallbacks(this)
+            if (running) handler.postDelayed(this, 60_000)
+        }
     }
 
     private fun run(from: Sitting) {
@@ -180,7 +193,7 @@ class Timer(private val app: App) : SimpleBasePlayer(Looper.getMainLooper()) {
     private fun finish(at: Sitting) {
         closing = settings.endBell && !at.open
         become(at.copy(status = Sitting.Status.finished))
-        store.log(null, app.getString(R.string.nav_timer), at.elapsed.roundToInt())
+        store.log(null, app.getString(R.string.nav_timer), at.elapsed.roundToInt(), at.rested.roundToInt())
         if (closing) ring("bell-double.mp3", 0.8f) { closing = false; quiet(); invalidateState() } else quiet()
         sound.stop()
     }

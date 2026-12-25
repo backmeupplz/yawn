@@ -17,6 +17,7 @@ rm -rf build/Yawn.xcarchive build/export build/sign.entitlements
 xcodebuild -project Yawn.xcodeproj -scheme Yawn -configuration Release -destination 'generic/platform=iOS' \
   -archivePath build/Yawn.xcarchive -derivedDataPath build/release \
   MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" CODE_SIGNING_ALLOWED=NO archive | grep -E 'error:|ARCHIVE'
+cp Yawn.entitlements build/sign.entitlements
 /usr/libexec/PlistBuddy -c "Add :application-identifier string $TEAM.$BUNDLE" \
   -c "Add :com.apple.developer.team-identifier string $TEAM" build/sign.entitlements > /dev/null
 codesign -f -s - --entitlements build/sign.entitlements build/Yawn.xcarchive/Products/Applications/Yawn.app

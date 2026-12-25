@@ -201,6 +201,10 @@
     <string name="you_clear_keep">Залишити</string>
     <string name="you_clear_yes">Видалити все</string>
     <string name="you_language">Мова</string>
+    <string name="health_save">Зберігати в %1$s</string>
+    <string name="health_note">Yawn додає кожен завершений сеанс до %1$s як хвилини усвідомленості. Звідти застосунок нічого не читає.</string>
+    <string name="health_denied">Yawn не має дозволу зберігати в %1$s. Дозвольте це в налаштуваннях %1$s й увімкніть знову.</string>
+    <string name="health_apple">«Здоров’я»</string>
     <string name="feedback_send">Написати відгук…</string>
     <string name="feedback_copied">Поштова програма не відкрилася, тому адресу й подробиці скопійовано. Вставте їх у лист.</string>
     <string name="feedback_not_copied">Поштова програма не відкрилася. Напишіть нам на support@borodutch.com.</string>

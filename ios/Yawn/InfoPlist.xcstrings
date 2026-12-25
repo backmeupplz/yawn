@@ -1,0 +1,292 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSHealthShareUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn adds each session you finish to Apple Health as mindful minutes. It reads nothing from there."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يضيف Yawn كل جلسة تُكملها إلى تطبيق صحتي كدقائق تأمل. ولا يقرأ أي شيء منه."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn trägt jede Session, die du abschließt, als Achtsamkeitsminuten in Apple Health ein. Gelesen wird dort nichts."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn añade cada sesión que terminas a la app Salud como minutos de atención plena. No lee nada de ahí."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn agrega cada sesión que terminas a la app Salud como minutos de atención plena. No lee nada de ahí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn ajoute chaque séance terminée à l’app Santé sous forme de minutes de pleine conscience. Il n’y lit rien."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप जो भी सेशन पूरा करते हैं, Yawn उसे सेहत ऐप में माइंडफ़ुलनेस के मिनटों के रूप में जोड़ता है। वहाँ से कुछ पढ़ता नहीं है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn menambahkan setiap sesi yang kamu selesaikan ke aplikasi Kesehatan sebagai menit mindfulness. Tidak ada yang dibaca dari sana."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn aggiunge ogni sessione che finisci all’app Salute come minuti di mindfulness. Da lì non legge nulla."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最後まで終えたセッションを、Yawnがマインドフルネスの時間としてヘルスケアに追加します。ヘルスケアから読み取ることはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "끝까지 마친 세션을 Yawn이 건강 앱에 마음 챙기기 시간으로 추가해요. 거기서 읽어 오는 것은 없어요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn zet elke sessie die je afmaakt als mindfulnessminuten in de app Gezondheid. Er wordt daar niets gelezen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn dodaje każdą ukończoną sesję do aplikacji Zdrowie jako minuty uważności. Niczego stamtąd nie odczytuje."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Yawn adiciona cada sessão que você termina ao app Saúde como minutos de atenção plena. Ele não lê nada de lá."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Yawn adiciona cada sessão que terminas à app Saúde como minutos de atenção plena. Não lê nada de lá."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn добавляет каждый завершённый сеанс в «Здоровье» как минуты осознанности. Оттуда приложение ничего не читает."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn lägger till varje pass du slutför i appen Hälsa som mindfulnessminuter. Ingenting läses därifrån."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn จะเพิ่มทุกเซสชันที่คุณทำจนจบลงใน แอปสุขภาพ เป็นนาทีการเจริญสติ และไม่อ่านข้อมูลใดๆ จากที่นั่น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn, bitirdiğin her seansı Sağlık uygulamasına farkındalık dakikaları olarak ekler. Oradan hiçbir şey okumaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn додає кожен завершений сеанс до «Здоров’я» як хвилини усвідомленості. Звідти застосунок нічого не читає."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn thêm mỗi buổi bạn hoàn thành vào ứng dụng Sức khỏe dưới dạng số phút chánh niệm. Ứng dụng không đọc gì từ đó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你每完成一次练习，Yawn 都会把它作为正念分钟数添加到 “健康”App，不会从中读取任何内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你每完成一次練習，Yawn 都會把它當作正念分鐘數加入 「健康」App，不會從中讀取任何內容。"
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn adds each session you finish to Apple Health as mindful minutes. It reads nothing from there."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يضيف Yawn كل جلسة تُكملها إلى تطبيق صحتي كدقائق تأمل. ولا يقرأ أي شيء منه."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn trägt jede Session, die du abschließt, als Achtsamkeitsminuten in Apple Health ein. Gelesen wird dort nichts."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn añade cada sesión que terminas a la app Salud como minutos de atención plena. No lee nada de ahí."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn agrega cada sesión que terminas a la app Salud como minutos de atención plena. No lee nada de ahí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn ajoute chaque séance terminée à l’app Santé sous forme de minutes de pleine conscience. Il n’y lit rien."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप जो भी सेशन पूरा करते हैं, Yawn उसे सेहत ऐप में माइंडफ़ुलनेस के मिनटों के रूप में जोड़ता है। वहाँ से कुछ पढ़ता नहीं है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn menambahkan setiap sesi yang kamu selesaikan ke aplikasi Kesehatan sebagai menit mindfulness. Tidak ada yang dibaca dari sana."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn aggiunge ogni sessione che finisci all’app Salute come minuti di mindfulness. Da lì non legge nulla."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最後まで終えたセッションを、Yawnがマインドフルネスの時間としてヘルスケアに追加します。ヘルスケアから読み取ることはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "끝까지 마친 세션을 Yawn이 건강 앱에 마음 챙기기 시간으로 추가해요. 거기서 읽어 오는 것은 없어요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn zet elke sessie die je afmaakt als mindfulnessminuten in de app Gezondheid. Er wordt daar niets gelezen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn dodaje każdą ukończoną sesję do aplikacji Zdrowie jako minuty uważności. Niczego stamtąd nie odczytuje."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Yawn adiciona cada sessão que você termina ao app Saúde como minutos de atenção plena. Ele não lê nada de lá."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Yawn adiciona cada sessão que terminas à app Saúde como minutos de atenção plena. Não lê nada de lá."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn добавляет каждый завершённый сеанс в «Здоровье» как минуты осознанности. Оттуда приложение ничего не читает."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn lägger till varje pass du slutför i appen Hälsa som mindfulnessminuter. Ingenting läses därifrån."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn จะเพิ่มทุกเซสชันที่คุณทำจนจบลงใน แอปสุขภาพ เป็นนาทีการเจริญสติ และไม่อ่านข้อมูลใดๆ จากที่นั่น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn, bitirdiğin her seansı Sağlık uygulamasına farkındalık dakikaları olarak ekler. Oradan hiçbir şey okumaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn додає кожен завершений сеанс до «Здоров’я» як хвилини усвідомленості. Звідти застосунок нічого не читає."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yawn thêm mỗi buổi bạn hoàn thành vào ứng dụng Sức khỏe dưới dạng số phút chánh niệm. Ứng dụng không đọc gì từ đó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你每完成一次练习，Yawn 都会把它作为正念分钟数添加到 “健康”App，不会从中读取任何内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你每完成一次練習，Yawn 都會把它當作正念分鐘數加入 「健康」App，不會從中讀取任何內容。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

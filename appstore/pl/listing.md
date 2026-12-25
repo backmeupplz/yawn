@@ -35,6 +35,7 @@ NA IPHONE’A I IPADA
 • Gra przy wyłączonym ekranie, ze sterowaniem na ekranie blokady
 • Pasuje do iPhone’a, iPhone’a Duo i iPada, w każdym ułożeniu
 • Powiedz, jak było, i zobacz swój tydzień
+• Jeśli chcesz, dodawaj ukończone sesje do aplikacji Zdrowie (Apple Health) jako minuty uważności
 • 23 języki, jasny i ciemny motyw
 • Bez konta, bez reklam, bez subskrypcji, bez śledzenia
 

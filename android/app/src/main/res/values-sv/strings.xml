@@ -187,6 +187,10 @@
     <string name="you_clear_keep">Behåll</string>
     <string name="you_clear_yes">Rensa allt</string>
     <string name="you_language">Språk</string>
+    <string name="health_save">Spara i appen %1$s</string>
+    <string name="health_note">Yawn lägger till varje pass du slutför i appen %1$s som mindfulnessminuter. Ingenting läses därifrån.</string>
+    <string name="health_denied">Yawn får inte spara i appen %1$s. Tillåt det i inställningarna för %1$s och slå sedan på det här igen.</string>
+    <string name="health_apple">Hälsa</string>
     <string name="feedback_send">Skicka feedback …</string>
     <string name="feedback_copied">Ingen mejlapp öppnades, så adressen och uppgifterna har kopierats. Klistra in dem i ett mejl.</string>
     <string name="feedback_not_copied">Ingen mejlapp öppnades. Skriv till support@borodutch.com och berätta vad du tycker.</string>

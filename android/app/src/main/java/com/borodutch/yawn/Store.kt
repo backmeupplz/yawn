@@ -28,6 +28,8 @@ class Store(private val context: Context) {
     /** Null follows the system. */
     var dark by mutableStateOf(if (prefs.contains("dark")) prefs.getBoolean("dark", false) else null); private set
     var wifiOnly by mutableStateOf(prefs.getBoolean("wifiOnly", true)); private set
+    /** Finished sessions also go to Health Connect. */
+    var health by mutableStateOf(prefs.getBoolean("health", false)); private set
     private val positions = HashMap<String, Double>().apply { read(prefs.getString("positions", null)) }
     /** Goes up when a position changes enough for a button to say something else. */
     var positionsVersion by mutableStateOf(0); private set
@@ -44,9 +46,11 @@ class Store(private val context: Context) {
         history = entries.take(300)
         prefs.edit { putString("history", JSONArray(history.map { it.json() }).toString()) }
     }
-    fun log(session: Session?, title: String, seconds: Int) {
+    /** `rested`: how many seconds of it were really heard, for Health Connect. */
+    fun log(session: Session?, title: String, seconds: Int, rested: Int = seconds) {
         val entry = Entry(UUID.randomUUID().toString(), session?.id, session?.title ?: title, session?.pillar ?: Pillar.meditation, seconds, System.currentTimeMillis(), session == null, null)
         save(listOf(entry) + history)
+        if (health && rested > 0) Health.save(context, entry, rested.coerceAtMost(seconds))
     }
     fun rate(id: String, feeling: Feeling?) = save(history.map { if (it.id == id) it.with(feeling) else it })
     fun clearHistory() = save(emptyList())
@@ -60,6 +64,8 @@ class Store(private val context: Context) {
     fun choose(next: Pillar) { pillar = next; prefs.edit { putString("pillar", next.name) } }
     fun choose(isDark: Boolean) { dark = isDark; prefs.edit { putBoolean("dark", isDark) } }
     fun chooseWifiOnly(only: Boolean) { wifiOnly = only; prefs.edit { putBoolean("wifiOnly", only) } }
+
+    fun chooseHealth(on: Boolean) { health = on; prefs.edit { putBoolean("health", on) } }
 
     fun position(id: String) = positions[id] ?: 0.0
     /** Where this recording picks up again, in seconds; 0 from the start. */

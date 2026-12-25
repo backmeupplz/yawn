@@ -35,6 +35,7 @@ MADE FOR YOUR IPHONE AND IPAD
 • Plays with the screen off, with controls on the lock screen
 • Fits iPhone, iPhone Duo, and iPad, any side up
 • Say how a session felt and see your week
+• Add finished sessions to Apple Health as mindful minutes, if you like
 • 23 languages, light and dark
 • No account, no ads, no subscription, no tracking
 
@@ -71,7 +72,7 @@ Primary: Health & Fitness. Secondary: Lifestyle.
 All answers "None"/"No" → 4+. No unrestricted web access, no user-generated content, no ads.
 
 ## App Privacy
-"Data Not Collected". No accounts, analytics, tracking, or third-party SDKs. History, favorites, downloads, and settings are stored on the device only; recordings are fetched from useyawn.com without identifiers.
+"Data Not Collected". No accounts, analytics, tracking, or third-party SDKs. History, favorites, downloads, and settings are stored on the device only; recordings are fetched from useyawn.com without identifiers. From 2.1 on, sessions can be written to Apple Health if the user turns it on; that stays on the device and is not collection.
 
 ## Copyright
 2026 Borodutch Labs Inc.

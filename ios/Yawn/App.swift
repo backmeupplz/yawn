@@ -78,7 +78,10 @@ struct RootView: View {
         .onChange(of: phase) {
             model.sit.isSeen = phase != .background
             hour = Self.now
-            if phase == .active { Task { await model.refresh() } }
+            if phase == .active {
+                model.checkHealth()
+                Task { await model.refresh() }
+            }
         }
         .task {
             await model.moveIn()

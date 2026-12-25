@@ -35,6 +35,7 @@ CONÇU POUR VOTRE IPHONE ET VOTRE IPAD
 • L’écoute continue écran éteint, avec les commandes sur l’écran verrouillé
 • S’adapte à l’iPhone, à l’iPhone Duo et à l’iPad, dans tous les sens
 • Dites comment une séance s’est passée et regardez votre semaine
+• Ajoutez vos séances terminées à l’app Santé (Apple Health) en minutes de pleine conscience, si vous le souhaitez
 • 23 langues, thème clair et thème sombre
 • Pas de compte, pas de publicité, pas d’abonnement, pas de suivi
 

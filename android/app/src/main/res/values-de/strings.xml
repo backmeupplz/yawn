@@ -187,6 +187,10 @@
     <string name="you_clear_keep">Behalten</string>
     <string name="you_clear_yes">Alles löschen</string>
     <string name="you_language">Sprache</string>
+    <string name="health_save">In %1$s speichern</string>
+    <string name="health_note">Yawn trägt jede Session, die du abschließt, als Achtsamkeitsminuten in %1$s ein. Gelesen wird dort nichts.</string>
+    <string name="health_denied">Yawn darf nicht in %1$s speichern. Erlaube es in den Einstellungen von %1$s und schalte es dann wieder ein.</string>
+    <string name="health_apple">Apple Health</string>
     <string name="feedback_send">Feedback senden …</string>
     <string name="feedback_copied">Es hat sich keine Mail-App geöffnet, deshalb wurden Adresse und Angaben kopiert. Füg sie in eine E-Mail ein.</string>
     <string name="feedback_not_copied">Es hat sich keine Mail-App geöffnet. Schreib dein Feedback an support@borodutch.com.</string>

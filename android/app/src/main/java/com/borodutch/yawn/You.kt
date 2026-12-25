@@ -1,6 +1,8 @@
 package com.borodutch.yawn
 
 import android.text.format.Formatter
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
@@ -102,6 +104,9 @@ private fun whenDone(at: Long): String {
 fun You(ui: Ui, at: Layout, mini: Boolean) {
     val app = ui.app; val history = app.store.history; val density = LocalDensity.current
     val bottom = with(density) { WindowInsets.navigationBarsIgnoringVisibility.getBottom(this).toDp() }
+    // Up here, since the columns are made anew when the window changes under the question.
+    val denied = stringResource(R.string.health_denied, Health.NAME)
+    val askHealth = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) app.store.chooseHealth(true); ui.toast = if (it) null else denied }
     val days = week(history); val sum = days.sum(); val row = streak(history)
     Column(Modifier.testTag("you")) {
         Box(Modifier.fillMaxWidth()) {
@@ -118,17 +123,25 @@ fun You(ui: Ui, at: Layout, mini: Boolean) {
         Pair(at, 20.dp, 24.dp, first = { Recent(ui, history) }) {
             H(stringResource(R.string.you_settings), 31f)
             T(stringResource(R.string.you_stored), Modifier.padding(top = 18.dp))
+            if (Health.isThere(app)) HealthSwitch(ui.app.store) { askHealth.launch(Health.PERMISSION) }
             T(stringResource(R.string.you_write), Modifier.padding(top = 18.dp))
             FlowRow(Modifier.padding(top = 8.dp), Arrangement.spacedBy(32.dp)) {
                 Feedback(ui)
                 Out(ui, stringResource(R.string.you_credits), "https://useyawn.com/credits")
-                Out(ui, stringResource(R.string.you_privacy), "https://useyawn.com/privacy.html")
+                Out(ui, stringResource(R.string.you_privacy), PRIVACY)
                 Out(ui, stringResource(R.string.you_support), "https://useyawn.com/support.html")
                 if (history.isNotEmpty()) Quiet(stringResource(R.string.you_clear)) { ui.question = "clear" }
             }
         }
         Spacer(Modifier.height(bottom + 32.dp + if (mini) 72.dp else 0.dp))
     }
+}
+
+/** It goes on once the permission is there. */
+@Composable
+private fun HealthSwitch(store: Store, ask: () -> Unit) = Column(Modifier.padding(top = 8.dp).testTag("health")) {
+    Switch(stringResource(R.string.health_save, Health.NAME), store.health) { if (it) ask() else store.chooseHealth(false) }
+    T(stringResource(R.string.health_note, Health.NAME))
 }
 
 @Composable

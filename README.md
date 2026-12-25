@@ -69,6 +69,7 @@ How the bed is made (`src/bed/`):
   - **Resources** (`resources.sh`, a build phase): the catalogue snapshot from `scripts/catalogue.mjs`, the cloth from `src/bed`, the bells and ambiences from `public/audio`. The recordings are not in the app: they are streamed into a cache (`Media.swift`) or downloaded (`Downloads.swift`).
   - **Texts**: `Localizable.xcstrings` is written by `scripts/i18n.mjs`, never by hand. `YawnSans.ttf` is made by `font.py` from Mona Sans.
   - **The timer** (`Sit.swift`) keeps an audio engine running for as long as it runs, silent without an ambience, since iOS lets a locked app go on only while it plays; each bell is one exact wake-up on a monotonic clock.
+  - **Apple Health** (`Health.swift`, optional): finished sessions as mindful minutes, write only. The entitlement is `Yawn.entitlements`, which `release.sh` signs with; the App ID needs the HealthKit capability. The reason iOS shows (`InfoPlist.xcstrings`) is the `health.note` text, also written by `scripts/i18n.mjs`.
   - **From 1.x** (`Old.swift`): reads the old web view's localStorage once, then removes it.
 
 ```bash
@@ -103,6 +104,7 @@ adb shell am instrument -w -e class com.borodutch.yawn.LayoutTest [-e only table
 
 - **The timer** is a player of its own (`SimpleBasePlayer`) in the same media session as the recordings: a `mediaPlayback` foreground service with a partial wake lock, so the bells come on time with the screen off and in Doze, also without a sound.
 - **Downloads** go through the system's `DownloadManager`: they go on without the app, resume, and wait for Wi-Fi. The app checks the sha256 and keeps the file in `noBackupFilesDir`. What you stream is cached (300 MB).
+- **Health Connect** (`Health.kt`, optional): finished sessions as mindfulness, write only, through the Health Connect built into Android 14 and newer, so without a library. Google Play takes a bundle with this permission only after the Health apps declaration in the Play Console (App content) names it: write mindfulness, for fitness and wellness.
 - **Languages:** `node scripts/i18n.mjs` writes `res/values-*`; Android's own list of the app's languages follows those folders.
 - **From 1.x:** the first start reads `yawn.v1.*` from the old WebView's localStorage once and deletes the WebView's folder at the start after that worked.
 - `adb shell am start -n com.borodutch.yawn/.MainActivity --ez drawn true` shows a debug build with the bed it falls back to when OpenGL fails.

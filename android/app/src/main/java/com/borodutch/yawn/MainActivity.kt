@@ -176,7 +176,6 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
         app.loadSessions(resources.configuration)
-        app.timer.load()
         val dark = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
         app.store.moveFrom1x(dark) { app.timer.load() }
         app.downloads.sweep()
@@ -214,6 +213,10 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         app.visible = true
+        if (app.store.health && !Health.isAllowed(this)) { // the permission was taken back
+            app.store.chooseHealth(false)
+            ui.toast = getString(R.string.health_denied, Health.NAME)
+        }
         app.loadSessions(resources.configuration)
         bed.show(true)
     }

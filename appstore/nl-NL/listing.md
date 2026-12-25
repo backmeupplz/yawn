@@ -35,6 +35,7 @@ GEMAAKT VOOR JE IPHONE EN IPAD
 • Speelt door met het scherm uit, met bediening op het toegangsscherm
 • Past op iPhone, iPhone Duo en iPad, in elke stand
 • Zeg hoe een sessie voelde en bekijk je week
+• Zet afgeronde sessies als mindfulnessminuten in de app Gezondheid (Apple Health), als je wilt
 • 23 talen, licht en donker
 • Geen account, geen reclame, geen abonnement, geen tracking
 

@@ -12,6 +12,7 @@ No login, demo account, sample files or setup are needed. Every feature is avail
 - Downloads: the arrow on a session, or Download all in this section. The list is on You, with Download on Wi-Fi only.
 - Favorites: the heart on a session. The list is on You.
 - History: You. It is stored only on the device.
+- Apple Health (HealthKit, from 2.1 on): You > Settings > Save to Apple Health. It is off by default and asks for permission only when turned on. Each session finished from then on is written as mindful minutes. Nothing is read.
 - Licenses and creators of all recordings: You > Credits & licenses.
 - Feedback: Send feedback... opens a pre-filled email to support@borodutch.com.
 

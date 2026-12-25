@@ -180,6 +180,10 @@
     <string name="you_clear_keep">그대로 두기</string>
     <string name="you_clear_yes">모두 지우기</string>
     <string name="you_language">언어</string>
+    <string name="health_save">%1$s에 저장</string>
+    <string name="health_note">끝까지 마친 세션을 Yawn이 %1$s에 마음 챙기기 시간으로 추가해요. 거기서 읽어 오는 것은 없어요.</string>
+    <string name="health_denied">Yawn이 %1$s에 저장할 수 있는 권한이 없어요. %1$s 설정에서 허용한 다음 다시 켜 주세요.</string>
+    <string name="health_apple">건강 앱</string>
     <string name="feedback_send">의견 보내기…</string>
     <string name="feedback_copied">메일 앱이 열리지 않아 주소와 자세한 정보를 복사했어요. 이메일에 붙여 넣어 주세요.</string>
     <string name="feedback_not_copied">메일 앱이 열리지 않았어요. support@borodutch.com으로 의견을 보내 주세요.</string>

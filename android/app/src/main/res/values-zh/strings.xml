@@ -180,6 +180,10 @@
     <string name="you_clear_keep">留着</string>
     <string name="you_clear_yes">全部清除</string>
     <string name="you_language">语言</string>
+    <string name="health_save">保存到 %1$s</string>
+    <string name="health_note">你每完成一次练习，Yawn 都会把它作为正念分钟数添加到 %1$s，不会从中读取任何内容。</string>
+    <string name="health_denied">Yawn 没有保存到 %1$s 的权限。请在 %1$s 的设置中允许，然后重新打开此选项。</string>
+    <string name="health_apple">“健康”App</string>
     <string name="feedback_send">发送反馈…</string>
     <string name="feedback_copied">没有打开邮件应用，地址和详细信息已经复制好了。请粘贴到邮件里。</string>
     <string name="feedback_not_copied">没有打开邮件应用。请把反馈发到 support@borodutch.com。</string>

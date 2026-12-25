@@ -64,6 +64,8 @@ nonisolated struct Settings: Codable, Equatable, Sendable {
     /// nil follows the system.
     var dark: Bool?
     var wifiOnly = true
+    /// Finished sessions also go to Apple Health. Optional, since settings kept before 2.1 do not have it.
+    var health: Bool?
 }
 
 /// What the app remembers: all of it stays on this device.
@@ -81,9 +83,12 @@ nonisolated struct Settings: Codable, Equatable, Sendable {
         settings = Stored.read(Settings.self, "settings") ?? Settings()
     }
 
-    func log(_ entry: Entry) {
+    /// `rested`: how many seconds of it were really heard, for Apple Health.
+    func log(_ entry: Entry, rested: Double? = nil) {
         history.insert(entry, at: 0)
         Stored.write(history, "history")
+        let seconds = min(rested ?? entry.durationSec, entry.durationSec)
+        if settings.health == true, seconds > 0 { Health.save(end: entry.completedAt, seconds: seconds) }
     }
     func rate(_ id: Entry.ID, _ feeling: Feeling?) {
         guard let i = history.firstIndex(where: { $0.id == id }) else { return }

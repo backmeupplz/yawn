@@ -180,6 +180,10 @@
     <string name="you_clear_keep">残しておく</string>
     <string name="you_clear_yes">すべて消す</string>
     <string name="you_language">言語</string>
+    <string name="health_save">%1$sに保存</string>
+    <string name="health_note">最後まで終えたセッションを、Yawnがマインドフルネスの時間として%1$sに追加します。%1$sから読み取ることはありません。</string>
+    <string name="health_denied">Yawnには%1$sへの保存が許可されていません。%1$sの設定で許可してから、もう一度オンにしてください。</string>
+    <string name="health_apple">ヘルスケア</string>
     <string name="feedback_send">ご意見を送る…</string>
     <string name="feedback_copied">メールアプリがひらかなかったので、宛先と詳細をコピーしました。メールに貼り付けてお送りください。</string>
     <string name="feedback_not_copied">メールアプリがひらきませんでした。ご意見は support@borodutch.com までお送りください。</string>

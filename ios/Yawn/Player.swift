@@ -16,6 +16,9 @@ import UIKit
     @ObservationIgnored private var stream: Stream?
     @ObservationIgnored private var watches: [NSKeyValueObservation] = []
     @ObservationIgnored private var kept: Double = 0
+    /// Seconds of it that were heard, and when that was last counted.
+    @ObservationIgnored private var heard: Double = 0
+    @ObservationIgnored private var counted = ContinuousClock.now
     @ObservationIgnored private let library: Library
     @ObservationIgnored private let file: (Session) -> URL?
     /// Called when play is pressed, before there is sound.
@@ -51,6 +54,7 @@ import UIKit
             session = next
             time = library.position(next)
             kept = time
+            heard = 0
             completed = false
         }
         play()
@@ -141,11 +145,17 @@ import UIKit
         let loading = isPlaying && av.timeControlStatus != .playing
         if loading != isLoading {
             isLoading = loading
+            if !loading { counted = .now } // waiting was not listening
             onChange()
         }
     }
+    /// No more than the clock says: what was skipped was not heard.
+    nonisolated static func heard(from: Double, to: Double, within clock: Double) -> Double { min(max(to - from, 0), clock) }
     private func passed(_ seconds: Double) {
         guard session != nil, isPlaying, !isLoading, seconds.isFinite, seconds > 0 else { return }
+        let now = ContinuousClock.now
+        heard += Self.heard(from: time, to: seconds, within: counted.duration(to: now).seconds)
+        counted = now
         time = seconds
         if abs(seconds - kept) >= 3 { keep() }
     }
@@ -161,7 +171,8 @@ import UIKit
         isLoading = false
         completed = true
         library.keep(0, session.id)
-        library.log(Entry(trackId: session.id, title: session.title, pillar: session.pillar, durationSec: session.duration.rounded(), kind: .guided))
+        library.log(Entry(trackId: session.id, title: session.title, pillar: session.pillar, durationSec: session.duration.rounded(), kind: .guided), rested: heard.rounded())
+        heard = 0
         av.replaceCurrentItem(with: nil)
         stream?.close()
         stream = nil

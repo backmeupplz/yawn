@@ -194,6 +194,10 @@
     <string name="you_clear_keep">Tout garder</string>
     <string name="you_clear_yes">Tout effacer</string>
     <string name="you_language">Langue</string>
+    <string name="health_save">Enregistrer dans l’app %1$s</string>
+    <string name="health_note">Yawn ajoute chaque séance terminée à l’app %1$s sous forme de minutes de pleine conscience. Il n’y lit rien.</string>
+    <string name="health_denied">Yawn n’est pas autorisé à enregistrer dans l’app %1$s. Autorisez-le dans les réglages de %1$s, puis réactivez cette option.</string>
+    <string name="health_apple">Santé</string>
     <string name="feedback_send">Envoyer un avis…</string>
     <string name="feedback_copied">Aucune application de messagerie ne s’est ouverte : l’adresse et les détails ont été copiés. Collez-les dans un e-mail.</string>
     <string name="feedback_not_copied">Aucune application de messagerie ne s’est ouverte. Envoyez votre avis à support@borodutch.com.</string>

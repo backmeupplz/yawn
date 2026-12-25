@@ -1,4 +1,5 @@
 import AVFoundation
+import HealthKit
 import MediaPlayer
 import SwiftUI
 import XCTest
@@ -150,6 +151,24 @@ import XCTest
         // What was written is read back the same.
         let again = try JSONDecoder().decode([Entry].self, from: JSONEncoder().encode(old.history))
         XCTAssertEqual(again, old.history)
+    }
+
+    func testAppleHealth() throws {
+        // Settings kept before there was this switch are read as they were, with it off.
+        let old = #"{"pillar":"hypnosis","minutes":45,"open":true,"ambience":"rain","bellEvery":15,"closingBell":false,"dark":true,"wifiOnly":false}"#
+        let settings = try JSONDecoder().decode(Settings.self, from: Data(old.utf8))
+        XCTAssertEqual([settings.minutes, settings.bellEvery], [45, 15])
+        XCTAssertFalse(settings.wifiOnly)
+        XCTAssertNil(settings.health)
+        XCTAssertNil(Settings().health)
+        let sample = Health.sample(end: Date(timeIntervalSince1970: 1_000_600), seconds: 600)
+        XCTAssertEqual(sample.categoryType, HKCategoryType(.mindfulSession))
+        XCTAssertEqual(sample.startDate, Date(timeIntervalSince1970: 1_000_000))
+        XCTAssertEqual(sample.endDate, Date(timeIntervalSince1970: 1_000_600))
+        // Played, skipped ahead, skipped back.
+        XCTAssertEqual(Player.heard(from: 10, to: 10.25, within: 0.26), 0.25)
+        XCTAssertEqual(Player.heard(from: 10, to: 900, within: 0.25), 0.25)
+        XCTAssertEqual(Player.heard(from: 900, to: 10, within: 0.25), 0)
     }
 
     func testWeekAndStreak() throws {

@@ -80,6 +80,12 @@ function ios(all) {
   return `${JSON.stringify({ sourceLanguage: 'en', strings, version: '1.0' }, null, 2)}\n`;
 }
 
+/** Why iOS asks for Apple Health, in the words that stand next to the switch. The App Store wants a reason to read too, although Yawn never asks for that. */
+const purpose = (all) => {
+  const localizations = Object.fromEntries(LANGUAGES.filter((l) => all[l]).map((l) => [l, { stringUnit: { state: 'translated', value: all[l]['health.note'].replaceAll('{app}', all[l]['health.apple']) } }]));
+  return `${JSON.stringify({ sourceLanguage: 'en', strings: Object.fromEntries(['NSHealthShareUsageDescription', 'NSHealthUpdateUsageDescription'].map((key) => [key, { extractionState: 'manual', localizations }])), version: '1.0' }, null, 2)}\n`;
+};
+
 if (process.argv[1] === import.meta.filename) {
   const check = process.argv.includes('--check');
   const all = Object.fromEntries(LANGUAGES.filter((l) => fs.existsSync(path.join(ROOT, `i18n/${l}.json`))).map((l) => [l, read(l)]));
@@ -97,6 +103,7 @@ if (process.argv[1] === import.meta.filename) {
   };
   for (const l of Object.keys(all)) write(`android/app/src/main/res/values${l === 'en' ? '' : `-${ANDROID[l] ?? l}`}/strings.xml`, android(all, l));
   write('ios/Yawn/Localizable.xcstrings', ios(all));
+  write('ios/Yawn/InfoPlist.xcstrings', purpose(all));
   console.log(bad.length ? bad.join('\n') : `${Object.keys(all).length} languages, ${Object.keys(all.en).length} texts ok`);
   process.exitCode = bad.length ? 1 : 0;
 }

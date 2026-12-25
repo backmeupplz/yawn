@@ -35,6 +35,7 @@ GJORD FÖR DIN IPHONE OCH IPAD
 • Spelar med skärmen släckt, med kontroller på låsskärmen
 • Passar iPhone, iPhone Duo och iPad, åt alla håll
 • Säg hur ett pass kändes och se din vecka
+• Lägg till avslutade pass i appen Hälsa (Apple Health) som mindfulnessminuter, om du vill
 • 23 språk, ljust och mörkt
 • Inget konto, ingen reklam, ingen prenumeration, ingen spårning
 

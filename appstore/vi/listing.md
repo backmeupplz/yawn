@@ -35,6 +35,7 @@ DÀNH CHO IPHONE VÀ IPAD CỦA BẠN
 • Phát cả khi tắt màn hình, điều khiển ngay trên màn hình khóa
 • Vừa với iPhone, iPhone Duo và iPad, xoay chiều nào cũng được
 • Ghi lại cảm giác sau mỗi buổi và xem tuần của bạn
+• Thêm các buổi đã hoàn thành vào ứng dụng Sức khỏe (Apple Health) dưới dạng số phút chánh niệm, nếu bạn muốn
 • 23 ngôn ngữ, nền sáng và nền tối
 • Không tài khoản, không quảng cáo, không thuê bao, không theo dõi
 

@@ -35,6 +35,7 @@ DIBUAT UNTUK IPHONE DAN IPAD-MU
 • Tetap berputar saat layar mati, dengan kontrol di layar kunci
 • Pas di iPhone, iPhone Duo, dan iPad, dalam posisi apa pun
 • Katakan bagaimana rasanya sebuah sesi dan lihat minggumu
+• Tambahkan sesi yang selesai ke aplikasi Kesehatan (Apple Health) sebagai menit mindfulness, kalau mau
 • 23 bahasa, terang dan gelap
 • Tanpa akun, tanpa iklan, tanpa langganan, tanpa pelacakan
 

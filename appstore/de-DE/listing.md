@@ -35,6 +35,7 @@ FÜR DEIN IPHONE UND IPAD
 • Läuft bei ausgeschaltetem Bildschirm, mit Steuerung auf dem Sperrbildschirm
 • Passt auf iPhone, iPhone Duo und iPad, in jeder Ausrichtung
 • Sag, wie sich eine Session angefühlt hat, und sieh deine Woche
+• Trag abgeschlossene Sessions als Achtsamkeitsminuten in Apple Health ein, wenn du magst
 • 23 Sprachen, hell und dunkel
 • Kein Konto, keine Werbung, kein Abo, kein Tracking
 

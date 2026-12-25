@@ -23,6 +23,7 @@ DÀNH CHO ĐIỆN THOẠI VÀ MÁY TÍNH BẢNG CỦA BẠN
 • Phát cả khi tắt màn hình, điều khiển ngay trên màn hình khóa
 • Vừa với điện thoại, máy tính bảng và máy gập, xoay chiều nào cũng được
 • Ghi lại cảm giác sau mỗi buổi và xem tuần của bạn
+• Thêm các buổi đã hoàn thành vào Health Connect dưới dạng số phút chánh niệm, nếu bạn muốn (Android 14 trở lên)
 • 23 ngôn ngữ, nền sáng và nền tối
 • Không tài khoản, không quảng cáo, không thuê bao, không theo dõi
 

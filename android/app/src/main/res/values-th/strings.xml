@@ -180,6 +180,10 @@
     <string name="you_clear_keep">เก็บไว้</string>
     <string name="you_clear_yes">ล้างทั้งหมด</string>
     <string name="you_language">ภาษา</string>
+    <string name="health_save">บันทึกลงใน %1$s</string>
+    <string name="health_note">Yawn จะเพิ่มทุกเซสชันที่คุณทำจนจบลงใน %1$s เป็นนาทีการเจริญสติ และไม่อ่านข้อมูลใดๆ จากที่นั่น</string>
+    <string name="health_denied">Yawn ไม่ได้รับอนุญาตให้บันทึกลงใน %1$s โปรดอนุญาตในการตั้งค่าของ %1$s แล้วเปิดตัวเลือกนี้อีกครั้ง</string>
+    <string name="health_apple">แอปสุขภาพ</string>
     <string name="feedback_send">ส่งความคิดเห็น…</string>
     <string name="feedback_copied">ไม่มีแอปอีเมลเปิดขึ้นมา จึงคัดลอกที่อยู่และรายละเอียดไว้ให้แล้ว นำไปวางในอีเมลได้เลย</string>
     <string name="feedback_not_copied">ไม่มีแอปอีเมลเปิดขึ้นมา ส่งความคิดเห็นมาที่ support@borodutch.com ได้</string>

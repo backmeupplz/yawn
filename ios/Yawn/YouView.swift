@@ -44,6 +44,13 @@ struct YouView: View {
     @ViewBuilder private var settings: some View {
         Text(say("you.settings")).heading(30)
         Text(say("you.stored")).type(17, line: 1.5).padding(.top, 18)
+        if Health.isThere {
+            Toggle(isOn: Binding { model.library.settings.health == true } set: { model.health($0) }) { Text(say("health.save", Health.name)).type(17, line: 1.3).fixedSize(horizontal: false, vertical: true) }
+                .frame(minHeight: 44)
+                .padding(.top, 12)
+                .accessibilityIdentifier("health")
+            Text(say("health.note", Health.name)).type(17, line: 1.5).padding(.top, 4)
+        }
         Text(say("you.write")).type(17, line: 1.5).padding(.top, 18)
         Flow(gap: 32, line: 4) {
             FeedbackButton()

@@ -35,6 +35,7 @@ FATTA PER IL TUO IPHONE E IL TUO IPAD
 • Continua a schermo spento, con i comandi sulla schermata di blocco
 • Si adatta a iPhone, iPhone Duo e iPad, in ogni orientamento
 • Di’ com’è andata una sessione e guarda la tua settimana
+• Aggiungi le sessioni finite all’app Salute (Apple Health) come minuti di mindfulness, se vuoi
 • 23 lingue, tema chiaro e scuro
 • Nessun account, nessuna pubblicità, nessun abbonamento, nessun tracciamento
 

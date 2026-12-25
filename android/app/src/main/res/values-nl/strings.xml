@@ -187,6 +187,10 @@
     <string name="you_clear_keep">Bewaren</string>
     <string name="you_clear_yes">Alles wissen</string>
     <string name="you_language">Taal</string>
+    <string name="health_save">Bewaren in de app %1$s</string>
+    <string name="health_note">Yawn zet elke sessie die je afmaakt als mindfulnessminuten in de app %1$s. Er wordt daar niets gelezen.</string>
+    <string name="health_denied">Yawn mag niets in de app %1$s bewaren. Sta het toe in de instellingen van %1$s en zet dit dan weer aan.</string>
+    <string name="health_apple">Gezondheid</string>
     <string name="feedback_send">Stuur feedback…</string>
     <string name="feedback_copied">Er ging geen mailapp open, dus het adres en de gegevens zijn gekopieerd. Plak ze in een e-mail.</string>
     <string name="feedback_not_copied">Er ging geen mailapp open. Stuur je feedback naar support@borodutch.com.</string>

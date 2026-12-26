@@ -76,12 +76,12 @@ await run(
     check('credits list the open recordings', openEntries === count((s) => s.source === 'open'), `entries=${openEntries}`);
     check('credits list the Yawn originals', yawnRows === count((s) => s.source === 'yawn'), `rows=${yawnRows}`);
     check('credits state commercial-use clearance', creditsText.includes('free for commercial use'));
-    check('credits name the new AI voices', ['Theo', 'Rowan', 'Renee', 'Rainbird', 'Charlotte', 'George', 'Lily', 'Serena'].every((v) => creditsText.includes(v)));
+    check('credits name the new AI voices', ['Theo', 'Rowan', 'Renee', 'Rainbird', 'Charlotte'].every((v) => creditsText.includes(v)));
     check('credits still exclude removed track', !creditsText.includes('Learn to Relax') && !creditsText.includes('Larry Reitz'));
 
     // Every address is a page of its own, also before any script runs.
     const shared = await page.request.get(`${BASE}/yawn-clear-focus-8`);
-    check('a shared session has its own title', shared.ok() && (await shared.text()).includes('<title>Clear Focus · Yawn</title>'), String(shared.status()));
+    check('a shared session has its own title', shared.ok() && (await shared.text()).includes('<title>The Eye of the Needle · Yawn</title>'), String(shared.status()));
     check('an unknown address is not found', (await page.request.get(`${BASE}/nope-${Date.now()}`)).status() === 404);
 
     // Each section lists its own recordings.
@@ -95,7 +95,7 @@ await run(
       check(`${section} lists its ${all} recordings`, rows.length === all, String(rows.length));
     }
     const nsdr = await list('nsdr');
-    check('NSDR has the short and long ladder and Yoga Nidra', ['4-Minute Body Scan', 'Low Tide', 'Blue Hour', 'Yoga Nidra'].every((name) => nsdr.some((row) => row.includes(name))), nsdr.join(' | '));
+    check('NSDR has the short and long ladder and Yoga Nidra', ['The Cat', 'Low Tide', 'Blue Hour', 'Yoga Nidra'].every((name) => nsdr.some((row) => row.includes(name))), nsdr.join(' | '));
     check('NSDR keeps the note', (await page.locator('.method').innerText()).includes('You may fall asleep'));
 
     // Play the open yoga nidra recording through Cloudflare and verify time advances.

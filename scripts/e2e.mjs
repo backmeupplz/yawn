@@ -10,7 +10,7 @@ const closest = (pillar, minutes) =>
 await run(async ({ open, check }) => {
   /* ----------------------------- Desktop flow ---------------------------- */
   const page = await open(DESKTOP);
-  await fresh(page, `${BASE}/yawn-clear-focus-8`);
+  await fresh(page, `${BASE}/hypnosis-7-the-coin`);
   await page.locator('.stage.live').waitFor();
   await page.waitForTimeout(900);
   await shot(page, 'home-desktop');
@@ -24,14 +24,14 @@ await run(async ({ open, check }) => {
   await page.mouse.move(hand.x, hand.y - 150, { steps: 8 });
   await page.mouse.up();
   const pulled = await picked();
-  check('pulling the sheet up picks a longer rest', pulled !== 'Clear Focus', pulled);
+  check('pulling the sheet up picks a longer rest', pulled !== 'The Coin', pulled);
   await page.locator('.length').focus();
   await page.keyboard.press('Home');
   check('the Home key goes to the shortest rest', (await page.locator('.grip b').innerText()) === '1 min', await page.locator('.grip b').innerText());
   await page.locator('.ruler button', { hasText: '7' }).click();
-  await page.locator('.near button', { hasText: 'Clear Focus' }).click();
-  check('the list picks a recording', (await picked()) === 'Clear Focus', await picked());
-  check('the address follows the recording', page.url().endsWith('/yawn-clear-focus-8'), page.url());
+  await page.locator('.near button', { hasText: 'The Coin' }).click();
+  check('the list picks a recording', (await picked()) === 'The Coin', await picked());
+  check('the address follows the recording', page.url().endsWith('/hypnosis-7-the-coin'), page.url());
 
   // Section, length, session: the length stays when the section changes and after a reload
   const offered = () => page.locator('.near span').allInnerTexts();
@@ -60,9 +60,9 @@ await run(async ({ open, check }) => {
   await page.goto(`${BASE}/#//example.com/x`);
   await page.locator('.rest').waitFor();
   check('an odd old address stays on this site', page.url().startsWith(BASE), page.url());
-  await page.goto(`${BASE}/yawn-clear-focus-8`);
+  await page.goto(`${BASE}/hypnosis-7-the-coin`);
   await page.waitForTimeout(500);
-  check('a shared address picks its recording', (await picked()) === 'Clear Focus', await picked());
+  check('a shared address picks its recording', (await picked()) === 'The Coin', await picked());
 
   // Start the recording
   const time = () => page.locator('.player-times .clock').first().innerText();
@@ -91,12 +91,12 @@ await run(async ({ open, check }) => {
   await page.locator('.player[open]').waitFor();
 
   // Jump to a chapter
-  await page.locator('.chapter-btn', { hasText: 'Return' }).click();
+  await page.locator('.chapter-btn', { hasText: 'Three, two, one' }).click();
   await page.waitForTimeout(500);
   const tAfterChapter = await time();
   check('chapter click seeks', tAfterChapter !== timeText1, `chapter time=${tAfterChapter}`);
   const currentChapter = await page.locator('.chapter-btn[aria-current]').innerText();
-  check('active chapter updates', currentChapter.includes('Return'), currentChapter.replace(/\s+/g, ' '));
+  check('active chapter updates', currentChapter.includes('Three, two, one'), currentChapter.replace(/\s+/g, ' '));
 
   // Seek near the end to trigger completion and history logging
   await page.locator('.seek').evaluate((el, value) => {
@@ -105,7 +105,7 @@ await run(async ({ open, check }) => {
     setter.call(input, String(value));
     input.dispatchEvent(new Event('input', { bubbles: true }));
     input.dispatchEvent(new Event('change', { bubbles: true }));
-  }, 476.5);
+  }, 416.5);
   await page.waitForTimeout(700);
   // Use the skip forward button until the track ends (max 6 clicks)
   for (let i = 0; i < 6; i++) {
@@ -116,8 +116,8 @@ await run(async ({ open, check }) => {
   await page.waitForTimeout(1400);
   const done = await page.locator('.player-title').innerText();
   const hist1 = await page.evaluate(() => JSON.parse(localStorage.getItem('yawn.v1.history') || '[]'));
-  check('completion state shown', done === 'That was 8 minutes', done);
-  check('guided completion logged once', hist1.length === 1 && hist1[0].title === 'Clear Focus', JSON.stringify(hist1.map((h) => h.title)));
+  check('completion state shown', done === 'That was 7 minutes', done);
+  check('guided completion logged once', hist1.length === 1 && hist1[0].title === 'The Coin', JSON.stringify(hist1.map((h) => h.title)));
   await shot(page, 'player-complete-desktop');
 
   // How it felt: asked at the end, and changeable
@@ -135,9 +135,9 @@ await run(async ({ open, check }) => {
   await page.goto(`${BASE}/you`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(900);
   const week = await page.locator('.you').innerText();
-  check('You page counts the session', week.includes('8 min this week') && week.includes('1 session'), week.replace(/\s+/g, ' ').slice(0, 80));
-  check('recent sessions lists the track', (await page.locator('.session-title').first().innerText()) === 'Clear Focus');
-  check('the answer is on the chart', (await page.locator('.felt-chart li').innerText()).startsWith('Great: Clear Focus'));
+  check('You page counts the session', week.includes('7 min this week') && week.includes('1 session'), week.replace(/\s+/g, ' ').slice(0, 80));
+  check('recent sessions lists the track', (await page.locator('.session-title').first().innerText()) === 'The Coin');
+  check('the answer is on the chart', (await page.locator('.felt-chart li').innerText()).startsWith('Great: The Coin'));
   await page.locator('.recent select').selectOption('bad');
   check('an answer can be changed later', (await feeling()) === 'bad' && (await page.locator('.felt-chart li').innerText()).startsWith('Bad'));
   await shot(page, 'you-with-history-desktop', { fullPage: true });
@@ -206,7 +206,7 @@ await run(async ({ open, check }) => {
   /* ----------------------------- Mobile flow ----------------------------- */
   const m = await open(PHONE);
   const overflows = () => m.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-  await fresh(m, `${BASE}/yawn-clear-focus-8`);
+  await fresh(m, `${BASE}/hypnosis-7-the-coin`);
   await m.locator('.stage.live').waitFor();
   await m.waitForTimeout(900);
   await shot(m, 'home-mobile');

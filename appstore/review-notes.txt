@@ -18,7 +18,7 @@ No login, demo account, sample files or setup are needed. Every feature is avail
 
 External services
 The app downloads the list of sessions and the recordings from our own site, useyawn.com, without any identifier. There are no analytics, ads, authentication, payment or AI services. Links to our source code, license pages and recording sources open only when tapped.
-31 of the 40 recordings are our own scripts, voiced in advance with ElevenLabs text-to-speech under a paid plan that permits commercial use. They are labelled as AI voices in the app. The app itself generates nothing.
+79 of the 88 recordings are our own scripts, voiced in advance with ElevenLabs text-to-speech under a paid plan that permits commercial use. They are labelled as AI voices in the app. The app itself generates nothing.
 
 Regional differences
 None. The app and its content are the same in every region where it is available. The texts are translated, the recordings are in English.

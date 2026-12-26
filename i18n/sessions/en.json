@@ -26,18 +26,19 @@
     ]
   },
   "yawn-clear-focus-8": {
-    "title": "Clear Focus",
-    "short": "Clear Focus",
-    "hook": "Quiet concentration, and a clear next step.",
-    "description": "A Spiegel-inspired self-hypnosis session for focus. Roll your eyes up, let them close, float for a moment, then use a divided screen to set aside distractions and picture the next small step.",
-    "when": "Best before deep work, or when your attention feels scattered.",
+    "title": "The Eye of the Needle",
+    "short": "The Eye of the Needle",
+    "hook": "Nine loose threads, one small hole.",
+    "description": "You twist everything that pulls at you into one thread and pass it through without pushing. On the other side is your work, one stitch at a time, and a small movement of the fingers for when the thread slips out.",
+    "when": "Best before something that needs all of you.",
     "chapters": [
-      "Arrive",
-      "Eye-roll induction",
-      "Clear space",
-      "The split screen",
+      "Loose threads",
+      "Eyes up",
+      "Twisting",
+      "The needle",
+      "One seam",
       "Your cue",
-      "Return"
+      "Three, two, one"
     ]
   },
   "yawn-two-minute-reset": {
@@ -82,38 +83,38 @@
     ]
   },
   "yawn-one-minute-pause": {
-    "title": "1-Minute Pause",
-    "short": "1-Min Pause",
-    "hook": "One minute to arrive, right where you are.",
-    "description": "A single minute of breathing and attention for the space between things. Eyes open or closed, at a desk, on a train, or just before you walk into a room.",
-    "when": "Best between tasks, or before a meeting.",
+    "title": "In the Doorway",
+    "short": "In the Doorway",
+    "hook": "Stop before you go through.",
+    "description": "One minute with a hand on the door frame. You leave what you were doing in the room behind you, and take one breath that nobody asked for.",
+    "when": "Best before a meeting, or before you open your own front door.",
     "chapters": [
-      "Arrive"
+      "In the doorway"
     ]
   },
   "yawn-three-minute-breathing-space": {
-    "title": "3-Minute Breathing Space",
-    "short": "Breathing Space",
-    "hook": "Three minutes to step out of autopilot and back into the room.",
-    "description": "A short breathing space in three movements: notice what is here, gather your attention on the breath, and widen out again. No special posture needed.",
-    "when": "Best mid-morning or mid-afternoon, sitting or standing.",
+    "title": "Between Songs",
+    "short": "Between Songs",
+    "hook": "One has faded out, and the next has not started yet.",
+    "description": "You let the last note of whatever you were doing go, stay in the gap for a few breaths, and decide how loud you want the next thing.",
+    "when": "Best between two tasks, with your eyes open or shut.",
     "chapters": [
-      "Notice",
-      "Breathe",
-      "Widen"
+      "The last note",
+      "The gap",
+      "The next song"
     ]
   },
   "yawn-four-minute-body-scan": {
-    "title": "4-Minute Body Scan",
-    "short": "Body Scan",
-    "hook": "A brief, complete sweep of the body for a quick lie-down.",
-    "description": "Four minutes of guided body awareness in the NSDR style: a slow sweep from feet to face, with soft breath, for a fast reset when you can lie down or recline.",
-    "when": "Best when you can lie down for a few minutes, or recline in a chair.",
+    "title": "The Cat",
+    "short": "The Cat",
+    "hook": "Lie still. There is a cat on its way up.",
+    "description": "It steps over your feet, stops on your hip to look out of the window, turns round twice, and settles on your chest. Wherever a paw has been, you stay a little heavier. A body scan in four minutes.",
+    "when": "Best when you can lie down for a moment, cat or no cat.",
     "chapters": [
-      "Arrive",
-      "Body scan",
-      "Soften",
-      "Return"
+      "At your feet",
+      "On its way up",
+      "Warm weight",
+      "Off it goes"
     ]
   },
   "yawn-five-minute-grounding": {
@@ -131,17 +132,18 @@
     ]
   },
   "yawn-six-minute-reset": {
-    "title": "6-Minute Reset",
-    "short": "6-Minute Reset",
-    "hook": "A longer self-hypnosis reset for the middle of the day.",
-    "description": "Six minutes of Spiegel-inspired self-hypnosis: the eye-roll induction, a safe place, a divided screen for one nagging thought, and a simple cue to carry back.",
-    "when": "Best before a difficult conversation, or when the day has scattered you.",
+    "title": "Half-Time",
+    "short": "Half-Time",
+    "hook": "However the first half went, it is over.",
+    "description": "You sit down in the locker room, look the morning over on the board, and circle one thing you did all right. Then you draw the first play of the second half, and watch yourself miss one and set up again.",
+    "when": "Best at lunchtime, or in a parked car.",
     "chapters": [
-      "Eye-roll induction",
-      "Float",
-      "The split screen",
+      "Off the field",
+      "Eyes up",
+      "The first half",
+      "The second half",
       "Your cue",
-      "Return"
+      "Three, two, one"
     ]
   },
   "yawn-seven-minute-unwind": {
@@ -158,29 +160,30 @@
     ]
   },
   "yawn-nine-minute-reset": {
-    "title": "9-Minute Reset",
-    "short": "9-Minute Reset",
-    "hook": "A compact NSDR reset for a tired body and a busy mind.",
-    "description": "Nine minutes of NSDR: breath, a warm body scan, and a short rest in stillness. Low Tide is a little longer; this one fits into the gaps of a full day.",
-    "when": "Best in the late afternoon, or after a long stretch at a screen.",
+    "title": "Slack Ropes",
+    "short": "Slack Ropes",
+    "hook": "The holiday is over, and the tent comes down one rope at a time.",
+    "description": "You go round and loosen the pegs: the feet, the knees, the hips, the ring of small ones around your head. Then the canvas sinks, with all the air still in it, and lies along the grass.",
+    "when": "Best in the late afternoon, when everything in you is pulled tight.",
     "chapters": [
-      "Arrive",
-      "Body scan",
-      "Rest here",
-      "Return"
+      "The last morning",
+      "Round the pegs",
+      "Canvas",
+      "Packing up"
     ]
   },
   "yawn-twelve-minute-open-awareness": {
-    "title": "12-Minute Open Awareness",
-    "short": "Open Awareness",
-    "hook": "Twelve minutes of open, unhurried awareness — no object, no effort.",
-    "description": "A longer sitting practice that moves from the breath to open awareness: resting in the space around thoughts and sounds without following any of them. Lily guides you gently out at the end.",
-    "when": "Best when you want to sit a little longer, in the morning or at dusk.",
+    "title": "The Aquarium",
+    "short": "The Aquarium",
+    "hook": "Stay on the bench, and let the fish go by.",
+    "description": "A sound is a fish, and so is an itch, and so is wondering whether you are doing this right. You follow one along the glass by mistake, and come back. Then you look at the water they swim in.",
+    "when": "Best when you want to sit a little longer than usual.",
     "chapters": [
-      "Settle",
-      "Breath",
-      "Open awareness",
-      "Return"
+      "The bench",
+      "Fish",
+      "Nose against the glass",
+      "The water",
+      "Closing time"
     ]
   },
   "yawn-twenty-five-minute-deep-rest": {
@@ -435,6 +438,713 @@
       "The shelves",
       "A very dull book",
       "Lamps out"
+    ]
+  },
+  "nsdr-2-the-floor": {
+    "title": "The Floor",
+    "short": "The Floor",
+    "hook": "Two minutes on the carpet, where nobody looks for you.",
+    "description": "You lie down on the actual floor and find out which parts of you touch it and which do not. Each long breath out hands it a little more. It cannot drop you.",
+    "when": "Best in the middle of a working day, behind a closed door.",
+    "chapters": [
+      "All the way down",
+      "What touches",
+      "Up"
+    ]
+  },
+  "nsdr-2-five-sighs": {
+    "title": "Five Sighs",
+    "short": "Five Sighs",
+    "hook": "Five real ones, the kind you let out when you are alone.",
+    "description": "One for the shoulders, one for the jaw, one for the hands, one for the legs, and a last one with nothing to do. Then you get up again.",
+    "when": "Best when you notice you have been holding your breath.",
+    "chapters": [
+      "The first two",
+      "The next two",
+      "The last one"
+    ]
+  },
+  "nsdr-5-muddy-water": {
+    "title": "Muddy Water",
+    "short": "Muddy Water",
+    "hook": "Put the jar down, and it clears by itself.",
+    "description": "A jar of river water, carried all day, brown right through. First the stones sink, then the sand, then the silt, out of your forehead and down through your chest. All it needs is to be left alone.",
+    "when": "Best when too much has happened since this morning.",
+    "chapters": [
+      "A jar from the river",
+      "Stones",
+      "Sand",
+      "Silt",
+      "Clear"
+    ]
+  },
+  "nsdr-5-the-hammock": {
+    "title": "The Hammock",
+    "short": "The Hammock",
+    "hook": "Each swing is a little smaller than the last.",
+    "description": "It swings out as you breathe in and back as you breathe out, and nobody is pushing. The swing shrinks to the width of a door, then of a book, until you cannot tell whether you are moving.",
+    "when": "Best after lunch, or when you are too restless to lie flat.",
+    "chapters": [
+      "Getting in",
+      "Swinging",
+      "Smaller",
+      "Still",
+      "Feet on the grass"
+    ]
+  },
+  "nsdr-7-set-down": {
+    "title": "Set Down",
+    "short": "Set Down",
+    "hook": "Your head weighs five kilos. Put it on the floor.",
+    "description": "Head, arms, legs and the rest are put down one at a time, by weight. You lift an arm an inch, let it drop, and find out what you have been holding up all day. Then you take it all back, lighter.",
+    "when": "Best after hours on your feet, or bent over a desk.",
+    "chapters": [
+      "What you're carrying",
+      "The head",
+      "The arms",
+      "The legs",
+      "Everything else",
+      "Put down",
+      "Up again"
+    ]
+  },
+  "nsdr-7-the-long-bath": {
+    "title": "The Long Bath",
+    "short": "The Long Bath",
+    "hook": "Warm water comes up from your heels, and nobody knocks.",
+    "description": "The water rises over your knees, your ribs, your shoulders, until your ears are under and the house is far away. Then you pull the plug and stay where you are, twice as heavy.",
+    "when": "Best in the evening, when there is no time for a real one.",
+    "chapters": [
+      "Running it",
+      "Filling",
+      "Ears under",
+      "The plug",
+      "Towel"
+    ]
+  },
+  "nsdr-10-snowed-in": {
+    "title": "Snowed In",
+    "short": "Snowed In",
+    "hook": "The road is gone, and so is everything you had to do today.",
+    "description": "You go back to bed while the snow comes down on the roof, over your feet, your hands and your shoulders. It is so quiet that a shout would only reach the gate. Later on, you hear them clearing the road.",
+    "when": "Best when you need a day off and have ten minutes.",
+    "chapters": [
+      "Called off",
+      "Falling",
+      "No tracks",
+      "An engine"
+    ]
+  },
+  "nsdr-10-the-old-dog": {
+    "title": "The Old Dog",
+    "short": "The Old Dog",
+    "hook": "Go round twice, drop, and groan. She has done this for years.",
+    "description": "You lie down the way an old dog does, back end first, until even the ears are folded over. One ear stays up and looks after the house, so the rest of you can go a long way down.",
+    "when": "Best when lying still does not come easily.",
+    "chapters": [
+      "Round and round",
+      "On the boards",
+      "One ear",
+      "Someone at the gate"
+    ]
+  },
+  "nsdr-15-drawn-around": {
+    "title": "Drawn Around",
+    "short": "Drawn Around",
+    "hook": "Someone goes all the way round you with a crayon.",
+    "description": "The line runs over your shoulder, in and out of your fingers, down one side and up the other, until it closes. Then you lie inside it for so long that it fades, and you cannot say where you stop and the floor begins.",
+    "when": "Best when you live mostly in your head.",
+    "chapters": [
+      "Big paper",
+      "The crayon",
+      "Inside the line",
+      "Rubbed out",
+      "Up off the paper"
+    ]
+  },
+  "nsdr-15-after-the-bell": {
+    "title": "After the Bell",
+    "short": "After the Bell",
+    "hook": "Listen to a sound until you cannot say whether it is still there.",
+    "description": "One place in the body after another is struck, softly, and rings out: forehead, throat, breastbone, knees. What is left is a fine hum, and then an empty tower with the ropes tied up.",
+    "when": "Best after a day of too many voices.",
+    "chapters": [
+      "Struck once",
+      "Down the tower",
+      "The hum",
+      "What's left",
+      "Another village"
+    ]
+  },
+  "nsdr-20-the-fallen-tree": {
+    "title": "The Fallen Tree",
+    "short": "The Fallen Tree",
+    "hook": "A beech came down years ago, and has been resting ever since.",
+    "description": "Leaves gather on you, winter switches off what is still running, and moss comes up the side the sun does not reach. The years go by without asking for anything. In the end there is one green bud.",
+    "when": "Best when you are tired of standing up to things.",
+    "chapters": [
+      "Down",
+      "Autumn",
+      "Winter",
+      "Moss",
+      "Years",
+      "A green shoot"
+    ]
+  },
+  "nsdr-20-sheets-on-the-line": {
+    "title": "Sheets on the Line",
+    "short": "Sheets on the Line",
+    "hook": "You fill, and empty, and then somebody takes you in.",
+    "description": "You hang in a bright garden and breathe with the breeze. Then the pegs come off, you are smoothed flat by a warm hand and put away in a warm, dark cupboard, where for a long time nothing is needed from you.",
+    "when": "Best on a slow afternoon, or after a week that wrung you out.",
+    "chapters": [
+      "Washing day",
+      "The breeze",
+      "Taken down",
+      "Smoothed",
+      "The cupboard",
+      "Shaken out"
+    ]
+  },
+  "nsdr-25-slow-dive": {
+    "title": "Slow Dive",
+    "short": "Slow Dive",
+    "hook": "Down through green, blue and black, breathing all the way.",
+    "description": "In this sea you can breathe wherever you are. You sink past the light and the noise of the waves to a floor of fine sand, while a whale sings one note far away. Then you come up again, color by color.",
+    "when": "Best when you want to be out of reach for a while.",
+    "chapters": [
+      "The surface",
+      "Sunlight",
+      "Twilight",
+      "Deep",
+      "The bottom",
+      "Up"
+    ]
+  },
+  "nsdr-25-three-times-round": {
+    "title": "Three Times Round",
+    "short": "Three Times Round",
+    "hook": "Once fast, once slow, and once without me.",
+    "description": "You need your attention and nothing else. You go around the body three times, the last time on your own, with a slow count in between. After that there is nothing left to name.",
+    "when": "Best when you like clear instructions, and after a short night.",
+    "chapters": [
+      "Once, quickly",
+      "Again, slowly",
+      "Counting down",
+      "The third time",
+      "Nothing left to name",
+      "Getting up"
+    ]
+  },
+  "nsdr-30-winter-bees": {
+    "title": "Winter Bees",
+    "short": "Winter Bees",
+    "hook": "Spend the night in the warm middle of a beehive.",
+    "description": "You hum a few breaths with the bees, and then they carry on without you. Feet, hands and nose creep in from the cold side, there is honey put by, and snow on the lid. It does not wake you at the end.",
+    "when": "Best in bed, on a cold night or a lonely one.",
+    "chapters": [
+      "The hive",
+      "Humming",
+      "The cold side",
+      "Honey",
+      "Snow on the lid",
+      "Until spring"
+    ]
+  },
+  "nsdr-30-the-ghost-light": {
+    "title": "The Ghost Light",
+    "short": "The Ghost Light",
+    "hook": "The show is over. One bulb stays on, and everything else goes dark.",
+    "description": "They take the costume off you, wheel away the scenery and turn off the lamps one by one. In an empty theater a single light burns all night, and it needs no looking after. That is as awake as you have to be.",
+    "when": "Best when you have been in front of people all day.",
+    "chapters": [
+      "Curtain",
+      "Out of costume",
+      "Clearing the stage",
+      "Lamps out",
+      "The ghost light",
+      "The small hours",
+      "The cleaner"
+    ]
+  },
+  "meditation-2-until-the-kettle-boils": {
+    "title": "Until the Kettle Boils",
+    "short": "Until the Kettle Boils",
+    "hook": "Two minutes, one kettle, and nothing else to do.",
+    "description": "First a tick, then a whisper, then a rumble. You stand there with your hands hanging down and listen to all of it, which hardly anyone ever does.",
+    "when": "Best in the kitchen, before the first cup or the fifth.",
+    "chapters": [
+      "Switched on",
+      "Ticking",
+      "Boiling"
+    ]
+  },
+  "meditation-2-a-bit-of-sky": {
+    "title": "A Bit of Sky",
+    "short": "A Bit of Sky",
+    "hook": "The strip between two buildings will do.",
+    "description": "You look up properly, follow one thing until it is gone, and unclench your teeth. It has been going on over your head all day, for nothing.",
+    "when": "Best at a window, or on the way from one place to another.",
+    "chapters": [
+      "Find some",
+      "Looking up",
+      "Down again"
+    ]
+  },
+  "meditation-5-one-orange": {
+    "title": "One Orange",
+    "short": "One Orange",
+    "hook": "Peel it slowly. Eat it one piece at a time.",
+    "description": "The spray of oil, the sound of the peel, the light through one piece. You will need an orange, or something else with a peel and pieces, and somewhere you are allowed to make a mess.",
+    "when": "Best when you usually eat in front of a screen.",
+    "chapters": [
+      "Before you peel it",
+      "Peel",
+      "One piece",
+      "The next piece",
+      "Sticky hands"
+    ]
+  },
+  "meditation-5-between-stops": {
+    "title": "Between Stops",
+    "short": "Between Stops",
+    "hook": "For the bus, the train, or somebody else’s back seat.",
+    "description": "You let the road rock you, find your breath in the noise, and get your mind back on board each time it jumps off. Then you look at the other people, who are tired too. Not for drivers.",
+    "when": "Best on the way to work, or on the way home.",
+    "chapters": [
+      "Doors closing",
+      "Sway",
+      "Riding along",
+      "Everybody else",
+      "Your stop"
+    ]
+  },
+  "meditation-7-dont-scratch": {
+    "title": "Don’t Scratch",
+    "short": "Don’t Scratch",
+    "hook": "Sit still for seven minutes, and see what wants you.",
+    "description": "First it is your nose, then a knee, then your phone. You watch an itch climb until you simply have to, and you find some room between wanting to do something and doing it.",
+    "when": "Best when you want to see how a habit works.",
+    "chapters": [
+      "Keep still",
+      "The itch",
+      "The top of it",
+      "The next one",
+      "Free"
+    ]
+  },
+  "meditation-7-the-washing-up": {
+    "title": "The Washing-Up",
+    "short": "The Washing-Up",
+    "hook": "One cup at a time, never the pile.",
+    "description": "Take this one to the sink. Hot water around your wrists, the rim of a cup, small circles in the pan, and nothing to do next that is so much better.",
+    "when": "Best after dinner, with your sleeves rolled up.",
+    "chapters": [
+      "Taps",
+      "The first cup",
+      "The next thing",
+      "The pan",
+      "Dry hands"
+    ]
+  },
+  "meditation-10-dont-feed-the-fire": {
+    "title": "Don’t Feed the Fire",
+    "short": "Don’t Feed the Fire",
+    "hook": "Every thought arrives with a log under its arm.",
+    "description": "You sit by a fire and leave the logs where they are. There is nothing to put out and nobody to argue with. You see what becomes of a thought that is given nothing to burn.",
+    "when": "Best when you keep having the same argument in your head.",
+    "chapters": [
+      "Sit close",
+      "Another log",
+      "Embers",
+      "Burnt down"
+    ]
+  },
+  "meditation-10-the-shirt-on-your-back": {
+    "title": "The Shirt on Your Back",
+    "short": "The Shirt on Your Back",
+    "hook": "How many people did it take to get you dressed?",
+    "description": "You hold your own sleeve and follow it back: to a field and some rain, a mill, a needle, a truck at four in the morning. A meditation on gratitude, with what was not fair left in.",
+    "when": "Best when you feel you have to do everything yourself.",
+    "chapters": [
+      "A sleeve",
+      "The field",
+      "The thread",
+      "The needle",
+      "The road",
+      "Your own hands"
+    ]
+  },
+  "meditation-15-the-porch": {
+    "title": "The Porch",
+    "short": "The Porch",
+    "hook": "Something is bothering you. Go and sit next to it.",
+    "description": "You find out where it sits in the body, move over, and keep it company the way you would a friend. Nothing gets fixed. After a while you look up, and there is a whole street out there.",
+    "when": "Best on a day when you would rather not feel what you feel.",
+    "chapters": [
+      "Next to it",
+      "Where it is",
+      "Moving over",
+      "Good company",
+      "The street",
+      "Going in"
+    ]
+  },
+  "meditation-15-up-close": {
+    "title": "Up Close",
+    "short": "Up Close",
+    "hook": "Twenty thousand breaths a day, and you could not describe one.",
+    "description": "You look at a few of them from very near: which nostril does more of the work, where you lose the air on its way down, who starts the next one. Then you put the magnifying glass away.",
+    "when": "Best when you think you are bad at watching your breath.",
+    "chapters": [
+      "When nobody's looking",
+      "At the door",
+      "On the way down",
+      "The turn",
+      "One whole breath",
+      "Further back"
+    ]
+  },
+  "meditation-20-the-bench": {
+    "title": "The Bench",
+    "short": "The Bench",
+    "hook": "An old man sits in the park, and is not doing anything.",
+    "description": "You sit down beside him and learn it. There is no breath to follow and nothing to count, and you are allowed to be bad at it. The shadow of the lamp post moves over.",
+    "when": "Best when you are tired of getting better at things.",
+    "chapters": [
+      "Someone's there already",
+      "No instructions",
+      "Leaving something out",
+      "An hour or so",
+      "Getting up"
+    ]
+  },
+  "meditation-20-backwards-through-the-day": {
+    "title": "Backwards Through the Day",
+    "short": "Backwards Through the Day",
+    "hook": "From this minute back to the alarm clock.",
+    "description": "You walk through today in reverse and look into each room from the doorway: supper, the way home, the blur of the afternoon, one thing this morning that you liked. The further back you go, the less has happened.",
+    "when": "Best in the evening, when the day keeps going round.",
+    "chapters": [
+      "From here",
+      "This evening",
+      "This afternoon",
+      "This morning",
+      "Before anybody needed you",
+      "Forwards"
+    ]
+  },
+  "meditation-25-old-light": {
+    "title": "Old Light",
+    "short": "Old Light",
+    "hook": "Some of it set off before you were born.",
+    "description": "Outside on a blanket, or in a dark room with a ceiling in the way. You wait until more stars come out, and the faint things in you come out as well. Then you notice that you are looking down.",
+    "when": "Best on a clear night, or when a worry has become too big.",
+    "chapters": [
+      "Outside",
+      "The first few",
+      "More of them",
+      "Old",
+      "Turning",
+      "Which way is up",
+      "Back in the garden"
+    ]
+  },
+  "meditation-25-whos-asking": {
+    "title": "Who’s Asking",
+    "short": "Who’s Asking",
+    "hook": "One question, asked a few different ways. Leave it open.",
+    "description": "Somebody is hearing this. Where are they? You look behind the eyes, at your hands, at the next thought that says I. It is one of the oldest meditations, and the only wrong move is to come up with an answer.",
+    "when": "Best when you are curious and wide awake.",
+    "chapters": [
+      "One question",
+      "Who's hearing this",
+      "Whose hands",
+      "An open door",
+      "Nobody home",
+      "Your name"
+    ]
+  },
+  "meditation-30-not-much": {
+    "title": "Not Much",
+    "short": "Not Much",
+    "hook": "Half an hour of sitting, and hardly a word from me.",
+    "description": "You feel the breath low in the belly, lose it, and find it again. The voice comes back every few minutes, so that you know it has not gone home. The first ten minutes are the noisy ones.",
+    "when": "Best once you know how to sit and want to be left alone.",
+    "chapters": [
+      "Half an hour",
+      "The noisy part",
+      "The middle",
+      "The far side",
+      "The last minute"
+    ]
+  },
+  "meditation-30-one-stitch": {
+    "title": "One Stitch",
+    "short": "One Stitch",
+    "hook": "One breath is one stitch, and nobody needs a scarf.",
+    "description": "You knit a row, and another. You drop stitches and pick them up, and sounds and moods are worked in along with the rest. Then you pull the loose end, and it all goes back to being yarn.",
+    "when": "Best on a long evening, or when your hands cannot keep still.",
+    "chapters": [
+      "Casting on",
+      "The first row",
+      "Dropped stitches",
+      "Other colors",
+      "Nobody's scarf",
+      "Unraveling",
+      "Put away"
+    ]
+  },
+  "hypnosis-2-dont-send-it-yet": {
+    "title": "Don’t Send It Yet",
+    "short": "Don’t Send It Yet",
+    "hook": "It will still be true in two minutes.",
+    "description": "You put the phone face down and float an inch or two above how cross you are. From there you can see two of you: the one who sent it, and the one who took out a sentence.",
+    "when": "Best with your thumb already on the button.",
+    "chapters": [
+      "Eyes up",
+      "Two of you",
+      "Three, two, one"
+    ]
+  },
+  "hypnosis-2-warm-hands": {
+    "title": "Warm Hands",
+    "short": "Warm Hands",
+    "hook": "A baked potato in each coat pocket, on a freezing day.",
+    "description": "You imagine the heat, tell your hands about it, and they tend to believe you. Your forehead stays cool. You leave with a cue that nobody will guess.",
+    "when": "Best on a cold day, or when nerves have got into your fingers.",
+    "chapters": [
+      "Eyes up",
+      "Warm hands",
+      "Three, two, one"
+    ]
+  },
+  "hypnosis-5-not-right-now": {
+    "title": "Not Right Now",
+    "short": "Not Right Now",
+    "hook": "Someone is knocking very hard. You do not have to get up.",
+    "description": "The cigarette, the biscuit, one more hour on the phone: here the wanting is somebody at the front door. You stay in the back room, listen to it get louder, and hear the footsteps go away.",
+    "when": "Best the moment you want something you would rather not have.",
+    "chapters": [
+      "Wanting",
+      "Eyes up",
+      "A knock at the door",
+      "Not right now",
+      "Three, two, one"
+    ]
+  },
+  "hypnosis-5-second-wind": {
+    "title": "Second Wind",
+    "short": "Second Wind",
+    "hook": "Below the empty tank there is a spring.",
+    "description": "This one does not make you sleepy. You go down to cold, clear water, splash the back of your neck, and let it rise with each breath in. A press of the fingertips brings it back.",
+    "when": "Best around three in the afternoon, with work still to do.",
+    "chapters": [
+      "Running low",
+      "Eyes up",
+      "The spring",
+      "Your cue",
+      "Three, two, one"
+    ]
+  },
+  "hypnosis-7-the-snow-glove": {
+    "title": "The Snow Glove",
+    "short": "The Snow Glove",
+    "hook": "Put one hand in the snow, and lay it where it is sore.",
+    "description": "One of the oldest things people use hypnosis for. A hand goes cool and dull and far away, and lends that to the place that needs it. New pain, or pain you cannot explain, should be looked at first.",
+    "when": "Best for sore muscles, or for the dentist’s chair.",
+    "chapters": [
+      "Something sore",
+      "Eyes up",
+      "Snow",
+      "The glove",
+      "Your cue",
+      "Three, two, one"
+    ]
+  },
+  "hypnosis-7-the-coin": {
+    "title": "The Coin",
+    "short": "The Coin",
+    "hook": "Toss it, and notice what you are hoping for.",
+    "description": "Your arm gets tired, your eyes close, and the coin comes down heads. You spend a year there, then a year with tails, and pay attention to your stomach. You will need a coin, or an empty hand.",
+    "when": "Best when you have made the list twice and still cannot decide.",
+    "chapters": [
+      "A coin",
+      "Eyes up",
+      "Heads",
+      "Tails",
+      "In the air",
+      "Three, two, one"
+    ]
+  },
+  "hypnosis-10-made-to-measure": {
+    "title": "Made to Measure",
+    "short": "Made to Measure",
+    "hook": "A tailor cuts you a coat out of your own good days.",
+    "description": "He measures you, and you are bigger than you have been making yourself. The cloth is a time you were good at something, and the lining a time you got through it anyway. Then you wear it into the room you have been dreading.",
+    "when": "Best before an interview, a speech, or a hard conversation.",
+    "chapters": [
+      "The shop",
+      "Eyes up",
+      "Measuring",
+      "Cloth",
+      "The fitting",
+      "Your cue",
+      "Three, two, one"
+    ]
+  },
+  "hypnosis-10-the-projection-booth": {
+    "title": "The Projection Booth",
+    "short": "The Projection Booth",
+    "hook": "That embarrassing scene again, but this time with a brass band.",
+    "description": "You climb the stairs to the booth and watch it from there: in black and white, backwards, twice as fast, with everyone in false noses. For small old embarrassments. The big hurts belong with someone you trust.",
+    "when": "Best when your mind plays you the same old film at night.",
+    "chapters": [
+      "That one scene",
+      "Eyes up",
+      "The booth",
+      "The film",
+      "The rest of the audience",
+      "Your cue",
+      "Three, two, one"
+    ]
+  },
+  "hypnosis-15-in-slow-motion": {
+    "title": "In Slow Motion",
+    "short": "In Slow Motion",
+    "hook": "Do it perfectly, at half speed, lying down.",
+    "description": "A serve, a scale, a dive, the walk to the microphone. You go through it in air as thick as honey, watch it from across the room, smooth out the place where you hurry, and let it come up to speed.",
+    "when": "Best the evening before a match, a concert, or a performance.",
+    "chapters": [
+      "Pick the thing",
+      "Eyes up",
+      "Half speed",
+      "From across the room",
+      "Full speed",
+      "Your cue",
+      "Three, two, one"
+    ]
+  },
+  "hypnosis-15-getting-in": {
+    "title": "Getting In",
+    "short": "Getting In",
+    "hook": "You have been standing at the edge of the pool for long enough.",
+    "description": "There is something you keep putting off. You look at how much work it is not to get in, and then you put in one foot, so small a step that it is slightly silly. Ten minutes is a swim.",
+    "when": "Best right before the form, the phone call, or the first page.",
+    "chapters": [
+      "The edge",
+      "Eyes up",
+      "On the side",
+      "One foot",
+      "Swimming",
+      "The towel",
+      "Your cue",
+      "Three, two, one"
+    ]
+  },
+  "hypnosis-20-the-committee": {
+    "title": "The Committee",
+    "short": "The Committee",
+    "hook": "They have been talking about you all day. Go in and take the chair.",
+    "description": "The one who worries, the one who is cross, the one with the red pen. You hear them one at a time, find out what they are trying to save you from, and send one out to make tea. Then someone quiet gets a word in.",
+    "when": "Best when you are hard on yourself.",
+    "chapters": [
+      "Through the door",
+      "Eyes up",
+      "Taking the chair",
+      "The worrier",
+      "The red pen",
+      "Someone quiet",
+      "A vote",
+      "Your cue",
+      "Three, two, one"
+    ]
+  },
+  "hypnosis-20-the-longest-afternoon": {
+    "title": "The Longest Afternoon",
+    "short": "The Longest Afternoon",
+    "hook": "When you were nine, an afternoon lasted about a year.",
+    "description": "You slow a clock down until you can step in between two ticks. There is tall grass, an ant, a lawn mower three houses over, and it stays a quarter past two for ages. You bring some of that time back with you.",
+    "when": "Best when you are always in a hurry.",
+    "chapters": [
+      "When you were nine",
+      "Eyes up",
+      "The clock",
+      "The grass",
+      "A quarter after two",
+      "Your cue",
+      "Three, two, one"
+    ]
+  },
+  "hypnosis-25-the-mender": {
+    "title": "The Mender",
+    "short": "The Mender",
+    "hook": "He opens up the back, blows out the dust, and says, well, well.",
+    "description": "You still go, but you have had a lot of use. He takes out a hurry that got stuck, lets down a spring, turns off an old alarm, and puts a drop of oil in each hinge. Then you spend a while on the shelf.",
+    "when": "Best when you have been running for too long.",
+    "chapters": [
+      "Something worn",
+      "Eyes up",
+      "The back comes off",
+      "What was stuck",
+      "Oil",
+      "On the shelf",
+      "The ticket",
+      "Your cue",
+      "Three, two, one"
+    ]
+  },
+  "hypnosis-25-one-good-day": {
+    "title": "One Good Day",
+    "short": "One Good Day",
+    "hook": "Find a plain good day, and stand in it again.",
+    "description": "You go down past the photographs until one of them hums, and step through. What is on your feet, where does the light come from, what does it smell like? The feeling was made in your own body, and you make it again.",
+    "when": "Best on a gray day, or when you have forgotten what good feels like.",
+    "chapters": [
+      "Looking for one",
+      "Eyes up",
+      "Down the photographs",
+      "Step in",
+      "In your body",
+      "You know how",
+      "Your cue",
+      "Three, two, one"
+    ]
+  },
+  "hypnosis-30-the-weather-at-sea": {
+    "title": "The Weather at Sea",
+    "short": "The Weather at Sea",
+    "hook": "A forecast for places that do not exist. There are no warnings.",
+    "description": "You lie in the bottom bunk of a boat that is tied up for the night, while someone reads out the weather. Candle Bank, light winds. Little Lull, the same, but less. The voice gets rarer, and nobody wakes you.",
+    "when": "Best in bed, above all when it is raining.",
+    "chapters": [
+      "Below deck",
+      "Eyes up",
+      "No warnings",
+      "From the north",
+      "The middle waters",
+      "Further south",
+      "The lighthouses",
+      "Rain on the deck"
+    ]
+  },
+  "hypnosis-30-moving-day": {
+    "title": "Moving Day",
+    "short": "Moving Day",
+    "hook": "Walk through the old rooms once more, and hand in the key.",
+    "description": "For the end of a job, a home, or a time of your life. You look into every room, also the one where it went wrong, pack one box, and leave the rest for the truck. Then you walk down a street you do not know yet.",
+    "when": "Best when something is over and you keep going back to check.",
+    "chapters": [
+      "Boxes",
+      "Eyes up",
+      "The house",
+      "Room by room",
+      "What you're taking",
+      "What you're leaving",
+      "The last look",
+      "The key",
+      "Your cue",
+      "Three, two, one"
     ]
   },
   "open-yoga-nidra-chakras": {

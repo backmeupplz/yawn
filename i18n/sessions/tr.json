@@ -26,18 +26,19 @@
     ]
   },
   "yawn-clear-focus-8": {
-    "title": "Berrak Odak",
-    "short": "Berrak Odak",
-    "hook": "Sakin bir dikkat ve belli bir sonraki adım.",
-    "description": "Odaklanmak için, Spiegel’dan esinlenen bir otohipnoz seansı. Gözlerini yukarı çevir, kapanmalarına izin ver, bir an süzül; sonra bölünmüş bir ekranda dikkat dağıtanları kenara koy ve bir sonraki küçük adımı gözünde canlandır.",
-    "when": "Derin bir çalışmadan önce ya da dikkatin dağıldığında iyi gelir.",
+    "title": "İğne Deliği",
+    "short": "İğne Deliği",
+    "hook": "Dokuz dağınık iplik, küçücük bir delik.",
+    "description": "Seni çekiştiren ne varsa büküp tek bir iplik yapar, zorlamadan delikten geçirirsin. Öbür tarafta işin var, her seferinde bir dikiş; iplik kaçtığında kullanman için de küçük bir parmak hareketi.",
+    "when": "Bütün dikkatini isteyen bir işten önce iyi gelir.",
     "chapters": [
-      "Geliş",
+      "Dağınık iplikler",
       "Gözler yukarı",
-      "Yer açmak",
-      "Bölünmüş ekran",
+      "Bükmek",
+      "İğne",
+      "Tek bir dikiş",
       "İşaretin",
-      "Dönüş"
+      "Üç, iki, bir"
     ]
   },
   "yawn-two-minute-reset": {
@@ -82,38 +83,38 @@
     ]
   },
   "yawn-one-minute-pause": {
-    "title": "1 Dakikalık Mola",
-    "short": "1 Dakikalık Mola",
-    "hook": "Tam olduğun yere varmak için bir dakika.",
-    "description": "İki işin arasındaki boşluk için tek bir dakika nefes ve dikkat. Gözlerin açık ya da kapalı; masanda, trende ya da bir odaya girmeden hemen önce.",
-    "when": "İşler arasında ya da bir toplantıdan önce iyi gelir.",
+    "title": "Kapı Eşiğinde",
+    "short": "Kapı Eşiğinde",
+    "hook": "Geçmeden önce dur.",
+    "description": "Bir elin kapının pervazında, bir dakika. Yaptığın işi arkandaki odada bırakır, kimsenin senden istemediği bir nefes alırsın.",
+    "when": "Bir toplantıdan ya da kendi evinin kapısını açmadan önce iyi gelir.",
     "chapters": [
-      "Geliş"
+      "Kapı eşiğinde"
     ]
   },
   "yawn-three-minute-breathing-space": {
-    "title": "3 Dakikalık Nefes Arası",
-    "short": "Nefes Arası",
-    "hook": "Otomatik pilottan çıkıp odaya dönmek için üç dakika.",
-    "description": "Üç adımda kısa bir nefes arası: burada ne varsa fark et, dikkatini nefeste topla, sonra yeniden genişlet. Özel bir duruş gerekmez.",
-    "when": "Sabahın ya da öğleden sonranın ortasında, otururken veya ayakta iyi gelir.",
+    "title": "İki Şarkı Arasında",
+    "short": "İki Şarkı Arasında",
+    "hook": "Biri söndü, öteki henüz başlamadı.",
+    "description": "Az önce ne yapıyorduysan onun son notasını bırakır, birkaç nefes boyunca o boşlukta kalır, bir sonraki şeyin sesini ne kadar açmak istediğine karar verirsin.",
+    "when": "İki iş arasında, gözlerin açık ya da kapalıyken iyi gelir.",
     "chapters": [
-      "Fark et",
-      "Nefes al",
-      "Genişle"
+      "Son nota",
+      "Boşluk",
+      "Sıradaki şarkı"
     ]
   },
   "yawn-four-minute-body-scan": {
-    "title": "4 Dakikalık Beden Taraması",
-    "short": "Beden Taraması",
-    "hook": "Kısa bir uzanma için, bedenin baştan sona hızlıca dolaşılması.",
-    "description": "NSDR tarzında dört dakikalık rehberli beden farkındalığı: yumuşak bir nefesle ayaklardan yüze ağır ağır bir gezinti. Uzanabildiğin ya da arkana yaslanabildiğin anda çabucak toparlanmak için.",
-    "when": "Birkaç dakika uzanabildiğinde ya da bir koltukta arkana yaslanabildiğinde iyi gelir.",
+    "title": "Kedi",
+    "short": "Kedi",
+    "hook": "Kımıldamadan yat. Yukarı doğru bir kedi geliyor.",
+    "description": "Ayaklarının üstünden geçer, kalçanda durup pencereden dışarı bakar, iki kez döner ve göğsüne yerleşir. Patisinin bastığı her yer biraz daha ağır kalır. Dört dakikalık bir beden taraması.",
+    "when": "Kedili ya da kedisiz, biraz uzanabildiğinde iyi gelir.",
     "chapters": [
-      "Geliş",
-      "Beden taraması",
-      "Yumuşamak",
-      "Dönüş"
+      "Ayakucunda",
+      "Yukarı doğru",
+      "Sıcak bir ağırlık",
+      "Ve gitti"
     ]
   },
   "yawn-five-minute-grounding": {
@@ -131,17 +132,18 @@
     ]
   },
   "yawn-six-minute-reset": {
-    "title": "6 Dakikalık Tazelenme",
-    "short": "6 Dakikalık Tazelenme",
-    "hook": "Günün ortası için biraz daha uzun bir otohipnoz molası.",
-    "description": "Spiegel’dan esinlenen altı dakikalık otohipnoz: gözleri yukarı çevirerek başlangıç, güvenli bir yer, peşini bırakmayan tek bir düşünce için bölünmüş ekran ve yanında götüreceğin basit bir işaret.",
-    "when": "Zor bir konuşmadan önce ya da gün seni dağıttığında iyi gelir.",
+    "title": "Devre Arası",
+    "short": "Devre Arası",
+    "hook": "İlk yarı nasıl geçtiyse geçti, bitti.",
+    "description": "Soyunma odasında oturur, tahtada sabahı gözden geçirir, fena yapmadığın bir şeyi daire içine alırsın. Sonra ikinci yarının ilk hücumunu çizer, kendini bir pozisyonu kaçırıp yeniden yerini alırken izlersin.",
+    "when": "Öğle arasında ya da park etmiş bir arabada iyi gelir.",
     "chapters": [
+      "Sahadan çıkış",
       "Gözler yukarı",
-      "Süzülmek",
-      "Bölünmüş ekran",
+      "İlk yarı",
+      "İkinci yarı",
       "İşaretin",
-      "Dönüş"
+      "Üç, iki, bir"
     ]
   },
   "yawn-seven-minute-unwind": {
@@ -158,29 +160,30 @@
     ]
   },
   "yawn-nine-minute-reset": {
-    "title": "9 Dakikalık Tazelenme",
-    "short": "9 Dakikalık Tazelenme",
-    "hook": "Yorgun bir beden ve dolu bir zihin için derli toplu bir NSDR molası.",
-    "description": "Dokuz dakikalık NSDR: nefes, sıcak bir beden taraması ve kısa, hareketsiz bir dinlenme. 10 dakikalık seans biraz daha uzun; bu ise dolu bir günün aralarına sığar.",
-    "when": "Akşamüstü ya da ekran başında geçen uzun saatlerden sonra iyi gelir.",
+    "title": "Gevşeyen İpler",
+    "short": "Gevşeyen İpler",
+    "hook": "Tatil bitti, çadır ip ip iniyor.",
+    "description": "Çevresini dolaşıp kazıkları gevşetirsin: ayaklar, dizler, kalçalar, başının etrafındaki o küçükler halkası. Sonra çadır bezi, içinde hâlâ onca havayla iner ve çimenin üstüne serilir.",
+    "when": "Akşamüstü, içinde ne varsa gerilmişken iyi gelir.",
     "chapters": [
-      "Geliş",
-      "Beden taraması",
-      "Burada dinlen",
-      "Dönüş"
+      "Son sabah",
+      "Kazıkları dolaşmak",
+      "Çadır bezi",
+      "Toplanmak"
     ]
   },
   "yawn-twelve-minute-open-awareness": {
-    "title": "12 Dakikalık Açık Farkındalık",
-    "short": "Açık Farkındalık",
-    "hook": "On iki dakika açık, acelesiz farkındalık: nesne yok, çaba yok.",
-    "description": "Nefesten açık farkındalığa geçen, daha uzun bir oturma pratiği: hiçbirinin peşinden gitmeden, düşüncelerin ve seslerin çevresindeki boşlukta dinlenmek. Sonunda Lily seni usulca dışarı çıkarır.",
-    "when": "Biraz daha uzun oturmak istediğinde, sabah ya da alacakaranlıkta iyi gelir.",
+    "title": "Akvaryum",
+    "short": "Akvaryum",
+    "hook": "Bankta kal, balıklar geçip gitsin.",
+    "description": "Ses bir balıktır, kaşıntı da öyle, bunu doğru yapıyor muyum diye düşünmek de. Yanlışlıkla birinin peşinden cam boyunca yürür, geri dönersin. Sonra içinde yüzdükleri suya bakarsın.",
+    "when": "Her zamankinden biraz daha uzun oturmak istediğinde iyi gelir.",
     "chapters": [
-      "Yerleşmek",
-      "Nefes",
-      "Açık farkındalık",
-      "Dönüş"
+      "Bank",
+      "Balıklar",
+      "Burnun camda",
+      "Su",
+      "Kapanış saati"
     ]
   },
   "yawn-twenty-five-minute-deep-rest": {
@@ -435,6 +438,713 @@
       "Raflar",
       "Çok sıkıcı bir kitap",
       "Lambalar sönüyor"
+    ]
+  },
+  "nsdr-2-the-floor": {
+    "title": "Yerde",
+    "short": "Yerde",
+    "hook": "Halının üstünde, kimsenin seni aramayacağı bir yerde iki dakika.",
+    "description": "Gerçekten yere uzanır, neresi değiyor, neresi değmiyor, bulursun. Her uzun nefes verişte ağırlığının biraz daha fazlası yere geçer. Oradan düşecek bir yer yok.",
+    "when": "İş gününün ortasında, kapalı bir kapının ardında iyi gelir.",
+    "chapters": [
+      "Ta aşağıya",
+      "Yere değenler",
+      "Yukarı"
+    ]
+  },
+  "nsdr-2-five-sighs": {
+    "title": "Beş İç Çekiş",
+    "short": "Beş İç Çekiş",
+    "hook": "Beş tane, sahicisinden; hani yalnızken çektiklerinden.",
+    "description": "Biri omuzlar için, biri çene için, biri eller için, biri bacaklar için, sonuncusunun da hiçbir işi yok. Sonra yine kalkarsın.",
+    "when": "Nefesini tuttuğunu fark ettiğinde iyi gelir.",
+    "chapters": [
+      "İlk ikisi",
+      "Sonraki ikisi",
+      "Sonuncusu"
+    ]
+  },
+  "nsdr-5-muddy-water": {
+    "title": "Bulanık Su",
+    "short": "Bulanık Su",
+    "hook": "Kavanozu bir yere koy, kendi kendine durulur.",
+    "description": "Bütün gün elde taşınmış, baştan aşağı kahverengi bir kavanoz nehir suyu. Önce taşlar çöker, sonra kum, sonra mil; alnından başlayıp göğsünden aşağı. Tek istediği, kendi hâline bırakılmak.",
+    "when": "Sabahtan beri fazla şey olduğunda iyi gelir.",
+    "chapters": [
+      "Nehirden bir kavanoz",
+      "Taşlar",
+      "Kum",
+      "Mil",
+      "Duru"
+    ]
+  },
+  "nsdr-5-the-hammock": {
+    "title": "Hamak",
+    "short": "Hamak",
+    "hook": "Her sallanış bir öncekinden biraz daha küçük.",
+    "description": "Nefes alırken gider, verirken gelir, iten de yok. Salınım önce bir kapı eni kadar kalır, sonra bir kitap eni kadar; en sonunda hâlâ sallanıp sallanmadığını bilemezsin.",
+    "when": "Öğle yemeğinden sonra ya da dümdüz yatamayacak kadar huzursuzken iyi gelir.",
+    "chapters": [
+      "Hamağa binmek",
+      "Sallanmak",
+      "Daha küçük",
+      "Durgun",
+      "Ayaklar çimende"
+    ]
+  },
+  "nsdr-7-set-down": {
+    "title": "Yükünü Yere Bırak",
+    "short": "Yükünü Yere Bırak",
+    "hook": "Başın beş kilo geliyor. Onu yere bırak.",
+    "description": "Baş, kollar, bacaklar ve geri kalanı ağırlığına göre teker teker yere konur. Bir kolunu birazcık kaldırır, düşmesine izin verir, bütün gün neyi taşıdığını anlarsın. Sonra hepsini geri alırsın, daha hafif olarak.",
+    "when": "Saatlerce ayakta kaldıktan ya da masaya eğildikten sonra iyi gelir.",
+    "chapters": [
+      "Taşıdıkların",
+      "Baş",
+      "Kollar",
+      "Bacaklar",
+      "Geri kalan her şey",
+      "Hepsi yerde",
+      "Yeniden yukarı"
+    ]
+  },
+  "nsdr-7-the-long-bath": {
+    "title": "Uzun Banyo",
+    "short": "Uzun Banyo",
+    "hook": "Sıcak su topuklarından yükselir, kapıyı çalan da olmaz.",
+    "description": "Su dizlerini, kaburgalarını, omuzlarını aşar; sonunda kulakların suyun altında, ev de çok uzaktadır. Sonra tıpayı çeker, olduğun yerde kalırsın, iki kat ağır.",
+    "when": "Akşamları, gerçeğine vakit olmadığında iyi gelir.",
+    "chapters": [
+      "Suyu açmak",
+      "Dolarken",
+      "Kulaklar suda",
+      "Tıpa",
+      "Havlu"
+    ]
+  },
+  "nsdr-10-snowed-in": {
+    "title": "Kar Tatili",
+    "short": "Kar Tatili",
+    "hook": "Yol yok oldu, bugün yapman gereken her şey de onunla birlikte.",
+    "description": "Kar çatıya, ayaklarına, ellerine, omuzlarına yağarken yatağa geri dönersin. Öyle sessizdir ki bağırsan sesin ancak bahçe kapısına varır. Sonra bir ara, yolu açtıklarını duyarsın.",
+    "when": "Bir gün izne ihtiyacın olup da on dakikan olduğunda iyi gelir.",
+    "chapters": [
+      "Her şey iptal",
+      "Yağarken",
+      "İz yok",
+      "Bir motor sesi"
+    ]
+  },
+  "nsdr-10-the-old-dog": {
+    "title": "Yaşlı Köpek",
+    "short": "Yaşlı Köpek",
+    "hook": "İki tur dön, kendini bırak, bir de inle. O bunu yıllardır yapıyor.",
+    "description": "Yaşlı bir köpek nasıl yatarsa öyle yatarsın, önce arka taraf, en sonunda kulaklar bile kıvrılıp düşene kadar. Bir kulak dik kalır, eve göz kulak olur; böylece geri kalanın epey derine inebilir.",
+    "when": "Kımıldamadan yatmak kolay gelmediğinde iyi gelir.",
+    "chapters": [
+      "Döne döne",
+      "Tahtaların üstünde",
+      "Tek kulak",
+      "Bahçe kapısında biri"
+    ]
+  },
+  "nsdr-15-drawn-around": {
+    "title": "Çevrende Bir Çizgi",
+    "short": "Çevrende Bir Çizgi",
+    "hook": "Biri pastel boyayla etrafını baştan sona çiziyor.",
+    "description": "Çizgi omzunun üstünden geçer, parmaklarının arasına girip çıkar, bir yandan iner, öbür yandan çıkar, sonunda kapanır. Sonra içinde öyle uzun yatarsın ki çizgi silinir; nerede bittiğini, yerin nerede başladığını söyleyemezsin.",
+    "when": "Daha çok kafanın içinde yaşadığın zamanlarda iyi gelir.",
+    "chapters": [
+      "Kocaman bir kâğıt",
+      "Pastel boya",
+      "Çizginin içinde",
+      "Silinirken",
+      "Kâğıttan kalkmak"
+    ]
+  },
+  "nsdr-15-after-the-bell": {
+    "title": "Çan Sesinden Sonra",
+    "short": "Çan Sesinden Sonra",
+    "hook": "Bir sesi, hâlâ orada mı bilemez hâle gelene kadar dinle.",
+    "description": "Bedeninde bir yere, sonra bir başkasına usulca vurulur ve çınlaması söner: alın, boğaz, göğüs kemiği, dizler. Geriye ince bir uğultu kalır, sonra da ipleri bağlanmış boş bir kule.",
+    "when": "Fazla ses duyduğun bir günün ardından iyi gelir.",
+    "chapters": [
+      "Tek vuruş",
+      "Kuleden aşağı",
+      "Uğultu",
+      "Geriye kalan",
+      "Başka bir köy"
+    ]
+  },
+  "nsdr-20-the-fallen-tree": {
+    "title": "Devrilmiş Ağaç",
+    "short": "Devrilmiş Ağaç",
+    "hook": "Yıllar önce bir kayın devrildi, o gün bugündür dinleniyor.",
+    "description": "Üstünde yapraklar birikir, kış hâlâ çalışan ne varsa kapatır, güneş görmeyen yanından yosun yürür. Yıllar hiçbir şey istemeden geçer. Sonunda bir tek yeşil tomurcuk vardır.",
+    "when": "Dimdik durmaktan yorulduğunda iyi gelir.",
+    "chapters": [
+      "Yere",
+      "Sonbahar",
+      "Kış",
+      "Yosun",
+      "Yıllar",
+      "Yeşil bir filiz"
+    ]
+  },
+  "nsdr-20-sheets-on-the-line": {
+    "title": "İpteki Çarşaflar",
+    "short": "İpteki Çarşaflar",
+    "hook": "Dolarsın, boşalırsın, sonra biri seni içeri alır.",
+    "description": "Aydınlık bir bahçede asılı durur, esintiyle birlikte nefes alırsın. Sonra mandallar çıkar, sıcak bir el seni dümdüz eder ve uzun süre kimsenin senden bir şey istemeyeceği sıcak, karanlık bir dolaba kaldırılırsın.",
+    "when": "Ağır geçen bir öğleden sonra ya da seni sıkıp suyunu çıkaran bir haftanın ardından iyi gelir.",
+    "chapters": [
+      "Çamaşır günü",
+      "Esinti",
+      "İpten inerken",
+      "Dümdüz",
+      "Dolap",
+      "Bir silkeleyiş"
+    ]
+  },
+  "nsdr-25-slow-dive": {
+    "title": "Yavaş Dalış",
+    "short": "Yavaş Dalış",
+    "hook": "Yeşilin, mavinin, siyahın içinden aşağı, yol boyunca nefes alarak.",
+    "description": "Bu denizde nerede olursan ol nefes alabilirsin. Işığı ve dalgaların gürültüsünü geride bırakıp ince kumlu bir dibe inersin; çok uzakta bir balina tek bir nota söyler. Sonra renk renk yukarı çıkarsın.",
+    "when": "Bir süre kimsenin sana ulaşamamasını istediğinde iyi gelir.",
+    "chapters": [
+      "Yüzey",
+      "Gün ışığı",
+      "Alacakaranlık",
+      "Derin",
+      "Dip",
+      "Yukarı"
+    ]
+  },
+  "nsdr-25-three-times-round": {
+    "title": "Üç Tur",
+    "short": "Üç Tur",
+    "hook": "Biri hızlı, biri yavaş, biri de bensiz.",
+    "description": "Dikkatin yeter, başka bir şey gerekmez. Bedeni üç kez dolaşırsın, sonuncusunda tek başına; arada da yavaş bir sayma var. Ondan sonra adı anılacak bir şey kalmaz.",
+    "when": "Açık talimatları seviyorsan ve kısa bir gecenin ardından iyi gelir.",
+    "chapters": [
+      "Bir kez, hızlıca",
+      "Bir daha, yavaşça",
+      "Geriye sayarken",
+      "Üçüncü tur",
+      "Adı anılacak şey yok",
+      "Kalkmak"
+    ]
+  },
+  "nsdr-30-winter-bees": {
+    "title": "Kış Arıları",
+    "short": "Kış Arıları",
+    "hook": "Geceyi bir arı kovanının tam ortasında, sıcacık geçir.",
+    "description": "Birkaç nefes boyunca arılarla birlikte vızıldarsın, sonra onlar sensiz devam eder. Ayaklar, eller ve burun soğuk taraftan içeri sokulur; kenarda bal, kapağın üstünde kar vardır. Sonunda seni uyandırmaz.",
+    "when": "Yatakta, soğuk ya da yalnız bir gecede iyi gelir.",
+    "chapters": [
+      "Kovan",
+      "Vızıltı",
+      "Soğuk taraf",
+      "Bal",
+      "Kapakta kar",
+      "Bahara kadar"
+    ]
+  },
+  "nsdr-30-the-ghost-light": {
+    "title": "Boş Sahnenin Işığı",
+    "short": "Boş Sahnenin Işığı",
+    "hook": "Oyun bitti. Bir ampul yanık kalır, gerisi kararır.",
+    "description": "Kostümünü çıkarır, dekoru götürür, lambaları birer birer söndürürler. Boş bir tiyatroda tek bir ışık bütün gece yanar ve kimsenin ona bakması gerekmez. Senin de o kadar uyanık olman yeter.",
+    "when": "Bütün gün insanların karşısında durduğunda iyi gelir.",
+    "chapters": [
+      "Perde",
+      "Kostümü çıkarmak",
+      "Sahneyi boşaltmak",
+      "Lambalar sönüyor",
+      "Nöbetçi ampul",
+      "Gecenin körü",
+      "Temizlikçi"
+    ]
+  },
+  "meditation-2-until-the-kettle-boils": {
+    "title": "Su Kaynayana Kadar",
+    "short": "Su Kaynayana Kadar",
+    "hook": "İki dakika, bir su ısıtıcısı ve yapacak başka hiçbir şey yok.",
+    "description": "Önce bir tıkırtı, sonra bir fısıltı, sonra bir gürleme. Ellerin yanlarında sarkmış, orada durup hepsini dinlersin; bunu yapan neredeyse yoktur.",
+    "when": "Mutfakta, ilk fincandan ya da beşincisinden önce iyi gelir.",
+    "chapters": [
+      "Düğmeye bastın",
+      "Tıkırtı",
+      "Kaynıyor"
+    ]
+  },
+  "meditation-2-a-bit-of-sky": {
+    "title": "Bir Parça Gökyüzü",
+    "short": "Bir Parça Gökyüzü",
+    "hook": "İki bina arasındaki şerit de olur.",
+    "description": "Başını kaldırıp doğru dürüst bakar, bir şeyi gözden kaybolana kadar izler, sıktığın dişlerini gevşetirsin. Bütün gün başının üstünde olup bitiyordu bu, hem de bedava.",
+    "when": "Pencere kenarında ya da bir yerden bir yere giderken iyi gelir.",
+    "chapters": [
+      "Bir parça bul",
+      "Yukarı bakmak",
+      "Yine aşağı"
+    ]
+  },
+  "meditation-5-one-orange": {
+    "title": "Bir Portakal",
+    "short": "Bir Portakal",
+    "hook": "Yavaşça soy. Dilim dilim ye.",
+    "description": "Kabuktan fışkıran yağ, soyulurken çıkan ses, bir dilimin içinden geçen ışık. Bir portakal ya da kabuğu ve dilimleri olan başka bir şey gerekecek; bir de ortalığı batırmana izin verilen bir yer.",
+    "when": "Yemeğini çoğunlukla ekran karşısında yiyorsan iyi gelir.",
+    "chapters": [
+      "Soymadan önce",
+      "Kabuk",
+      "Bir dilim",
+      "Sonraki dilim",
+      "Yapış yapış eller"
+    ]
+  },
+  "meditation-5-between-stops": {
+    "title": "İki Durak Arasında",
+    "short": "İki Durak Arasında",
+    "hook": "Otobüs için, tren için ya da başkasının arabasındaki arka koltuk için.",
+    "description": "Yolun seni sallamasına izin verir, gürültünün içinde nefesini bulur, zihnin her atladığında onu yeniden bindirirsin. Sonra öbür insanlara bakarsın, onlar da yorgun. Direksiyondakiler için değil.",
+    "when": "İşe giderken ya da eve dönerken iyi gelir.",
+    "chapters": [
+      "Kapılar kapanıyor",
+      "Sallantı",
+      "Yolla birlikte",
+      "Öteki herkes",
+      "Senin durağın"
+    ]
+  },
+  "meditation-7-dont-scratch": {
+    "title": "Kaşımak Yok",
+    "short": "Kaşımak Yok",
+    "hook": "Yedi dakika kımıldamadan otur, bakalım seni kim çağıracak.",
+    "description": "Önce burnun, sonra bir dizin, sonra telefonun. Bir kaşıntının, artık dayanamayacağın yere kadar tırmanmasını izler, bir şeyi yapmak istemekle yapmak arasında biraz yer bulursun.",
+    "when": "Bir alışkanlığın nasıl işlediğini görmek istediğinde iyi gelir.",
+    "chapters": [
+      "Kımıldama",
+      "Kaşıntı",
+      "En tepesi",
+      "Sıradaki",
+      "Serbest"
+    ]
+  },
+  "meditation-7-the-washing-up": {
+    "title": "Bulaşık",
+    "short": "Bulaşık",
+    "hook": "Her seferinde bir bardak, asla bütün yığın değil.",
+    "description": "Bunu lavabonun başına götür. Bileklerinde sıcak su, bir bardağın ağzı, tavada küçük daireler; ardından yapacağın şey de bundan o kadar daha iyi değil.",
+    "when": "Akşam yemeğinden sonra, kollarını sıvamışken iyi gelir.",
+    "chapters": [
+      "Musluk",
+      "İlk bardak",
+      "Sıradaki",
+      "Tava",
+      "Kuru eller"
+    ]
+  },
+  "meditation-10-dont-feed-the-fire": {
+    "title": "Ateşe Odun Atma",
+    "short": "Ateşe Odun Atma",
+    "hook": "Her düşünce koltuğunun altında bir odunla gelir.",
+    "description": "Bir ateşin başına oturur, odunları olduğu yerde bırakırsın. Söndürülecek bir şey yok, tartışılacak kimse de yok. Yakacak bir şey verilmeyen düşünceye ne olduğunu görürsün.",
+    "when": "Kafanda hep aynı tartışma dönüp durduğunda iyi gelir.",
+    "chapters": [
+      "Yakına otur",
+      "Bir odun daha",
+      "Köz",
+      "Küle dönerken"
+    ]
+  },
+  "meditation-10-the-shirt-on-your-back": {
+    "title": "Sırtındaki Gömlek",
+    "short": "Sırtındaki Gömlek",
+    "hook": "Seni giydirmek için kaç kişi çalıştı?",
+    "description": "Üstündekinin kolunu tutup izini geriye doğru sürersin: bir tarla ve biraz yağmur, bir iplik fabrikası, bir iğne, sabahın dördünde bir kamyon. Adil olmayanı da dışarıda bırakmayan bir şükran meditasyonu.",
+    "when": "Her şeyi tek başına yapman gerektiğini hissettiğinde iyi gelir.",
+    "chapters": [
+      "Bir kol ağzı",
+      "Tarla",
+      "İplik",
+      "İğne",
+      "Yol",
+      "Kendi ellerin"
+    ]
+  },
+  "meditation-15-the-porch": {
+    "title": "Kapı Önündeki Basamak",
+    "short": "Kapı Önündeki Basamak",
+    "hook": "Seni rahatsız eden bir şey var. Git, yanına otur.",
+    "description": "Bedeninin neresinde oturduğunu bulur, biraz kayıp yer açar, bir dosta nasıl eşlik edersen ona da öyle eşlik edersin. Hiçbir şey düzeltilmez. Bir süre sonra başını kaldırırsın, karşında koca bir sokak vardır.",
+    "when": "Hissettiğini hissetmemeyi yeğleyeceğin bir günde iyi gelir.",
+    "chapters": [
+      "Yanında",
+      "Nerede olduğu",
+      "Yer açmak",
+      "Eşlik etmek",
+      "Sokak",
+      "İçeri girmek"
+    ]
+  },
+  "meditation-15-up-close": {
+    "title": "Çok Yakından",
+    "short": "Çok Yakından",
+    "hook": "Günde yirmi bin nefes, ama bir tanesini bile tarif edemezsin.",
+    "description": "Birkaçına çok yakından bakarsın: hangi burun deliği daha çok çalışıyor, inerken havayı nerede kaybediyorsun, bir sonrakini kim başlatıyor. Sonra büyüteci kaldırırsın.",
+    "when": "Nefesini izlemeyi beceremediğini düşündüğünde iyi gelir.",
+    "chapters": [
+      "Kimse bakmazken",
+      "Kapıda",
+      "Aşağı inerken",
+      "Dönüm yeri",
+      "Bütün bir nefes",
+      "Biraz geriden"
+    ]
+  },
+  "meditation-20-the-bench": {
+    "title": "Parktaki Bank",
+    "short": "Parktaki Bank",
+    "hook": "Yaşlı bir adam parkta oturuyor ve hiçbir şey yapmıyor.",
+    "description": "Yanına oturur, bunu ondan öğrenirsin. İzlenecek nefes yok, sayılacak bir şey yok, becerememek de serbest. Sokak lambasının gölgesi yavaş yavaş yer değiştirir.",
+    "when": "Sürekli daha iyi olmaya çalışmaktan yorulduğunda iyi gelir.",
+    "chapters": [
+      "Orada biri var",
+      "Talimat yok",
+      "Eksik bir şey mi var",
+      "Bir saat kadar",
+      "Kalkmak"
+    ]
+  },
+  "meditation-20-backwards-through-the-day": {
+    "title": "Günü Geri Sarmak",
+    "short": "Günü Geri Sarmak",
+    "hook": "Bu dakikadan geriye, sabahki alarma kadar.",
+    "description": "Bugünün içinde geri geri yürür, her odaya kapısından bakarsın: akşam yemeği, dönüş yolu, bulanık öğleden sonra, bu sabah hoşuna giden bir şey. Ne kadar geriye gidersen o kadar az şey olmuştur.",
+    "when": "Akşamları, gün kafanda dönüp durduğunda iyi gelir.",
+    "chapters": [
+      "Buradan",
+      "Bu akşam",
+      "Bu öğleden sonra",
+      "Bu sabah",
+      "Sana ihtiyaç yokken",
+      "İleri doğru"
+    ]
+  },
+  "meditation-25-old-light": {
+    "title": "Eski Işık",
+    "short": "Eski Işık",
+    "hook": "Bir kısmı sen doğmadan önce yola çıktı.",
+    "description": "Dışarıda bir battaniyenin üstünde ya da araya tavanın girdiği karanlık bir odada. Daha çok yıldız çıksın diye beklersin, içindeki silik şeyler de ortaya çıkar. Sonra fark edersin ki aslında aşağı bakıyorsun.",
+    "when": "Açık bir gecede ya da bir kaygı fazla büyüdüğünde iyi gelir.",
+    "chapters": [
+      "Dışarıda",
+      "İlk birkaçı",
+      "Daha fazlası",
+      "Eski",
+      "Dönerken",
+      "Yukarısı ne taraf",
+      "Yine bahçede"
+    ]
+  },
+  "meditation-25-whos-asking": {
+    "title": "Soran Kim",
+    "short": "Soran Kim",
+    "hook": "Tek bir soru, birkaç ayrı biçimde. Açık bırak.",
+    "description": "Bunu duyan biri var. Nerede? Gözlerin arkasına, ellerine, “ben” diyen bir sonraki düşünceye bakarsın. En eski meditasyonlardan biridir ve tek yanlış hamle bir cevapla çıkagelmektir.",
+    "when": "Meraklı ve iyice uyanıkken iyi gelir.",
+    "chapters": [
+      "Tek soru",
+      "Bunu duyan kim",
+      "Kimin elleri",
+      "Açık bir kapı",
+      "Evde kimse yok",
+      "Adın"
+    ]
+  },
+  "meditation-30-not-much": {
+    "title": "Az Söz",
+    "short": "Az Söz",
+    "hook": "Yarım saat oturmak ve benden neredeyse tek kelime yok.",
+    "description": "Nefesi karnının alt tarafında hisseder, kaybeder, yeniden bulursun. Ses birkaç dakikada bir geri gelir, eve gitmediğini bilesin diye. Gürültülü olan ilk on dakikadır.",
+    "when": "Oturmayı bilip yalnız bırakılmak istediğinde iyi gelir.",
+    "chapters": [
+      "Yarım saat",
+      "Gürültülü kısım",
+      "Ortası",
+      "Öbür yaka",
+      "Son dakika"
+    ]
+  },
+  "meditation-30-one-stitch": {
+    "title": "İlmek İlmek",
+    "short": "İlmek İlmek",
+    "hook": "Bir nefes bir ilmek, atkıya ihtiyacı olan da yok.",
+    "description": "Bir sıra örersin, sonra bir sıra daha. İlmek kaçırır, geri alırsın; sesler ve ruh hâlleri de ötekilerle birlikte örgüye girer. Sonra ipin ucunu çekersin ve hepsi yeniden yün olur.",
+    "when": "Uzun bir akşamda ya da ellerin yerinde duramadığında iyi gelir.",
+    "chapters": [
+      "İlk ilmekler",
+      "İlk sıra",
+      "Kaçan ilmekler",
+      "Başka renkler",
+      "Kimsenin atkısı",
+      "Sökmek",
+      "Yerine kaldırmak"
+    ]
+  },
+  "hypnosis-2-dont-send-it-yet": {
+    "title": "Henüz Gönderme",
+    "short": "Henüz Gönderme",
+    "hook": "İki dakika sonra da doğru olacak.",
+    "description": "Telefonu yüzüstü bırakır, kızgınlığının bir karış üstünde süzülürsün. Oradan bakınca iki tane sen görürsün: gönderen ve içinden bir cümleyi çıkaran.",
+    "when": "Başparmağın çoktan düğmenin üstündeyken iyi gelir.",
+    "chapters": [
+      "Gözler yukarı",
+      "İki tane sen",
+      "Üç, iki, bir"
+    ]
+  },
+  "hypnosis-2-warm-hands": {
+    "title": "Sıcak Eller",
+    "short": "Sıcak Eller",
+    "hook": "Buz gibi bir günde, paltonun iki cebinde de birer közlenmiş patates.",
+    "description": "Sıcaklığı hayal eder, ellerine ondan söz edersin, onlar da çoğu zaman sana inanır. Alnın serin kalır. Kimsenin tahmin edemeyeceği bir işaretle ayrılırsın.",
+    "when": "Soğuk bir günde ya da heyecan parmaklarına vurduğunda iyi gelir.",
+    "chapters": [
+      "Gözler yukarı",
+      "Sıcak eller",
+      "Üç, iki, bir"
+    ]
+  },
+  "hypnosis-5-not-right-now": {
+    "title": "Şimdi Değil",
+    "short": "Şimdi Değil",
+    "hook": "Biri kapıyı yumrukluyor. Kalkmak zorunda değilsin.",
+    "description": "Sigara, bir bisküvi, telefonda bir saat daha: burada canının çektiği şey, sokak kapısına dayanmış biridir. Sen arka odada kalır, sesin yükselmesini dinler, sonra uzaklaşan ayak seslerini duyarsın.",
+    "when": "Uzak durmak istediğin bir şeyi canın çektiği anda iyi gelir.",
+    "chapters": [
+      "Canın çekince",
+      "Gözler yukarı",
+      "Kapı çalınıyor",
+      "Şimdi değil",
+      "Üç, iki, bir"
+    ]
+  },
+  "hypnosis-5-second-wind": {
+    "title": "İkinci Nefes",
+    "short": "İkinci Nefes",
+    "hook": "Boş deponun altında bir pınar var.",
+    "description": "Bu seans uyku getirmez. Soğuk, duru bir suya iner, ensene biraz serper, her nefes alışta yükselmesine izin verirsin. Parmak uçlarını birbirine bastırman onu geri getirir.",
+    "when": "Öğleden sonra üç sularında, daha yapılacak iş varken iyi gelir.",
+    "chapters": [
+      "Depo boşalırken",
+      "Gözler yukarı",
+      "Pınar",
+      "İşaretin",
+      "Üç, iki, bir"
+    ]
+  },
+  "hypnosis-7-the-snow-glove": {
+    "title": "Kar Eldiveni",
+    "short": "Kar Eldiveni",
+    "hook": "Bir elini kara sok, sonra ağrıyan yerin üstüne koy.",
+    "description": "Hipnozun en eski kullanımlarından biri. El serinler, uyuşur, uzaklaşır ve bu hâlini ihtiyacı olan yere ödünç verir. Yeni başlayan ya da nedenini bilmediğin bir ağrıya önce bir uzman baksın.",
+    "when": "Ağrıyan kaslar için ya da dişçi koltuğunda iyi gelir.",
+    "chapters": [
+      "Ağrıyan yer",
+      "Gözler yukarı",
+      "Kar",
+      "Eldiven",
+      "İşaretin",
+      "Üç, iki, bir"
+    ]
+  },
+  "hypnosis-7-the-coin": {
+    "title": "Yazı Tura",
+    "short": "Yazı Tura",
+    "hook": "Parayı at ve içinden ne geçtiğine bak.",
+    "description": "Kolun yorulur, gözlerin kapanır, para tura gelir. Orada bir yıl geçirirsin, sonra bir yıl da yazıyla; bu arada midenin ne dediğine kulak verirsin. Bir madeni para ya da boş bir el gerekecek.",
+    "when": "Listeyi iki kez yapıp yine de karar veremediğinde iyi gelir.",
+    "chapters": [
+      "Bir madeni para",
+      "Gözler yukarı",
+      "Tura",
+      "Yazı",
+      "Havada",
+      "Üç, iki, bir"
+    ]
+  },
+  "hypnosis-10-made-to-measure": {
+    "title": "Ismarlama",
+    "short": "Ismarlama",
+    "hook": "Bir terzi sana kendi iyi günlerinden bir palto biçiyor.",
+    "description": "Ölçünü alır ve kendini küçülttüğünden daha büyük çıkarsın. Kumaşı, bir şeyi iyi yaptığın bir an; astarı, ters gidip de yine altından kalktığın bir an. Sonra onu giyip gözünü korkutan o odaya girersin.",
+    "when": "Bir iş görüşmesinden, bir konuşmadan ya da zor bir sohbetten önce iyi gelir.",
+    "chapters": [
+      "Dükkân",
+      "Gözler yukarı",
+      "Ölçü almak",
+      "Kumaş",
+      "Prova",
+      "İşaretin",
+      "Üç, iki, bir"
+    ]
+  },
+  "hypnosis-10-the-projection-booth": {
+    "title": "Makinist Odası",
+    "short": "Makinist Odası",
+    "hook": "Yine o utanç verici sahne, ama bu kez bando eşliğinde.",
+    "description": "Merdivenleri çıkıp makinist odasına girer, oradan izlersin: siyah beyaz, tersten, iki kat hızlı, herkeste takma burun. Küçük, eski utançlar için. Büyük yaralar güvendiğin birinin yanında açılmalı.",
+    "when": "Zihnin geceleri sana hep o eski filmi oynattığında iyi gelir.",
+    "chapters": [
+      "O tek sahne",
+      "Gözler yukarı",
+      "Makinist odası",
+      "Film",
+      "Öbür seyirciler",
+      "İşaretin",
+      "Üç, iki, bir"
+    ]
+  },
+  "hypnosis-15-in-slow-motion": {
+    "title": "Ağır Çekimde",
+    "short": "Ağır Çekimde",
+    "hook": "Kusursuz yap, yarı hızda, yattığın yerden.",
+    "description": "Bir servis, bir gam, bir dalış, mikrofona kadar yürümek. Bal kıvamındaki havada baştan sona yapar, odanın öbür ucundan izler, acele ettiğin yeri düzeltir, sonra kendi hızına kavuşmasına izin verirsin.",
+    "when": "Bir maçtan, konserden ya da gösteriden önceki akşam iyi gelir.",
+    "chapters": [
+      "Bir şey seç",
+      "Gözler yukarı",
+      "Yarı hız",
+      "Odanın öbür ucundan",
+      "Tam hız",
+      "İşaretin",
+      "Üç, iki, bir"
+    ]
+  },
+  "hypnosis-15-getting-in": {
+    "title": "Suya Girmek",
+    "short": "Suya Girmek",
+    "hook": "Havuzun kenarında yeterince dikildin.",
+    "description": "Erteleyip durduğun bir şey var. Suya girmemenin ne kadar zahmetli olduğuna bakar, sonra tek bir ayağını sokarsın; o kadar küçük bir adım ki biraz komik. On dakika da yüzmek sayılır.",
+    "when": "Formdan, telefondan ya da ilk sayfadan hemen önce iyi gelir.",
+    "chapters": [
+      "Kenar",
+      "Gözler yukarı",
+      "Kenarda duran sen",
+      "Tek ayak",
+      "Yüzmek",
+      "Havlu",
+      "İşaretin",
+      "Üç, iki, bir"
+    ]
+  },
+  "hypnosis-20-the-committee": {
+    "title": "Kurul",
+    "short": "Kurul",
+    "hook": "Bütün gün seni konuştular. İçeri gir ve başkan koltuğuna otur.",
+    "description": "Endişelenen, kızgın olan, kırmızı kalemli olan. Onları teker teker dinler, seni neden korumaya çalıştıklarını öğrenir, birini de çay demlemeye yollarsın. O zaman sessiz biri de söz alabilir.",
+    "when": "Kendine sert davrandığında iyi gelir.",
+    "chapters": [
+      "Kapıdan içeri",
+      "Gözler yukarı",
+      "Başkan koltuğu",
+      "Endişeli olan",
+      "Kırmızı kalem",
+      "Sessiz biri",
+      "Oylama",
+      "İşaretin",
+      "Üç, iki, bir"
+    ]
+  },
+  "hypnosis-20-the-longest-afternoon": {
+    "title": "En Uzun Öğleden Sonra",
+    "short": "En Uzun Öğleden Sonra",
+    "hook": "Dokuz yaşındayken bir öğleden sonra aşağı yukarı bir yıl sürerdi.",
+    "description": "Bir saati öyle yavaşlatırsın ki iki tik arasına adım atabilirsin. Uzun otlar, bir karınca, üç ev ötede bir çim biçme makinesi vardır ve saat bir türlü ikiyi çeyrek geçeyi geçmez. O zamanın birazını yanında getirirsin.",
+    "when": "Hep acelen olduğunda iyi gelir.",
+    "chapters": [
+      "Dokuz yaşındayken",
+      "Gözler yukarı",
+      "Saat",
+      "Otlar",
+      "İkiyi çeyrek geçe",
+      "İşaretin",
+      "Üç, iki, bir"
+    ]
+  },
+  "hypnosis-25-the-mender": {
+    "title": "Tamirci",
+    "short": "Tamirci",
+    "hook": "Arka kapağı açar, tozu üfler ve “vay, vay” der.",
+    "description": "Hâlâ çalışıyorsun ama çok kullanılmışsın. Sıkışıp kalmış bir aceleyi çıkarır, bir yayı gevşetir, eski bir alarmı susturur, her mafsala bir damla yağ damlatır. Sonra bir süre rafta durursun.",
+    "when": "Çok uzun süredir koşturduğunda iyi gelir.",
+    "chapters": [
+      "Yıpranmış bir şey",
+      "Gözler yukarı",
+      "Kapak açılıyor",
+      "Sıkışan neymiş",
+      "Yağ",
+      "Rafta",
+      "Etiket",
+      "İşaretin",
+      "Üç, iki, bir"
+    ]
+  },
+  "hypnosis-25-one-good-day": {
+    "title": "Güzel Bir Gün",
+    "short": "Güzel Bir Gün",
+    "hook": "Sıradan, güzel bir gün bul ve yeniden içinde dur.",
+    "description": "İçlerinden biri mırıldanana kadar fotoğrafların yanından aşağı iner, onun içine adım atarsın. Ayağında ne var, ışık nereden geliyor, ne kokuyor? O duygu senin bedeninde oluşmuştu, şimdi onu yeniden oluşturuyorsun.",
+    "when": "Gri bir günde ya da iyi hissetmenin nasıl bir şey olduğunu unuttuğunda iyi gelir.",
+    "chapters": [
+      "Bir gün ararken",
+      "Gözler yukarı",
+      "Fotoğraflar boyunca",
+      "İçeri adım at",
+      "Bedeninde",
+      "Nasıl yapılır biliyorsun",
+      "İşaretin",
+      "Üç, iki, bir"
+    ]
+  },
+  "hypnosis-30-the-weather-at-sea": {
+    "title": "Denizde Hava Durumu",
+    "short": "Denizde Hava Durumu",
+    "hook": "Var olmayan yerler için hava tahmini. Uyarı yok.",
+    "description": "Gece için bağlanmış bir teknenin alt ranzasında yatarsın, biri de hava durumunu okur. Mum Sığlığı: hafif rüzgâr. Küçük Durgunluk: aynısı, ama daha az. Ses gitgide seyrekleşir, kimse seni uyandırmaz.",
+    "when": "Yatakta, hele yağmur yağıyorsa iyi gelir.",
+    "chapters": [
+      "Güvertenin altında",
+      "Gözler yukarı",
+      "Uyarı yok",
+      "Kuzeyden",
+      "Orta sular",
+      "Daha güneyde",
+      "Fenerler",
+      "Güvertede yağmur"
+    ]
+  },
+  "hypnosis-30-moving-day": {
+    "title": "Taşınma Günü",
+    "short": "Taşınma Günü",
+    "hook": "Eski odaları bir kez daha dolaş, sonra anahtarı teslim et.",
+    "description": "Bir işin, bir evin ya da hayatının bir döneminin sonu için. Her odaya, işlerin ters gittiği odaya da bakar, tek bir kutu doldurur, gerisini kamyona bırakırsın. Sonra henüz tanımadığın bir sokakta yürürsün.",
+    "when": "Bir şey bitmişken hâlâ dönüp dönüp baktığında iyi gelir.",
+    "chapters": [
+      "Kutular",
+      "Gözler yukarı",
+      "Ev",
+      "Oda oda",
+      "Yanına aldıkların",
+      "Bıraktıkların",
+      "Son bir bakış",
+      "Anahtar",
+      "İşaretin",
+      "Üç, iki, bir"
     ]
   },
   "open-yoga-nidra-chakras": {

@@ -132,20 +132,27 @@ Store assets live in the repo in the shared Borodutch layout (`~/code/absplus/.g
 
 Every Yawn original is written for Yawn and read by an AI voice, and says so in the apps. The list is `catalogue/sessions.json` (length, voice, model, file), the words around it are `i18n/sessions/en.json`, and what is said is `scripts/audio/scripts.mjs`.
 
-### The 24 sessions of 2026-12-23 (CC BY 4.0)
+### Yawn's own 79 sessions (CC BY 4.0)
 
-One per section and length, read by ElevenLabs' `eleven_v4` (Creator plan, commercial use permitted). Five library voices, all slow, low and soft. Every session has its own idea, its own opening and its own text:
+Three per section at 2, 5, 7, 10, 15, 20, 25 and 30 minutes, always by three different voices, and seven at the lengths in between. 24 are from 2026-12-23; 48 new ones and the seven (redone from scratch) from 2026-12-25. All are read by ElevenLabs' `eleven_v4` (Creator plan, commercial use permitted), never by anything older. Five library voices, all slow, low and soft. Every session has its own idea, its own opening and its own text:
 
 | Minutes | NSDR | Meditation | Hypnosis |
 | --- | --- | --- | --- |
-| 2 | Warm Stone · Charlotte | While You Wait · Renee | Eyes Up · Theo |
-| 5 | Last One Up · Theo | Something in Your Hand · Rainbird | The Floating Hand · Charlotte |
-| 7 | Roll Call · Renee | Empty Pockets · Theo | Before You Go In · Rowan |
-| 10 | Low Tide · Rainbird | Begin Again · Charlotte | Turn It Down · Renee |
-| 15 | Heavy and Light · Rowan | Open Window · Rowan | Ten Blankets 🌙 · Charlotte |
-| 20 | The Slow Train · Renee | A Place at the Table · Renee | One Lit Window · Theo |
-| 25 | Rain on the Glasshouse 🌙 · Charlotte | A Slower Walk · Rainbird | The Walled Garden · Rainbird |
-| 30 | Blue Hour · Theo | The Harbor · Theo | The Night Library 🌙 · Rowan |
+| 1 |  | In the Doorway · Rowan |  |
+| 2 | Warm Stone · Charlotte<br>The Floor · Rowan<br>Five Sighs · Renee | While You Wait · Renee<br>Until the Kettle Boils · Theo<br>A Bit of Sky · Charlotte | Eyes Up · Theo<br>Don’t Send It Yet · Rainbird<br>Warm Hands · Rowan |
+| 3 |  | Between Songs · Rainbird |  |
+| 4 | The Cat · Charlotte |  |  |
+| 5 | Last One Up · Theo<br>Muddy Water · Charlotte<br>The Hammock · Rowan | Something in Your Hand · Rainbird<br>One Orange · Rowan<br>Between Stops · Renee | The Floating Hand · Charlotte<br>Not Right Now · Theo<br>Second Wind · Renee |
+| 6 |  |  | Half-Time · Renee |
+| 7 | Roll Call · Renee<br>Set Down · Theo<br>The Long Bath · Rainbird | Empty Pockets · Theo<br>Don’t Scratch · Charlotte<br>The Washing-Up · Rowan | Before You Go In · Rowan<br>The Snow Glove · Rainbird<br>The Coin · Theo |
+| 8 |  |  | The Eye of the Needle · Theo |
+| 9 | Slack Ropes · Rowan |  |  |
+| 10 | Low Tide · Rainbird<br>Snowed In · Theo<br>The Old Dog · Charlotte | Begin Again · Charlotte<br>Don’t Feed the Fire · Theo<br>The Shirt on Your Back · Rainbird | Turn It Down · Renee<br>Made to Measure · Theo<br>The Projection Booth · Rowan |
+| 12 |  | The Aquarium · Rainbird |  |
+| 15 | Heavy and Light · Rowan<br>Drawn Around · Charlotte<br>After the Bell · Theo | Open Window · Rowan<br>The Porch · Renee<br>Up Close · Rainbird | Ten Blankets 🌙 · Charlotte<br>In Slow Motion · Rowan<br>Getting In · Rainbird |
+| 20 | The Slow Train · Renee<br>The Fallen Tree · Rowan<br>Sheets on the Line · Rainbird | A Place at the Table · Renee<br>The Bench · Theo<br>Backwards Through the Day · Charlotte | One Lit Window · Theo<br>The Committee · Charlotte<br>The Longest Afternoon · Renee |
+| 25 | Rain on the Glasshouse 🌙 · Charlotte<br>Slow Dive · Theo<br>Three Times Round · Renee | A Slower Walk · Rainbird<br>Old Light · Rowan<br>Who’s Asking · Renee | The Walled Garden · Rainbird<br>The Mender · Theo<br>One Good Day · Renee |
+| 30 | Blue Hour · Theo<br>Winter Bees 🌙 · Rainbird<br>The Ghost Light · Rowan | The Harbor · Theo<br>Not Much · Charlotte<br>One Stitch · Renee | The Night Library 🌙 · Rowan<br>The Weather at Sea 🌙 · Theo<br>Moving Day · Charlotte |
 
 🌙 is for falling asleep: the voice comes less and less often and does not bring you back. Every other hypnosis session counts back 3-2-1 to fully awake.
 
@@ -158,8 +165,6 @@ One per section and length, read by ElevenLabs' `eleven_v4` (Creator plan, comme
 | Charlotte | Charlotte | Australian woman, soft and dark |
 
 NSDR is a body rotation, long exhales and a rest between waking and sleep. Hypnosis follows the public outline of self-hypnosis: eyes rolled up, floating, a scene or a divided screen, a cue to keep. No text of Dr. Spiegel, Reveri or the Huberman Lab is used, and nothing medical is promised.
-
-The seven originals still from 2026-12-21 (1, 3, 4, 6, 8, 9 and 12 minutes) use `eleven_multilingual_v2`; their scripts are in `scripts/audio/scripts.mjs` at commit `ed53d44`.
 
 ### Human-voiced open recordings (9, CC0 1.0 or public domain)
 
@@ -257,12 +262,12 @@ scripts/media-push.sh                                   # uploads media/
 
 - **A session** is a `text` in `scripts.mjs`: `# Chapter`, one thought per line, `~12` for about twelve seconds of silence. Its title, description and chapter names go into `i18n/sessions/en.json`, in the same order.
 - **A chapter is one request**, with the last thought before it and the first one after it as context, so that the voice carries on instead of starting again with every sentence. The answer is cut in the pauses at the empty lines, found by matching its timestamps with the silences in it.
-- **Pace:** v4 has no speed setting and no `<break>`, and tags like `[slow, sleepy]` made it whisper and lose quality. So every thought is slowed down to the same number of letters a second (`atempo`, never below 0.76) and its own pauses are made longer: about 100 to 115 words a minute inside a thought. The silences are then stretched alike until the length is exact.
+- **Pace:** v4 has no speed setting and no `<break>`, and tags like `[slow, sleepy]` made it whisper and lose quality. So every thought is slowed down to the same number of letters a second (`atempo`, never below 0.76) and its own pauses are made longer: mostly 100 to 120 words a minute inside a thought. The silences are then stretched alike until the length is exact.
 - **Another take:** `# Chapter @2` records that chapter again with another seed. Answers are cached in `scripts/audio/.cache/tts` (git-ignored) by content, and nothing is paid for twice.
 - **Voices:** a library voice costs its `rate` (`GET /v1/shared-voices`) times as many credits; all of ours are ×1. Eryn is ×3, Jerry ×2.
-- **Output:** AAC-LC, 44.1 kHz stereo, 96 kb/s, `+faststart`; the voice at -20 LUFS, the bed 17 dB below it, true peak under -2 dB. Open Window and A Slower Walk have no bed, because the world outside is what you listen to.
+- **Output:** AAC-LC, 44.1 kHz stereo, 96 kb/s, `+faststart`; the voice at -20 LUFS, the bed 17 dB below it, true peak under -2 dB. Open Window, A Slower Walk, Until the Kettle Boils, Between Stops and The Washing-Up have no bed, because the world outside is what you listen to.
 
-The seven older originals and the open recordings are MP3.
+The open recordings are MP3.
 
 ## QA
 
@@ -282,7 +287,7 @@ Never run the feedback test without its anchor-click stub: the scripts never fir
 
 ## Known gaps
 
-- Yawn's own sessions are AI-voiced originals, not recordings by Dr. Spiegel or anybody else. Seven older ones (1, 3, 4, 6, 8, 9 and 12 minutes) still have the voices of an older model.
+- Yawn's own sessions are AI-voiced originals, not recordings by Dr. Spiegel or anybody else. Nobody has listened to all of them: Whisper checked the words, and numbers the pace, pitch and level.
 - The translations are by AI; no native speaker has read them.
 - Downloads on the web go on only while a page is open, start again if they break off, and cannot tell Wi-Fi from mobile data. A browser may delete them if space runs out and it did not grant persistent storage.
 - The timer's sounds have no seam: the last mp3 frame of a file in `public/audio/loops` goes on in its first (`encodeAmbient` in `synth.mjs`), so copies played in a row are one sound. Do not re-encode or tag them. A player that repeats a file is silent in between (0.4 s in Safari, 25 ms in Chrome, 10 ms in ExoPlayer), so the web plays ten hours of copies as one blob (on a slow connection the file itself first, with one short join), Android an endless one (`SoundTest` listens to it), and iOS lays the end over the beginning.

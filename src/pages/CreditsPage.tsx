@@ -58,7 +58,7 @@ export function CreditsPage() {
             Every word of these {originals.length} recordings was written for Yawn. The NSDR sessions are guided body-scan practices, and the meditations are
             simple breath, grounding, and awareness practices. The self-hypnosis sessions use the eye-roll induction, floating in a safe place, the divided
             screen, and a 3–2–1 return, following the self-hypnosis approach popularized by Dr. David Spiegel at Stanford. They are voiced by AI through ElevenLabs under a Creator plan whose terms permit commercial use:
-            Serena and Lily (female) and George (male). No recording by Dr. Spiegel, Reveri, or Huberman Lab is used, and no text is copied from their
+            Renee, Rainbird and Charlotte (female), Theo and Rowan (male). No recording by Dr. Spiegel, Reveri, or Huberman Lab is used, and no text is copied from their
             materials.
           </p>
           <ul>

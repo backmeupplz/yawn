@@ -26,18 +26,19 @@
     ]
   },
   "yawn-clear-focus-8": {
-    "title": "Czyste skupienie",
-    "short": "Czyste skupienie",
-    "hook": "Spokojna koncentracja i jasny następny krok.",
-    "description": "Autohipnoza na skupienie, inspirowana metodą Spiegla. Unieś oczy, pozwól im się zamknąć i przez chwilę szybuj. Potem na podzielonym ekranie odłożysz na bok to, co rozprasza, i zobaczysz następny mały krok.",
-    "when": "Najlepiej przed pracą w skupieniu albo gdy uwaga się rozbiega.",
+    "title": "Ucho igielne",
+    "short": "Ucho igielne",
+    "hook": "Dziewięć luźnych nitek, jedna mała dziurka.",
+    "description": "Wszystko, co cię szarpie, skręcasz w jedną nitkę i przewlekasz ją bez pchania. Po drugiej stronie czeka twoja praca, ścieg po ściegu, i mały ruch palców na wypadek, gdyby nitka się wysunęła.",
+    "when": "Najlepiej przed czymś, co potrzebuje ciebie w całości.",
     "chapters": [
-      "Przybycie",
-      "Uniesienie oczu",
-      "Wolna przestrzeń",
-      "Podzielony ekran",
+      "Luźne nitki",
+      "Oczy w górę",
+      "Skręcanie",
+      "Igła",
+      "Jeden szew",
       "Twój znak",
-      "Powrót"
+      "Trzy, dwa, jeden"
     ]
   },
   "yawn-two-minute-reset": {
@@ -82,38 +83,38 @@
     ]
   },
   "yawn-one-minute-pause": {
-    "title": "Minuta przerwy",
-    "short": "Minuta przerwy",
-    "hook": "Jedna minuta, żeby się zatrzymać dokładnie tu, gdzie jesteś.",
-    "description": "Jedna minuta oddechu i uwagi na przestrzeń między jednym a drugim. Z oczami otwartymi albo zamkniętymi, przy biurku, w pociągu lub tuż przed wejściem do pokoju.",
-    "when": "Najlepiej między zadaniami albo przed spotkaniem.",
+    "title": "W progu",
+    "short": "W progu",
+    "hook": "Zatrzymaj się, zanim przejdziesz dalej.",
+    "description": "Minuta z dłonią na framudze. To, co się działo przed chwilą, zostaje w pokoju za tobą, a ty bierzesz jeden oddech, o który nikt nie prosił.",
+    "when": "Najlepiej przed spotkaniem albo przed drzwiami własnego domu.",
     "chapters": [
-      "Przybycie"
+      "W progu"
     ]
   },
   "yawn-three-minute-breathing-space": {
-    "title": "3 minuty na oddech",
-    "short": "3 minuty na oddech",
-    "hook": "Trzy minuty, by wyłączyć autopilota i wrócić tu, gdzie jesteś.",
-    "description": "Krótka chwila na oddech w trzech krokach: zauważ, co jest, zbierz uwagę przy oddechu i znowu ją poszerz. Nie trzeba siedzieć w żaden szczególny sposób.",
-    "when": "Najlepiej w środku przedpołudnia albo popołudnia, na siedząco lub na stojąco.",
+    "title": "Między piosenkami",
+    "short": "Między piosenkami",
+    "hook": "Jedna już ucichła, następna jeszcze się nie zaczęła.",
+    "description": "Pozwalasz wybrzmieć ostatniej nucie tego, co było przed chwilą, zostajesz w przerwie na kilka oddechów i decydujesz, jak głośno ma być dalej.",
+    "when": "Najlepiej między dwoma zadaniami, z oczami otwartymi albo zamkniętymi.",
     "chapters": [
-      "Zauważ",
-      "Oddychaj",
-      "Poszerz"
+      "Ostatnia nuta",
+      "Przerwa",
+      "Następna piosenka"
     ]
   },
   "yawn-four-minute-body-scan": {
-    "title": "4 minuty skanowania ciała",
-    "short": "Skanowanie ciała",
-    "hook": "Krótka wędrówka przez całe ciało, gdy masz chwilę, by się położyć.",
-    "description": "Cztery minuty prowadzonej uważności ciała w stylu NSDR: powoli od stóp do twarzy, z miękkim oddechem. Szybki reset, kiedy możesz się położyć albo odchylić.",
-    "when": "Najlepiej, gdy możesz położyć się na kilka minut albo odchylić w fotelu.",
+    "title": "Kot",
+    "short": "Kot",
+    "hook": "Leż spokojnie. Idzie do ciebie kot.",
+    "description": "Przechodzi ci nad stopami, przystaje na biodrze, żeby wyjrzeć przez okno, obraca się dwa razy i układa na twojej piersi. Gdzie stanęła łapa, tam robi się trochę ciężej. Skanowanie ciała w cztery minuty.",
+    "when": "Najlepiej, gdy możesz się na chwilę położyć, z kotem albo bez.",
     "chapters": [
-      "Przybycie",
-      "Skanowanie ciała",
-      "Zmiękczenie",
-      "Powrót"
+      "Przy stopach",
+      "Coraz wyżej",
+      "Ciepły ciężar",
+      "I poszedł"
     ]
   },
   "yawn-five-minute-grounding": {
@@ -131,17 +132,18 @@
     ]
   },
   "yawn-six-minute-reset": {
-    "title": "6-minutowy reset",
-    "short": "6-minutowy reset",
-    "hook": "Trochę dłuższa autohipnoza na środek dnia.",
-    "description": "Sześć minut autohipnozy inspirowanej metodą Spiegla: uniesienie oczu, bezpieczne miejsce, podzielony ekran dla jednej natrętnej myśli i prosty znak, który zabierzesz ze sobą.",
-    "when": "Najlepiej przed trudną rozmową albo gdy dzień cię rozproszył.",
+    "title": "Przerwa w meczu",
+    "short": "Przerwa w meczu",
+    "hook": "Jakkolwiek poszła pierwsza połowa, już po niej.",
+    "description": "Siadasz w szatni, przeglądasz poranek na tablicy i zakreślasz jedną rzecz, która wyszła całkiem nieźle. Potem rysujesz pierwszą akcję drugiej połowy i widzisz, jak pudłujesz i ustawiasz się od nowa.",
+    "when": "Najlepiej w porze obiadu albo w zaparkowanym samochodzie.",
     "chapters": [
-      "Uniesienie oczu",
-      "Unoszenie się",
-      "Podzielony ekran",
+      "Z boiska",
+      "Oczy w górę",
+      "Pierwsza połowa",
+      "Druga połowa",
       "Twój znak",
-      "Powrót"
+      "Trzy, dwa, jeden"
     ]
   },
   "yawn-seven-minute-unwind": {
@@ -158,29 +160,30 @@
     ]
   },
   "yawn-nine-minute-reset": {
-    "title": "9-minutowy reset",
-    "short": "9-minutowy reset",
-    "hook": "Krótkie NSDR dla zmęczonego ciała i zajętej głowy.",
-    "description": "Dziewięć minut NSDR: oddech, ciepłe skanowanie ciała i krótki odpoczynek w bezruchu. „Odpływ” trwa trochę dłużej, a ta sesja mieści się w szczelinach pełnego dnia.",
-    "when": "Najlepiej późnym popołudniem albo po długim czasie przed ekranem.",
+    "title": "Luźne linki",
+    "short": "Luźne linki",
+    "hook": "Koniec wakacji. Namiot schodzi w dół, linka po lince.",
+    "description": "Obchodzisz go dookoła i luzujesz śledzie: przy stopach, przy kolanach, przy biodrach i cały krąg małych wokół głowy. Potem płótno opada, jeszcze pełne powietrza, i kładzie się na trawie.",
+    "when": "Najlepiej późnym popołudniem, gdy wszystko w tobie jest napięte.",
     "chapters": [
-      "Przybycie",
-      "Skanowanie ciała",
-      "Odpocznij tutaj",
-      "Powrót"
+      "Ostatni poranek",
+      "Śledź po śledziu",
+      "Płótno",
+      "Pakowanie"
     ]
   },
   "yawn-twelve-minute-open-awareness": {
-    "title": "12 minut otwartej uważności",
-    "short": "Otwarta uważność",
-    "hook": "Dwanaście minut otwartej uważności, bez pośpiechu, bez celu i bez wysiłku.",
-    "description": "Dłuższa praktyka na siedząco, która prowadzi od oddechu do otwartej uważności: odpoczywasz w przestrzeni wokół myśli i dźwięków, nie idąc za żadnym z nich. Na końcu Lily łagodnie cię z niej wyprowadza.",
-    "when": "Najlepiej, gdy chcesz posiedzieć trochę dłużej, rano albo o zmierzchu.",
+    "title": "Akwarium",
+    "short": "Akwarium",
+    "hook": "Zostań na ławce, a ryby niech sobie płyną.",
+    "description": "Dźwięk to ryba, swędzenie też, i pytanie, czy robisz to dobrze, również. Za jedną przez pomyłkę idziesz wzdłuż szyby, a potem wracasz. Wtedy patrzysz na wodę, w której pływają.",
+    "when": "Najlepiej, gdy chcesz posiedzieć trochę dłużej niż zwykle.",
     "chapters": [
-      "Uspokojenie",
-      "Oddech",
-      "Otwarta uważność",
-      "Powrót"
+      "Ławka",
+      "Ryby",
+      "Z nosem przy szybie",
+      "Woda",
+      "Zaraz zamykamy"
     ]
   },
   "yawn-twenty-five-minute-deep-rest": {
@@ -435,6 +438,713 @@
       "Półki",
       "Bardzo nudna książka",
       "Światła gasną"
+    ]
+  },
+  "nsdr-2-the-floor": {
+    "title": "Na podłodze",
+    "short": "Na podłodze",
+    "hook": "Dwie minuty na dywanie, gdzie nikt cię nie szuka.",
+    "description": "Kładziesz się na prawdziwej podłodze i sprawdzasz, które części ciebie jej dotykają, a które nie. Z każdym długim wydechem oddajesz jej trochę więcej. Upuścić cię nie może.",
+    "when": "Najlepiej w środku dnia pracy, za zamkniętymi drzwiami.",
+    "chapters": [
+      "Na sam dół",
+      "Co dotyka",
+      "W górę"
+    ]
+  },
+  "nsdr-2-five-sighs": {
+    "title": "Pięć westchnień",
+    "short": "Pięć westchnień",
+    "hook": "Pięć prawdziwych, takich, jakie się zdarzają, gdy nikogo nie ma w pobliżu.",
+    "description": "Jedno dla ramion, jedno dla szczęki, jedno dla dłoni, jedno dla nóg i ostatnie, które nie ma nic do zrobienia. A potem wstajesz.",
+    "when": "Najlepiej, gdy zauważasz, że od dawna wstrzymujesz oddech.",
+    "chapters": [
+      "Pierwsze dwa",
+      "Następne dwa",
+      "Ostatnie"
+    ]
+  },
+  "nsdr-5-muddy-water": {
+    "title": "Mętna woda",
+    "short": "Mętna woda",
+    "hook": "Odstaw słoik, a woda oczyści się sama.",
+    "description": "Słoik wody z rzeki, noszony cały dzień, na wskroś brązowy. Najpierw opadają kamienie, potem piasek, potem muł: z czoła i w dół, przez klatkę piersiową. Trzeba go tylko zostawić w spokoju.",
+    "when": "Najlepiej, gdy od rana wydarzyło się za dużo.",
+    "chapters": [
+      "Słoik z rzeki",
+      "Kamienie",
+      "Piasek",
+      "Muł",
+      "Czysta woda"
+    ]
+  },
+  "nsdr-5-the-hammock": {
+    "title": "Hamak",
+    "short": "Hamak",
+    "hook": "Każde bujnięcie jest trochę mniejsze od poprzedniego.",
+    "description": "Hamak odpływa przy wdechu i wraca przy wydechu, a nikt go nie popycha. Buja się na szerokość drzwi, potem na szerokość książki, aż w końcu nie wiesz, czy jeszcze się ruszasz.",
+    "when": "Najlepiej po obiedzie albo gdy nie możesz spokojnie uleżeć.",
+    "chapters": [
+      "Wsiadanie",
+      "Bujanie",
+      "Coraz mniej",
+      "Bezruch",
+      "Stopy na trawie"
+    ]
+  },
+  "nsdr-7-set-down": {
+    "title": "Odłóż ciężar",
+    "short": "Odłóż ciężar",
+    "hook": "Głowa waży pięć kilo. Połóż ją na podłodze.",
+    "description": "Głowę, ręce, nogi i całą resztę odkładasz po kolei, na wagę. Unosisz rękę o parę centymetrów, puszczasz i dowiadujesz się, co przez cały dzień było w górze. Potem zabierasz wszystko z powrotem, już lżejsze.",
+    "when": "Najlepiej po wielu godzinach na nogach albo nad biurkiem.",
+    "chapters": [
+      "Co dźwigasz",
+      "Głowa",
+      "Ręce",
+      "Nogi",
+      "Cała reszta",
+      "Odłożone",
+      "Znów w górę"
+    ]
+  },
+  "nsdr-7-the-long-bath": {
+    "title": "Długa kąpiel",
+    "short": "Długa kąpiel",
+    "hook": "Ciepła woda podchodzi od pięt i nikt nie puka do drzwi.",
+    "description": "Woda zakrywa kolana, żebra, ramiona, aż uszy są pod powierzchnią, a dom gdzieś daleko. Potem wyciągasz korek i leżysz dalej, a ciało waży dwa razy tyle.",
+    "when": "Najlepiej wieczorem, gdy na prawdziwą kąpiel nie ma czasu.",
+    "chapters": [
+      "Odkręcanie kranu",
+      "Wody przybywa",
+      "Uszy pod wodą",
+      "Korek",
+      "Ręcznik"
+    ]
+  },
+  "nsdr-10-snowed-in": {
+    "title": "Zasypało",
+    "short": "Zasypało",
+    "hook": "Drogi nie ma, a razem z nią zniknęło wszystko, co było na dziś.",
+    "description": "Wracasz do łóżka, a śnieg pada na dach, na stopy, na dłonie, na ramiona. Jest tak cicho, że krzyk doleciałby najwyżej do furtki. Później słychać, jak odśnieżają drogę.",
+    "when": "Najlepiej, gdy trzeba ci wolnego dnia, a masz dziesięć minut.",
+    "chapters": [
+      "Odwołane",
+      "Pada",
+      "Żadnych śladów",
+      "Silnik w oddali"
+    ]
+  },
+  "nsdr-10-the-old-dog": {
+    "title": "Stary pies",
+    "short": "Stary pies",
+    "hook": "Dwa kółka, klap i stęknięcie. Ma w tym lata praktyki.",
+    "description": "Kładziesz się tak, jak kładzie się stary pies, od zadu, aż oklapną nawet uszy. Jedno ucho zostaje w górze i pilnuje domu, więc cała reszta może zejść bardzo głęboko.",
+    "when": "Najlepiej, gdy leżenie bez ruchu nie przychodzi łatwo.",
+    "chapters": [
+      "Kółko za kółkiem",
+      "Na deskach",
+      "Jedno ucho",
+      "Ktoś przy furtce"
+    ]
+  },
+  "nsdr-15-drawn-around": {
+    "title": "Obrys",
+    "short": "Obrys",
+    "hook": "Ktoś obrysowuje cię kredką, od czubka głowy po pięty.",
+    "description": "Linia biegnie po ramieniu, między palcami, w dół jednym bokiem i w górę drugim, aż się zamknie. Potem leżysz w środku tak długo, że blednie, i nie wiadomo już, gdzie kończysz się ty, a zaczyna podłoga.",
+    "when": "Najlepiej, gdy mieszkasz głównie we własnej głowie.",
+    "chapters": [
+      "Wielki papier",
+      "Kredka",
+      "W środku linii",
+      "Linia znika",
+      "Wstawanie z papieru"
+    ]
+  },
+  "nsdr-15-after-the-bell": {
+    "title": "Kiedy dzwon milknie",
+    "short": "Kiedy dzwon milknie",
+    "hook": "Słuchaj dźwięku, aż nie będzie wiadomo, czy jeszcze trwa.",
+    "description": "Jedno miejsce w ciele po drugim, lekko uderzone, dźwięczy i cichnie: czoło, gardło, mostek, kolana. Zostaje delikatny pogłos, a potem pusta dzwonnica z podwiązanymi sznurami.",
+    "when": "Najlepiej po dniu, w którym było za dużo głosów.",
+    "chapters": [
+      "Jedno uderzenie",
+      "W dół dzwonnicy",
+      "Pogłos",
+      "Co zostało",
+      "Inna wieś"
+    ]
+  },
+  "nsdr-20-the-fallen-tree": {
+    "title": "Powalone drzewo",
+    "short": "Powalone drzewo",
+    "hook": "Buk przewrócił się lata temu i od tamtej pory odpoczywa.",
+    "description": "Zbierają się na tobie liście, zima wyłącza to, co jeszcze chodzi, a od strony, gdzie nie dociera słońce, wspina się mech. Lata mijają i o nic nie proszą. Na końcu jest jeden zielony pąk.",
+    "when": "Najlepiej, gdy masz dość trzymania się prosto.",
+    "chapters": [
+      "Na ziemi",
+      "Jesień",
+      "Zima",
+      "Mech",
+      "Lata",
+      "Zielony pąk"
+    ]
+  },
+  "nsdr-20-sheets-on-the-line": {
+    "title": "Prześcieradła na sznurze",
+    "short": "Prześcieradła na sznurze",
+    "hook": "Wypełniasz się, opadasz, a potem ktoś cię zdejmuje.",
+    "description": "Wisisz w jasnym ogrodzie i oddychasz razem z wiatrem. Potem znikają klamerki, ciepła dłoń wygładza cię na płasko i odkłada do ciepłej, ciemnej szafy, gdzie długo nikt niczego od ciebie nie potrzebuje.",
+    "when": "Najlepiej w powolne popołudnie albo po tygodniu, który cię wyżął.",
+    "chapters": [
+      "Dzień prania",
+      "Wiatr",
+      "Zdejmowanie",
+      "Wygładzanie",
+      "Szafa",
+      "Strzepnięcie"
+    ]
+  },
+  "nsdr-25-slow-dive": {
+    "title": "Powolne zanurzenie",
+    "short": "Powolne zanurzenie",
+    "hook": "W dół przez zieleń, błękit i czerń, a oddychać można cały czas.",
+    "description": "W tym morzu da się oddychać wszędzie. Opadasz poniżej światła i szumu fal na dno z drobnego piasku, a gdzieś daleko wieloryb śpiewa jedną nutę. Potem wracasz na górę, kolor po kolorze.",
+    "when": "Najlepiej, gdy chcesz przez jakiś czas być poza zasięgiem.",
+    "chapters": [
+      "Powierzchnia",
+      "Słońce",
+      "Półmrok",
+      "Głębia",
+      "Dno",
+      "W górę"
+    ]
+  },
+  "nsdr-25-three-times-round": {
+    "title": "Trzy okrążenia",
+    "short": "Trzy okrążenia",
+    "hook": "Jedno szybkie, jedno wolne i jedno beze mnie.",
+    "description": "Potrzebna jest tylko twoja uwaga. Okrążasz ciało trzy razy, ostatni raz na własną rękę, a wcześniej jest powolne odliczanie. Potem nie ma już czego nazywać.",
+    "when": "Najlepiej, gdy lubisz jasne instrukcje, i po krótkiej nocy.",
+    "chapters": [
+      "Raz, szybko",
+      "Jeszcze raz, powoli",
+      "Odliczanie",
+      "Trzeci raz",
+      "Nic do nazwania",
+      "Wstawanie"
+    ]
+  },
+  "nsdr-30-winter-bees": {
+    "title": "Pszczoły zimą",
+    "short": "Pszczoły zimą",
+    "hook": "Spędź noc w ciepłym środku ula.",
+    "description": "Przez kilka oddechów mruczysz razem z pszczołami, a potem radzą sobie bez ciebie. Stopy, dłonie i nos wchodzą do środka z zimnej strony, miód jest odłożony, na daszku leży śnieg. Na końcu nikt cię nie budzi.",
+    "when": "Najlepiej w łóżku, w zimną noc albo w samotną.",
+    "chapters": [
+      "Ul",
+      "Mruczenie",
+      "Zimna strona",
+      "Miód",
+      "Śnieg na daszku",
+      "Do wiosny"
+    ]
+  },
+  "nsdr-30-the-ghost-light": {
+    "title": "Lampka na pustej scenie",
+    "short": "Lampka na pustej scenie",
+    "hook": "Po przedstawieniu. Jedna żarówka zostaje, reszta gaśnie.",
+    "description": "Zdejmują z ciebie kostium, wywożą dekoracje i gaszą lampy, jedną po drugiej. W pustym teatrze całą noc świeci jedno światełko i nie trzeba go pilnować. Tyle czuwania w zupełności wystarczy.",
+    "when": "Najlepiej po całym dniu na oczach ludzi.",
+    "chapters": [
+      "Kurtyna",
+      "Bez kostiumu",
+      "Sprzątanie sceny",
+      "Lampy gasną",
+      "Jedna żarówka",
+      "Środek nocy",
+      "Sprzątaczka"
+    ]
+  },
+  "meditation-2-until-the-kettle-boils": {
+    "title": "Zanim zagotuje się woda",
+    "short": "Zanim zagotuje się woda",
+    "hook": "Dwie minuty, jeden czajnik i nic więcej do roboty.",
+    "description": "Najpierw coś tyka, potem szepcze, potem dudni. Stoisz z opuszczonymi rękami i słuchasz tego od początku do końca, czego prawie nikt nigdy nie robi.",
+    "when": "Najlepiej w kuchni, przed pierwszą filiżanką albo przed piątą.",
+    "chapters": [
+      "Włączony",
+      "Tykanie",
+      "Wrzenie"
+    ]
+  },
+  "meditation-2-a-bit-of-sky": {
+    "title": "Kawałek nieba",
+    "short": "Kawałek nieba",
+    "hook": "Wystarczy pasek między dwoma budynkami.",
+    "description": "Patrzysz w górę, ale porządnie. Odprowadzasz wzrokiem jedną rzecz, aż zniknie, i rozluźniasz zęby. Grają to nad twoją głową cały dzień, za darmo.",
+    "when": "Najlepiej przy oknie albo w drodze z jednego miejsca w drugie.",
+    "chapters": [
+      "Znajdź kawałek",
+      "Patrzenie w górę",
+      "Z powrotem na dół"
+    ]
+  },
+  "meditation-5-one-orange": {
+    "title": "Jedna pomarańcza",
+    "short": "Jedna pomarańcza",
+    "hook": "Obieraj powoli. Jedz po jednej cząstce.",
+    "description": "Mgiełka ze skórki, dźwięk obierania, światło przez cząstkę. Będzie potrzebna pomarańcza albo coś innego ze skórką i cząstkami, i miejsce, w którym wolno ci nabałaganić.",
+    "when": "Najlepiej, gdy zwykle jesz przed ekranem.",
+    "chapters": [
+      "Zanim ją obierzesz",
+      "Skórka",
+      "Jedna cząstka",
+      "Następna cząstka",
+      "Lepkie palce"
+    ]
+  },
+  "meditation-5-between-stops": {
+    "title": "Między przystankami",
+    "short": "Między przystankami",
+    "hook": "Do autobusu, pociągu albo na tylne siedzenie czyjegoś auta.",
+    "description": "Pozwalasz się drodze kołysać, odnajdujesz w hałasie własny oddech i wsadzasz myśli z powrotem za każdym razem, gdy wyskoczą. Potem patrzysz na innych, którzy też są zmęczeni. Nie dla kierowców.",
+    "when": "Najlepiej w drodze do pracy albo w drodze do domu.",
+    "chapters": [
+      "Drzwi się zamykają",
+      "Kołysanie",
+      "Jazda",
+      "Cała reszta",
+      "Twój przystanek"
+    ]
+  },
+  "meditation-7-dont-scratch": {
+    "title": "Nie drap się",
+    "short": "Nie drap się",
+    "hook": "Przez siedem minut się nie ruszaj i zobacz, co cię zawoła.",
+    "description": "Najpierw nos, potem kolano, potem telefon. Patrzysz, jak swędzenie rośnie, aż po prostu musisz, i znajdujesz trochę miejsca między „chcę” a „robię”.",
+    "when": "Najlepiej, gdy ciekawi cię, jak działa nawyk.",
+    "chapters": [
+      "Bez ruchu",
+      "Swędzenie",
+      "Sam szczyt",
+      "Następne",
+      "Już można"
+    ]
+  },
+  "meditation-7-the-washing-up": {
+    "title": "Zmywanie",
+    "short": "Zmywanie",
+    "hook": "Jeden kubek na raz, nigdy cała sterta.",
+    "description": "Tę sesję weź ze sobą do zlewu. Gorąca woda wokół nadgarstków, brzeg kubka, małe kółka po patelni i żadnej następnej rzeczy, która byłaby aż o tyle lepsza.",
+    "when": "Najlepiej po kolacji, z podwiniętymi rękawami.",
+    "chapters": [
+      "Kran",
+      "Pierwszy kubek",
+      "Następna rzecz",
+      "Patelnia",
+      "Suche ręce"
+    ]
+  },
+  "meditation-10-dont-feed-the-fire": {
+    "title": "Nie dokładaj do ognia",
+    "short": "Nie dokładaj do ognia",
+    "hook": "Każda myśl przychodzi z polanem pod pachą.",
+    "description": "Siedzisz przy ogniu i zostawiasz polana tam, gdzie leżą. Nie ma czego gasić ani z kim się kłócić. Widzisz, co się dzieje z myślą, która nie dostała nic do spalenia.",
+    "when": "Najlepiej, gdy w głowie wciąż toczy się ta sama kłótnia.",
+    "chapters": [
+      "Bliżej ognia",
+      "Kolejne polano",
+      "Żar",
+      "Wypalone"
+    ]
+  },
+  "meditation-10-the-shirt-on-your-back": {
+    "title": "Koszula, którą masz na sobie",
+    "short": "Koszula, którą masz na sobie",
+    "hook": "Ilu ludzi było trzeba, żeby cię ubrać?",
+    "description": "Chwytasz własny rękaw i idziesz po nim wstecz: do pola i deszczu, do przędzalni, igły, ciężarówki o czwartej rano. Medytacja o wdzięczności, z której nie wycięto tego, co było niesprawiedliwe.",
+    "when": "Najlepiej, gdy masz wrażenie, że wszystko jest na twojej głowie.",
+    "chapters": [
+      "Rękaw",
+      "Pole",
+      "Nić",
+      "Igła",
+      "Droga",
+      "Twoje własne ręce"
+    ]
+  },
+  "meditation-15-the-porch": {
+    "title": "Na ganku",
+    "short": "Na ganku",
+    "hook": "Coś cię gryzie. Wyjdź i usiądź obok.",
+    "description": "Sprawdzasz, gdzie to siedzi w ciele, robisz mu miejsce i dotrzymujesz towarzystwa, tak jak komuś bliskiemu. Niczego się nie naprawia. Po jakimś czasie podnosisz wzrok, a tam jest cała ulica.",
+    "when": "Najlepiej w dzień, gdy wolisz nie czuć tego, co czujesz.",
+    "chapters": [
+      "Tuż obok",
+      "Gdzie to jest",
+      "Zrób miejsce",
+      "Dobre towarzystwo",
+      "Ulica",
+      "Do środka"
+    ]
+  },
+  "meditation-15-up-close": {
+    "title": "Pod lupą",
+    "short": "Pod lupą",
+    "hook": "Dwadzieścia tysięcy oddechów dziennie, a opisać nie umiesz ani jednego.",
+    "description": "Oglądasz kilka z nich z bardzo bliska: które nozdrze pracuje więcej, gdzie po drodze w dół gubi się powietrze, kto zaczyna następny. Potem odkładasz lupę.",
+    "when": "Najlepiej, gdy uważasz, że obserwowanie oddechu ci nie wychodzi.",
+    "chapters": [
+      "Kiedy nikt nie patrzy",
+      "Przy wejściu",
+      "Po drodze w dół",
+      "Zakręt",
+      "Jeden cały oddech",
+      "Z większej odległości"
+    ]
+  },
+  "meditation-20-the-bench": {
+    "title": "Ławka",
+    "short": "Ławka",
+    "hook": "W parku siedzi starszy pan i nic nie robi.",
+    "description": "Siadasz obok i się tego uczysz. Nie ma oddechu do śledzenia ani niczego do liczenia i wolno ci być w tym kiepsko. Cień latarni przesuwa się kawałek dalej.",
+    "when": "Najlepiej, gdy masz dość ciągłego doskonalenia się.",
+    "chapters": [
+      "Ktoś już tam siedzi",
+      "Żadnych instrukcji",
+      "Coś pominięto",
+      "Jakaś godzina",
+      "Wstawanie"
+    ]
+  },
+  "meditation-20-backwards-through-the-day": {
+    "title": "Dzień od końca",
+    "short": "Dzień od końca",
+    "hook": "Od tej minuty z powrotem do budzika.",
+    "description": "Idziesz przez dzisiejszy dzień wstecz i do każdego pokoju zaglądasz z progu: kolacja, droga do domu, rozmazane popołudnie, jedna miła rzecz z rana. Im dalej wstecz, tym mniej się zdążyło wydarzyć.",
+    "when": "Najlepiej wieczorem, gdy dzień wciąż kręci się w głowie.",
+    "chapters": [
+      "Stąd",
+      "Wieczór",
+      "Popołudnie",
+      "Ranek",
+      "Zanim ktoś cię potrzebował",
+      "A teraz do przodu"
+    ]
+  },
+  "meditation-25-old-light": {
+    "title": "Stare światło",
+    "short": "Stare światło",
+    "hook": "Część wyruszyła w drogę jeszcze przed twoim urodzeniem.",
+    "description": "Na dworze, na kocu, albo w ciemnym pokoju, gdzie przeszkadza tylko sufit. Czekasz, aż pokaże się więcej gwiazd, a razem z nimi wychodzi to, co w tobie ledwo widać. Potem dociera do ciebie, że patrzysz w dół.",
+    "when": "Najlepiej w pogodną noc albo gdy zmartwienie urosło za bardzo.",
+    "chapters": [
+      "Na dworze",
+      "Pierwsze gwiazdy",
+      "Coraz więcej",
+      "Stare",
+      "Obrót",
+      "Gdzie jest góra",
+      "Znów w ogrodzie"
+    ]
+  },
+  "meditation-25-whos-asking": {
+    "title": "Kto pyta",
+    "short": "Kto pyta",
+    "hook": "Jedno pytanie, zadane na kilka sposobów. Zostaw je otwarte.",
+    "description": "Ktoś to słyszy. Gdzie jest ten ktoś? Szukasz za oczami, patrzysz na dłonie, na następną myśl, która mówi „ja”. To jedna z najstarszych medytacji i tylko jeden ruch jest w niej zły: wymyślić odpowiedź.",
+    "when": "Najlepiej, gdy masz w sobie ciekawość i ani trochę senności.",
+    "chapters": [
+      "Jedno pytanie",
+      "Kto to słyszy",
+      "Czyje dłonie",
+      "Otwarte drzwi",
+      "Nikogo w domu",
+      "Twoje imię"
+    ]
+  },
+  "meditation-30-not-much": {
+    "title": "Prawie nic",
+    "short": "Prawie nic",
+    "hook": "Pół godziny siedzenia i ledwie parę słów ode mnie.",
+    "description": "Czujesz oddech nisko w brzuchu, gubisz go i znajdujesz na nowo. Głos wraca co kilka minut, żeby było wiadomo, że nie poszedł do domu. Najgłośniejsze jest pierwsze dziesięć minut.",
+    "when": "Najlepiej, gdy umiesz już siedzieć i chcesz mieć spokój.",
+    "chapters": [
+      "Pół godziny",
+      "Głośna część",
+      "Środek",
+      "Za połową",
+      "Ostatnia minuta"
+    ]
+  },
+  "meditation-30-one-stitch": {
+    "title": "Jedno oczko",
+    "short": "Jedno oczko",
+    "hook": "Jeden oddech to jedno oczko, a szalik nikomu niepotrzebny.",
+    "description": "Robisz na drutach rząd, potem następny. Gubisz oczka i podnosisz je, a dźwięki i nastroje wplatają się razem z resztą. Potem ciągniesz za luźny koniec i wszystko znów jest włóczką.",
+    "when": "Najlepiej w długi wieczór albo gdy ręce nie potrafią spocząć.",
+    "chapters": [
+      "Nabieranie oczek",
+      "Pierwszy rząd",
+      "Zgubione oczka",
+      "Inne kolory",
+      "Szalik dla nikogo",
+      "Prucie",
+      "Odłożone"
+    ]
+  },
+  "hypnosis-2-dont-send-it-yet": {
+    "title": "Jeszcze nie wysyłaj",
+    "short": "Jeszcze nie wysyłaj",
+    "hook": "Za dwie minuty to nadal będzie prawda.",
+    "description": "Kładziesz telefon ekranem do dołu i unosisz się parę centymetrów nad własną złością. Stamtąd widać dwie wersje ciebie: jedna już to wysłała, druga skreśliła jedno zdanie.",
+    "when": "Najlepiej z kciukiem już na przycisku.",
+    "chapters": [
+      "Oczy w górę",
+      "Dwie wersje ciebie",
+      "Trzy, dwa, jeden"
+    ]
+  },
+  "hypnosis-2-warm-hands": {
+    "title": "Ciepłe dłonie",
+    "short": "Ciepłe dłonie",
+    "hook": "Mróz, a w każdej kieszeni płaszcza pieczony ziemniak.",
+    "description": "Wyobrażasz sobie ciepło, opowiadasz o nim dłoniom, a one zwykle ci wierzą. Czoło zostaje chłodne. Wychodzisz ze znakiem, którego nikt się nie domyśli.",
+    "when": "Najlepiej w zimny dzień albo gdy nerwy weszły w palce.",
+    "chapters": [
+      "Oczy w górę",
+      "Ciepłe dłonie",
+      "Trzy, dwa, jeden"
+    ]
+  },
+  "hypnosis-5-not-right-now": {
+    "title": "Nie teraz",
+    "short": "Nie teraz",
+    "hook": "Ktoś bardzo głośno puka. Nie musisz wstawać.",
+    "description": "Papieros, ciastko, jeszcze godzina z telefonem: tutaj zachcianka stoi pod drzwiami i się dobija. Zostajesz w pokoju na tyłach, słuchasz, jak puka coraz głośniej, a potem jak oddalają się kroki.",
+    "when": "Najlepiej w chwili, gdy chce ci się czegoś, czego wolisz nie chcieć.",
+    "chapters": [
+      "Zachcianka",
+      "Oczy w górę",
+      "Pukanie do drzwi",
+      "Nie teraz",
+      "Trzy, dwa, jeden"
+    ]
+  },
+  "hypnosis-5-second-wind": {
+    "title": "Drugi oddech",
+    "short": "Drugi oddech",
+    "hook": "Pod pustym bakiem jest źródło.",
+    "description": "Ta sesja nie usypia. Schodzisz do zimnej, czystej wody, ochlapujesz sobie kark i pozwalasz jej wzbierać z każdym wdechem. Wystarczy ścisnąć opuszki palców, żeby wróciła.",
+    "when": "Najlepiej koło trzeciej po południu, gdy praca jeszcze czeka.",
+    "chapters": [
+      "Na rezerwie",
+      "Oczy w górę",
+      "Źródło",
+      "Twój znak",
+      "Trzy, dwa, jeden"
+    ]
+  },
+  "hypnosis-7-the-snow-glove": {
+    "title": "Śnieżna rękawiczka",
+    "short": "Śnieżna rękawiczka",
+    "hook": "Włóż dłoń w śnieg i połóż ją tam, gdzie boli.",
+    "description": "Jedno z najstarszych zastosowań hipnozy. Dłoń robi się chłodna, głucha i daleka i użycza tego miejscu, które tego potrzebuje. Nowy ból albo taki, którego nie umiesz wyjaśnić, trzeba najpierw komuś pokazać.",
+    "when": "Najlepiej na obolałe mięśnie albo na fotel u dentysty.",
+    "chapters": [
+      "Coś boli",
+      "Oczy w górę",
+      "Śnieg",
+      "Rękawiczka",
+      "Twój znak",
+      "Trzy, dwa, jeden"
+    ]
+  },
+  "hypnosis-7-the-coin": {
+    "title": "Moneta",
+    "short": "Moneta",
+    "hook": "Rzuć ją i zauważ, na co masz nadzieję.",
+    "description": "Ręka się męczy, oczy się zamykają i wypada orzeł. Spędzasz tam rok, potem rok z reszką, i słuchasz, co na to brzuch. Będzie potrzebna moneta albo pusta dłoń.",
+    "when": "Najlepiej, gdy lista za i przeciw powstała już dwa razy, a decyzji dalej nie ma.",
+    "chapters": [
+      "Moneta",
+      "Oczy w górę",
+      "Orzeł",
+      "Reszka",
+      "W powietrzu",
+      "Trzy, dwa, jeden"
+    ]
+  },
+  "hypnosis-10-made-to-measure": {
+    "title": "Szyte na miarę",
+    "short": "Szyte na miarę",
+    "hook": "Krawiec szyje ci płaszcz z twoich własnych dobrych dni.",
+    "description": "Bierze miarę i okazuje się, że zajmujesz więcej miejsca, niż sobie dajesz. Materiał to chwila, gdy coś ci szło, a podszewka to ta, którą mimo wszystko udało się przetrwać. Potem wchodzisz w tym płaszczu do pokoju, którego się boisz.",
+    "when": "Najlepiej przed rozmową o pracę, przemówieniem albo trudną rozmową.",
+    "chapters": [
+      "Zakład krawiecki",
+      "Oczy w górę",
+      "Miara",
+      "Materiał",
+      "Przymiarka",
+      "Twój znak",
+      "Trzy, dwa, jeden"
+    ]
+  },
+  "hypnosis-10-the-projection-booth": {
+    "title": "Kabina projekcyjna",
+    "short": "Kabina projekcyjna",
+    "hook": "Znowu ta żenująca scena, ale tym razem z orkiestrą dętą.",
+    "description": "Wchodzisz po schodach do kabiny i oglądasz stamtąd: na czarno-biało, od tyłu, dwa razy szybciej, a wszyscy mają sztuczne nosy. Na małe, dawne wstydy. Z dużym bólem lepiej iść do kogoś, komu ufasz.",
+    "when": "Najlepiej, gdy głowa po nocach puszcza ci ten sam stary film.",
+    "chapters": [
+      "Ta jedna scena",
+      "Oczy w górę",
+      "Kabina",
+      "Film",
+      "Reszta widowni",
+      "Twój znak",
+      "Trzy, dwa, jeden"
+    ]
+  },
+  "hypnosis-15-in-slow-motion": {
+    "title": "W zwolnionym tempie",
+    "short": "W zwolnionym tempie",
+    "hook": "Zrób to bezbłędnie, o połowę wolniej i na leżąco.",
+    "description": "Serwis, gama, skok do wody, droga do mikrofonu. Robisz to w powietrzu gęstym jak miód, oglądasz z drugiego końca pokoju, wygładzasz miejsce, w którym się spieszysz, i pozwalasz temu nabrać prędkości.",
+    "when": "Najlepiej w wieczór przed meczem, koncertem albo występem.",
+    "chapters": [
+      "Wybierz jedno",
+      "Oczy w górę",
+      "Pół tempa",
+      "Z drugiego końca pokoju",
+      "Pełne tempo",
+      "Twój znak",
+      "Trzy, dwa, jeden"
+    ]
+  },
+  "hypnosis-15-getting-in": {
+    "title": "Wejść do wody",
+    "short": "Wejść do wody",
+    "hook": "Dość już tego stania na brzegu basenu.",
+    "description": "Jest coś, co wciąż odkładasz. Przyglądasz się, ile roboty wymaga niewchodzenie, a potem wkładasz jedną stopę, krok tak mały, że aż trochę głupi. Dziesięć minut to już pływanie.",
+    "when": "Najlepiej tuż przed formularzem, telefonem albo pierwszą stroną.",
+    "chapters": [
+      "Brzeg",
+      "Oczy w górę",
+      "Na krawędzi",
+      "Jedna stopa",
+      "Pływanie",
+      "Ręcznik",
+      "Twój znak",
+      "Trzy, dwa, jeden"
+    ]
+  },
+  "hypnosis-20-the-committee": {
+    "title": "Zebranie",
+    "short": "Zebranie",
+    "hook": "Cały dzień o tobie gadają. Wejdź i usiądź u szczytu stołu.",
+    "description": "Ktoś, kto się martwi, ktoś, kto się złości, ktoś z czerwonym długopisem. Wysłuchujesz ich po kolei, dowiadujesz się, przed czym próbują cię uchronić, i jedną osobę wysyłasz zrobić herbatę. Wtedy ktoś cichy dochodzi do głosu.",
+    "when": "Najlepiej, gdy nie dajesz sobie żadnej taryfy ulgowej.",
+    "chapters": [
+      "Przez drzwi",
+      "Oczy w górę",
+      "U szczytu stołu",
+      "Ktoś, kto się martwi",
+      "Czerwony długopis",
+      "Ktoś cichy",
+      "Głosowanie",
+      "Twój znak",
+      "Trzy, dwa, jeden"
+    ]
+  },
+  "hypnosis-20-the-longest-afternoon": {
+    "title": "Najdłuższe popołudnie",
+    "short": "Najdłuższe popołudnie",
+    "hook": "Kiedy ma się dziewięć lat, popołudnie trwa mniej więcej rok.",
+    "description": "Spowalniasz zegar, aż da się wejść między jedno tyknięcie a drugie. Jest tam wysoka trawa, mrówka, kosiarka trzy domy dalej i od wieków kwadrans po drugiej. Trochę tego czasu zabierasz ze sobą.",
+    "when": "Najlepiej, gdy wiecznie się spieszysz.",
+    "chapters": [
+      "Dziewięć lat",
+      "Oczy w górę",
+      "Zegar",
+      "Trawa",
+      "Kwadrans po drugiej",
+      "Twój znak",
+      "Trzy, dwa, jeden"
+    ]
+  },
+  "hypnosis-25-the-mender": {
+    "title": "Oddane do naprawy",
+    "short": "Oddane do naprawy",
+    "hook": "Majster zdejmuje tylną klapkę, zdmuchuje kurz i mówi: no, no.",
+    "description": "Jeszcze chodzisz, ale masz swój przebieg. On wyjmuje pośpiech, który się zaciął, popuszcza sprężynę, wyłącza stary alarm i daje po kropli oleju na każdy zawias. Potem przez jakiś czas stoisz na półce.",
+    "when": "Najlepiej, gdy zbyt długo działasz bez przerwy.",
+    "chapters": [
+      "Coś zużytego",
+      "Oczy w górę",
+      "Klapka zdjęta",
+      "Co się zacięło",
+      "Olej",
+      "Na półce",
+      "Karteczka",
+      "Twój znak",
+      "Trzy, dwa, jeden"
+    ]
+  },
+  "hypnosis-25-one-good-day": {
+    "title": "Jeden dobry dzień",
+    "short": "Jeden dobry dzień",
+    "hook": "Znajdź zwykły dobry dzień i stań w nim jeszcze raz.",
+    "description": "Schodzisz wzdłuż fotografii, aż któraś się odezwie, i wchodzisz do środka. Co masz na stopach, skąd pada światło, czym tam pachnie? To uczucie powstało w twoim własnym ciele i robisz je teraz od nowa.",
+    "when": "Najlepiej w szary dzień albo gdy nie pamiętasz, jak to jest, kiedy jest dobrze.",
+    "chapters": [
+      "Szukanie",
+      "Oczy w górę",
+      "Wzdłuż fotografii",
+      "Wejdź",
+      "W twoim ciele",
+      "Umiesz to",
+      "Twój znak",
+      "Trzy, dwa, jeden"
+    ]
+  },
+  "hypnosis-30-the-weather-at-sea": {
+    "title": "Pogoda na morzu",
+    "short": "Pogoda na morzu",
+    "hook": "Prognoza dla miejsc, których nie ma. Ostrzeżeń brak.",
+    "description": "Leżysz na dolnej koi łodzi zacumowanej na noc, a ktoś czyta komunikat o pogodzie. Ławica Świec, wiatr słaby. Mała Cisza, to samo, tylko mniej. Głos odzywa się coraz rzadziej i nikt cię nie budzi.",
+    "when": "Najlepiej w łóżku, a już zwłaszcza, gdy pada.",
+    "chapters": [
+      "Pod pokładem",
+      "Oczy w górę",
+      "Ostrzeżeń brak",
+      "Od północy",
+      "Wody środkowe",
+      "Dalej na południe",
+      "Latarnie morskie",
+      "Deszcz na pokładzie"
+    ]
+  },
+  "hypnosis-30-moving-day": {
+    "title": "Przeprowadzka",
+    "short": "Przeprowadzka",
+    "hook": "Przejdź jeszcze raz przez stare pokoje i oddaj klucz.",
+    "description": "Na koniec pracy, mieszkania albo jakiegoś okresu w życiu. Zaglądasz do każdego pokoju, także tego, w którym poszło źle, pakujesz jeden karton, a resztę zostawiasz ciężarówce. Potem idziesz ulicą, której jeszcze nie znasz.",
+    "when": "Najlepiej, gdy coś się skończyło, a ty wciąż wracasz sprawdzić.",
+    "chapters": [
+      "Kartony",
+      "Oczy w górę",
+      "Dom",
+      "Pokój po pokoju",
+      "Co zabierasz",
+      "Co zostawiasz",
+      "Ostatnie spojrzenie",
+      "Klucz",
+      "Twój znak",
+      "Trzy, dwa, jeden"
     ]
   },
   "open-yoga-nidra-chakras": {

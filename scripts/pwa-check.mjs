@@ -71,7 +71,7 @@ await run(async ({ open, check, setOffline }) => {
   await page.locator('nav a', { hasText: 'You' }).click();
   await page.locator('.kept section').nth(1).waitFor();
   const [favorites, downloads] = await page.locator('.kept section').allInnerTexts();
-  check('it is on both lists', favorites.includes('Clear Focus') && downloads.includes('Clear Focus') && downloads.includes('7.7 MB on this device'), downloads.replace(/\s+/g, ' '));
+  check('it is on both lists', favorites.includes('The Eye of the Needle') && downloads.includes('The Eye of the Needle') && downloads.includes('5.8 MB on this device'), downloads.replace(/\s+/g, ' '));
 
   // Without a connection: everything of the app, the download from any place in it, and the timer.
   await setOffline(page, true);
@@ -79,14 +79,14 @@ await run(async ({ open, check, setOffline }) => {
   await page.locator('.stage.live').waitFor({ timeout: 5000 });
   check('offline reload renders the app, bed included', (await page.locator('.go .start').innerText()).trim() === 'Start');
   const away = await page.locator('.list li > :first-child').evaluateAll((rows) => rows.map((row) => [row.querySelector('b').textContent, row.className]));
-  check('what is not here is dimmed', away.every(([name, className]) => (className === 'away') === (name !== 'Clear Focus')), JSON.stringify(away));
-  await page.locator('.list button', { hasText: 'Clear Focus' }).click();
+  check('what is not here is dimmed', away.every(([name, className]) => (className === 'away') === (name !== 'The Eye of the Needle')), JSON.stringify(away));
+  await page.locator('.list button', { hasText: 'The Eye of the Needle' }).click();
   await page.locator('.player[open]').waitFor();
   await playing(page);
-  await page.locator('.chapter-btn', { hasText: 'Return' }).click();
+  await page.locator('.chapter-btn', { hasText: 'Three, two, one' }).click();
   await page.waitForTimeout(1500);
   const far = await page.locator('.player-times .clock').first().innerText();
-  check('a download plays offline, from anywhere in it', /^7:2[5-9]$/.test(far), far);
+  check('a download plays offline, from anywhere in it', /^7:(1[89]|2[0-3])$/.test(far), far);
   await page.locator('.player-close').click();
   await page.locator('.mini-icon').click();
   await page.locator('.list button', { hasText: 'Turn It Down' }).click();

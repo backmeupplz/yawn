@@ -20,7 +20,6 @@ const SYNTH = path.join(CACHE, 'synth');
 const MEDIA = path.join(ROOT, 'media');
 const CATALOGUE = path.join(ROOT, 'catalogue/sessions.json');
 const MODEL = 'eleven_v4';
-const ADDED = '2026-12-23';
 const VOICE_LUFS = -20;
 const BED_LUFS = { nsdr: -41, meditation: -41, hypnosis: -41, rain: -42, ocean: -42 };
 // eleven_v4 has no speed setting and reads at the pace of an audiobook. Every thought is slowed down to the same pace
@@ -276,7 +275,7 @@ async function record(session) {
 
   return {
     id: session.id, pillar: session.pillar, duration: target, sleep: !!session.sleep, source: 'yawn', voice: voice.name, ai: true,
-    model: MODEL, language: 'en', added: ADDED, audio: { file: name, bytes: fs.statSync(path.join(MEDIA, name)).size, sha256 }, chapters: chapterTimes, license: null,
+    model: MODEL, language: 'en', added: '', audio: { file: name, bytes: fs.statSync(path.join(MEDIA, name)).size, sha256 }, chapters: chapterTimes, license: null,
   };
 }
 
@@ -293,6 +292,8 @@ if (flag('dry')) {
     const entry = await record(session);
     const list = JSON.parse(fs.readFileSync(CATALOGUE, 'utf8'));
     const i = list.findIndex((s) => s.id === entry.id);
+    // Another take of the same reading is not a new session; one read by a newer model is.
+    entry.added = list[i]?.model === MODEL ? list[i].added : new Date().toLocaleDateString('sv');
     list.splice(i < 0 ? list.findLastIndex((s) => s.source === 'yawn') + 1 : i, i < 0 ? 0 : 1, entry);
     fs.writeFileSync(CATALOGUE, `${JSON.stringify(list, null, 2)}\n`);
   }

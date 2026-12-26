@@ -53,23 +53,24 @@
     "duration": 480,
     "sleep": false,
     "source": "yawn",
-    "voice": "George",
+    "voice": "Theo",
     "ai": true,
-    "model": "eleven_multilingual_v2",
+    "model": "eleven_v4",
     "language": "en",
-    "added": "2026-12-21",
+    "added": "2026-12-25",
     "audio": {
-      "file": "yawn-clear-focus-8.c692e2c0.mp3",
-      "bytes": 7680933,
-      "sha256": "c692e2c0a2976bf329dfb1f72a1fcca05a1e838d37ad4369d7238435625c40e0"
+      "file": "yawn-clear-focus-8.a2094341.m4a",
+      "bytes": 5844429,
+      "sha256": "a2094341364b78077670560b304df34cc80661ce4f29de94b01a7c24070a7e28"
     },
     "chapters": [
       0,
-      46,
-      142,
-      195,
-      367,
-      444
+      41,
+      130,
+      221,
+      303,
+      407,
+      438
     ],
     "license": null
   },
@@ -153,15 +154,15 @@
     "duration": 60,
     "sleep": false,
     "source": "yawn",
-    "voice": "George",
+    "voice": "Rowan",
     "ai": true,
-    "model": "eleven_multilingual_v2",
+    "model": "eleven_v4",
     "language": "en",
-    "added": "2026-12-21",
+    "added": "2026-12-25",
     "audio": {
-      "file": "yawn-one-minute-pause.166e28b8.mp3",
-      "bytes": 960989,
-      "sha256": "166e28b8225bbeadcba4313f3736ab2f81b6090d256fd7cf7f2b117ed88e33fd"
+      "file": "yawn-one-minute-pause.3f40b865.m4a",
+      "bytes": 731959,
+      "sha256": "3f40b865c2b25b7cf86b2c3519f78dd7e3e3f81c6a94615f953bb7a45625217b"
     },
     "chapters": [
       0
@@ -174,20 +175,20 @@
     "duration": 180,
     "sleep": false,
     "source": "yawn",
-    "voice": "Serena",
+    "voice": "Rainbird",
     "ai": true,
-    "model": "eleven_multilingual_v2",
+    "model": "eleven_v4",
     "language": "en",
-    "added": "2026-12-21",
+    "added": "2026-12-25",
     "audio": {
-      "file": "yawn-three-minute-breathing-space.5c65e18c.mp3",
-      "bytes": 2881103,
-      "sha256": "5c65e18c44dcd7ca5831e417513b234ae751a443c149ea97c64b27064a75440e"
+      "file": "yawn-three-minute-breathing-space.45bebcf8.m4a",
+      "bytes": 2192671,
+      "sha256": "45bebcf8da6a0fbc7b9846bb778c29b32af46724f145e2be00686b66aadaeba6"
     },
     "chapters": [
       0,
-      42,
-      127
+      53,
+      139
     ],
     "license": null
   },
@@ -197,21 +198,21 @@
     "duration": 240,
     "sleep": false,
     "source": "yawn",
-    "voice": "Serena",
+    "voice": "Charlotte",
     "ai": true,
-    "model": "eleven_multilingual_v2",
+    "model": "eleven_v4",
     "language": "en",
-    "added": "2026-12-21",
+    "added": "2026-12-25",
     "audio": {
-      "file": "yawn-four-minute-body-scan.3e0f7180.mp3",
-      "bytes": 3841149,
-      "sha256": "3e0f71805cf13718a7ea9bfa47d20273be70ecb477e66f4655d29d4e4e77040e"
+      "file": "yawn-four-minute-body-scan.c088699e.m4a",
+      "bytes": 2923005,
+      "sha256": "c088699e50b87a410e88ad025ab68387f7bba9868f4454f696c840d2ff3fd9c4"
     },
     "chapters": [
       0,
-      31,
-      124,
-      210
+      45,
+      115,
+      205
     ],
     "license": null
   },
@@ -246,22 +247,23 @@
     "duration": 360,
     "sleep": false,
     "source": "yawn",
-    "voice": "Serena",
+    "voice": "Renee",
     "ai": true,
-    "model": "eleven_multilingual_v2",
+    "model": "eleven_v4",
     "language": "en",
-    "added": "2026-12-21",
+    "added": "2026-12-25",
     "audio": {
-      "file": "yawn-six-minute-reset.cb14de9f.mp3",
-      "bytes": 5761250,
-      "sha256": "cb14de9faed5b2f13f997acae76ed0a700c97587d852c467c23fdb3787fbe7fe"
+      "file": "yawn-six-minute-reset.b0a9c930.m4a",
+      "bytes": 4383720,
+      "sha256": "b0a9c93049e80be864b0c64dc8f9597f94355a9861a4853ce2d57a52ea1db65c"
     },
     "chapters": [
       0,
-      99,
-      195,
-      248,
-      303
+      43,
+      126,
+      189,
+      278,
+      329
     ],
     "license": null
   },
@@ -295,21 +297,21 @@
     "duration": 540,
     "sleep": false,
     "source": "yawn",
-    "voice": "Serena",
+    "voice": "Rowan",
     "ai": true,
-    "model": "eleven_multilingual_v2",
+    "model": "eleven_v4",
     "language": "en",
-    "added": "2026-12-21",
+    "added": "2026-12-25",
     "audio": {
-      "file": "yawn-nine-minute-reset.c62b25a0.mp3",
-      "bytes": 8640989,
-      "sha256": "c62b25a0123d46e9fe48833bc44912eb7d8fd3b3822abe72104dc425c3eeed06"
+      "file": "yawn-nine-minute-reset.52b148ca.m4a",
+      "bytes": 6574763,
+      "sha256": "52b148ca91d96f59b2402eece52b9d29f47dd616044f377010ac31a10bfe6353"
     },
     "chapters": [
       0,
-      92,
-      311,
-      500
+      70,
+      287,
+      489
     ],
     "license": null
   },
@@ -319,21 +321,22 @@
     "duration": 720,
     "sleep": false,
     "source": "yawn",
-    "voice": "Lily",
+    "voice": "Rainbird",
     "ai": true,
-    "model": "eleven_multilingual_v2",
+    "model": "eleven_v4",
     "language": "en",
-    "added": "2026-12-21",
+    "added": "2026-12-25",
     "audio": {
-      "file": "yawn-twelve-minute-open-awareness.ec8cb4f3.mp3",
-      "bytes": 11521155,
-      "sha256": "ec8cb4f3fdfe677f0d8b425f081afea2c09b070322d72fe597479d2f57c17e34"
+      "file": "yawn-twelve-minute-open-awareness.3986e3ff.m4a",
+      "bytes": 8765781,
+      "sha256": "3986e3ffb7600ae4aed3660f88e4f81e2472c13c12b55b89e3f21bb0596279d4"
     },
     "chapters": [
       0,
-      105,
-      257,
-      639
+      86,
+      253,
+      424,
+      661
     ],
     "license": null
   },
@@ -775,6 +778,1241 @@
       571,
       805,
       1099
+    ],
+    "license": null
+  },
+  {
+    "id": "nsdr-2-the-floor",
+    "pillar": "nsdr",
+    "duration": 120,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Rowan",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "nsdr-2-the-floor.606515f4.m4a",
+      "bytes": 1462310,
+      "sha256": "606515f4bf0e366388e685c8a7470e4048d57c167b1edc19ed2728d7e4492157"
+    },
+    "chapters": [
+      0,
+      32,
+      104
+    ],
+    "license": null
+  },
+  {
+    "id": "nsdr-2-five-sighs",
+    "pillar": "nsdr",
+    "duration": 120,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Renee",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "nsdr-2-five-sighs.d00793ce.m4a",
+      "bytes": 1462311,
+      "sha256": "d00793ce8e8f212f63153fe8a809f5a21e197b70c615c22bd8bc0353e7cf58f2"
+    },
+    "chapters": [
+      0,
+      48,
+      85
+    ],
+    "license": null
+  },
+  {
+    "id": "nsdr-5-muddy-water",
+    "pillar": "nsdr",
+    "duration": 300,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Charlotte",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "nsdr-5-muddy-water.417807e5.m4a",
+      "bytes": 3653354,
+      "sha256": "417807e5738415ca6ae78be19807c8be755f65e0a828c5fc76b9cfa2e5b8f378"
+    },
+    "chapters": [
+      0,
+      42,
+      124,
+      179,
+      259
+    ],
+    "license": null
+  },
+  {
+    "id": "nsdr-5-the-hammock",
+    "pillar": "nsdr",
+    "duration": 300,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Rowan",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "nsdr-5-the-hammock.6dcefc83.m4a",
+      "bytes": 3653366,
+      "sha256": "6dcefc83596a2f271cac34bcb3d1ab16603206ec7198ff2236b040ec9a0ed1b4"
+    },
+    "chapters": [
+      0,
+      40,
+      156,
+      209,
+      261
+    ],
+    "license": null
+  },
+  {
+    "id": "nsdr-7-set-down",
+    "pillar": "nsdr",
+    "duration": 420,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Theo",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "nsdr-7-set-down.f5bec82c.m4a",
+      "bytes": 5114059,
+      "sha256": "f5bec82c0fd13fc04cd13a88906d623376c71b2b8360e3cf90dd175368a828d1"
+    },
+    "chapters": [
+      0,
+      44,
+      106,
+      167,
+      209,
+      271,
+      379
+    ],
+    "license": null
+  },
+  {
+    "id": "nsdr-7-the-long-bath",
+    "pillar": "nsdr",
+    "duration": 420,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Rainbird",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "nsdr-7-the-long-bath.41c07271.m4a",
+      "bytes": 5114064,
+      "sha256": "41c072712d388d14622fff433627973ffdcb82b9be2b96757139f20359199989"
+    },
+    "chapters": [
+      0,
+      54,
+      188,
+      318,
+      386
+    ],
+    "license": null
+  },
+  {
+    "id": "nsdr-10-snowed-in",
+    "pillar": "nsdr",
+    "duration": 600,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Theo",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "nsdr-10-snowed-in.652c9d7d.m4a",
+      "bytes": 7305113,
+      "sha256": "652c9d7df4ab702e70efd3e08d177bde6ca75f3a4cb254b9bfc73053f06cb7bf"
+    },
+    "chapters": [
+      0,
+      87,
+      287,
+      530
+    ],
+    "license": null
+  },
+  {
+    "id": "nsdr-10-the-old-dog",
+    "pillar": "nsdr",
+    "duration": 600,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Charlotte",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "nsdr-10-the-old-dog.51d62398.m4a",
+      "bytes": 7305115,
+      "sha256": "51d6239822e21b3e62c704b4acde62015152d0edde70c343e4d125ef3728e8bf"
+    },
+    "chapters": [
+      0,
+      90,
+      277,
+      546
+    ],
+    "license": null
+  },
+  {
+    "id": "nsdr-15-drawn-around",
+    "pillar": "nsdr",
+    "duration": 900,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Charlotte",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "nsdr-15-drawn-around.e403358b.m4a",
+      "bytes": 10956822,
+      "sha256": "e403358b4a560e69838f75f52d7e232edbfc4ae7a501f04c49a9f6158c7f4478"
+    },
+    "chapters": [
+      0,
+      91,
+      410,
+      528,
+      836
+    ],
+    "license": null
+  },
+  {
+    "id": "nsdr-15-after-the-bell",
+    "pillar": "nsdr",
+    "duration": 900,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Theo",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "nsdr-15-after-the-bell.27d75f0d.m4a",
+      "bytes": 10956884,
+      "sha256": "27d75f0dce666e4e26ceec37f3ba91672624d77c76f28d1dc2d7f4873291cd4f"
+    },
+    "chapters": [
+      0,
+      89,
+      351,
+      559,
+      831
+    ],
+    "license": null
+  },
+  {
+    "id": "nsdr-20-the-fallen-tree",
+    "pillar": "nsdr",
+    "duration": 1200,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Rowan",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "nsdr-20-the-fallen-tree.aeda3bf9.m4a",
+      "bytes": 14608635,
+      "sha256": "aeda3bf93a27a0f1fa87b78464811d7e3f8e1e35a74f54fd6a8e6d5a03d8500d"
+    },
+    "chapters": [
+      0,
+      102,
+      234,
+      372,
+      555,
+      1117
+    ],
+    "license": null
+  },
+  {
+    "id": "nsdr-20-sheets-on-the-line",
+    "pillar": "nsdr",
+    "duration": 1200,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Rainbird",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "nsdr-20-sheets-on-the-line.b7394900.m4a",
+      "bytes": 14608614,
+      "sha256": "b7394900b40f9ad65bd8cc61a6dbca47aba1a34ab632bdc7f280fea5838f8568"
+    },
+    "chapters": [
+      0,
+      99,
+      209,
+      335,
+      564,
+      1140
+    ],
+    "license": null
+  },
+  {
+    "id": "nsdr-25-slow-dive",
+    "pillar": "nsdr",
+    "duration": 1500,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Theo",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "nsdr-25-slow-dive.1cff4693.m4a",
+      "bytes": 18260215,
+      "sha256": "1cff4693b417dbfa3291646e35286c120415c6a5ea53976d7465ed24ad806db2"
+    },
+    "chapters": [
+      0,
+      108,
+      288,
+      538,
+      942,
+      1393
+    ],
+    "license": null
+  },
+  {
+    "id": "nsdr-25-three-times-round",
+    "pillar": "nsdr",
+    "duration": 1500,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Renee",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "nsdr-25-three-times-round.2db7541c.m4a",
+      "bytes": 18260379,
+      "sha256": "2db7541c42f7ad8a6245ca60ecc506673b6b4a29f90925c6710e791a8926d35a"
+    },
+    "chapters": [
+      0,
+      173,
+      625,
+      845,
+      1120,
+      1430
+    ],
+    "license": null
+  },
+  {
+    "id": "nsdr-30-winter-bees",
+    "pillar": "nsdr",
+    "duration": 1800,
+    "sleep": true,
+    "source": "yawn",
+    "voice": "Rainbird",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "nsdr-30-winter-bees.c95d795c.m4a",
+      "bytes": 21912110,
+      "sha256": "c95d795c3f8d6f4f2ce133bd562b8d4b4f4ffaf89236923817977de5a8450b4d"
+    },
+    "chapters": [
+      0,
+      87,
+      247,
+      449,
+      622,
+      1003
+    ],
+    "license": null
+  },
+  {
+    "id": "nsdr-30-the-ghost-light",
+    "pillar": "nsdr",
+    "duration": 1800,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Rowan",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "nsdr-30-the-ghost-light.130843b7.m4a",
+      "bytes": 21912090,
+      "sha256": "130843b7699688c8c44139bc1f70a88edba9b2b70ca208b8fc89d21c60cab7fb"
+    },
+    "chapters": [
+      0,
+      105,
+      312,
+      517,
+      690,
+      1222,
+      1697
+    ],
+    "license": null
+  },
+  {
+    "id": "meditation-2-until-the-kettle-boils",
+    "pillar": "meditation",
+    "duration": 120,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Theo",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "meditation-2-until-the-kettle-boils.44e76201.m4a",
+      "bytes": 1462323,
+      "sha256": "44e76201f292ea7153ed5766e04a3f7e3a97b5d54336ace437baad463073d81a"
+    },
+    "chapters": [
+      0,
+      32,
+      77
+    ],
+    "license": null
+  },
+  {
+    "id": "meditation-2-a-bit-of-sky",
+    "pillar": "meditation",
+    "duration": 120,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Charlotte",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "meditation-2-a-bit-of-sky.1425b850.m4a",
+      "bytes": 1462313,
+      "sha256": "1425b8505f264635cd6fb2403ca4783b581cf5691625db5aab9db1e3abc77c15"
+    },
+    "chapters": [
+      0,
+      36,
+      100
+    ],
+    "license": null
+  },
+  {
+    "id": "meditation-5-one-orange",
+    "pillar": "meditation",
+    "duration": 300,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Rowan",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "meditation-5-one-orange.014380ec.m4a",
+      "bytes": 3653365,
+      "sha256": "014380eca38555103d3b42401167c9f19c5ce4ad939fe5049d5eecc1766fa2e5"
+    },
+    "chapters": [
+      0,
+      57,
+      123,
+      224,
+      276
+    ],
+    "license": null
+  },
+  {
+    "id": "meditation-5-between-stops",
+    "pillar": "meditation",
+    "duration": 300,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Renee",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "meditation-5-between-stops.8c3cb261.m4a",
+      "bytes": 3653344,
+      "sha256": "8c3cb26140d4a36338f4ae1df298dbabf160f8836528d530aebc668fcedc437f"
+    },
+    "chapters": [
+      0,
+      42,
+      110,
+      199,
+      266
+    ],
+    "license": null
+  },
+  {
+    "id": "meditation-7-dont-scratch",
+    "pillar": "meditation",
+    "duration": 420,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Charlotte",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "meditation-7-dont-scratch.900d4114.m4a",
+      "bytes": 5114066,
+      "sha256": "900d41140e2669ba0e04a1e46c38f98e8ec09de7b4940bc5cf2db90aded16335"
+    },
+    "chapters": [
+      0,
+      57,
+      169,
+      283,
+      383
+    ],
+    "license": null
+  },
+  {
+    "id": "meditation-7-the-washing-up",
+    "pillar": "meditation",
+    "duration": 420,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Rowan",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "meditation-7-the-washing-up.78cccb1b.m4a",
+      "bytes": 5114029,
+      "sha256": "78cccb1bdf83e6b62ed1f9a8b39ddf836a07ee81d818ab8d74996a0a05cae609"
+    },
+    "chapters": [
+      0,
+      55,
+      137,
+      280,
+      378
+    ],
+    "license": null
+  },
+  {
+    "id": "meditation-10-dont-feed-the-fire",
+    "pillar": "meditation",
+    "duration": 600,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Theo",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "meditation-10-dont-feed-the-fire.c9b0fd1d.m4a",
+      "bytes": 7305113,
+      "sha256": "c9b0fd1d932fd3ef76e8a328e4962b46d12df87aed1a2302e84bef426af8c669"
+    },
+    "chapters": [
+      0,
+      108,
+      349,
+      544
+    ],
+    "license": null
+  },
+  {
+    "id": "meditation-10-the-shirt-on-your-back",
+    "pillar": "meditation",
+    "duration": 600,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Rainbird",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "meditation-10-the-shirt-on-your-back.fe9f9f62.m4a",
+      "bytes": 7305114,
+      "sha256": "fe9f9f6299ffcb4661eb635be191a37a5e4321a541afbb1d56c483b5810c5782"
+    },
+    "chapters": [
+      0,
+      75,
+      164,
+      277,
+      375,
+      551
+    ],
+    "license": null
+  },
+  {
+    "id": "meditation-15-the-porch",
+    "pillar": "meditation",
+    "duration": 900,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Renee",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "meditation-15-the-porch.3d03f0f6.m4a",
+      "bytes": 10956831,
+      "sha256": "3d03f0f674dd56986af6cbcb508964d5e4f1930966d76435749c5173050e0b82"
+    },
+    "chapters": [
+      0,
+      66,
+      190,
+      398,
+      706,
+      846
+    ],
+    "license": null
+  },
+  {
+    "id": "meditation-15-up-close",
+    "pillar": "meditation",
+    "duration": 900,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Rainbird",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "meditation-15-up-close.9fd45886.m4a",
+      "bytes": 10956818,
+      "sha256": "9fd45886645ce1a1aace40ec4115b74dd3d2407285864e23ccc2939d5784b312"
+    },
+    "chapters": [
+      0,
+      73,
+      244,
+      422,
+      555,
+      808
+    ],
+    "license": null
+  },
+  {
+    "id": "meditation-20-the-bench",
+    "pillar": "meditation",
+    "duration": 1200,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Theo",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "meditation-20-the-bench.27a9861e.m4a",
+      "bytes": 14608557,
+      "sha256": "27a9861e1114f40ebe19c6879b24b78de200f9f3ff2c18ada7a1525473f0f9e5"
+    },
+    "chapters": [
+      0,
+      102,
+      304,
+      555,
+      1134
+    ],
+    "license": null
+  },
+  {
+    "id": "meditation-20-backwards-through-the-day",
+    "pillar": "meditation",
+    "duration": 1200,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Charlotte",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "meditation-20-backwards-through-the-day.9fe69a72.m4a",
+      "bytes": 14608609,
+      "sha256": "9fe69a7281ead3adc5a403654d50614889695360ebbb5dbac708d6b2f1747e26"
+    },
+    "chapters": [
+      0,
+      95,
+      270,
+      539,
+      784,
+      1045
+    ],
+    "license": null
+  },
+  {
+    "id": "meditation-25-old-light",
+    "pillar": "meditation",
+    "duration": 1500,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Rowan",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "meditation-25-old-light.6ebc53e7.m4a",
+      "bytes": 18260335,
+      "sha256": "6ebc53e7b0cad6a0e416058577d79f500216e5b28df9577d84957abe1bd4c1cd"
+    },
+    "chapters": [
+      0,
+      136,
+      286,
+      531,
+      874,
+      1166,
+      1433
+    ],
+    "license": null
+  },
+  {
+    "id": "meditation-25-whos-asking",
+    "pillar": "meditation",
+    "duration": 1500,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Renee",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "meditation-25-whos-asking.8acf9344.m4a",
+      "bytes": 18260352,
+      "sha256": "8acf9344bc8a8df58ba19b06eaca7867d0227d59f46c321a7b8f5653542ccd96"
+    },
+    "chapters": [
+      0,
+      84,
+      358,
+      695,
+      1030,
+      1436
+    ],
+    "license": null
+  },
+  {
+    "id": "meditation-30-not-much",
+    "pillar": "meditation",
+    "duration": 1800,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Charlotte",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "meditation-30-not-much.7adcc85a.m4a",
+      "bytes": 21911987,
+      "sha256": "7adcc85a27b5f21323ca779866095675bc057722f82bc044a6abdd11597f810b"
+    },
+    "chapters": [
+      0,
+      238,
+      620,
+      1272,
+      1681
+    ],
+    "license": null
+  },
+  {
+    "id": "meditation-30-one-stitch",
+    "pillar": "meditation",
+    "duration": 1800,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Renee",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "meditation-30-one-stitch.41f334d1.m4a",
+      "bytes": 21912061,
+      "sha256": "41f334d1357884733e36cc8a5fa324d5feba56370b0c5425946c8c55e9f88898"
+    },
+    "chapters": [
+      0,
+      122,
+      400,
+      694,
+      957,
+      1510,
+      1740
+    ],
+    "license": null
+  },
+  {
+    "id": "hypnosis-2-dont-send-it-yet",
+    "pillar": "hypnosis",
+    "duration": 120,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Rainbird",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "hypnosis-2-dont-send-it-yet.fedb4df4.m4a",
+      "bytes": 1462320,
+      "sha256": "fedb4df450c070885c53086717147159002f23f83edfb7c7cdd22b114131ca4a"
+    },
+    "chapters": [
+      0,
+      49,
+      89
+    ],
+    "license": null
+  },
+  {
+    "id": "hypnosis-2-warm-hands",
+    "pillar": "hypnosis",
+    "duration": 120,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Rowan",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "hypnosis-2-warm-hands.565b87ea.m4a",
+      "bytes": 1462311,
+      "sha256": "565b87ea9012ed4de4c8431de83dfd7bd27b17d53d50e1b3ba0dc1beb40a1948"
+    },
+    "chapters": [
+      0,
+      30,
+      88
+    ],
+    "license": null
+  },
+  {
+    "id": "hypnosis-5-not-right-now",
+    "pillar": "hypnosis",
+    "duration": 300,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Theo",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "hypnosis-5-not-right-now.c1fd5cdf.m4a",
+      "bytes": 3653368,
+      "sha256": "c1fd5cdfe3a746ccf0533f8e29f7e1a0cd0260ae4bdc443c4b6fa98ed2387b3d"
+    },
+    "chapters": [
+      0,
+      35,
+      76,
+      212,
+      267
+    ],
+    "license": null
+  },
+  {
+    "id": "hypnosis-5-second-wind",
+    "pillar": "hypnosis",
+    "duration": 300,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Renee",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "hypnosis-5-second-wind.16a56091.m4a",
+      "bytes": 3653366,
+      "sha256": "16a56091dba3239b28baca58c2765ab31ce8188065de27ff8cc4e0e17c06b439"
+    },
+    "chapters": [
+      0,
+      37,
+      80,
+      206,
+      256
+    ],
+    "license": null
+  },
+  {
+    "id": "hypnosis-7-the-snow-glove",
+    "pillar": "hypnosis",
+    "duration": 420,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Rainbird",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "hypnosis-7-the-snow-glove.6ff8d655.m4a",
+      "bytes": 5114065,
+      "sha256": "6ff8d6552f753fa6c59d4bd9e5f34facdec17fdf611887716d231ae01c89bbf1"
+    },
+    "chapters": [
+      0,
+      44,
+      92,
+      215,
+      357,
+      386
+    ],
+    "license": null
+  },
+  {
+    "id": "hypnosis-7-the-coin",
+    "pillar": "hypnosis",
+    "duration": 420,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Theo",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "hypnosis-7-the-coin.d4b45f85.m4a",
+      "bytes": 5114059,
+      "sha256": "d4b45f857441d0cd6952fb0cdcbb6c6e55c81de5db9693ef6bc8e84a3da7780f"
+    },
+    "chapters": [
+      0,
+      45,
+      139,
+      214,
+      297,
+      382
+    ],
+    "license": null
+  },
+  {
+    "id": "hypnosis-10-made-to-measure",
+    "pillar": "hypnosis",
+    "duration": 600,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Theo",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "hypnosis-10-made-to-measure.cbdb691e.m4a",
+      "bytes": 7305119,
+      "sha256": "cbdb691ebaeaff0040461fa1f0be1ff0a48f06090dc0313e7f310eb419d06a9b"
+    },
+    "chapters": [
+      0,
+      47,
+      136,
+      224,
+      358,
+      505,
+      561
+    ],
+    "license": null
+  },
+  {
+    "id": "hypnosis-10-the-projection-booth",
+    "pillar": "hypnosis",
+    "duration": 600,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Rowan",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "hypnosis-10-the-projection-booth.e98c9ae3.m4a",
+      "bytes": 7305124,
+      "sha256": "e98c9ae3fbdb8576a0ad5513e5a2ae4c885518addfaac73fb190120ffab8b764"
+    },
+    "chapters": [
+      0,
+      56,
+      142,
+      218,
+      446,
+      528,
+      562
+    ],
+    "license": null
+  },
+  {
+    "id": "hypnosis-15-in-slow-motion",
+    "pillar": "hypnosis",
+    "duration": 900,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Rowan",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "hypnosis-15-in-slow-motion.34f14a7b.m4a",
+      "bytes": 10956884,
+      "sha256": "34f14a7b729c2329058d889e5aa491ea7e7d343f246df4dbd01b4090233035b6"
+    },
+    "chapters": [
+      0,
+      80,
+      179,
+      415,
+      566,
+      770,
+      855
+    ],
+    "license": null
+  },
+  {
+    "id": "hypnosis-15-getting-in",
+    "pillar": "hypnosis",
+    "duration": 900,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Rainbird",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "hypnosis-15-getting-in.f3cb2151.m4a",
+      "bytes": 10956880,
+      "sha256": "f3cb2151b930ade63f6450ef0d0bf1c1302559c6ccde9e428fcf6b5f3e254b2f"
+    },
+    "chapters": [
+      0,
+      63,
+      179,
+      300,
+      454,
+      685,
+      797,
+      858
+    ],
+    "license": null
+  },
+  {
+    "id": "hypnosis-20-the-committee",
+    "pillar": "hypnosis",
+    "duration": 1200,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Charlotte",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "hypnosis-20-the-committee.1afb2cd1.m4a",
+      "bytes": 14608609,
+      "sha256": "1afb2cd12b4756b511ee013acafe5a85b4bd7c581a2c1c8acc29404908b4de6e"
+    },
+    "chapters": [
+      0,
+      63,
+      168,
+      285,
+      388,
+      626,
+      828,
+      1090,
+      1153
+    ],
+    "license": null
+  },
+  {
+    "id": "hypnosis-20-the-longest-afternoon",
+    "pillar": "hypnosis",
+    "duration": 1200,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Renee",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "hypnosis-20-the-longest-afternoon.46ce9f86.m4a",
+      "bytes": 14608641,
+      "sha256": "46ce9f86db71e02a78a8b2d486d07fe3c3d3f17364d0b6b8d751e8cfd2fabc77"
+    },
+    "chapters": [
+      0,
+      51,
+      105,
+      218,
+      541,
+      986,
+      1148
+    ],
+    "license": null
+  },
+  {
+    "id": "hypnosis-25-the-mender",
+    "pillar": "hypnosis",
+    "duration": 1500,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Theo",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "hypnosis-25-the-mender.23cf6b81.m4a",
+      "bytes": 18260396,
+      "sha256": "23cf6b8189ae3ff6a1c6a58ae12813f9641a6ff96b9f59e9e9d37a1ec049e059"
+    },
+    "chapters": [
+      0,
+      82,
+      209,
+      368,
+      652,
+      918,
+      1255,
+      1379,
+      1451
+    ],
+    "license": null
+  },
+  {
+    "id": "hypnosis-25-one-good-day",
+    "pillar": "hypnosis",
+    "duration": 1500,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Renee",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "hypnosis-25-one-good-day.24b75449.m4a",
+      "bytes": 18260398,
+      "sha256": "24b754497eee42eb1b690d138b1a9b208af9a43eb7d6ebb364516c62f7d2696c"
+    },
+    "chapters": [
+      0,
+      86,
+      148,
+      325,
+      627,
+      1034,
+      1312,
+      1453
+    ],
+    "license": null
+  },
+  {
+    "id": "hypnosis-30-the-weather-at-sea",
+    "pillar": "hypnosis",
+    "duration": 1800,
+    "sleep": true,
+    "source": "yawn",
+    "voice": "Theo",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "hypnosis-30-the-weather-at-sea.2e062d09.m4a",
+      "bytes": 21911997,
+      "sha256": "2e062d09e5fbb61bf931dcb811d615a621440b53552f11b6e7e123aae50760f5"
+    },
+    "chapters": [
+      0,
+      80,
+      182,
+      230,
+      416,
+      656,
+      929,
+      1171
+    ],
+    "license": null
+  },
+  {
+    "id": "hypnosis-30-moving-day",
+    "pillar": "hypnosis",
+    "duration": 1800,
+    "sleep": false,
+    "source": "yawn",
+    "voice": "Charlotte",
+    "ai": true,
+    "model": "eleven_v4",
+    "language": "en",
+    "added": "2026-12-25",
+    "audio": {
+      "file": "hypnosis-30-moving-day.7e00406d.m4a",
+      "bytes": 21912133,
+      "sha256": "7e00406d091bb05ba46bb0db8445f9f0eb0ea86bf563a55d78f004f5c7622978"
+    },
+    "chapters": [
+      0,
+      79,
+      197,
+      301,
+      627,
+      877,
+      1102,
+      1448,
+      1667,
+      1752
     ],
     "license": null
   },

@@ -26,18 +26,19 @@
     ]
   },
   "yawn-clear-focus-8": {
-    "title": "Mente clara",
-    "short": "Mente clara",
-    "hook": "Concentração tranquila, e um próximo passo bem claro.",
-    "description": "Uma sessão de auto-hipnose inspirada em Spiegel, para a concentração. Olha para cima, deixa os olhos fecharem-se, flutua por um momento, e depois usa um ecrã dividido para pôr de lado as distrações e imaginar o próximo pequeno passo.",
-    "when": "Ideal antes de um trabalho exigente, ou quando a atenção anda dispersa.",
+    "title": "O buraco da agulha",
+    "short": "O buraco da agulha",
+    "hook": "Nove pontas soltas, um buraquinho.",
+    "description": "Torces tudo o que puxa por ti até ser uma só linha, e passa-la sem empurrar. Do outro lado está o teu trabalho, um ponto de cada vez, e um pequeno gesto dos dedos para quando a linha se escapar.",
+    "when": "Ideal antes de algo que precise de ti por inteiro.",
     "chapters": [
-      "Chegar",
-      "Indução com o olhar",
-      "Abrir espaço",
-      "O ecrã dividido",
+      "Pontas soltas",
+      "Olhos para cima",
+      "Torcer a linha",
+      "A agulha",
+      "Uma costura",
       "O teu sinal",
-      "Regressar"
+      "Três, dois, um"
     ]
   },
   "yawn-two-minute-reset": {
@@ -82,38 +83,38 @@
     ]
   },
   "yawn-one-minute-pause": {
-    "title": "Pausa de 1 minuto",
-    "short": "Pausa de 1 minuto",
-    "hook": "Um minuto para chegar, aí mesmo onde estás.",
-    "description": "Um só minuto de respiração e atenção, para o espaço entre uma coisa e outra. De olhos abertos ou fechados, à secretária, no comboio, ou mesmo antes de entrar numa sala.",
-    "when": "Ideal entre tarefas, ou antes de uma reunião.",
+    "title": "Na soleira da porta",
+    "short": "Na soleira da porta",
+    "hook": "Para antes de passares.",
+    "description": "Um minuto com a mão na ombreira. Deixas o que estavas a fazer na sala de onde vens, e fazes uma respiração que ninguém te pediu.",
+    "when": "Ideal antes de uma reunião, ou antes de abrires a porta da tua própria casa.",
     "chapters": [
-      "Chegar"
+      "Na soleira da porta"
     ]
   },
   "yawn-three-minute-breathing-space": {
-    "title": "3 minutos para respirar",
-    "short": "Espaço para respirar",
-    "hook": "Três minutos para sair do piloto automático e voltar à sala.",
-    "description": "Um breve espaço para respirar, em três movimentos: reparar no que está aqui, juntar a atenção na respiração, e voltar a abrir. Não é precisa nenhuma postura especial.",
-    "when": "Ideal a meio da manhã ou da tarde, na cadeira ou de pé.",
+    "title": "Entre duas canções",
+    "short": "Entre duas canções",
+    "hook": "Uma já se apagou, e a seguinte ainda não começou.",
+    "description": "Deixas ir a última nota do que estavas a fazer, ficas umas respirações no intervalo, e decides com que volume queres o que vem a seguir.",
+    "when": "Ideal entre duas tarefas, de olhos abertos ou fechados.",
     "chapters": [
-      "Reparar",
-      "Respirar",
-      "Abrir"
+      "A última nota",
+      "O intervalo",
+      "A canção seguinte"
     ]
   },
   "yawn-four-minute-body-scan": {
-    "title": "Body scan de 4 minutos",
-    "short": "Body scan",
-    "hook": "Uma volta breve e completa ao corpo, para uma pausa na horizontal.",
-    "description": "Quatro minutos de atenção guiada pelo corpo, ao estilo do NSDR: uma volta lenta dos pés ao rosto, com a respiração suave, para recuperar depressa quando dá para deitar ou reclinar.",
-    "when": "Ideal quando podes deitar-te uns minutos, ou reclinar-te numa cadeira.",
+    "title": "O gato",
+    "short": "O gato",
+    "hook": "Não te mexas. Vem aí um gato a subir.",
+    "description": "Passa-te por cima dos pés, para na anca a olhar pela janela, dá duas voltas e instala-se no teu peito. Onde pousou uma pata, o corpo fica um pouco mais pesado. Um body scan em quatro minutos.",
+    "when": "Ideal quando te podes deitar um bocadinho, com ou sem gato.",
     "chapters": [
-      "Chegar",
-      "A volta ao corpo",
-      "Amolecer",
-      "Regressar"
+      "Aos teus pés",
+      "A subir",
+      "Um peso quente",
+      "Lá vai ele"
     ]
   },
   "yawn-five-minute-grounding": {
@@ -131,17 +132,18 @@
     ]
   },
   "yawn-six-minute-reset": {
-    "title": "6 minutos para recomeçar",
-    "short": "6 minutos para recomeçar",
-    "hook": "Uma auto-hipnose um pouco mais longa, para o meio do dia.",
-    "description": "Seis minutos de auto-hipnose inspirada em Spiegel: a indução com o olhar para cima, um lugar seguro, um ecrã dividido para um pensamento teimoso, e um sinal simples para levar contigo.",
-    "when": "Ideal antes de uma conversa difícil, ou quando o dia te deixou em pedaços.",
+    "title": "Intervalo",
+    "short": "Intervalo",
+    "hook": "Tenha corrido como correu, a primeira parte acabou.",
+    "description": "Sentas-te no balneário, revês a manhã no quadro, e pões um círculo à volta de uma coisa que fizeste bem. Depois desenhas a primeira jogada da segunda parte, e vês-te a falhar uma e a voltar à posição.",
+    "when": "Ideal à hora de almoço, ou num carro estacionado.",
     "chapters": [
-      "Indução com o olhar",
-      "Flutuar",
-      "O ecrã dividido",
+      "Fora do campo",
+      "Olhos para cima",
+      "A primeira parte",
+      "A segunda parte",
       "O teu sinal",
-      "Regressar"
+      "Três, dois, um"
     ]
   },
   "yawn-seven-minute-unwind": {
@@ -158,29 +160,30 @@
     ]
   },
   "yawn-nine-minute-reset": {
-    "title": "9 minutos para recomeçar",
-    "short": "9 minutos para recomeçar",
-    "hook": "Um NSDR compacto, para um corpo cansado e uma mente cheia.",
-    "description": "Nove minutos de NSDR: respiração, uma volta ao corpo no quente, e um breve descanso na quietude. «Maré baixa» dura um pouco mais; esta cabe nos intervalos de um dia cheio.",
-    "when": "Ideal ao fim da tarde, ou depois de muito tempo em frente a um ecrã.",
+    "title": "Cordas soltas",
+    "short": "Cordas soltas",
+    "hook": "As férias acabaram, e a tenda desmonta-se uma corda de cada vez.",
+    "description": "Dás a volta a soltar as estacas: os pés, os joelhos, as ancas, a roda de estacas pequenas à volta da cabeça. Depois a lona desce, ainda com o ar todo lá dentro, e estende-se na relva.",
+    "when": "Ideal ao fim da tarde, quando tens tudo esticado.",
     "chapters": [
-      "Chegar",
-      "A volta ao corpo",
-      "Descansa aqui",
-      "Regressar"
+      "A última manhã",
+      "De estaca em estaca",
+      "A lona",
+      "Arrumar tudo"
     ]
   },
   "yawn-twelve-minute-open-awareness": {
-    "title": "12 minutos de consciência aberta",
-    "short": "Consciência aberta",
-    "hook": "Doze minutos de atenção aberta e sem pressa, sem objeto, sem esforço.",
-    "description": "Uma prática sentada mais longa, que vai da respiração à consciência aberta: descansar no espaço à volta dos pensamentos e dos sons, sem seguir nenhum deles. No fim, a Lily traz-te de volta com suavidade.",
-    "when": "Ideal quando queres ficar a meditar mais um pouco, de manhã ou ao anoitecer.",
+    "title": "O aquário",
+    "short": "O aquário",
+    "hook": "Fica no banco, e deixa passar os peixes.",
+    "description": "Um som é um peixe, uma comichão é outro, e perguntares-te se estás a fazer isto bem é mais um. Sem querer segues um deles ao longo do vidro, e voltas. Depois olhas para a água onde eles nadam.",
+    "when": "Ideal quando queres meditar um pouco mais do que o costume.",
     "chapters": [
-      "Assentar",
-      "A respiração",
-      "Consciência aberta",
-      "Regressar"
+      "O banco",
+      "Peixes",
+      "O nariz no vidro",
+      "A água",
+      "Hora de fechar"
     ]
   },
   "yawn-twenty-five-minute-deep-rest": {
@@ -435,6 +438,713 @@
       "As estantes",
       "Um livro muito aborrecido",
       "Luzes apagadas"
+    ]
+  },
+  "nsdr-2-the-floor": {
+    "title": "O chão",
+    "short": "O chão",
+    "hook": "Dois minutos no tapete, onde ninguém te vai procurar.",
+    "description": "Deitas-te no chão, no chão a sério, e descobres que partes de ti lhe tocam e que partes não. A cada expiração longa, entregas-lhe mais um pouco. Ele não te pode deixar cair.",
+    "when": "Ideal a meio de um dia de trabalho, com a porta fechada.",
+    "chapters": [
+      "Até lá abaixo",
+      "O que toca",
+      "De pé"
+    ]
+  },
+  "nsdr-2-five-sighs": {
+    "title": "Cinco suspiros",
+    "short": "Cinco suspiros",
+    "hook": "Cinco a sério, daqueles que largas quando não está ninguém em casa.",
+    "description": "Um para os ombros, um para o maxilar, um para as mãos, um para as pernas, e um último sem nada que fazer. Depois voltas a levantar-te.",
+    "when": "Ideal quando reparas que tens estado a suster a respiração.",
+    "chapters": [
+      "Os dois primeiros",
+      "Os dois seguintes",
+      "O último"
+    ]
+  },
+  "nsdr-5-muddy-water": {
+    "title": "Água turva",
+    "short": "Água turva",
+    "hook": "Pousa o frasco, e a água fica limpa sozinha.",
+    "description": "Um frasco de água do rio, trazido na mão o dia todo, castanho de cima a baixo. Primeiro assentam as pedras, depois a areia, depois o lodo, a descer da testa pelo peito. Só precisa que o deixem em paz.",
+    "when": "Ideal quando já aconteceu demasiada coisa desde manhã.",
+    "chapters": [
+      "Um frasco do rio",
+      "Pedras",
+      "Areia",
+      "Lodo",
+      "Água limpa"
+    ]
+  },
+  "nsdr-5-the-hammock": {
+    "title": "A cama de rede",
+    "short": "A cama de rede",
+    "hook": "Cada balanço é um pouco mais curto do que o anterior.",
+    "description": "Vai quando inspiras e vem quando expiras, e ninguém a empurra. O balanço encolhe até à largura de uma porta, depois à de um livro, até já não saberes se te estás a mexer.",
+    "when": "Ideal depois do almoço, ou quando o desassossego não te deixa ficar na horizontal.",
+    "chapters": [
+      "Subir para a rede",
+      "O balanço",
+      "Mais curto",
+      "Parada",
+      "Os pés na relva"
+    ]
+  },
+  "nsdr-7-set-down": {
+    "title": "Pousar o peso",
+    "short": "Pousar o peso",
+    "hook": "A tua cabeça pesa cinco quilos. Pousa-a no chão.",
+    "description": "A cabeça, os braços, as pernas e o resto são pousados um a um, com todo o seu peso. Levantas um braço dois dedos, deixas cair, e descobres o que andaste a segurar o dia inteiro. Depois voltas a pegar em tudo, mais leve.",
+    "when": "Ideal depois de horas de pé, ou de costas curvadas à secretária.",
+    "chapters": [
+      "O que trazes contigo",
+      "A cabeça",
+      "Os braços",
+      "As pernas",
+      "Tudo o resto",
+      "Pousado",
+      "De pé outra vez"
+    ]
+  },
+  "nsdr-7-the-long-bath": {
+    "title": "O banho demorado",
+    "short": "O banho demorado",
+    "hook": "A água quente sobe a partir dos calcanhares, e ninguém bate à porta.",
+    "description": "A água cobre-te os joelhos, as costelas, os ombros, até os ouvidos ficarem debaixo dela e a casa muito longe. Depois tiras a tampa e deixas-te ficar onde estás, com o dobro do peso.",
+    "when": "Ideal à noite, quando não há tempo para um a sério.",
+    "chapters": [
+      "Abrir a torneira",
+      "A encher",
+      "Ouvidos debaixo de água",
+      "A tampa",
+      "A toalha"
+    ]
+  },
+  "nsdr-10-snowed-in": {
+    "title": "Dia de neve",
+    "short": "Dia de neve",
+    "hook": "A estrada desapareceu, e com ela tudo o que tinhas para fazer hoje.",
+    "description": "Voltas para a cama enquanto a neve cai no telhado, nos teus pés, nas mãos e nos ombros. O silêncio é tanto que um grito não passaria do portão. Mais tarde, ouves que já andam a limpar a estrada.",
+    "when": "Ideal quando precisas de um dia de folga e tens dez minutos.",
+    "chapters": [
+      "Tudo cancelado",
+      "A neve a cair",
+      "Sem pegadas",
+      "Um motor"
+    ]
+  },
+  "nsdr-10-the-old-dog": {
+    "title": "O cão velho",
+    "short": "O cão velho",
+    "hook": "Dá duas voltas, deixa-te cair e geme. Os cães velhos fazem isto há anos.",
+    "description": "Deitas-te como um cão velho, a começar pelos quartos traseiros, até as orelhas ficarem dobradas. Uma delas continua no ar e toma conta da casa, para que o resto de ti possa ir muito ao fundo.",
+    "when": "Ideal quando estar sem te mexeres não te sai com facilidade.",
+    "chapters": [
+      "Voltas e mais voltas",
+      "Nas tábuas",
+      "Uma orelha",
+      "Alguém ao portão"
+    ]
+  },
+  "nsdr-15-drawn-around": {
+    "title": "O contorno",
+    "short": "O contorno",
+    "hook": "Alguém desenha à tua volta com um lápis de cera.",
+    "description": "A linha passa pelo ombro, entra e sai por entre os dedos, desce por um lado e sobe pelo outro, até se fechar. Depois ficas lá dentro tanto tempo que ela se apaga, e já não sabes dizer onde acabas tu e começa o chão.",
+    "when": "Ideal quando vives quase sempre na tua cabeça.",
+    "chapters": [
+      "Uma folha enorme",
+      "O lápis de cera",
+      "Dentro da linha",
+      "Apagado",
+      "Fora do papel"
+    ]
+  },
+  "nsdr-15-after-the-bell": {
+    "title": "Depois do sino",
+    "short": "Depois do sino",
+    "hook": "Ouve um som até já não saberes se ele ainda lá está.",
+    "description": "Um sítio do corpo a seguir ao outro recebe um toque leve e fica a ressoar: a testa, a garganta, o esterno, os joelhos. O que sobra é um zumbido fino, e depois uma torre vazia com as cordas atadas.",
+    "when": "Ideal depois de um dia com vozes a mais.",
+    "chapters": [
+      "Um só toque",
+      "Torre abaixo",
+      "O zumbido",
+      "O que sobra",
+      "Outra aldeia"
+    ]
+  },
+  "nsdr-20-the-fallen-tree": {
+    "title": "A árvore caída",
+    "short": "A árvore caída",
+    "hook": "Uma faia tombou há anos, e desde então não faz mais nada senão descansar.",
+    "description": "As folhas juntam-se em cima de ti, o inverno desliga o que ainda estava a trabalhar, e o musgo sobe pelo lado onde o sol não chega. Os anos passam sem pedir nada. No fim há um rebento verde.",
+    "when": "Ideal quando já te cansaste de fazer frente a tudo.",
+    "chapters": [
+      "A queda",
+      "Outono",
+      "Inverno",
+      "Musgo",
+      "Anos",
+      "Um rebento verde"
+    ]
+  },
+  "nsdr-20-sheets-on-the-line": {
+    "title": "Lençóis no estendal",
+    "short": "Lençóis no estendal",
+    "hook": "Enches, esvazias, e depois alguém te vem apanhar.",
+    "description": "Estás no estendal, num quintal cheio de luz, e respiras com a brisa. Depois tiram-te as molas, uma mão quente alisa-te e arruma-te num armário morno e escuro, onde durante muito tempo ninguém precisa de nada de ti.",
+    "when": "Ideal numa tarde vagarosa, ou depois de uma semana que te torceu até à última gota.",
+    "chapters": [
+      "Dia de lavar roupa",
+      "A brisa",
+      "Sem molas",
+      "Bem liso",
+      "O armário",
+      "Uma boa sacudidela"
+    ]
+  },
+  "nsdr-25-slow-dive": {
+    "title": "Mergulho lento",
+    "short": "Mergulho lento",
+    "hook": "Para baixo pelo verde, pelo azul e pelo preto, sempre a respirar.",
+    "description": "Neste mar respira-se em qualquer sítio. Vais ao fundo, para lá da luz e do barulho das ondas, até um chão de areia fina, enquanto uma baleia canta uma só nota ao longe. Depois voltas a subir, cor a cor.",
+    "when": "Ideal quando queres estar incontactável por um bocado.",
+    "chapters": [
+      "A superfície",
+      "Luz do sol",
+      "Penumbra",
+      "Águas fundas",
+      "O fundo",
+      "Para cima"
+    ]
+  },
+  "nsdr-25-three-times-round": {
+    "title": "Três voltas",
+    "short": "Três voltas",
+    "hook": "Uma depressa, uma devagar, e uma sem mim.",
+    "description": "Precisas da tua atenção e de mais nada. Dás três voltas ao corpo, a última por tua conta, com uma contagem lenta pelo meio. Depois disso não sobra nada para nomear.",
+    "when": "Ideal se gostas de instruções claras, e depois de uma noite curta.",
+    "chapters": [
+      "Uma vez, depressa",
+      "Outra vez, devagar",
+      "Contagem decrescente",
+      "A terceira volta",
+      "Nada mais a nomear",
+      "Levantar"
+    ]
+  },
+  "nsdr-30-winter-bees": {
+    "title": "Abelhas de inverno",
+    "short": "Abelhas de inverno",
+    "hook": "Passa a noite no meio quente de uma colmeia.",
+    "description": "Zumbes umas quantas respirações com as abelhas, e depois elas continuam sem ti. Os pés, as mãos e o nariz vão-se chegando para dentro, vindos do lado frio, há mel guardado, e neve na tampa. No fim, ninguém te acorda.",
+    "when": "Ideal na cama, numa noite fria ou de solidão.",
+    "chapters": [
+      "A colmeia",
+      "O zumbido",
+      "O lado frio",
+      "Mel",
+      "Neve na tampa",
+      "Até à primavera"
+    ]
+  },
+  "nsdr-30-the-ghost-light": {
+    "title": "A luz fantasma",
+    "short": "A luz fantasma",
+    "hook": "O espetáculo acabou. Fica uma lâmpada acesa, e tudo o resto às escuras.",
+    "description": "Tiram-te o figurino, levam o cenário e apagam os projetores um a um. Num teatro vazio há uma só luz que arde a noite inteira, e ninguém precisa de tomar conta dela. Tu também não precisas de mais luz do que essa.",
+    "when": "Ideal quando passaste o dia todo à frente de outras pessoas.",
+    "chapters": [
+      "Cai o pano",
+      "Sem figurino",
+      "Palco vazio",
+      "Projetores apagados",
+      "A luz fantasma",
+      "Altas horas",
+      "Chega a limpeza"
+    ]
+  },
+  "meditation-2-until-the-kettle-boils": {
+    "title": "Até a chaleira ferver",
+    "short": "Até a chaleira ferver",
+    "hook": "Dois minutos, uma chaleira, e mais nada que fazer.",
+    "description": "Primeiro um estalido, depois um sussurro, depois um ronco. Ficas ali de mãos penduradas a ouvir tudo, coisa que quase ninguém faz.",
+    "when": "Ideal na cozinha, antes da primeira chávena ou da quinta.",
+    "chapters": [
+      "Ligada",
+      "Os primeiros estalidos",
+      "A ferver"
+    ]
+  },
+  "meditation-2-a-bit-of-sky": {
+    "title": "Um bocadinho de céu",
+    "short": "Um bocadinho de céu",
+    "hook": "A tira entre dois prédios já serve.",
+    "description": "Olhas para cima como deve ser, segues uma coisa até ela desaparecer, e deixas de cerrar os dentes. Passou-te o dia inteiro por cima da cabeça, e de graça.",
+    "when": "Ideal à janela, ou a caminho de um sítio para o outro.",
+    "chapters": [
+      "Procura um pouco",
+      "Olhar para cima",
+      "De volta cá abaixo"
+    ]
+  },
+  "meditation-5-one-orange": {
+    "title": "Uma laranja",
+    "short": "Uma laranja",
+    "hook": "Descasca-a devagar. Come-a gomo a gomo.",
+    "description": "O borrifo de óleo, o som da casca, a luz através de um gomo. Vais precisar de uma laranja, ou de outra coisa com casca e gomos, e de um sítio onde se possa sujar.",
+    "when": "Ideal se costumas comer em frente a um ecrã.",
+    "chapters": [
+      "Antes de a descascar",
+      "A casca",
+      "Um gomo",
+      "O gomo seguinte",
+      "Mãos pegajosas"
+    ]
+  },
+  "meditation-5-between-stops": {
+    "title": "Entre paragens",
+    "short": "Entre paragens",
+    "hook": "Para o autocarro, o comboio, ou o banco de trás do carro de alguém.",
+    "description": "Deixas a estrada embalar-te, encontras a respiração no meio do barulho, e voltas a pôr a mente a bordo sempre que ela salta fora. Depois olhas para os outros, que também vão cansados. Não é para quem conduz.",
+    "when": "Ideal a caminho do trabalho, ou no regresso a casa.",
+    "chapters": [
+      "Portas a fechar",
+      "O embalo",
+      "Em viagem",
+      "Os outros",
+      "A tua paragem"
+    ]
+  },
+  "meditation-7-dont-scratch": {
+    "title": "Não te coces",
+    "short": "Não te coces",
+    "hook": "Sete minutos sem te mexeres, a ver quem chama por ti.",
+    "description": "Primeiro é o nariz, depois um joelho, depois o telemóvel. Vês uma comichão a crescer até não poderes mais, e descobres que entre querer fazer uma coisa e fazê-la há espaço.",
+    "when": "Ideal quando queres ver como funciona um hábito.",
+    "chapters": [
+      "Sem mexer",
+      "A comichão",
+      "O ponto mais alto",
+      "A próxima",
+      "À vontade"
+    ]
+  },
+  "meditation-7-the-washing-up": {
+    "title": "Lavar a loiça",
+    "short": "Lavar a loiça",
+    "hook": "Uma chávena de cada vez, nunca a pilha.",
+    "description": "Leva esta para o lava-loiça. Água quente à volta dos pulsos, a borda de uma chávena, círculos pequenos no tacho, e nada à tua espera que seja assim tão melhor.",
+    "when": "Ideal depois do jantar, de mangas arregaçadas.",
+    "chapters": [
+      "A torneira",
+      "A primeira chávena",
+      "A peça seguinte",
+      "O tacho",
+      "Mãos secas"
+    ]
+  },
+  "meditation-10-dont-feed-the-fire": {
+    "title": "Não ponhas mais lenha",
+    "short": "Não ponhas mais lenha",
+    "hook": "Cada pensamento chega com uma acha debaixo do braço.",
+    "description": "Sentas-te à lareira e deixas a lenha onde está. Não há nada para apagar, nem ninguém com quem discutir. Vês no que dá um pensamento quando não lhe dão nada para queimar.",
+    "when": "Ideal quando andas sempre com a mesma discussão na cabeça.",
+    "chapters": [
+      "Senta-te perto",
+      "Mais uma acha",
+      "Brasas",
+      "Quase apagado"
+    ]
+  },
+  "meditation-10-the-shirt-on-your-back": {
+    "title": "A camisa que trazes vestida",
+    "short": "A camisa que trazes vestida",
+    "hook": "Quantas pessoas foram precisas para te vestir?",
+    "description": "Agarras na tua manga e segues-lhe o rasto: até um campo e alguma chuva, uma fiação, uma agulha, um camião às quatro da manhã. Uma meditação sobre a gratidão que não esconde o que não foi justo.",
+    "when": "Ideal quando sentes que tens de fazer tudo por tua conta.",
+    "chapters": [
+      "Uma manga",
+      "O campo",
+      "O fio",
+      "A agulha",
+      "A estrada",
+      "As tuas próprias mãos"
+    ]
+  },
+  "meditation-15-the-porch": {
+    "title": "O alpendre",
+    "short": "O alpendre",
+    "hook": "Há qualquer coisa que te incomoda. Vai sentar-te ao lado dela.",
+    "description": "Descobres em que sítio do corpo se sentou, chegas-te para o lado e fazes-lhe companhia, como farias a um amigo. Não se resolve nada. Ao fim de um bocado levantas os olhos, e há uma rua inteira lá fora.",
+    "when": "Ideal num dia em que preferias não sentir o que sentes.",
+    "chapters": [
+      "Ao lado dela",
+      "Onde está",
+      "Chegar para o lado",
+      "Boa companhia",
+      "A rua",
+      "Entrar em casa"
+    ]
+  },
+  "meditation-15-up-close": {
+    "title": "Muito de perto",
+    "short": "Muito de perto",
+    "hook": "Vinte mil respirações por dia, e não saberias descrever uma.",
+    "description": "Olhas para algumas mesmo ao pé: qual das narinas trabalha mais, onde perdes o ar no caminho para baixo, quem começa a seguinte. Depois arrumas a lupa.",
+    "when": "Ideal quando achas que não tens jeito para observar a respiração.",
+    "chapters": [
+      "Quando ninguém está a ver",
+      "À entrada",
+      "A caminho de baixo",
+      "A curva",
+      "Uma respiração inteira",
+      "Mais de longe"
+    ]
+  },
+  "meditation-20-the-bench": {
+    "title": "O banco do jardim",
+    "short": "O banco do jardim",
+    "hook": "Um velhote está sentado no jardim, e não está a fazer nada.",
+    "description": "Sentas-te ao lado dele e aprendes. Não há respiração para seguir nem nada para contar, e tens licença para o fazer mal. A sombra do candeeiro vai mudando de sítio.",
+    "when": "Ideal quando já te cansaste de melhorar em tudo.",
+    "chapters": [
+      "Já lá está alguém",
+      "Sem instruções",
+      "Falta qualquer coisa",
+      "Uma hora, mais ou menos",
+      "Levantar"
+    ]
+  },
+  "meditation-20-backwards-through-the-day": {
+    "title": "O dia de trás para a frente",
+    "short": "O dia de trás para a frente",
+    "hook": "Deste minuto até ao despertador.",
+    "description": "Percorres o dia de hoje ao contrário e espreitas cada divisão da porta: o jantar, o caminho para casa, a tarde meio desfocada, uma coisa desta manhã de que gostaste. Quanto mais recuas, menos aconteceu.",
+    "when": "Ideal à noite, quando o dia continua às voltas.",
+    "chapters": [
+      "A partir daqui",
+      "Esta noite",
+      "Esta tarde",
+      "Esta manhã",
+      "Antes de alguém precisar de ti",
+      "Para a frente"
+    ]
+  },
+  "meditation-25-old-light": {
+    "title": "Luz antiga",
+    "short": "Luz antiga",
+    "hook": "Alguma dela partiu antes de tu nasceres.",
+    "description": "Lá fora, em cima de uma manta, ou num quarto escuro com um teto pelo meio. Esperas que apareçam mais estrelas, e o que há de mais ténue em ti vai aparecendo também. Depois reparas que estás a olhar para baixo.",
+    "when": "Ideal numa noite limpa, ou quando uma preocupação ficou grande demais.",
+    "chapters": [
+      "Lá fora",
+      "As primeiras",
+      "Cada vez mais",
+      "Antiga",
+      "Tudo a girar",
+      "Para que lado é cima",
+      "De volta ao jardim"
+    ]
+  },
+  "meditation-25-whos-asking": {
+    "title": "Quem pergunta?",
+    "short": "Quem pergunta?",
+    "hook": "Uma só pergunta, feita de várias maneiras. Deixa-a em aberto.",
+    "description": "Alguém está a ouvir isto. Onde? Procuras atrás dos olhos, nas tuas mãos, no próximo pensamento que diga «eu». É uma das meditações mais antigas, e só há uma maneira de errar: aparecer com uma resposta.",
+    "when": "Ideal quando tens curiosidade e nenhum sono.",
+    "chapters": [
+      "Uma pergunta",
+      "Quem ouve isto",
+      "De quem são as mãos",
+      "Uma porta aberta",
+      "Ninguém em casa",
+      "O teu nome"
+    ]
+  },
+  "meditation-30-not-much": {
+    "title": "Pouca coisa",
+    "short": "Pouca coisa",
+    "hook": "Meia hora de meditação, e quase nem uma palavra minha.",
+    "description": "Sentes a respiração no fundo da barriga, perde-la, e voltas a encontrá-la. A voz regressa de poucos em poucos minutos, para saberes que não foi para casa. Os dez primeiros são os barulhentos.",
+    "when": "Ideal quando já sabes meditar e queres que te deixem em paz.",
+    "chapters": [
+      "Meia hora",
+      "A parte barulhenta",
+      "O meio",
+      "O outro lado",
+      "O último minuto"
+    ]
+  },
+  "meditation-30-one-stitch": {
+    "title": "Malha a malha",
+    "short": "Malha a malha",
+    "hook": "Cada respiração é uma malha, e ninguém precisa de um cachecol.",
+    "description": "Tricotas uma carreira, e mais outra. Deixas cair malhas e voltas a apanhá-las, e os sons e os humores vão entrando no tricô com tudo o resto. Depois puxas a ponta solta, e volta tudo a ser lã.",
+    "when": "Ideal num serão comprido, ou quando as tuas mãos não conseguem estar quietas.",
+    "chapters": [
+      "Montar as malhas",
+      "A primeira carreira",
+      "Malhas caídas",
+      "Outras cores",
+      "O cachecol de ninguém",
+      "Desmanchar",
+      "Arrumar"
+    ]
+  },
+  "hypnosis-2-dont-send-it-yet": {
+    "title": "Não envies já",
+    "short": "Não envies já",
+    "hook": "Daqui a dois minutos continua a ser verdade.",
+    "description": "Pões o telemóvel virado para baixo e flutuas dois dedos acima da tua irritação. Dali vês duas versões de ti: a que enviou, e a que tirou uma frase.",
+    "when": "Ideal com o polegar já em cima do botão.",
+    "chapters": [
+      "Olhos para cima",
+      "Duas versões de ti",
+      "Três, dois, um"
+    ]
+  },
+  "hypnosis-2-warm-hands": {
+    "title": "Mãos quentes",
+    "short": "Mãos quentes",
+    "hook": "Uma batata assada em cada bolso do casaco, num dia gelado.",
+    "description": "Imaginas o calor, falas dele às tuas mãos, e elas costumam acreditar em ti. A testa continua fresca. Sais com um sinal que ninguém vai adivinhar.",
+    "when": "Ideal num dia frio, ou quando os nervos te chegaram aos dedos.",
+    "chapters": [
+      "Olhos para cima",
+      "Mãos quentes",
+      "Três, dois, um"
+    ]
+  },
+  "hypnosis-5-not-right-now": {
+    "title": "Agora não",
+    "short": "Agora não",
+    "hook": "Alguém está a bater com muita força. Não tens de te levantar.",
+    "description": "O cigarro, a bolacha, mais uma hora ao telemóvel: aqui a vontade é alguém a bater à porta da rua. Ficas no quarto das traseiras, ouves as pancadas cada vez mais fortes, e depois ouves os passos a afastarem-se.",
+    "when": "Ideal no momento em que te apetece uma coisa que preferias não querer.",
+    "chapters": [
+      "A vontade",
+      "Olhos para cima",
+      "Batem à porta",
+      "Agora não",
+      "Três, dois, um"
+    ]
+  },
+  "hypnosis-5-second-wind": {
+    "title": "Segundo fôlego",
+    "short": "Segundo fôlego",
+    "hook": "Por baixo do depósito vazio há uma nascente.",
+    "description": "Esta não dá sono. Desces até uma água fria e límpida, molhas a nuca, e deixa-la subir cada vez que inspiras. Para a trazer de volta, basta juntares as pontas dos dedos.",
+    "when": "Ideal por volta das três da tarde, ainda com trabalho para fazer.",
+    "chapters": [
+      "Na reserva",
+      "Olhos para cima",
+      "A nascente",
+      "O teu sinal",
+      "Três, dois, um"
+    ]
+  },
+  "hypnosis-7-the-snow-glove": {
+    "title": "A luva de neve",
+    "short": "A luva de neve",
+    "hook": "Mete uma mão na neve, e pousa-a onde te dói.",
+    "description": "Uma das coisas mais antigas para que se usa a hipnose. Uma mão fica fria, dormente e distante, e empresta isso ao sítio que precisa. Uma dor nova, ou que não sabes explicar, deve ser vista primeiro.",
+    "when": "Ideal para músculos doridos, ou para a cadeira do dentista.",
+    "chapters": [
+      "Algo que dói",
+      "Olhos para cima",
+      "Neve",
+      "A luva",
+      "O teu sinal",
+      "Três, dois, um"
+    ]
+  },
+  "hypnosis-7-the-coin": {
+    "title": "A moeda",
+    "short": "A moeda",
+    "hook": "Atira-a ao ar, e repara no que estás a desejar que saia.",
+    "description": "O braço cansa-se, os olhos fecham-se, e sai cara. Passas um ano aí, depois um ano com coroa, e prestas atenção ao estômago. Vais precisar de uma moeda, ou de uma mão vazia.",
+    "when": "Ideal quando já fizeste a lista duas vezes e continuas sem conseguir decidir.",
+    "chapters": [
+      "Uma moeda",
+      "Olhos para cima",
+      "Cara",
+      "Coroa",
+      "No ar",
+      "Três, dois, um"
+    ]
+  },
+  "hypnosis-10-made-to-measure": {
+    "title": "Feito à medida",
+    "short": "Feito à medida",
+    "hook": "Um alfaiate talha-te um casaco com o pano dos teus dias bons.",
+    "description": "Tira-te as medidas, e afinal és maior do que te andavas a fazer. O tecido é uma vez em que te saíste bem, e o forro, uma vez em que te aguentaste na mesma. Depois levas o casaco vestido para a sala que tanto temes.",
+    "when": "Ideal antes de uma entrevista, de um discurso, ou de uma conversa difícil.",
+    "chapters": [
+      "A alfaiataria",
+      "Olhos para cima",
+      "As medidas",
+      "O tecido",
+      "A prova",
+      "O teu sinal",
+      "Três, dois, um"
+    ]
+  },
+  "hypnosis-10-the-projection-booth": {
+    "title": "A cabina de projeção",
+    "short": "A cabina de projeção",
+    "hook": "Outra vez aquela cena embaraçosa, mas agora com uma fanfarra.",
+    "description": "Sobes as escadas até à cabina e vês tudo dali: a preto e branco, de trás para a frente, ao dobro da velocidade, toda a gente de nariz postiço. É para vergonhas pequenas e antigas. As mágoas grandes ficam para alguém de confiança.",
+    "when": "Ideal quando, à noite, a mente te passa sempre o mesmo filme velho.",
+    "chapters": [
+      "Aquela cena",
+      "Olhos para cima",
+      "A cabina",
+      "O filme",
+      "O resto do público",
+      "O teu sinal",
+      "Três, dois, um"
+    ]
+  },
+  "hypnosis-15-in-slow-motion": {
+    "title": "Em câmara lenta",
+    "short": "Em câmara lenta",
+    "hook": "Fá-lo na perfeição, a metade da velocidade, na horizontal.",
+    "description": "Um serviço, uma escala, um salto da prancha, os passos até ao microfone. Percorres tudo num ar espesso como mel, vês-te do outro lado da sala, alisas o sítio onde te precipitas, e deixas que ganhe velocidade.",
+    "when": "Ideal na véspera de um jogo, de um concerto, ou de uma atuação.",
+    "chapters": [
+      "Escolhe uma coisa",
+      "Olhos para cima",
+      "Meia velocidade",
+      "Do outro lado da sala",
+      "Velocidade normal",
+      "O teu sinal",
+      "Três, dois, um"
+    ]
+  },
+  "hypnosis-15-getting-in": {
+    "title": "Entrar na água",
+    "short": "Entrar na água",
+    "hook": "Já estiveste tempo que chegue à beira da piscina.",
+    "description": "Há uma coisa que andas sempre a adiar. Reparas no trabalho que dá não entrar, e depois metes um pé, um passo tão pequeno que chega a ser um bocado ridículo. Dez minutos já é nadar.",
+    "when": "Ideal mesmo antes do formulário, do telefonema, ou da primeira página.",
+    "chapters": [
+      "A beira",
+      "Olhos para cima",
+      "Do lado de fora",
+      "Um pé",
+      "Nadar",
+      "A toalha",
+      "O teu sinal",
+      "Três, dois, um"
+    ]
+  },
+  "hypnosis-20-the-committee": {
+    "title": "A comissão",
+    "short": "A comissão",
+    "hook": "Passaram o dia a falar de ti. Entra e senta-te à cabeceira.",
+    "description": "O que se preocupa, o que está zangado, o da caneta vermelha. Ouve-los um de cada vez, descobres de que é que te querem salvar, e mandas um deles fazer chá. Depois alguém muito calado consegue dizer uma palavra.",
+    "when": "Ideal quando te tratas com demasiada dureza.",
+    "chapters": [
+      "Do outro lado da porta",
+      "Olhos para cima",
+      "À cabeceira",
+      "O que se preocupa",
+      "A caneta vermelha",
+      "Alguém calado",
+      "Uma votação",
+      "O teu sinal",
+      "Três, dois, um"
+    ]
+  },
+  "hypnosis-20-the-longest-afternoon": {
+    "title": "A tarde mais longa",
+    "short": "A tarde mais longa",
+    "hook": "Quando tinhas nove anos, uma tarde durava mais ou menos um ano.",
+    "description": "Abrandas um relógio até conseguires entrar entre dois tiquetaques. Há erva alta, uma formiga, um corta-relva três casas mais à frente, e são duas e um quarto durante uma eternidade. Trazes contigo algum desse tempo.",
+    "when": "Ideal quando andas sempre a correr.",
+    "chapters": [
+      "Quando tinhas nove anos",
+      "Olhos para cima",
+      "O relógio",
+      "A erva",
+      "Duas e um quarto",
+      "O teu sinal",
+      "Três, dois, um"
+    ]
+  },
+  "hypnosis-25-the-mender": {
+    "title": "O homem dos arranjos",
+    "short": "O homem dos arranjos",
+    "hook": "Abre a tampa de trás, sopra o pó e diz: ora, ora.",
+    "description": "Ainda funcionas, mas já tens muito uso. Ele tira uma pressa que ficou encravada, alivia uma mola, desliga um alarme antigo, e põe uma gota de óleo em cada dobradiça. Depois passas um bom bocado na prateleira.",
+    "when": "Ideal quando andas há demasiado tempo sem parar.",
+    "chapters": [
+      "Uma coisa gasta",
+      "Olhos para cima",
+      "Sem a tampa",
+      "O que estava encravado",
+      "Óleo",
+      "Na prateleira",
+      "A etiqueta",
+      "O teu sinal",
+      "Três, dois, um"
+    ]
+  },
+  "hypnosis-25-one-good-day": {
+    "title": "Um dia bom",
+    "short": "Um dia bom",
+    "hook": "Encontra um dia bom, dos normais, e volta a pôr lá os pés.",
+    "description": "Desces ao longo das fotografias até uma delas vibrar, e entras. O que trazes nos pés, de onde vem a luz, a que cheira? A sensação foi feita no teu próprio corpo, e agora voltas a fazê-la.",
+    "when": "Ideal num dia cinzento, ou quando já te esqueceste de como é estar bem.",
+    "chapters": [
+      "À procura de um",
+      "Olhos para cima",
+      "As fotografias da escada",
+      "Entra",
+      "No teu corpo",
+      "Já sabes como",
+      "O teu sinal",
+      "Três, dois, um"
+    ]
+  },
+  "hypnosis-30-the-weather-at-sea": {
+    "title": "O estado do mar",
+    "short": "O estado do mar",
+    "hook": "Uma previsão para lugares que não existem. Não há avisos.",
+    "description": "Estás no beliche de baixo de um barco atracado para a noite, enquanto alguém lê o boletim. Banco da Candeia, vento fraco. Calmaria Pequena, o mesmo, mas menos. A voz vai rareando, e ninguém te acorda.",
+    "when": "Ideal na cama, sobretudo quando chove.",
+    "chapters": [
+      "Debaixo do convés",
+      "Olhos para cima",
+      "Sem avisos",
+      "Do norte",
+      "As águas do meio",
+      "Mais a sul",
+      "Os faróis",
+      "Chuva no convés"
+    ]
+  },
+  "hypnosis-30-moving-day": {
+    "title": "Dia de mudanças",
+    "short": "Dia de mudanças",
+    "hook": "Passa mais uma vez pelas divisões antigas, e entrega a chave.",
+    "description": "Para o fim de um emprego, de uma casa, ou de uma fase da tua vida. Espreitas todas as divisões, também aquela onde correu mal, enches uma caixa, e deixas o resto para o camião. Depois segues por uma rua que ainda não conheces.",
+    "when": "Ideal quando uma coisa acabou e continuas a voltar atrás para ver.",
+    "chapters": [
+      "Caixas",
+      "Olhos para cima",
+      "A casa",
+      "Divisão a divisão",
+      "O que levas",
+      "O que deixas",
+      "O último olhar",
+      "A chave",
+      "O teu sinal",
+      "Três, dois, um"
     ]
   },
   "open-yoga-nidra-chakras": {

@@ -26,18 +26,19 @@
     ]
   },
   "yawn-clear-focus-8": {
-    "title": "L’esprit clair",
-    "short": "L’esprit clair",
-    "hook": "Une concentration tranquille, et un prochain pas bien net.",
-    "description": "Une séance d’autohypnose inspirée de Spiegel, pour la concentration. Levez les yeux, laissez-les se fermer, flottez un instant, puis servez-vous d’un écran partagé pour écarter les distractions et imaginer le prochain petit pas.",
-    "when": "Idéal avant un travail de fond, ou quand votre attention se disperse.",
+    "title": "Le chas de l’aiguille",
+    "short": "Le chas de l’aiguille",
+    "hook": "Neuf fils épars, un petit trou.",
+    "description": "Vous tordez en un seul fil tout ce qui vous tire dans tous les sens, et vous le passez sans forcer. De l’autre côté, il y a votre travail, un point après l’autre, et un petit geste des doigts pour les moments où le fil ressort.",
+    "when": "Idéal avant quelque chose qui réclame toute votre attention.",
     "chapters": [
-      "Arriver",
-      "L’induction par le regard",
-      "Faire de la place",
-      "L’écran partagé",
+      "Des fils épars",
+      "Les yeux en l’air",
+      "Tordre le fil",
+      "L’aiguille",
+      "Une couture",
       "Votre signal",
-      "Revenir"
+      "Trois, deux, un"
     ]
   },
   "yawn-two-minute-reset": {
@@ -82,38 +83,38 @@
     ]
   },
   "yawn-one-minute-pause": {
-    "title": "Une minute de pause",
-    "short": "Une minute de pause",
-    "hook": "Une minute pour arriver, là où vous êtes.",
-    "description": "Une seule minute de souffle et d’attention, pour l’intervalle entre deux choses. Les yeux ouverts ou fermés, à un bureau, dans un train, ou juste avant d’entrer dans une pièce.",
-    "when": "Idéal entre deux tâches, ou avant une réunion.",
+    "title": "Sur le seuil",
+    "short": "Sur le seuil",
+    "hook": "Arrêtez-vous avant de passer la porte.",
+    "description": "Une minute, une main sur l’encadrement. Vous laissez ce que vous faisiez dans la pièce derrière vous, et vous prenez une respiration que personne ne vous a demandée.",
+    "when": "Idéal avant une réunion, ou avant d’ouvrir votre propre porte.",
     "chapters": [
-      "Arriver"
+      "Sur le seuil"
     ]
   },
   "yawn-three-minute-breathing-space": {
-    "title": "3 minutes pour respirer",
-    "short": "Un temps pour respirer",
-    "hook": "Trois minutes pour quitter le pilote automatique et revenir dans la pièce.",
-    "description": "Un court temps de respiration en trois mouvements : remarquer ce qui est là, rassembler l’attention sur le souffle, puis élargir de nouveau. Aucune posture particulière.",
-    "when": "Idéal en milieu de matinée ou d’après-midi, assis ou debout.",
+    "title": "Entre deux chansons",
+    "short": "Entre deux chansons",
+    "hook": "L’une s’est éteinte, et la suivante n’a pas commencé.",
+    "description": "Vous laissez filer la dernière note de ce que vous faisiez, vous restez quelques souffles dans le blanc, et vous décidez à quel volume vous voulez la suite.",
+    "when": "Idéal entre deux tâches, les yeux ouverts ou fermés.",
     "chapters": [
-      "Remarquer",
-      "Respirer",
-      "Élargir"
+      "La dernière note",
+      "Le blanc",
+      "La chanson suivante"
     ]
   },
   "yawn-four-minute-body-scan": {
-    "title": "Scan corporel en 4 minutes",
-    "short": "Scan corporel",
-    "hook": "Un parcours du corps, court mais complet, pour s’allonger un moment.",
-    "description": "Quatre minutes d’attention guidée dans le corps, dans l’esprit du NSDR : un lent parcours des pieds au visage, avec un souffle doux, pour récupérer vite quand vous pouvez vous allonger ou vous incliner.",
-    "when": "Idéal quand vous pouvez vous allonger quelques minutes, ou vous incliner dans un fauteuil.",
+    "title": "Le chat",
+    "short": "Le chat",
+    "hook": "Ne bougez plus. Il y a un chat qui monte.",
+    "description": "Il enjambe vos pieds, s’arrête sur votre hanche pour regarder par la fenêtre, tourne deux fois sur lui-même et s’installe sur votre poitrine. Là où une patte s’est posée, le corps reste un peu plus lourd. Un parcours du corps en quatre minutes.",
+    "when": "Idéal quand vous pouvez vous allonger un moment, avec ou sans chat.",
     "chapters": [
-      "Arriver",
-      "Parcourir le corps",
-      "Relâcher",
-      "Revenir"
+      "À vos pieds",
+      "Il monte",
+      "Un poids chaud",
+      "Le voilà parti"
     ]
   },
   "yawn-five-minute-grounding": {
@@ -131,17 +132,18 @@
     ]
   },
   "yawn-six-minute-reset": {
-    "title": "6 minutes pour repartir",
-    "short": "6 minutes pour repartir",
-    "hook": "Une autohypnose un peu plus longue, pour le milieu de la journée.",
-    "description": "Six minutes d’autohypnose inspirée de Spiegel : l’induction par le regard levé, un lieu sûr, un écran partagé pour une pensée qui insiste, et un signal simple à rapporter.",
-    "when": "Idéal avant une conversation difficile, ou quand la journée vous a mis la tête en vrac.",
+    "title": "La mi-temps",
+    "short": "La mi-temps",
+    "hook": "Peu importe la première période, elle est finie.",
+    "description": "Vous vous asseyez au vestiaire, vous revoyez la matinée au tableau, et vous entourez une chose que vous avez plutôt bien faite. Puis vous dessinez la première action de la seconde période, et vous vous voyez en rater une et vous replacer.",
+    "when": "Idéal à l’heure du déjeuner, ou dans une voiture garée.",
     "chapters": [
-      "L’induction par le regard",
-      "Flotter",
-      "L’écran partagé",
+      "On quitte le terrain",
+      "Les yeux en l’air",
+      "La première période",
+      "La seconde période",
       "Votre signal",
-      "Revenir"
+      "Trois, deux, un"
     ]
   },
   "yawn-seven-minute-unwind": {
@@ -158,29 +160,30 @@
     ]
   },
   "yawn-nine-minute-reset": {
-    "title": "9 minutes pour repartir",
-    "short": "9 minutes pour repartir",
-    "hook": "Un NSDR court, pour un corps fatigué et un esprit chargé.",
-    "description": "Neuf minutes de NSDR : le souffle, un parcours du corps bien au chaud, et un court repos immobile. « Marée basse » dure un peu plus longtemps ; cette séance se glisse dans les creux d’une journée pleine.",
-    "when": "Idéal en fin d’après-midi, ou après un long moment devant un écran.",
+    "title": "Du mou dans les cordes",
+    "short": "Du mou dans les cordes",
+    "hook": "Les vacances sont finies, et on démonte la tente, une corde après l’autre.",
+    "description": "Vous faites le tour pour desserrer les piquets : les pieds, les genoux, les hanches, et la couronne de tout petits autour de votre tête. Puis la toile s’affaisse, encore pleine d’air, et s’étale sur l’herbe.",
+    "when": "Idéal en fin d’après-midi, quand tout en vous est tendu.",
     "chapters": [
-      "Arriver",
-      "Parcourir le corps",
-      "Se reposer ici",
-      "Revenir"
+      "Le dernier matin",
+      "Le tour des piquets",
+      "La toile",
+      "Tout remballer"
     ]
   },
   "yawn-twelve-minute-open-awareness": {
-    "title": "12 minutes de conscience ouverte",
-    "short": "Conscience ouverte",
-    "hook": "Douze minutes d’attention ouverte et sans hâte, sans objet, sans effort.",
-    "description": "Une pratique assise plus longue, qui va du souffle à la conscience ouverte : se reposer dans l’espace autour des pensées et des sons, sans en suivre aucun. À la fin, Lily vous ramène en douceur.",
-    "when": "Idéal quand vous voulez rester assis un peu plus longtemps, le matin ou au crépuscule.",
+    "title": "L’aquarium",
+    "short": "L’aquarium",
+    "hook": "Restez sur le banc, et laissez passer les poissons.",
+    "description": "Un son est un poisson, une démangeaison aussi, et se demander si l’on s’y prend bien en est un autre. Vous en suivez un le long de la vitre sans le vouloir, et vous revenez. Puis vous regardez l’eau dans laquelle ils nagent.",
+    "when": "Idéal quand vous voulez rester assis un peu plus longtemps que d’habitude.",
     "chapters": [
-      "S’installer",
-      "Le souffle",
-      "La conscience ouverte",
-      "Revenir"
+      "Le banc",
+      "Les poissons",
+      "Le nez contre la vitre",
+      "L’eau",
+      "On ferme"
     ]
   },
   "yawn-twenty-five-minute-deep-rest": {
@@ -435,6 +438,713 @@
       "Les rayons",
       "Un livre très ennuyeux",
       "Lampes éteintes"
+    ]
+  },
+  "nsdr-2-the-floor": {
+    "title": "Par terre",
+    "short": "Par terre",
+    "hook": "Deux minutes sur le tapis, là où personne ne vous cherche.",
+    "description": "Vous vous allongez pour de bon sur le sol, et vous découvrez ce qui le touche et ce qui ne le touche pas. À chaque longue expiration, vous lui en confiez un peu plus. Il ne peut pas vous laisser tomber.",
+    "when": "Idéal au milieu d’une journée de travail, derrière une porte fermée.",
+    "chapters": [
+      "Jusqu’en bas",
+      "Ce qui touche",
+      "Debout"
+    ]
+  },
+  "nsdr-2-five-sighs": {
+    "title": "Cinq soupirs",
+    "short": "Cinq soupirs",
+    "hook": "Cinq vrais, de ceux qu’on lâche quand il n’y a personne.",
+    "description": "Un pour les épaules, un pour la mâchoire, un pour les mains, un pour les jambes, et un dernier qui n’a rien à faire. Puis vous vous relevez.",
+    "when": "Idéal quand vous remarquez que vous reteniez votre souffle.",
+    "chapters": [
+      "Les deux premiers",
+      "Les deux suivants",
+      "Le dernier"
+    ]
+  },
+  "nsdr-5-muddy-water": {
+    "title": "Eau trouble",
+    "short": "Eau trouble",
+    "hook": "Posez le bocal, et l’eau s’éclaircit toute seule.",
+    "description": "Un bocal d’eau de rivière, trimballé toute la journée, brun de part en part. D’abord les pierres descendent, puis le sable, puis la vase, depuis votre front et à travers votre poitrine. Il suffit de ne plus y toucher.",
+    "when": "Idéal quand il s’est passé trop de choses depuis ce matin.",
+    "chapters": [
+      "Un bocal de la rivière",
+      "Les pierres",
+      "Le sable",
+      "La vase",
+      "Clair"
+    ]
+  },
+  "nsdr-5-the-hammock": {
+    "title": "Le hamac",
+    "short": "Le hamac",
+    "hook": "Chaque balancement est un peu plus petit que le précédent.",
+    "description": "Il part quand vous inspirez, il revient quand vous expirez, et personne ne pousse. Le balancement se réduit à la largeur d’une porte, puis d’un livre, jusqu’à ce que vous ne sachiez plus si vous bougez.",
+    "when": "Idéal après le déjeuner, ou quand vous ne tenez pas en place à plat dos.",
+    "chapters": [
+      "Grimper dedans",
+      "Se balancer",
+      "Plus petit",
+      "Immobile",
+      "Les pieds dans l’herbe"
+    ]
+  },
+  "nsdr-7-set-down": {
+    "title": "Tout poser",
+    "short": "Tout poser",
+    "hook": "Votre tête pèse cinq kilos. Posez-la par terre.",
+    "description": "La tête, les bras, les jambes et le reste, tout est posé tour à tour, au poids. Vous soulevez un bras de quelques centimètres, vous le laissez retomber, et vous découvrez ce que vous souteniez depuis ce matin. Puis vous reprenez le tout, en plus léger.",
+    "when": "Idéal après des heures debout, ou le dos courbé sur un bureau.",
+    "chapters": [
+      "Ce que vous portez",
+      "La tête",
+      "Les bras",
+      "Les jambes",
+      "Tout le reste",
+      "Posé",
+      "Se relever"
+    ]
+  },
+  "nsdr-7-the-long-bath": {
+    "title": "Un long bain",
+    "short": "Un long bain",
+    "hook": "L’eau chaude monte depuis vos talons, et personne ne frappe à la porte.",
+    "description": "L’eau passe vos genoux, vos côtes, vos épaules, jusqu’à ce que vos oreilles soient dessous et la maison très loin. Puis vous tirez la bonde et vous restez là, avec deux fois votre poids.",
+    "when": "Idéal le soir, quand le temps manque pour un vrai.",
+    "chapters": [
+      "Faire couler l’eau",
+      "Elle monte",
+      "Les oreilles sous l’eau",
+      "La bonde",
+      "La serviette"
+    ]
+  },
+  "nsdr-10-snowed-in": {
+    "title": "Sous la neige",
+    "short": "Sous la neige",
+    "hook": "La route a disparu, et avec elle tout ce que vous aviez à faire aujourd’hui.",
+    "description": "Vous retournez au lit pendant que la neige tombe sur le toit, sur vos pieds, vos mains et vos épaules. Le silence est tel qu’un cri n’irait pas plus loin que le portail. Plus tard, vous entendez qu’on dégage la route.",
+    "when": "Idéal quand il vous faudrait un jour de congé et que vous avez dix minutes.",
+    "chapters": [
+      "Tout est annulé",
+      "Il neige",
+      "Aucune trace",
+      "Un moteur"
+    ]
+  },
+  "nsdr-10-the-old-dog": {
+    "title": "Le vieux chien",
+    "short": "Le vieux chien",
+    "hook": "Deux tours sur soi-même, on se laisse tomber, on grogne. Il fait ça depuis des années.",
+    "description": "Vous vous couchez à la manière d’un vieux chien, l’arrière-train d’abord, jusqu’aux oreilles repliées. L’une d’elles reste dressée et garde la maison, pour que le reste de vous puisse descendre très loin.",
+    "when": "Idéal quand rester allongé sans bouger ne va pas de soi.",
+    "chapters": [
+      "Tourner en rond",
+      "Sur le plancher",
+      "Une oreille",
+      "Quelqu’un au portail"
+    ]
+  },
+  "nsdr-15-drawn-around": {
+    "title": "Le contour",
+    "short": "Le contour",
+    "hook": "Quelqu’un fait tout le tour de vous avec une craie grasse.",
+    "description": "Le trait passe sur votre épaule, entre et sort de vos doigts, descend d’un côté et remonte de l’autre, jusqu’à se refermer. Puis vous restez dedans si longtemps qu’il s’efface, et vous ne sauriez plus dire où vous finissez et où commence le sol.",
+    "when": "Idéal quand vous vivez surtout dans votre tête.",
+    "chapters": [
+      "Une grande feuille",
+      "La craie grasse",
+      "À l’intérieur du trait",
+      "Effacé",
+      "Quitter la feuille"
+    ]
+  },
+  "nsdr-15-after-the-bell": {
+    "title": "Après la cloche",
+    "short": "Après la cloche",
+    "hook": "Écoutez un son jusqu’à ne plus savoir s’il est encore là.",
+    "description": "Un endroit du corps après l’autre reçoit un petit coup, tout doux, et résonne : le front, la gorge, le sternum, les genoux. Il reste un léger bourdonnement, puis un clocher vide aux cordes attachées.",
+    "when": "Idéal après une journée où trop de voix ont parlé.",
+    "chapters": [
+      "Un seul coup",
+      "En descendant le clocher",
+      "Le bourdonnement",
+      "Ce qui reste",
+      "Un autre village"
+    ]
+  },
+  "nsdr-20-the-fallen-tree": {
+    "title": "L’arbre couché",
+    "short": "L’arbre couché",
+    "hook": "Un hêtre est tombé il y a des années, et depuis il se repose.",
+    "description": "Les feuilles s’amassent sur vous, l’hiver éteint ce qui tourne encore, et la mousse gagne le côté que le soleil n’atteint pas. Les années passent sans rien demander. À la fin, il y a un bourgeon vert.",
+    "when": "Idéal quand vous en avez assez de tenir tête à tout.",
+    "chapters": [
+      "À terre",
+      "L’automne",
+      "L’hiver",
+      "La mousse",
+      "Les années",
+      "Une pousse verte"
+    ]
+  },
+  "nsdr-20-sheets-on-the-line": {
+    "title": "Des draps sur le fil",
+    "short": "Des draps sur le fil",
+    "hook": "Vous vous gonflez, vous vous videz, et puis quelqu’un vous rentre.",
+    "description": "Vous pendez dans un jardin plein de lumière et vous respirez avec la brise. Puis on ôte les pinces, une main chaude vous lisse bien à plat et vous range dans une armoire tiède et sombre, où pendant longtemps on n’a pas besoin de vous.",
+    "when": "Idéal un après-midi tranquille, ou après une semaine qui vous a mis à plat.",
+    "chapters": [
+      "Jour de lessive",
+      "La brise",
+      "Décroché",
+      "Lissé",
+      "L’armoire",
+      "Secoué"
+    ]
+  },
+  "nsdr-25-slow-dive": {
+    "title": "Plongée lente",
+    "short": "Plongée lente",
+    "hook": "On descend dans le vert, le bleu, le noir, sans jamais cesser de respirer.",
+    "description": "Dans cette mer, on respire partout. Vous coulez plus bas que la lumière et le bruit des vagues, jusqu’à un fond de sable fin, pendant qu’une baleine chante une seule note au loin. Puis vous remontez, couleur après couleur.",
+    "when": "Idéal quand vous voulez être hors d’atteinte pendant un moment.",
+    "chapters": [
+      "La surface",
+      "La lumière du soleil",
+      "La pénombre",
+      "Les profondeurs",
+      "Le fond",
+      "Remonter"
+    ]
+  },
+  "nsdr-25-three-times-round": {
+    "title": "Trois tours",
+    "short": "Trois tours",
+    "hook": "Un rapide, un lent, et un sans moi.",
+    "description": "Il vous faut votre attention, et rien d’autre. Vous faites trois fois le tour du corps, la dernière fois sans guide, après un lent compte à rebours. Ensuite, il ne reste plus rien à nommer.",
+    "when": "Idéal quand vous aimez les consignes claires, et après une nuit trop courte.",
+    "chapters": [
+      "Un tour rapide",
+      "Encore, lentement",
+      "Compte à rebours",
+      "Le troisième tour",
+      "Plus rien à nommer",
+      "Se lever"
+    ]
+  },
+  "nsdr-30-winter-bees": {
+    "title": "Abeilles d’hiver",
+    "short": "Abeilles d’hiver",
+    "hook": "Passez la nuit au chaud, en plein milieu d’une ruche.",
+    "description": "Vous bourdonnez avec les abeilles le temps de quelques souffles, puis elles continuent sans vous. Les pieds, les mains et le nez quittent le côté froid et se glissent au milieu, il y a du miel en réserve et de la neige sur le toit. À la fin, on ne vous réveille pas.",
+    "when": "Idéal au lit, une nuit de froid ou de solitude.",
+    "chapters": [
+      "La ruche",
+      "Bourdonner",
+      "Le côté froid",
+      "Le miel",
+      "La neige sur le toit",
+      "Jusqu’au printemps"
+    ]
+  },
+  "nsdr-30-the-ghost-light": {
+    "title": "La sentinelle",
+    "short": "La sentinelle",
+    "hook": "Le spectacle est fini. Une ampoule reste allumée, tout le reste s’éteint.",
+    "description": "On vous retire votre costume, on emporte les décors, on éteint les projecteurs un par un. Dans un théâtre vide, une seule lampe brûle toute la nuit, la sentinelle, et personne n’a à s’en occuper. Vous n’avez pas à veiller plus que ça.",
+    "when": "Idéal quand vous avez passé la journée devant des gens.",
+    "chapters": [
+      "Rideau",
+      "Sans costume",
+      "On vide la scène",
+      "Projecteurs éteints",
+      "La sentinelle",
+      "Au cœur de la nuit",
+      "Le ménage du matin"
+    ]
+  },
+  "meditation-2-until-the-kettle-boils": {
+    "title": "Le temps que l’eau bouille",
+    "short": "Le temps que l’eau bouille",
+    "hook": "Deux minutes, une bouilloire, et rien d’autre à faire.",
+    "description": "D’abord un petit claquement, puis un murmure, puis un grondement. Vous êtes là, les bras ballants, et vous écoutez tout, ce que presque personne ne fait jamais.",
+    "when": "Idéal dans la cuisine, avant la première tasse ou la cinquième.",
+    "chapters": [
+      "Allumée",
+      "Les premiers bruits",
+      "Ça bout"
+    ]
+  },
+  "meditation-2-a-bit-of-sky": {
+    "title": "Un bout de ciel",
+    "short": "Un bout de ciel",
+    "hook": "La bande entre deux immeubles fera l’affaire.",
+    "description": "Vous levez vraiment la tête, vous suivez une chose jusqu’à ce qu’elle disparaisse, et vous desserrez les dents. Tout cela se joue au-dessus de vous depuis ce matin, et c’est gratuit.",
+    "when": "Idéal à une fenêtre, ou en allant d’un endroit à un autre.",
+    "chapters": [
+      "En trouver un bout",
+      "Regarder en l’air",
+      "Redescendre"
+    ]
+  },
+  "meditation-5-one-orange": {
+    "title": "Une orange",
+    "short": "Une orange",
+    "hook": "Épluchez-la lentement. Mangez-la quartier par quartier.",
+    "description": "Le petit jet d’huile, le bruit de la peau, la lumière à travers un quartier. Il vous faut une orange, ou autre chose qui ait une peau et des quartiers, et un endroit où vous avez le droit d’en mettre partout.",
+    "when": "Idéal quand d’habitude vous mangez devant un écran.",
+    "chapters": [
+      "Avant de l’éplucher",
+      "La peau",
+      "Un quartier",
+      "Le quartier suivant",
+      "Les mains qui collent"
+    ]
+  },
+  "meditation-5-between-stops": {
+    "title": "Entre deux arrêts",
+    "short": "Entre deux arrêts",
+    "hook": "Pour le bus, le train, ou la banquette arrière de quelqu’un d’autre.",
+    "description": "Vous laissez la route vous bercer, vous trouvez votre souffle dans le vacarme, et vous faites remonter l’esprit à bord chaque fois qu’il saute en marche. Puis vous regardez les autres, qui sont fatigués aussi. À ne pas écouter au volant.",
+    "when": "Idéal en allant au travail, ou en rentrant.",
+    "chapters": [
+      "Les portes se ferment",
+      "Le roulis",
+      "En chemin",
+      "Tous les autres",
+      "Votre arrêt"
+    ]
+  },
+  "meditation-7-dont-scratch": {
+    "title": "Ne pas se gratter",
+    "short": "Ne pas se gratter",
+    "hook": "Ne bougez pas pendant sept minutes, et voyez ce qui vous réclame.",
+    "description": "D’abord c’est le nez, puis un genou, puis le téléphone. Vous regardez une démangeaison grimper jusqu’à devenir irrésistible, et vous découvrez qu’il y a de la place entre avoir envie et faire.",
+    "when": "Idéal quand vous voulez voir comment marche une habitude.",
+    "chapters": [
+      "Ne plus bouger",
+      "Ça démange",
+      "Le sommet",
+      "La suivante",
+      "Libre"
+    ]
+  },
+  "meditation-7-the-washing-up": {
+    "title": "La vaisselle",
+    "short": "La vaisselle",
+    "hook": "Une tasse à la fois, jamais la pile.",
+    "description": "Faites cette séance devant l’évier. L’eau chaude autour des poignets, le bord d’une tasse, de petits cercles dans la poêle, et rien de tellement mieux à faire ensuite.",
+    "when": "Idéal après le dîner, les manches retroussées.",
+    "chapters": [
+      "Le robinet",
+      "La première tasse",
+      "La chose suivante",
+      "La poêle",
+      "Les mains sèches"
+    ]
+  },
+  "meditation-10-dont-feed-the-fire": {
+    "title": "Sans remettre de bois",
+    "short": "Sans remettre de bois",
+    "hook": "Chaque pensée arrive avec une bûche sous le bras.",
+    "description": "Vous êtes au coin du feu, et vous laissez les bûches où elles sont. Il n’y a rien à éteindre et personne avec qui se disputer. Vous voyez ce que devient une pensée à qui on ne donne rien à brûler.",
+    "when": "Idéal quand la même dispute repasse sans cesse dans votre tête.",
+    "chapters": [
+      "Approchez-vous",
+      "Encore une bûche",
+      "Les braises",
+      "Consumé"
+    ]
+  },
+  "meditation-10-the-shirt-on-your-back": {
+    "title": "La chemise que vous portez",
+    "short": "La chemise que vous portez",
+    "hook": "Combien de personnes a-t-il fallu pour vous habiller ?",
+    "description": "Vous tenez votre propre manche et vous remontez le fil : un champ et un peu de pluie, une filature, une aiguille, un camion à quatre heures du matin. Une méditation sur la gratitude, sans passer sous silence ce qui n’était pas juste.",
+    "when": "Idéal quand vous avez l’impression de devoir tout faire sans aide.",
+    "chapters": [
+      "Une manche",
+      "Le champ",
+      "Le fil",
+      "L’aiguille",
+      "La route",
+      "Vos propres mains"
+    ]
+  },
+  "meditation-15-the-porch": {
+    "title": "Sur le perron",
+    "short": "Sur le perron",
+    "hook": "Quelque chose vous tracasse. Allez vous asseoir à côté.",
+    "description": "Vous cherchez où cela se loge dans le corps, vous vous poussez un peu, et vous lui tenez compagnie comme à un ami. Rien n’est réparé. Au bout d’un moment, vous levez les yeux, et il y a toute une rue dehors.",
+    "when": "Idéal un jour où vous préféreriez ne pas ressentir ce que vous ressentez.",
+    "chapters": [
+      "À côté",
+      "Où ça se trouve",
+      "Se pousser un peu",
+      "En bonne compagnie",
+      "La rue",
+      "Rentrer"
+    ]
+  },
+  "meditation-15-up-close": {
+    "title": "De tout près",
+    "short": "De tout près",
+    "hook": "Vingt mille respirations par jour, et vous ne sauriez pas en décrire une seule.",
+    "description": "Vous en regardez quelques-unes de très près : quelle narine travaille le plus, où vous perdez l’air dans sa descente, qui lance la suivante. Puis vous rangez la loupe.",
+    "when": "Idéal quand vous pensez ne pas savoir observer votre souffle.",
+    "chapters": [
+      "Quand personne ne regarde",
+      "À l’entrée",
+      "Dans la descente",
+      "Le tournant",
+      "Une respiration entière",
+      "Avec un peu de recul"
+    ]
+  },
+  "meditation-20-the-bench": {
+    "title": "Le banc",
+    "short": "Le banc",
+    "hook": "Un vieil homme est assis dans le parc, et il ne fait rien.",
+    "description": "Vous vous asseyez à côté de lui et vous apprenez. Il n’y a pas de souffle à suivre, rien à compter, et vous avez le droit de mal vous y prendre. L’ombre du réverbère se déplace.",
+    "when": "Idéal quand vous en avez assez de vous améliorer.",
+    "chapters": [
+      "Il y a déjà quelqu’un",
+      "Pas de consignes",
+      "Il manque quelque chose",
+      "Une heure, à peu près",
+      "Se lever"
+    ]
+  },
+  "meditation-20-backwards-through-the-day": {
+    "title": "La journée à rebours",
+    "short": "La journée à rebours",
+    "hook": "De cette minute jusqu’à la sonnerie du réveil.",
+    "description": "Vous parcourez la journée à l’envers et vous regardez chaque pièce depuis la porte : le dîner, le retour, le flou de l’après-midi, une chose de ce matin qui vous a plu. Plus vous remontez, moins il s’est passé de choses.",
+    "when": "Idéal le soir, quand la journée n’arrête pas de tourner.",
+    "chapters": [
+      "À partir d’ici",
+      "Ce soir",
+      "Cet après-midi",
+      "Ce matin",
+      "Avant qu’on ait besoin de vous",
+      "À l’endroit"
+    ]
+  },
+  "meditation-25-old-light": {
+    "title": "Lumière ancienne",
+    "short": "Lumière ancienne",
+    "hook": "Une partie s’est mise en route avant votre naissance.",
+    "description": "Dehors sur une couverture, ou dans le noir d’une chambre, avec un plafond qui gêne la vue. Vous attendez que d’autres étoiles sortent, et ce qu’il y a de ténu en vous sort aussi. Puis vous vous rendez compte que vous regardez vers le bas.",
+    "when": "Idéal par une nuit claire, ou quand un souci a pris trop de place.",
+    "chapters": [
+      "Dehors",
+      "Les premières",
+      "De plus en plus",
+      "Ancienne",
+      "Tout tourne",
+      "Où est le haut",
+      "De retour au jardin"
+    ]
+  },
+  "meditation-25-whos-asking": {
+    "title": "Qui pose la question ?",
+    "short": "Qui pose la question ?",
+    "hook": "Une seule question, posée de plusieurs façons. Laissez-la ouverte.",
+    "description": "Quelqu’un entend ceci. Où est-il ? Vous regardez derrière les yeux, du côté de vos mains, dans la prochaine pensée qui dit je. C’est l’une des plus anciennes méditations, et la seule erreur serait de trouver une réponse.",
+    "when": "Idéal quand la curiosité est là et que vous avez l’esprit bien réveillé.",
+    "chapters": [
+      "Une question",
+      "Qui entend",
+      "À qui sont ces mains",
+      "Une porte ouverte",
+      "Il n’y a personne",
+      "Votre nom"
+    ]
+  },
+  "meditation-30-not-much": {
+    "title": "Pas grand-chose",
+    "short": "Pas grand-chose",
+    "hook": "Une demi-heure d’assise, et presque pas un mot de ma part.",
+    "description": "Vous sentez le souffle au creux du ventre, vous le perdez, vous le retrouvez. La voix revient toutes les quelques minutes, pour que vous sachiez qu’elle n’est pas rentrée chez elle. Les dix premières minutes sont les plus bruyantes.",
+    "when": "Idéal quand vous savez déjà méditer et que vous voulez qu’on vous laisse tranquille.",
+    "chapters": [
+      "Une demi-heure",
+      "La partie bruyante",
+      "Le milieu",
+      "L’autre versant",
+      "La dernière minute"
+    ]
+  },
+  "meditation-30-one-stitch": {
+    "title": "Une maille",
+    "short": "Une maille",
+    "hook": "Une respiration, c’est une maille, et personne n’a besoin d’une écharpe.",
+    "description": "Vous tricotez un rang, puis un autre. Vous perdez des mailles, vous les rattrapez, et les sons et les humeurs se tricotent avec le reste. Puis vous tirez sur le bout du fil, et tout redevient de la laine.",
+    "when": "Idéal pour une longue soirée, ou quand vos mains ne tiennent pas en place.",
+    "chapters": [
+      "Monter les mailles",
+      "Le premier rang",
+      "Mailles perdues",
+      "D’autres couleurs",
+      "L’écharpe de personne",
+      "Détricoter",
+      "Ranger"
+    ]
+  },
+  "hypnosis-2-dont-send-it-yet": {
+    "title": "Ne l’envoyez pas tout de suite",
+    "short": "Ne l’envoyez pas tout de suite",
+    "hook": "Dans deux minutes, ce sera toujours vrai.",
+    "description": "Vous posez le téléphone écran contre la table et vous flottez à quelques centimètres au-dessus de votre colère. De là, vous vous voyez en double : la version qui a envoyé le message, et celle qui a enlevé une phrase.",
+    "when": "Idéal quand votre pouce est déjà sur le bouton.",
+    "chapters": [
+      "Les yeux en l’air",
+      "Vous, en double",
+      "Trois, deux, un"
+    ]
+  },
+  "hypnosis-2-warm-hands": {
+    "title": "Les mains chaudes",
+    "short": "Les mains chaudes",
+    "hook": "Une pomme de terre au four dans chaque poche du manteau, un jour de gel.",
+    "description": "Vous imaginez la chaleur, vous en parlez à vos mains, et en général elles vous croient. Le front reste frais. Vous repartez avec un signal que personne ne devinera.",
+    "when": "Idéal un jour de froid, ou quand le trac vous a gagné les doigts.",
+    "chapters": [
+      "Les yeux en l’air",
+      "Les mains chaudes",
+      "Trois, deux, un"
+    ]
+  },
+  "hypnosis-5-not-right-now": {
+    "title": "Pas maintenant",
+    "short": "Pas maintenant",
+    "hook": "Quelqu’un frappe très fort. Rien ne vous oblige à vous lever.",
+    "description": "La cigarette, le biscuit, encore une heure sur le téléphone : ici, l’envie est quelqu’un qui se tient devant la porte d’entrée. Vous restez dans la pièce du fond, vous l’entendez frapper plus fort, puis vous entendez ses pas s’éloigner.",
+    "when": "Idéal au moment même où vous avez envie de ce dont vous préféreriez vous passer.",
+    "chapters": [
+      "L’envie",
+      "Les yeux en l’air",
+      "On frappe à la porte",
+      "Pas maintenant",
+      "Trois, deux, un"
+    ]
+  },
+  "hypnosis-5-second-wind": {
+    "title": "Second souffle",
+    "short": "Second souffle",
+    "hook": "Sous le réservoir vide, il y a une source.",
+    "description": "Cette séance n’endort pas. Vous descendez jusqu’à une eau froide et claire, vous vous en aspergez la nuque, et vous la laissez monter à chaque inspiration. Une pression du bout des doigts la fait revenir.",
+    "when": "Idéal vers trois heures de l’après-midi, quand il reste du travail.",
+    "chapters": [
+      "Presque à sec",
+      "Les yeux en l’air",
+      "La source",
+      "Votre signal",
+      "Trois, deux, un"
+    ]
+  },
+  "hypnosis-7-the-snow-glove": {
+    "title": "Le gant de neige",
+    "short": "Le gant de neige",
+    "hook": "Plongez une main dans la neige, et posez-la là où ça fait mal.",
+    "description": "L’un des plus vieux usages de l’hypnose. Une main devient fraîche, engourdie, lointaine, et prête cela à l’endroit qui en a besoin. Une douleur nouvelle, ou que vous ne vous expliquez pas, est d’abord à faire examiner.",
+    "when": "Idéal pour des courbatures, ou pour le fauteuil du dentiste.",
+    "chapters": [
+      "Ça fait mal quelque part",
+      "Les yeux en l’air",
+      "La neige",
+      "Le gant",
+      "Votre signal",
+      "Trois, deux, un"
+    ]
+  },
+  "hypnosis-7-the-coin": {
+    "title": "Pile ou face",
+    "short": "Pile ou face",
+    "hook": "Lancez la pièce, et remarquez ce que vous espérez.",
+    "description": "Votre bras se fatigue, vos yeux se ferment, et la pièce tombe sur face. Vous y passez un an, puis un an du côté pile, et vous écoutez votre ventre. Il vous faut une pièce, ou une main vide.",
+    "when": "Idéal quand vous avez fait deux fois la liste sans arriver à choisir.",
+    "chapters": [
+      "Une pièce",
+      "Les yeux en l’air",
+      "Face",
+      "Pile",
+      "En l’air",
+      "Trois, deux, un"
+    ]
+  },
+  "hypnosis-10-made-to-measure": {
+    "title": "Sur mesure",
+    "short": "Sur mesure",
+    "hook": "Un tailleur vous coupe un manteau dans vos propres bons jours.",
+    "description": "Il prend vos mesures, et elles sont plus grandes que vous ne le laissiez croire. L’étoffe est un moment où vous avez été à la hauteur, la doublure un moment que vous avez traversé quand même. Puis vous entrez, manteau sur le dos, dans la pièce que vous redoutiez.",
+    "when": "Idéal avant un entretien, un discours ou une conversation difficile.",
+    "chapters": [
+      "La boutique",
+      "Les yeux en l’air",
+      "Les mesures",
+      "L’étoffe",
+      "L’essayage",
+      "Votre signal",
+      "Trois, deux, un"
+    ]
+  },
+  "hypnosis-10-the-projection-booth": {
+    "title": "La cabine de projection",
+    "short": "La cabine de projection",
+    "hook": "Encore cette scène gênante, mais cette fois avec une fanfare.",
+    "description": "Vous montez l’escalier de la cabine et vous regardez de là-haut : en noir et blanc, à l’envers, deux fois plus vite, tout le monde avec un faux nez. Pour les vieilles petites hontes. Les grandes blessures se confient à une personne de confiance.",
+    "when": "Idéal quand votre esprit vous repasse toujours le même vieux film la nuit.",
+    "chapters": [
+      "Cette scène-là",
+      "Les yeux en l’air",
+      "La cabine",
+      "Le film",
+      "Le reste du public",
+      "Votre signal",
+      "Trois, deux, un"
+    ]
+  },
+  "hypnosis-15-in-slow-motion": {
+    "title": "Au ralenti",
+    "short": "Au ralenti",
+    "hook": "Faites-le à la perfection, deux fois moins vite, sans vous lever.",
+    "description": "Un service, une gamme, un plongeon, les quelques pas jusqu’au micro. Vous le faites dans un air épais comme du miel, vous vous regardez depuis l’autre bout de la pièce, vous lissez l’endroit où vous vous précipitez, et vous laissez la vitesse revenir.",
+    "when": "Idéal la veille au soir d’un match, d’un concert ou d’un spectacle.",
+    "chapters": [
+      "Choisir le geste",
+      "Les yeux en l’air",
+      "À mi-vitesse",
+      "Depuis l’autre bout de la pièce",
+      "À pleine vitesse",
+      "Votre signal",
+      "Trois, deux, un"
+    ]
+  },
+  "hypnosis-15-getting-in": {
+    "title": "Se mettre à l’eau",
+    "short": "Se mettre à l’eau",
+    "hook": "Vous êtes au bord de la piscine depuis assez longtemps.",
+    "description": "Il y a quelque chose que vous remettez toujours à plus tard. Vous regardez combien de travail cela demande de ne pas y aller, et puis vous mettez un pied dans l’eau, un pas si petit qu’il en est un peu ridicule. Dix minutes, c’est déjà nager.",
+    "when": "Idéal juste avant le formulaire, le coup de fil ou la première page.",
+    "chapters": [
+      "Au bord",
+      "Les yeux en l’air",
+      "Vous, là-bas",
+      "Un pied",
+      "Nager",
+      "La serviette",
+      "Votre signal",
+      "Trois, deux, un"
+    ]
+  },
+  "hypnosis-20-the-committee": {
+    "title": "Le comité",
+    "short": "Le comité",
+    "hook": "Ils parlent de vous depuis ce matin. Entrez, et présidez la séance.",
+    "description": "Celui qui s’inquiète, celui qui est fâché, celui au stylo rouge. Vous les écoutez l’un après l’autre, vous découvrez de quoi ils essaient de vous protéger, et vous en envoyez un préparer le thé. Alors quelqu’un de discret peut enfin placer un mot.",
+    "when": "Idéal quand vous êtes sévère avec vous-même.",
+    "chapters": [
+      "Derrière la porte",
+      "Les yeux en l’air",
+      "Présider",
+      "L’inquiet",
+      "Le stylo rouge",
+      "Quelqu’un de discret",
+      "Un vote",
+      "Votre signal",
+      "Trois, deux, un"
+    ]
+  },
+  "hypnosis-20-the-longest-afternoon": {
+    "title": "Le plus long des après-midi",
+    "short": "Le plus long des après-midi",
+    "hook": "Quand vous aviez neuf ans, un après-midi durait à peu près un an.",
+    "description": "Vous ralentissez une horloge jusqu’à pouvoir vous glisser entre deux tic-tac. Il y a de l’herbe haute, une fourmi, une tondeuse trois maisons plus loin, et il est deux heures et quart pendant une éternité. Vous rapportez un peu de ce temps avec vous.",
+    "when": "Idéal quand vous courez tout le temps.",
+    "chapters": [
+      "Quand vous aviez neuf ans",
+      "Les yeux en l’air",
+      "L’horloge",
+      "L’herbe",
+      "Deux heures et quart",
+      "Votre signal",
+      "Trois, deux, un"
+    ]
+  },
+  "hypnosis-25-the-mender": {
+    "title": "Le réparateur",
+    "short": "Le réparateur",
+    "hook": "Il ouvre le boîtier, souffle la poussière, et dit : tiens, tiens.",
+    "description": "Vous fonctionnez encore, mais vous avez beaucoup servi. Il retire une hâte qui s’était coincée, détend un ressort, arrête une vieille alarme, et met une goutte d’huile à chaque charnière. Ensuite, vous passez un moment sur l’étagère.",
+    "when": "Idéal quand vous tournez à plein régime depuis trop longtemps.",
+    "chapters": [
+      "Quelque chose d’usé",
+      "Les yeux en l’air",
+      "On ouvre le boîtier",
+      "Ce qui était coincé",
+      "L’huile",
+      "Sur l’étagère",
+      "L’étiquette",
+      "Votre signal",
+      "Trois, deux, un"
+    ]
+  },
+  "hypnosis-25-one-good-day": {
+    "title": "Une bonne journée",
+    "short": "Une bonne journée",
+    "hook": "Retrouvez une bonne journée toute simple, et retournez-y un moment.",
+    "description": "Vous descendez le long des photos jusqu’à ce que l’une d’elles fredonne, et vous passez au travers. Qu’avez-vous aux pieds, d’où vient la lumière, qu’est-ce que ça sent ? Cette sensation est née dans votre propre corps, et vous la refaites.",
+    "when": "Idéal un jour gris, ou quand vous avez oublié ce que ça fait, d’aller bien.",
+    "chapters": [
+      "En chercher une",
+      "Les yeux en l’air",
+      "Le long des photos",
+      "Entrer",
+      "Dans votre corps",
+      "Vous savez faire",
+      "Votre signal",
+      "Trois, deux, un"
+    ]
+  },
+  "hypnosis-30-the-weather-at-sea": {
+    "title": "La météo marine",
+    "short": "La météo marine",
+    "hook": "Un bulletin pour des lieux qui n’existent pas. Aucun avis en cours.",
+    "description": "Vous êtes dans la couchette du bas, sur un bateau amarré pour la nuit, et quelqu’un lit la météo. Banc des Chandelles, vent faible. Petite Accalmie, pareil, en moins fort. La voix se fait plus rare, et personne ne vous réveille.",
+    "when": "Idéal au lit, surtout quand il pleut.",
+    "chapters": [
+      "Sous le pont",
+      "Les yeux en l’air",
+      "Aucun avis",
+      "Depuis le nord",
+      "Les eaux du milieu",
+      "Plus au sud",
+      "Les phares",
+      "La pluie sur le pont"
+    ]
+  },
+  "hypnosis-30-moving-day": {
+    "title": "Le déménagement",
+    "short": "Le déménagement",
+    "hook": "Traversez une dernière fois les anciennes pièces, et rendez la clé.",
+    "description": "Pour la fin d’un travail, d’un chez-soi, ou d’une époque de votre vie. Vous regardez dans chaque pièce, même celle où ça a mal tourné, vous remplissez un carton, et vous laissez le reste au camion. Puis vous prenez une rue que vous ne connaissez pas encore.",
+    "when": "Idéal quand quelque chose est fini et que vous y retournez sans cesse pour vérifier.",
+    "chapters": [
+      "Les cartons",
+      "Les yeux en l’air",
+      "La maison",
+      "Pièce par pièce",
+      "Ce que vous emportez",
+      "Ce que vous laissez",
+      "Le dernier regard",
+      "La clé",
+      "Votre signal",
+      "Trois, deux, un"
     ]
   },
   "open-yoga-nidra-chakras": {

@@ -26,18 +26,19 @@
     ]
   },
   "yawn-clear-focus-8": {
-    "title": "Tâm trí trong veo",
-    "short": "Tâm trí trong veo",
-    "hook": "Sự tập trung lặng lẽ, và một bước tiếp theo rõ ràng.",
-    "description": "Một buổi tự thôi miên theo tinh thần phương pháp Spiegel, dành cho sự tập trung. Ngước mắt lên, để mắt khép lại, bồng bềnh một lát, rồi dùng màn hình chia đôi để gác lại những điều gây xao nhãng và hình dung bước nhỏ tiếp theo.",
-    "when": "Hợp nhất trước khi làm việc cần tập trung sâu, hoặc khi sự chú ý bị phân tán.",
+    "title": "Lỗ kim",
+    "short": "Lỗ kim",
+    "hook": "Chín sợi chỉ tơi, một cái lỗ nhỏ.",
+    "description": "Bạn xe mọi thứ đang kéo mình thành một sợi chỉ và luồn nó qua mà không cần đẩy. Phía bên kia là công việc của bạn, từng mũi một, cùng một cử động nhỏ của ngón tay cho những lúc sợi chỉ tuột ra.",
+    "when": "Hợp nhất trước một việc cần trọn vẹn con người bạn.",
     "chapters": [
-      "Bắt đầu",
+      "Những sợi chỉ tơi",
       "Ngước mắt lên",
-      "Khoảng trống",
-      "Màn hình chia đôi",
+      "Xe chỉ",
+      "Cây kim",
+      "Một đường may",
       "Tín hiệu của bạn",
-      "Trở lại"
+      "Ba, hai, một"
     ]
   },
   "yawn-two-minute-reset": {
@@ -82,38 +83,38 @@
     ]
   },
   "yawn-one-minute-pause": {
-    "title": "Dừng lại 1 phút",
-    "short": "Dừng lại 1 phút",
-    "hook": "Một phút để có mặt, ngay nơi bạn đang ở.",
-    "description": "Chỉ một phút thở và chú ý cho khoảng trống giữa các việc. Mở mắt hay nhắm mắt, ở bàn làm việc, trên tàu, hoặc ngay trước khi bước vào một căn phòng.",
-    "when": "Hợp nhất giữa hai việc, hoặc trước một cuộc họp.",
+    "title": "Ở ngưỡng cửa",
+    "short": "Ở ngưỡng cửa",
+    "hook": "Dừng lại đã, rồi hẵng bước qua.",
+    "description": "Một phút với bàn tay đặt trên khung cửa. Bạn để việc vừa làm lại căn phòng phía sau, và thở một hơi mà chẳng ai yêu cầu.",
+    "when": "Hợp nhất trước một cuộc họp, hoặc trước khi mở cửa nhà mình.",
     "chapters": [
-      "Có mặt"
+      "Ở ngưỡng cửa"
     ]
   },
   "yawn-three-minute-breathing-space": {
-    "title": "3 phút để thở",
-    "short": "3 phút để thở",
-    "hook": "Ba phút để thoát khỏi chế độ tự động và trở lại căn phòng.",
-    "description": "Một khoảng thở ngắn qua ba bước: nhận ra điều đang có ở đây, gom sự chú ý về hơi thở, rồi mở rộng ra trở lại. Không cần tư thế đặc biệt nào.",
-    "when": "Hợp nhất vào giữa buổi sáng hoặc giữa buổi chiều, ngồi hay đứng đều được.",
+    "title": "Giữa hai bài hát",
+    "short": "Giữa hai bài hát",
+    "hook": "Bài này vừa tắt dần, bài sau chưa bắt đầu.",
+    "description": "Bạn để nốt cuối của việc vừa làm trôi đi, ở lại khoảng lặng vài hơi thở, rồi quyết định việc kế tiếp nên bật to đến đâu.",
+    "when": "Hợp nhất giữa hai việc, mở mắt hay nhắm mắt đều được.",
     "chapters": [
-      "Nhận ra",
-      "Thở",
-      "Mở rộng"
+      "Nốt cuối",
+      "Khoảng lặng",
+      "Bài tiếp theo"
     ]
   },
   "yawn-four-minute-body-scan": {
-    "title": "Quét cơ thể 4 phút",
-    "short": "Quét cơ thể",
-    "hook": "Một lượt ngắn mà trọn vẹn qua khắp cơ thể, cho lúc ngả lưng thật nhanh.",
-    "description": "Bốn phút cảm nhận cơ thể theo kiểu NSDR: đi chậm từ bàn chân lên khuôn mặt, với hơi thở nhẹ, để làm mới nhanh khi bạn có thể nằm hoặc ngả người.",
-    "when": "Hợp nhất khi bạn có thể nằm vài phút, hoặc ngả người trên ghế.",
+    "title": "Con mèo",
+    "short": "Con mèo",
+    "hook": "Nằm yên nào. Có một con mèo đang leo lên.",
+    "description": "Nó bước qua hai bàn chân, dừng trên hông bạn để nhìn ra cửa sổ, xoay hai vòng rồi nằm cuộn trên ngực. Chỗ nào chân nó đã giẫm, chỗ ấy vẫn nặng hơn một chút. Một lượt quét cơ thể trong bốn phút.",
+    "when": "Hợp nhất khi bạn có thể nằm một lát, có mèo hay không cũng được.",
     "chapters": [
-      "Bắt đầu",
-      "Quét cơ thể",
-      "Thả mềm",
-      "Trở lại"
+      "Dưới chân bạn",
+      "Đang leo lên",
+      "Sức nặng ấm áp",
+      "Nó đi mất"
     ]
   },
   "yawn-five-minute-grounding": {
@@ -131,17 +132,18 @@
     ]
   },
   "yawn-six-minute-reset": {
-    "title": "Làm mới trong 6 phút",
-    "short": "Làm mới trong 6 phút",
-    "hook": "Một buổi tự thôi miên dài hơn để làm mới giữa ngày.",
-    "description": "Sáu phút tự thôi miên theo tinh thần phương pháp Spiegel: dẫn nhập bằng cách ngước mắt, một nơi an toàn, màn hình chia đôi cho một ý nghĩ dai dẳng, và một tín hiệu đơn giản để mang về.",
-    "when": "Hợp nhất trước một cuộc trò chuyện khó, hoặc khi ngày dài làm bạn rối bời.",
+    "title": "Nghỉ giữa hiệp",
+    "short": "Nghỉ giữa hiệp",
+    "hook": "Hiệp một ra sao thì cũng đã xong rồi.",
+    "description": "Bạn ngồi xuống trong phòng thay đồ, xem lại buổi sáng trên tấm bảng, và khoanh tròn một việc bạn làm cũng được. Rồi bạn vẽ pha bóng đầu tiên của hiệp hai, thấy mình đá hỏng một quả và lại vào vị trí.",
+    "when": "Hợp nhất vào giờ ăn trưa, hoặc trong chiếc xe đang đỗ.",
     "chapters": [
+      "Rời sân",
       "Ngước mắt lên",
-      "Bồng bềnh",
-      "Màn hình chia đôi",
+      "Hiệp một",
+      "Hiệp hai",
       "Tín hiệu của bạn",
-      "Trở lại"
+      "Ba, hai, một"
     ]
   },
   "yawn-seven-minute-unwind": {
@@ -158,29 +160,30 @@
     ]
   },
   "yawn-nine-minute-reset": {
-    "title": "Làm mới trong 9 phút",
-    "short": "Làm mới trong 9 phút",
-    "hook": "Một buổi NSDR gọn để làm mới cơ thể mệt và tâm trí bận rộn.",
-    "description": "Chín phút NSDR: hơi thở, một lượt quét cơ thể ấm áp, và một quãng nghỉ ngắn trong tĩnh lặng. “Thủy triều rút” dài hơn một chút; buổi này vừa với những khoảng trống của một ngày kín việc.",
-    "when": "Hợp nhất vào cuối buổi chiều, hoặc sau một quãng dài trước màn hình.",
+    "title": "Nới dây lều",
+    "short": "Nới dây lều",
+    "hook": "Kỳ nghỉ đã hết, và chiếc lều được hạ xuống, từng sợi dây một.",
+    "description": "Bạn đi một vòng nới từng cái cọc: bàn chân, đầu gối, hông, rồi vòng cọc nhỏ quanh đầu. Rồi tấm bạt chùng xuống, vẫn còn ngậm đầy không khí, và nằm dài trên cỏ.",
+    "when": "Hợp nhất vào cuối buổi chiều, khi mọi thứ trong bạn căng như dây đàn.",
     "chapters": [
-      "Bắt đầu",
-      "Quét cơ thể",
-      "Nghỉ ở đây",
-      "Trở lại"
+      "Buổi sáng cuối cùng",
+      "Một vòng quanh cọc",
+      "Tấm bạt",
+      "Thu dọn"
     ]
   },
   "yawn-twelve-minute-open-awareness": {
-    "title": "Nhận biết rộng mở 12 phút",
-    "short": "Nhận biết rộng mở",
-    "hook": "Mười hai phút nhận biết rộng mở, thong thả, không đối tượng, không gắng sức.",
-    "description": "Một buổi ngồi dài hơn, đi từ hơi thở đến nhận biết rộng mở: nghỉ trong khoảng không quanh những ý nghĩ và âm thanh mà không chạy theo điều nào. Cuối buổi, Lily nhẹ nhàng đưa bạn trở ra.",
-    "when": "Hợp nhất khi bạn muốn ngồi lâu hơn một chút, buổi sáng hoặc lúc chạng vạng.",
+    "title": "Thủy cung",
+    "short": "Thủy cung",
+    "hook": "Cứ ngồi trên ghế, để đàn cá bơi qua.",
+    "description": "Một âm thanh là một con cá, một cơn ngứa cũng vậy, và câu hỏi mình làm thế này có đúng không cũng thế. Bạn lỡ đi theo một con dọc tấm kính, rồi quay về. Sau đó bạn nhìn vào làn nước chúng đang bơi.",
+    "when": "Hợp nhất khi bạn muốn ngồi lâu hơn thường lệ một chút.",
     "chapters": [
-      "Ngồi yên",
-      "Hơi thở",
-      "Nhận biết rộng mở",
-      "Trở lại"
+      "Chiếc ghế",
+      "Cá",
+      "Mũi áp vào kính",
+      "Làn nước",
+      "Đến giờ đóng cửa"
     ]
   },
   "yawn-twenty-five-minute-deep-rest": {
@@ -435,6 +438,713 @@
       "Những kệ sách",
       "Một cuốn sách rất chán",
       "Tắt đèn"
+    ]
+  },
+  "nsdr-2-the-floor": {
+    "title": "Sàn nhà",
+    "short": "Sàn nhà",
+    "hook": "Hai phút trên tấm thảm, nơi chẳng ai nghĩ đến chuyện tìm bạn.",
+    "description": "Bạn nằm hẳn xuống sàn và xem chỗ nào trên người chạm vào nó, chỗ nào không. Mỗi hơi thở ra dài lại giao cho sàn thêm một chút. Nó không thể làm rơi bạn được.",
+    "when": "Hợp nhất vào giữa ngày làm việc, sau cánh cửa đóng kín.",
+    "chapters": [
+      "Xuống tận sàn",
+      "Chỗ nào chạm",
+      "Ngồi dậy"
+    ]
+  },
+  "nsdr-2-five-sighs": {
+    "title": "Năm tiếng thở dài",
+    "short": "Năm tiếng thở dài",
+    "hook": "Năm tiếng thật sự, kiểu bạn chỉ buông ra khi ở một mình.",
+    "description": "Một cho vai, một cho hàm, một cho tay, một cho chân, và tiếng cuối cùng chẳng phải làm gì cả. Rồi bạn lại đứng dậy.",
+    "when": "Hợp nhất khi bạn nhận ra mình đang nín thở từ nãy đến giờ.",
+    "chapters": [
+      "Hai tiếng đầu",
+      "Hai tiếng tiếp theo",
+      "Tiếng cuối cùng"
+    ]
+  },
+  "nsdr-5-muddy-water": {
+    "title": "Nước đục",
+    "short": "Nước đục",
+    "hook": "Đặt cái lọ xuống, nước sẽ tự trong.",
+    "description": "Một lọ nước sông bị xách đi cả ngày, nâu đục từ trên xuống dưới. Sỏi chìm trước, rồi đến cát, rồi đến bùn mịn, ra khỏi trán và trôi xuống qua ngực. Nó chỉ cần được để yên.",
+    "when": "Hợp nhất khi từ sáng đến giờ đã có quá nhiều chuyện.",
+    "chapters": [
+      "Lọ nước sông",
+      "Sỏi",
+      "Cát",
+      "Bùn mịn",
+      "Trong"
+    ]
+  },
+  "nsdr-5-the-hammock": {
+    "title": "Chiếc võng",
+    "short": "Chiếc võng",
+    "hook": "Mỗi nhịp đưa lại ngắn hơn nhịp trước một chút.",
+    "description": "Võng đưa ra khi bạn hít vào, đưa về khi bạn thở ra, và chẳng ai đẩy cả. Nhịp đưa thu lại bằng bề ngang cánh cửa, rồi bằng một cuốn sách, cho đến khi bạn không biết mình còn đung đưa hay không.",
+    "when": "Hợp nhất sau bữa trưa, hoặc khi bạn bồn chồn quá không nằm thẳng được.",
+    "chapters": [
+      "Leo lên võng",
+      "Đung đưa",
+      "Ngắn dần",
+      "Đứng yên",
+      "Chân chạm cỏ"
+    ]
+  },
+  "nsdr-7-set-down": {
+    "title": "Đặt xuống",
+    "short": "Đặt xuống",
+    "hook": "Cái đầu của bạn nặng năm cân. Đặt nó xuống sàn đi.",
+    "description": "Đầu, tay, chân và mọi thứ còn lại được đặt xuống từng món một, theo cân nặng. Bạn nhấc cánh tay lên một chút, thả rơi, và biết mình đã gồng đỡ những gì suốt ngày. Rồi bạn nhận lại tất cả, nhẹ hơn trước.",
+    "when": "Hợp nhất sau nhiều giờ đứng, hoặc cúi gập bên bàn làm việc.",
+    "chapters": [
+      "Những thứ bạn đang mang",
+      "Cái đầu",
+      "Hai cánh tay",
+      "Đôi chân",
+      "Mọi thứ còn lại",
+      "Đã đặt xuống",
+      "Đứng lên"
+    ]
+  },
+  "nsdr-7-the-long-bath": {
+    "title": "Ngâm bồn thật lâu",
+    "short": "Ngâm bồn thật lâu",
+    "hook": "Nước ấm dâng lên từ gót chân, và không ai gõ cửa.",
+    "description": "Nước dâng qua đầu gối, qua sườn, qua vai, cho đến khi hai tai chìm hẳn và cả ngôi nhà như ở đâu xa lắm. Rồi bạn rút nút bồn và cứ nằm nguyên đó, nặng gấp đôi.",
+    "when": "Hợp nhất vào buổi tối, khi không có thì giờ ngâm bồn thật.",
+    "chapters": [
+      "Mở vòi",
+      "Nước dâng",
+      "Tai dưới nước",
+      "Nút bồn",
+      "Khăn tắm"
+    ]
+  },
+  "nsdr-10-snowed-in": {
+    "title": "Tuyết lấp lối",
+    "short": "Tuyết lấp lối",
+    "hook": "Con đường đã biến mất, cùng với mọi việc bạn phải làm hôm nay.",
+    "description": "Bạn quay lại giường trong lúc tuyết rơi trên mái nhà, phủ lên bàn chân, lên tay, lên vai. Yên đến mức có hét lên thì tiếng cũng chỉ ra tới cổng. Mãi sau, bạn mới nghe tiếng người ta dọn đường.",
+    "when": "Hợp nhất khi bạn cần nghỉ một ngày mà chỉ có mười phút.",
+    "chapters": [
+      "Hủy hết rồi",
+      "Tuyết rơi",
+      "Không một dấu chân",
+      "Tiếng máy"
+    ]
+  },
+  "nsdr-10-the-old-dog": {
+    "title": "Con chó già",
+    "short": "Con chó già",
+    "hook": "Xoay hai vòng, thả phịch xuống, rồi rên một tiếng. Nó làm vậy bao nhiêu năm rồi.",
+    "description": "Bạn nằm xuống kiểu một con chó già, phần đuôi xuống trước, cho đến khi cả đôi tai cũng cụp lại. Một tai vẫn vểnh lên trông nhà, nên phần còn lại của bạn cứ việc chìm thật sâu.",
+    "when": "Hợp nhất khi nằm yên không phải chuyện dễ với bạn.",
+    "chapters": [
+      "Xoay vòng vòng",
+      "Trên sàn gỗ",
+      "Một bên tai",
+      "Có ai ngoài cổng"
+    ]
+  },
+  "nsdr-15-drawn-around": {
+    "title": "Nét sáp quanh người",
+    "short": "Nét sáp quanh người",
+    "hook": "Có người cầm bút sáp vẽ một vòng quanh bạn.",
+    "description": "Nét vẽ chạy qua vai, len vào len ra giữa các ngón tay, xuống bên này rồi lên bên kia, cho đến khi khép kín. Rồi bạn nằm trong đó lâu đến mức nó mờ đi, và bạn chẳng biết mình hết ở đâu, sàn nhà bắt đầu từ đâu.",
+    "when": "Hợp nhất khi bạn chủ yếu sống ở trong đầu.",
+    "chapters": [
+      "Tờ giấy lớn",
+      "Bút sáp",
+      "Bên trong nét vẽ",
+      "Nét vẽ phai đi",
+      "Rời tờ giấy"
+    ]
+  },
+  "nsdr-15-after-the-bell": {
+    "title": "Sau tiếng chuông",
+    "short": "Sau tiếng chuông",
+    "hook": "Nghe một âm thanh cho đến khi không biết nó còn đó hay không.",
+    "description": "Từng nơi trên cơ thể lần lượt được gõ nhẹ rồi ngân đến hết: trán, cổ họng, xương ức, đầu gối. Còn lại một tiếng ngân rất mảnh, rồi đến tòa tháp vắng với những sợi dây chuông đã buộc gọn.",
+    "when": "Hợp nhất sau một ngày quá nhiều tiếng người.",
+    "chapters": [
+      "Một tiếng gõ",
+      "Xuống dần trong tháp",
+      "Tiếng ngân",
+      "Những gì còn lại",
+      "Một ngôi làng khác"
+    ]
+  },
+  "nsdr-20-the-fallen-tree": {
+    "title": "Cây đổ",
+    "short": "Cây đổ",
+    "hook": "Một cây dẻ gai đổ xuống từ nhiều năm trước, và nghỉ ngơi từ đó đến giờ.",
+    "description": "Lá phủ dần lên bạn, mùa đông tắt nốt những gì còn đang chạy, và rêu mọc lên ở phía nắng không tới. Năm tháng đi qua mà không đòi hỏi gì. Sau cùng, có một chồi xanh.",
+    "when": "Hợp nhất khi bạn đã mệt vì cứ phải đứng vững.",
+    "chapters": [
+      "Đổ xuống",
+      "Mùa thu",
+      "Mùa đông",
+      "Rêu",
+      "Năm tháng",
+      "Một chồi xanh"
+    ]
+  },
+  "nsdr-20-sheets-on-the-line": {
+    "title": "Tấm ga trên dây phơi",
+    "short": "Tấm ga trên dây phơi",
+    "hook": "Bạn căng đầy, bạn xẹp xuống, rồi có người mang bạn vào nhà.",
+    "description": "Bạn được phơi trong khu vườn đầy nắng và thở cùng gió. Rồi những chiếc kẹp được gỡ ra, một bàn tay ấm vuốt bạn cho phẳng và cất vào chiếc tủ ấm, tối, nơi rất lâu chẳng ai cần đến bạn.",
+    "when": "Hợp nhất vào một buổi chiều thong thả, hoặc sau một tuần đã vắt kiệt bạn.",
+    "chapters": [
+      "Ngày giặt giũ",
+      "Làn gió",
+      "Gỡ xuống",
+      "Vuốt phẳng",
+      "Trong tủ",
+      "Giũ ra"
+    ]
+  },
+  "nsdr-25-slow-dive": {
+    "title": "Lặn thật chậm",
+    "short": "Lặn thật chậm",
+    "hook": "Xuống qua màu lục, màu lam rồi màu đen, và vẫn thở suốt dọc đường.",
+    "description": "Ở vùng biển này, chỗ nào bạn cũng thở được. Bạn chìm qua ánh sáng và tiếng sóng, xuống tận nền cát mịn, trong khi đâu đó xa xa một con cá voi ngân một nốt. Rồi bạn lại nổi lên, qua từng màu một.",
+    "when": "Hợp nhất khi bạn muốn không ai liên lạc được với mình một lúc.",
+    "chapters": [
+      "Mặt nước",
+      "Vùng nắng",
+      "Vùng tranh tối",
+      "Nước sâu",
+      "Đáy biển",
+      "Nổi lên"
+    ]
+  },
+  "nsdr-25-three-times-round": {
+    "title": "Ba vòng",
+    "short": "Ba vòng",
+    "hook": "Một vòng nhanh, một vòng chậm, và một vòng không có tôi.",
+    "description": "Bạn chỉ cần sự chú ý, ngoài ra không cần gì khác. Bạn đi quanh cơ thể ba lần, lần cuối tự đi một mình, xen giữa là một lượt đếm chậm. Sau đó chẳng còn gì để gọi tên nữa.",
+    "when": "Hợp nhất khi bạn thích lời hướng dẫn rõ ràng, và sau một đêm ngủ ít.",
+    "chapters": [
+      "Một vòng, thật nhanh",
+      "Lại một vòng, thật chậm",
+      "Đếm ngược",
+      "Vòng thứ ba",
+      "Không còn gì để gọi tên",
+      "Ngồi dậy"
+    ]
+  },
+  "nsdr-30-winter-bees": {
+    "title": "Đàn ong mùa đông",
+    "short": "Đàn ong mùa đông",
+    "hook": "Ngủ một đêm ở chính giữa tổ ong, nơi ấm nhất.",
+    "description": "Bạn ngân nga vài hơi cùng bầy ong, rồi chúng tiếp tục mà không cần bạn. Chân, tay và chóp mũi từ phía lạnh nhích dần vào trong, có mật để dành, và tuyết trên nắp tổ. Cuối buổi không ai đánh thức bạn.",
+    "when": "Hợp nhất trên giường, vào một đêm lạnh hoặc một đêm cô đơn.",
+    "chapters": [
+      "Tổ ong",
+      "Tiếng vo ve",
+      "Phía lạnh",
+      "Mật ong",
+      "Tuyết trên nắp tổ",
+      "Đến tận mùa xuân"
+    ]
+  },
+  "nsdr-30-the-ghost-light": {
+    "title": "Ngọn đèn canh sân khấu",
+    "short": "Ngọn đèn canh sân khấu",
+    "hook": "Vở diễn đã xong. Một bóng đèn còn sáng, mọi thứ khác đều tắt.",
+    "description": "Người ta cởi phục trang cho bạn, đẩy phông cảnh đi và tắt từng ngọn đèn. Trong nhà hát vắng, chỉ một ngọn sáng suốt đêm, chẳng cần ai trông. Bạn cũng chỉ cần thức đến chừng ấy thôi.",
+    "when": "Hợp nhất khi cả ngày bạn đã phải đứng trước mặt người khác.",
+    "chapters": [
+      "Hạ màn",
+      "Cởi phục trang",
+      "Dọn sân khấu",
+      "Tắt đèn",
+      "Ngọn đèn canh",
+      "Quá nửa đêm",
+      "Người lao công"
+    ]
+  },
+  "meditation-2-until-the-kettle-boils": {
+    "title": "Chờ ấm nước sôi",
+    "short": "Chờ ấm nước sôi",
+    "hook": "Hai phút, một ấm nước, và không còn việc gì khác.",
+    "description": "Đầu tiên là một tiếng tách, rồi tiếng rì rầm, rồi tiếng réo. Bạn đứng đó, hai tay buông thõng, và nghe từ đầu đến cuối, điều mà hầu như chẳng ai từng làm.",
+    "when": "Hợp nhất trong bếp, trước tách đầu tiên hoặc tách thứ năm.",
+    "chapters": [
+      "Bật ấm",
+      "Tiếng tách",
+      "Nước sôi"
+    ]
+  },
+  "meditation-2-a-bit-of-sky": {
+    "title": "Một mảnh trời",
+    "short": "Một mảnh trời",
+    "hook": "Khoảng hẹp giữa hai tòa nhà là đủ rồi.",
+    "description": "Bạn ngẩng lên nhìn cho đàng hoàng, dõi theo một thứ đến khi nó khuất, và thả lỏng hai hàm răng. Chuyện trên ấy vẫn diễn ra ngay trên đầu bạn cả ngày, miễn phí.",
+    "when": "Hợp nhất bên cửa sổ, hoặc trên đường từ chỗ này sang chỗ khác.",
+    "chapters": [
+      "Tìm một mảnh",
+      "Ngẩng lên",
+      "Trở xuống"
+    ]
+  },
+  "meditation-5-one-orange": {
+    "title": "Một quả cam",
+    "short": "Một quả cam",
+    "hook": "Bóc thật chậm. Ăn từng múi một.",
+    "description": "Tia tinh dầu bắn ra, tiếng vỏ tách, ánh sáng xuyên qua một múi. Bạn cần một quả cam, hoặc thứ gì khác có vỏ và có múi, cùng một chỗ được phép bày bừa.",
+    "when": "Hợp nhất khi bạn vẫn quen vừa ăn vừa nhìn màn hình.",
+    "chapters": [
+      "Trước khi bóc",
+      "Vỏ",
+      "Một múi",
+      "Múi tiếp theo",
+      "Tay dính"
+    ]
+  },
+  "meditation-5-between-stops": {
+    "title": "Giữa hai trạm",
+    "short": "Giữa hai trạm",
+    "hook": "Cho lúc ngồi xe buýt, ngồi tàu, hoặc ngồi ghế sau xe người khác.",
+    "description": "Bạn để con đường đu đưa mình, tìm hơi thở giữa tiếng ồn, và kéo tâm trí lên lại mỗi lần nó nhảy xuống. Rồi bạn nhìn những người khác, họ cũng mệt. Không dành cho người đang lái xe.",
+    "when": "Hợp nhất trên đường đi làm, hoặc trên đường về nhà.",
+    "chapters": [
+      "Cửa đóng lại",
+      "Lắc lư",
+      "Đi theo xe",
+      "Những người khác",
+      "Trạm của bạn"
+    ]
+  },
+  "meditation-7-dont-scratch": {
+    "title": "Đừng gãi",
+    "short": "Đừng gãi",
+    "hook": "Ngồi yên bảy phút, và xem những gì cứ đòi bạn.",
+    "description": "Đầu tiên là mũi, rồi đến đầu gối, rồi đến điện thoại. Bạn nhìn cơn ngứa leo dần đến lúc không gãi không được, và tìm thấy một khoảng trống giữa muốn làm và làm.",
+    "when": "Hợp nhất khi bạn muốn xem một thói quen vận hành ra sao.",
+    "chapters": [
+      "Đừng nhúc nhích",
+      "Cơn ngứa",
+      "Lúc lên đỉnh",
+      "Cơn tiếp theo",
+      "Tự do"
+    ]
+  },
+  "meditation-7-the-washing-up": {
+    "title": "Rửa bát",
+    "short": "Rửa bát",
+    "hook": "Mỗi lần một chiếc cốc, đừng nghĩ đến cả chồng.",
+    "description": "Mang buổi này ra bồn rửa. Nước nóng quanh cổ tay, vành một chiếc cốc, những vòng tròn nhỏ trong lòng chảo, và chẳng có việc nào sau đó hay ho hơn bao nhiêu.",
+    "when": "Hợp nhất sau bữa tối, khi tay áo đã xắn lên.",
+    "chapters": [
+      "Vòi nước",
+      "Chiếc cốc đầu tiên",
+      "Món tiếp theo",
+      "Cái chảo",
+      "Tay khô"
+    ]
+  },
+  "meditation-10-dont-feed-the-fire": {
+    "title": "Đừng thêm củi",
+    "short": "Đừng thêm củi",
+    "hook": "Ý nghĩ nào đến cũng cắp theo một khúc củi.",
+    "description": "Bạn ngồi bên đống lửa và để những khúc củi nằm nguyên chỗ. Không có gì phải dập, cũng không có ai để cãi. Bạn xem một ý nghĩ sẽ ra sao khi chẳng được cho gì để cháy.",
+    "when": "Hợp nhất khi trong đầu bạn cứ cãi đi cãi lại một chuyện.",
+    "chapters": [
+      "Ngồi sát lại",
+      "Thêm một khúc củi",
+      "Than hồng",
+      "Lửa tàn"
+    ]
+  },
+  "meditation-10-the-shirt-on-your-back": {
+    "title": "Chiếc áo trên người",
+    "short": "Chiếc áo trên người",
+    "hook": "Cần bao nhiêu người để bạn có áo mặc hôm nay?",
+    "description": "Bạn nắm tay áo mình và lần ngược trở về: đến một cánh đồng và một cơn mưa, một nhà máy sợi, một cây kim, một chiếc xe tải lúc bốn giờ sáng. Một bài thiền về lòng biết ơn, và những điều bất công cũng không bị bỏ ra ngoài.",
+    "when": "Hợp nhất khi bạn thấy như việc gì cũng phải tự mình làm.",
+    "chapters": [
+      "Tay áo",
+      "Cánh đồng",
+      "Sợi chỉ",
+      "Cây kim",
+      "Con đường",
+      "Đôi tay của bạn"
+    ]
+  },
+  "meditation-15-the-porch": {
+    "title": "Bậc thềm",
+    "short": "Bậc thềm",
+    "hook": "Có điều gì đó làm bạn bận lòng. Ra ngồi cạnh nó đi.",
+    "description": "Bạn tìm xem nó nằm ở đâu trong cơ thể, nhích sang một bên, và ngồi với nó như ngồi với một người bạn. Không có gì được sửa cả. Một lúc sau bạn ngẩng lên, và ngoài kia là cả một con phố.",
+    "when": "Hợp nhất vào ngày bạn chẳng muốn cảm thấy điều mình đang cảm thấy.",
+    "chapters": [
+      "Bên cạnh nó",
+      "Nó ở đâu",
+      "Nhích sang",
+      "Ngồi cùng nhau",
+      "Con phố",
+      "Vào nhà"
+    ]
+  },
+  "meditation-15-up-close": {
+    "title": "Nhìn thật gần",
+    "short": "Nhìn thật gần",
+    "hook": "Hai mươi nghìn hơi thở mỗi ngày, mà bạn không tả nổi một hơi.",
+    "description": "Bạn ngắm vài hơi thở từ thật gần: lỗ mũi nào làm việc nhiều hơn, đến đâu thì bạn mất dấu luồng khí đang đi xuống, ai là người bắt đầu hơi tiếp theo. Rồi bạn cất chiếc kính lúp đi.",
+    "when": "Hợp nhất khi bạn nghĩ mình kém khoản theo dõi hơi thở.",
+    "chapters": [
+      "Khi không ai nhìn",
+      "Ở cửa vào",
+      "Trên đường xuống",
+      "Chỗ rẽ",
+      "Trọn một hơi thở",
+      "Lùi ra xa"
+    ]
+  },
+  "meditation-20-the-bench": {
+    "title": "Ghế đá công viên",
+    "short": "Ghế đá công viên",
+    "hook": "Một ông cụ ngồi trong công viên, và không làm gì cả.",
+    "description": "Bạn ngồi xuống cạnh ông và học theo. Không có hơi thở nào để dõi theo, không có gì để đếm, và bạn được phép làm dở. Cái bóng của cột đèn nhích dần sang bên.",
+    "when": "Hợp nhất khi bạn đã chán chuyện lúc nào cũng phải giỏi hơn.",
+    "chapters": [
+      "Có người ngồi sẵn",
+      "Không có hướng dẫn",
+      "Hình như thiếu gì đó",
+      "Chừng một tiếng",
+      "Đứng dậy"
+    ]
+  },
+  "meditation-20-backwards-through-the-day": {
+    "title": "Đi ngược một ngày",
+    "short": "Đi ngược một ngày",
+    "hook": "Từ phút này lùi về đến tiếng chuông báo thức.",
+    "description": "Bạn đi ngược lại ngày hôm nay và đứng ở cửa nhìn vào từng căn phòng: bữa tối, đường về, buổi chiều nhòe nhoẹt, một điều sáng nay làm bạn thích. Càng lùi về trước, càng ít chuyện đã xảy ra.",
+    "when": "Hợp nhất vào buổi tối, khi chuyện trong ngày cứ quay mòng mòng.",
+    "chapters": [
+      "Từ đây",
+      "Tối nay",
+      "Chiều nay",
+      "Sáng nay",
+      "Trước khi ai đó cần bạn",
+      "Đi xuôi"
+    ]
+  },
+  "meditation-25-old-light": {
+    "title": "Ánh sáng xưa",
+    "short": "Ánh sáng xưa",
+    "hook": "Có những tia đã lên đường trước khi bạn ra đời.",
+    "description": "Nằm ngoài trời trên tấm chăn, hoặc trong phòng tối với cái trần nhà chắn ngang. Bạn đợi thêm nhiều ngôi sao hiện ra, và những điều mờ nhạt trong bạn cũng hiện ra theo. Rồi bạn nhận ra mình đang nhìn xuống.",
+    "when": "Hợp nhất vào một đêm trời quang, hoặc khi một nỗi lo đã lớn quá cỡ.",
+    "chapters": [
+      "Ngoài trời",
+      "Vài ngôi sao đầu tiên",
+      "Nhiều hơn nữa",
+      "Xưa",
+      "Đang quay",
+      "Đâu là phía trên",
+      "Về lại khu vườn"
+    ]
+  },
+  "meditation-25-whos-asking": {
+    "title": "Ai đang hỏi",
+    "short": "Ai đang hỏi",
+    "hook": "Một câu hỏi, hỏi theo vài cách. Cứ để ngỏ.",
+    "description": "Có ai đó đang nghe những lời này. Người ấy ở đâu? Bạn tìm sau đôi mắt, trên đôi tay, trong ý nghĩ kế tiếp có chữ tôi. Đây là một trong những bài thiền xưa nhất, và cách làm sai duy nhất là tìm ra câu trả lời.",
+    "when": "Hợp nhất khi bạn tò mò và đang tỉnh như sáo.",
+    "chapters": [
+      "Một câu hỏi",
+      "Ai đang nghe",
+      "Tay của ai",
+      "Cánh cửa mở",
+      "Không ai ở nhà",
+      "Tên của bạn"
+    ]
+  },
+  "meditation-30-not-much": {
+    "title": "Gần như không lời",
+    "short": "Gần như không lời",
+    "hook": "Ngồi nửa tiếng, và tôi hầu như chẳng nói gì.",
+    "description": "Bạn cảm nhận hơi thở dưới bụng, để lạc mất, rồi lại tìm thấy. Cứ vài phút giọng nói lại trở lại, để bạn biết nó chưa bỏ về. Mười phút đầu là phần ồn ào.",
+    "when": "Hợp nhất khi bạn đã biết ngồi thiền và muốn được để yên.",
+    "chapters": [
+      "Nửa tiếng",
+      "Phần ồn ào",
+      "Quãng giữa",
+      "Phía bên kia",
+      "Phút cuối cùng"
+    ]
+  },
+  "meditation-30-one-stitch": {
+    "title": "Một mũi đan",
+    "short": "Một mũi đan",
+    "hook": "Một hơi thở là một mũi đan, và chẳng ai cần khăn quàng cả.",
+    "description": "Bạn đan một hàng, rồi một hàng nữa. Bạn tuột mũi rồi nhặt lại, còn âm thanh và tâm trạng thì được đan lẫn vào cùng. Rồi bạn kéo đầu sợi, và tất cả lại trở về thành len.",
+    "when": "Hợp nhất vào một buổi tối dài, hoặc khi hai tay bạn không chịu yên.",
+    "chapters": [
+      "Gầy mũi",
+      "Hàng đầu tiên",
+      "Những mũi tuột",
+      "Những màu khác",
+      "Chiếc khăn chẳng của ai",
+      "Tháo ra",
+      "Cất đi"
+    ]
+  },
+  "hypnosis-2-dont-send-it-yet": {
+    "title": "Khoan gửi đã",
+    "short": "Khoan gửi đã",
+    "hook": "Hai phút nữa thì nó vẫn đúng.",
+    "description": "Bạn úp điện thoại xuống và bồng bềnh cao hơn cơn bực vài phân. Từ đó bạn thấy hai người, đều là bạn: một người đã gửi, và một người bỏ bớt một câu.",
+    "when": "Hợp nhất khi ngón cái đã đặt sẵn trên nút gửi.",
+    "chapters": [
+      "Ngước mắt lên",
+      "Hai phiên bản của bạn",
+      "Ba, hai, một"
+    ]
+  },
+  "hypnosis-2-warm-hands": {
+    "title": "Đôi tay ấm",
+    "short": "Đôi tay ấm",
+    "hook": "Mỗi túi áo khoác một củ khoai nướng, giữa ngày rét buốt.",
+    "description": "Bạn tưởng tượng hơi nóng, kể cho đôi tay nghe, và chúng thường tin. Trán vẫn mát. Bạn ra về với một tín hiệu mà chẳng ai đoán nổi.",
+    "when": "Hợp nhất vào một ngày lạnh, hoặc khi nỗi hồi hộp đã chạy xuống tận ngón tay.",
+    "chapters": [
+      "Ngước mắt lên",
+      "Đôi tay ấm",
+      "Ba, hai, một"
+    ]
+  },
+  "hypnosis-5-not-right-now": {
+    "title": "Lúc này thì chưa",
+    "short": "Lúc này thì chưa",
+    "hook": "Có người gõ cửa rất mạnh. Bạn không nhất thiết phải đứng dậy.",
+    "description": "Điếu thuốc, cái bánh quy, thêm một tiếng với điện thoại: ở đây cơn thèm là một người đứng trước cửa. Bạn ngồi lại phòng trong, nghe tiếng gõ to dần, rồi nghe tiếng bước chân bỏ đi.",
+    "when": "Hợp nhất đúng lúc bạn thèm một thứ mà thật ra bạn không muốn dính vào.",
+    "chapters": [
+      "Cơn thèm",
+      "Ngước mắt lên",
+      "Tiếng gõ cửa",
+      "Lúc này thì chưa",
+      "Ba, hai, một"
+    ]
+  },
+  "hypnosis-5-second-wind": {
+    "title": "Nguồn sức thứ hai",
+    "short": "Nguồn sức thứ hai",
+    "hook": "Bên dưới cái bình đã cạn có một mạch nước.",
+    "description": "Buổi này không làm bạn buồn ngủ. Bạn đi xuống chỗ nước lạnh và trong, vã một ít lên gáy, rồi để nó dâng lên theo mỗi hơi hít vào. Chỉ cần ấn các đầu ngón tay vào nhau là nó trở lại.",
+    "when": "Hợp nhất vào khoảng ba giờ chiều, khi việc vẫn còn.",
+    "chapters": [
+      "Sắp cạn",
+      "Ngước mắt lên",
+      "Mạch nước",
+      "Tín hiệu của bạn",
+      "Ba, hai, một"
+    ]
+  },
+  "hypnosis-7-the-snow-glove": {
+    "title": "Găng tay tuyết",
+    "short": "Găng tay tuyết",
+    "hook": "Nhúng một bàn tay vào tuyết, rồi đặt nó lên chỗ đau.",
+    "description": "Một trong những việc xưa nhất người ta dùng thôi miên để làm. Bàn tay mát đi, tê đi, xa đi, rồi cho chỗ cần đến mượn cảm giác ấy. Cơn đau mới, hoặc cơn đau bạn không rõ vì sao, thì nên đi khám trước đã.",
+    "when": "Hợp nhất cho cơ bắp đau mỏi, hoặc trên ghế nha sĩ.",
+    "chapters": [
+      "Một chỗ đau",
+      "Ngước mắt lên",
+      "Tuyết",
+      "Chiếc găng",
+      "Tín hiệu của bạn",
+      "Ba, hai, một"
+    ]
+  },
+  "hypnosis-7-the-coin": {
+    "title": "Đồng xu",
+    "short": "Đồng xu",
+    "hook": "Tung lên, và để ý xem mình đang mong mặt nào.",
+    "description": "Cánh tay mỏi dần, mắt khép lại, và đồng xu ra mặt ngửa. Bạn sống một năm ở đó, rồi một năm với mặt sấp, và lắng nghe cái bụng của mình. Bạn cần một đồng xu, hoặc một bàn tay không.",
+    "when": "Hợp nhất khi bạn đã hai lần kê ra được mất mà vẫn không quyết được.",
+    "chapters": [
+      "Một đồng xu",
+      "Ngước mắt lên",
+      "Ngửa",
+      "Sấp",
+      "Trên không",
+      "Ba, hai, một"
+    ]
+  },
+  "hypnosis-10-made-to-measure": {
+    "title": "May đo cho bạn",
+    "short": "May đo cho bạn",
+    "hook": "Một người thợ may cắt cho bạn chiếc áo khoác từ chính những ngày tốt đẹp của bạn.",
+    "description": "Ông đo người bạn, và hóa ra bạn lớn hơn cái cỡ bạn vẫn tự thu mình vào. Vải là một lần bạn làm rất giỏi, lớp lót là một lần bạn vẫn vượt qua được. Rồi bạn mặc nó bước vào căn phòng mình đang ngại.",
+    "when": "Hợp nhất trước một buổi phỏng vấn, một bài phát biểu, hoặc một cuộc trò chuyện khó.",
+    "chapters": [
+      "Tiệm may",
+      "Ngước mắt lên",
+      "Đo",
+      "Vải",
+      "Thử áo",
+      "Tín hiệu của bạn",
+      "Ba, hai, một"
+    ]
+  },
+  "hypnosis-10-the-projection-booth": {
+    "title": "Buồng máy chiếu",
+    "short": "Buồng máy chiếu",
+    "hook": "Lại cảnh xấu hổ đó, nhưng lần này có dàn kèn đồng.",
+    "description": "Bạn leo cầu thang lên buồng máy và xem nó từ đó: đen trắng, tua ngược, nhanh gấp đôi, ai cũng đeo mũi giả. Dành cho những lần ngượng nho nhỏ đã cũ. Còn những vết thương lớn thì nên mang đến một người bạn tin cậy.",
+    "when": "Hợp nhất khi đêm đến, đầu óc bạn cứ chiếu lại cuốn phim cũ ấy.",
+    "chapters": [
+      "Đúng cảnh đó",
+      "Ngước mắt lên",
+      "Buồng máy",
+      "Cuốn phim",
+      "Những khán giả khác",
+      "Tín hiệu của bạn",
+      "Ba, hai, một"
+    ]
+  },
+  "hypnosis-15-in-slow-motion": {
+    "title": "Quay chậm",
+    "short": "Quay chậm",
+    "hook": "Làm thật hoàn hảo, chậm một nửa, trong lúc nằm.",
+    "description": "Một cú giao bóng, một gam nhạc, một cú nhảy cầu, quãng đường đến micro. Bạn làm việc đó trong bầu không khí đặc như mật ong, đứng từ bên kia phòng ngắm lại, vuốt phẳng chỗ mình hay vội, rồi để nó trở về tốc độ thật.",
+    "when": "Hợp nhất vào tối trước một trận đấu, một buổi hòa nhạc, hoặc một buổi diễn.",
+    "chapters": [
+      "Chọn một động tác",
+      "Ngước mắt lên",
+      "Nửa tốc độ",
+      "Từ bên kia phòng",
+      "Đúng tốc độ",
+      "Tín hiệu của bạn",
+      "Ba, hai, một"
+    ]
+  },
+  "hypnosis-15-getting-in": {
+    "title": "Xuống nước",
+    "short": "Xuống nước",
+    "hook": "Bạn đứng ở mép bể bơi thế là đủ lâu rồi.",
+    "description": "Có một việc bạn cứ hoãn mãi. Bạn nhìn xem không xuống nước thì tốn sức đến thế nào, rồi thò một bàn chân xuống, một bước nhỏ đến mức hơi buồn cười. Mười phút cũng tính là đã bơi.",
+    "when": "Hợp nhất ngay trước tờ đơn, cuộc gọi, hoặc trang đầu tiên.",
+    "chapters": [
+      "Mép bể",
+      "Ngước mắt lên",
+      "Đứng trên bờ",
+      "Một bàn chân",
+      "Bơi",
+      "Khăn tắm",
+      "Tín hiệu của bạn",
+      "Ba, hai, một"
+    ]
+  },
+  "hypnosis-20-the-committee": {
+    "title": "Cuộc họp trong đầu",
+    "short": "Cuộc họp trong đầu",
+    "hook": "Họ bàn tán về bạn cả ngày rồi. Vào đi, và ngồi ghế chủ tọa.",
+    "description": "Người hay lo, người hay cáu, người cầm bút đỏ. Bạn nghe từng người một, tìm hiểu xem họ đang muốn che chở bạn khỏi điều gì, và sai một người đi pha trà. Rồi một người ít nói cũng được lên tiếng.",
+    "when": "Hợp nhất khi bạn đang khắt khe với chính mình.",
+    "chapters": [
+      "Sau cánh cửa",
+      "Ngước mắt lên",
+      "Ghế chủ tọa",
+      "Người hay lo",
+      "Cây bút đỏ",
+      "Người ít nói",
+      "Biểu quyết",
+      "Tín hiệu của bạn",
+      "Ba, hai, một"
+    ]
+  },
+  "hypnosis-20-the-longest-afternoon": {
+    "title": "Buổi chiều dài nhất",
+    "short": "Buổi chiều dài nhất",
+    "hook": "Hồi bạn chín tuổi, một buổi chiều dài cỡ một năm.",
+    "description": "Bạn làm chậm chiếc đồng hồ cho đến khi bước lọt vào giữa hai tiếng tích tắc. Ở đó có cỏ cao, một con kiến, tiếng máy cắt cỏ cách ba nhà, và mãi vẫn là hai giờ mười lăm. Bạn mang một ít thời gian ấy về cùng.",
+    "when": "Hợp nhất khi lúc nào bạn cũng vội.",
+    "chapters": [
+      "Hồi bạn chín tuổi",
+      "Ngước mắt lên",
+      "Đồng hồ",
+      "Bãi cỏ",
+      "Hai giờ mười lăm",
+      "Tín hiệu của bạn",
+      "Ba, hai, một"
+    ]
+  },
+  "hypnosis-25-the-mender": {
+    "title": "Ông thợ sửa đồ",
+    "short": "Ông thợ sửa đồ",
+    "hook": "Ông mở nắp lưng, thổi bụi ra, và bảo, chà, chà.",
+    "description": "Bạn vẫn chạy, chỉ là đã dùng nhiều rồi. Ông gỡ ra một cơn vội bị kẹt, nới một chiếc lò xo, tắt một cái chuông báo cũ, và nhỏ một giọt dầu vào từng bản lề. Sau đó bạn được nằm trên kệ một thời gian.",
+    "when": "Hợp nhất khi bạn đã chạy quá lâu không nghỉ.",
+    "chapters": [
+      "Một món đồ đã mòn",
+      "Ngước mắt lên",
+      "Mở nắp lưng",
+      "Thứ bị kẹt",
+      "Dầu",
+      "Trên kệ",
+      "Mảnh giấy buộc kèm",
+      "Tín hiệu của bạn",
+      "Ba, hai, một"
+    ]
+  },
+  "hypnosis-25-one-good-day": {
+    "title": "Một ngày dễ chịu",
+    "short": "Một ngày dễ chịu",
+    "hook": "Tìm một ngày vui bình thường, và đứng trong đó thêm lần nữa.",
+    "description": "Bạn đi xuống dọc những bức ảnh cho đến khi một tấm khẽ ngân lên, rồi bước vào. Chân bạn đang đi gì, nắng đến từ đâu, ở đó có mùi gì? Cảm giác ấy từng do chính cơ thể bạn làm ra, và bạn làm ra nó lần nữa.",
+    "when": "Hợp nhất vào một ngày xám xịt, hoặc khi bạn đã quên vui là thế nào.",
+    "chapters": [
+      "Tìm một ngày",
+      "Ngước mắt lên",
+      "Dọc những bức ảnh",
+      "Bước vào",
+      "Trong cơ thể bạn",
+      "Bạn biết cách mà",
+      "Tín hiệu của bạn",
+      "Ba, hai, một"
+    ]
+  },
+  "hypnosis-30-the-weather-at-sea": {
+    "title": "Dự báo thời tiết biển",
+    "short": "Dự báo thời tiết biển",
+    "hook": "Bản tin cho những nơi không có thật. Không có cảnh báo nào.",
+    "description": "Bạn nằm ở giường dưới của một con thuyền đã neo lại qua đêm, trong lúc có người đọc bản tin thời tiết. Bãi Ngọn Nến, gió nhẹ. Vùng Lặng Nhỏ, cũng vậy, nhưng ít hơn. Giọng đọc thưa dần, và không ai đánh thức bạn.",
+    "when": "Hợp nhất trên giường, nhất là khi trời đang mưa.",
+    "chapters": [
+      "Dưới boong",
+      "Ngước mắt lên",
+      "Không có cảnh báo",
+      "Từ phía bắc",
+      "Vùng biển giữa",
+      "Xa hơn về phía nam",
+      "Những ngọn hải đăng",
+      "Mưa trên boong"
+    ]
+  },
+  "hypnosis-30-moving-day": {
+    "title": "Ngày dọn nhà",
+    "short": "Ngày dọn nhà",
+    "hook": "Đi qua những căn phòng cũ một lần nữa, rồi trả lại chìa khóa.",
+    "description": "Cho lúc khép lại một công việc, một mái nhà, hay một quãng đời. Bạn nhìn vào từng phòng, cả căn phòng nơi mọi chuyện hỏng, gói một chiếc thùng, và để phần còn lại cho xe tải. Rồi bạn bước đi trên con phố mình chưa quen.",
+    "when": "Hợp nhất khi một chuyện đã qua mà bạn cứ quay lại ngó.",
+    "chapters": [
+      "Thùng giấy",
+      "Ngước mắt lên",
+      "Ngôi nhà",
+      "Từng căn phòng",
+      "Thứ bạn mang theo",
+      "Thứ bạn để lại",
+      "Nhìn lần cuối",
+      "Chìa khóa",
+      "Tín hiệu của bạn",
+      "Ba, hai, một"
     ]
   },
   "open-yoga-nidra-chakras": {

@@ -26,18 +26,19 @@
     ]
   },
   "yawn-clear-focus-8": {
-    "title": "Fokus Jernih",
-    "short": "Fokus Jernih",
-    "hook": "Konsentrasi yang tenang, dan langkah berikutnya yang jelas.",
-    "description": "Sesi hipnosis diri untuk fokus, terinspirasi dari Spiegel. Arahkan mata ke atas, biarkan menutup, melayang sejenak, lalu pakai layar terbagi untuk menyisihkan gangguan dan membayangkan satu langkah kecil berikutnya.",
-    "when": "Paling pas sebelum kerja yang butuh konsentrasi, atau saat perhatianmu tercerai-berai.",
+    "title": "Lubang Jarum",
+    "short": "Lubang Jarum",
+    "hook": "Sembilan benang lepas, satu lubang kecil.",
+    "description": "Kamu memilin semua yang menarik-narikmu menjadi satu benang dan memasukkannya tanpa memaksa. Di sisi lain ada pekerjaanmu, satu jahitan setiap kali, dan gerakan kecil jari untuk saat benangnya terlepas.",
+    "when": "Paling pas sebelum sesuatu yang membutuhkan seluruh dirimu.",
     "chapters": [
-      "Tiba",
+      "Benang lepas",
       "Mata ke atas",
-      "Memberi ruang",
-      "Layar terbagi",
+      "Memilin",
+      "Jarum",
+      "Satu jahitan",
       "Isyaratmu",
-      "Kembali"
+      "Tiga, dua, satu"
     ]
   },
   "yawn-two-minute-reset": {
@@ -82,38 +83,38 @@
     ]
   },
   "yawn-one-minute-pause": {
-    "title": "Jeda 1 Menit",
-    "short": "Jeda 1 Menit",
-    "hook": "Satu menit untuk hadir, tepat di tempatmu berada.",
-    "description": "Satu menit saja untuk bernapas dan memperhatikan, di sela satu hal dan hal berikutnya. Mata terbuka atau terpejam, di meja kerja, di kereta, atau tepat sebelum masuk ke sebuah ruangan.",
-    "when": "Paling pas di sela pekerjaan, atau sebelum rapat.",
+    "title": "Di Ambang Pintu",
+    "short": "Di Ambang Pintu",
+    "hook": "Berhenti dulu sebelum kamu lewat.",
+    "description": "Satu menit dengan tangan di kusen pintu. Kamu meninggalkan apa yang tadi kamu kerjakan di ruangan di belakangmu, dan mengambil satu napas yang tidak diminta siapa pun.",
+    "when": "Paling pas sebelum rapat, atau sebelum membuka pintu rumahmu sendiri.",
     "chapters": [
-      "Hadir"
+      "Di ambang pintu"
     ]
   },
   "yawn-three-minute-breathing-space": {
-    "title": "Ruang Bernapas 3 Menit",
-    "short": "Ruang Bernapas",
-    "hook": "Tiga menit untuk keluar dari mode otomatis dan kembali ke ruangan ini.",
-    "description": "Ruang bernapas singkat dalam tiga gerak: sadari apa yang ada di sini, kumpulkan perhatian pada napas, lalu lebarkan lagi. Tidak perlu posisi khusus.",
-    "when": "Paling pas di tengah pagi atau di tengah sore, sambil duduk atau berdiri.",
+    "title": "Jeda Antarlagu",
+    "short": "Jeda Antarlagu",
+    "hook": "Yang satu sudah memudar, dan yang berikutnya belum mulai.",
+    "description": "Kamu melepaskan nada terakhir dari apa pun yang tadi kamu kerjakan, tinggal di jedanya selama beberapa napas, lalu memutuskan seberapa keras hal berikutnya boleh berbunyi.",
+    "when": "Paling pas di antara dua pekerjaan, dengan mata terbuka atau terpejam.",
     "chapters": [
-      "Sadari",
-      "Bernapas",
-      "Lebarkan"
+      "Nada terakhir",
+      "Jeda",
+      "Lagu berikutnya"
     ]
   },
   "yawn-four-minute-body-scan": {
-    "title": "Body Scan 4 Menit",
-    "short": "Body Scan",
-    "hook": "Menyusuri seluruh tubuh dengan singkat, untuk rebahan sebentar.",
-    "description": "Empat menit kesadaran tubuh terpandu bergaya NSDR: menyusuri tubuh perlahan dari kaki sampai wajah, dengan napas yang lembut, untuk cepat segar kembali saat kamu bisa berbaring atau bersandar.",
-    "when": "Paling pas saat kamu bisa berbaring beberapa menit, atau bersandar di kursi.",
+    "title": "Si Kucing",
+    "short": "Si Kucing",
+    "hook": "Diam saja. Ada kucing yang sedang naik ke sini.",
+    "description": "Ia melangkahi kakimu, berhenti di pinggulmu untuk melihat ke luar jendela, berputar dua kali, lalu merebahkan diri di dadamu. Setiap tempat yang diinjaknya tetap sedikit lebih berat. Body scan dalam empat menit.",
+    "when": "Paling pas saat kamu bisa berbaring sebentar, ada kucing atau tidak.",
     "chapters": [
-      "Tiba",
-      "Menyusuri tubuh",
-      "Melembut",
-      "Kembali"
+      "Di dekat kakimu",
+      "Naik pelan-pelan",
+      "Berat yang hangat",
+      "Pergi begitu saja"
     ]
   },
   "yawn-five-minute-grounding": {
@@ -131,17 +132,18 @@
     ]
   },
   "yawn-six-minute-reset": {
-    "title": "Reset 6 Menit",
-    "short": "Reset 6 Menit",
-    "hook": "Jeda hipnosis diri yang sedikit lebih panjang untuk tengah hari.",
-    "description": "Enam menit hipnosis diri yang terinspirasi dari Spiegel: induksi dengan mata ke atas, tempat yang aman, layar terbagi untuk satu pikiran yang terus mengusik, dan isyarat sederhana untuk dibawa pulang.",
-    "when": "Paling pas sebelum percakapan yang sulit, atau saat hari ini membuatmu tercerai-berai.",
+    "title": "Turun Minum",
+    "short": "Turun Minum",
+    "hook": "Bagaimanapun babak pertama tadi, sekarang sudah selesai.",
+    "description": "Kamu duduk di ruang ganti, meninjau pagi tadi di papan tulis, dan melingkari satu hal yang kamu lakukan dengan lumayan. Lalu kamu menggambar serangan pertama babak kedua, dan melihat dirimu gagal sekali lalu bersiap lagi.",
+    "when": "Paling pas saat makan siang, atau di mobil yang sedang parkir.",
     "chapters": [
+      "Keluar lapangan",
       "Mata ke atas",
-      "Melayang",
-      "Layar terbagi",
+      "Babak pertama",
+      "Babak kedua",
       "Isyaratmu",
-      "Kembali"
+      "Tiga, dua, satu"
     ]
   },
   "yawn-seven-minute-unwind": {
@@ -158,29 +160,30 @@
     ]
   },
   "yawn-nine-minute-reset": {
-    "title": "Reset 9 Menit",
-    "short": "Reset 9 Menit",
-    "hook": "Jeda NSDR yang ringkas untuk tubuh yang lelah dan pikiran yang sibuk.",
-    "description": "Sembilan menit NSDR: napas, menyusuri tubuh dengan hangat, dan istirahat singkat dalam diam. Sesi 10 menit sedikit lebih panjang; yang ini muat di sela hari yang padat.",
-    "when": "Paling pas di sore hari, atau setelah lama di depan layar.",
+    "title": "Tali Tenda yang Kendur",
+    "short": "Tali Tenda yang Kendur",
+    "hook": "Liburan sudah selesai, dan tenda dibongkar, satu tali demi satu tali.",
+    "description": "Kamu berkeliling melonggarkan pasaknya: kaki, lutut, pinggul, dan pasak-pasak kecil yang melingkari kepalamu. Lalu kain tendanya turun, dengan udara masih di dalamnya, dan rebah di atas rumput.",
+    "when": "Paling pas menjelang petang, saat semua di dalam dirimu tertarik kencang.",
     "chapters": [
-      "Tiba",
-      "Menyusuri tubuh",
-      "Istirahat di sini",
-      "Kembali"
+      "Pagi terakhir",
+      "Berkeliling pasak",
+      "Kain tenda",
+      "Berkemas"
     ]
   },
   "yawn-twelve-minute-open-awareness": {
-    "title": "Kesadaran Terbuka 12 Menit",
-    "short": "Kesadaran Terbuka",
-    "hook": "Dua belas menit kesadaran yang terbuka dan tidak terburu-buru: tanpa objek, tanpa usaha.",
-    "description": "Latihan duduk yang lebih panjang, dari napas menuju kesadaran terbuka: beristirahat di ruang di sekitar pikiran dan suara tanpa mengikuti satu pun. Di akhir, Lily menuntunmu keluar dengan lembut.",
-    "when": "Paling pas saat kamu ingin duduk sedikit lebih lama, di pagi hari atau saat senja.",
+    "title": "Akuarium",
+    "short": "Akuarium",
+    "hook": "Tetaplah di bangku, dan biarkan ikan-ikannya lewat.",
+    "description": "Suara adalah ikan, rasa gatal juga, begitu pula pertanyaan apakah kamu sudah melakukannya dengan benar. Tanpa sengaja kamu mengikuti seekor di sepanjang kaca, lalu kembali. Kemudian kamu melihat air tempat mereka berenang.",
+    "when": "Paling pas saat kamu ingin duduk sedikit lebih lama dari biasanya.",
     "chapters": [
-      "Menetap",
-      "Napas",
-      "Kesadaran terbuka",
-      "Kembali"
+      "Bangku",
+      "Ikan",
+      "Hidung menempel di kaca",
+      "Air",
+      "Waktunya tutup"
     ]
   },
   "yawn-twenty-five-minute-deep-rest": {
@@ -435,6 +438,713 @@
       "Rak-rak",
       "Buku membosankan",
       "Lampu padam"
+    ]
+  },
+  "nsdr-2-the-floor": {
+    "title": "Di Lantai",
+    "short": "Di Lantai",
+    "hook": "Dua menit di atas karpet, tempat tidak ada yang mencarimu.",
+    "description": "Kamu berbaring di lantai sungguhan dan mencari tahu bagian mana dari dirimu yang menyentuhnya, dan mana yang tidak. Setiap embusan panjang menyerahkan sedikit lagi beratmu kepadanya. Lantai tidak mungkin menjatuhkanmu.",
+    "when": "Paling pas di tengah hari kerja, di balik pintu yang tertutup.",
+    "chapters": [
+      "Turun sampai bawah",
+      "Yang menyentuh",
+      "Bangun"
+    ]
+  },
+  "nsdr-2-five-sighs": {
+    "title": "Lima Helaan Napas",
+    "short": "Lima Helaan Napas",
+    "hook": "Lima yang sungguhan, seperti yang kamu lepaskan saat sendirian.",
+    "description": "Satu untuk bahu, satu untuk rahang, satu untuk tangan, satu untuk kaki, dan yang terakhir tidak diberi tugas apa pun. Setelah itu kamu bangun lagi.",
+    "when": "Paling pas saat kamu sadar bahwa dari tadi kamu menahan napas.",
+    "chapters": [
+      "Dua yang pertama",
+      "Dua berikutnya",
+      "Yang terakhir"
+    ]
+  },
+  "nsdr-5-muddy-water": {
+    "title": "Air Keruh",
+    "short": "Air Keruh",
+    "hook": "Letakkan stoplesnya, dan airnya akan jernih sendiri.",
+    "description": "Sestoples air sungai yang dibawa ke sana kemari seharian, cokelat sampai ke dalam. Batu tenggelam lebih dulu, lalu pasir, lalu lumpur halus, dari dahimu turun melewati dada. Ia hanya perlu dibiarkan.",
+    "when": "Paling pas saat terlalu banyak yang terjadi sejak tadi pagi.",
+    "chapters": [
+      "Sestoples air sungai",
+      "Batu",
+      "Pasir",
+      "Lumpur halus",
+      "Jernih"
+    ]
+  },
+  "nsdr-5-the-hammock": {
+    "title": "Tempat Tidur Gantung",
+    "short": "Tempat Tidur Gantung",
+    "hook": "Setiap ayunan sedikit lebih kecil dari yang sebelumnya.",
+    "description": "Ia mengayun pergi saat kamu menarik napas dan kembali saat kamu mengembuskannya, dan tidak ada yang mendorong. Ayunannya menyusut jadi selebar pintu, lalu selebar buku, sampai kamu tidak tahu lagi apakah kamu masih bergerak.",
+    "when": "Paling pas setelah makan siang, atau saat kamu terlalu gelisah untuk berbaring rata.",
+    "chapters": [
+      "Naik dulu",
+      "Berayun",
+      "Makin kecil",
+      "Diam",
+      "Kaki di rumput"
+    ]
+  },
+  "nsdr-7-set-down": {
+    "title": "Letakkan Saja",
+    "short": "Letakkan Saja",
+    "hook": "Berat kepalamu lima kilo. Letakkan di lantai.",
+    "description": "Kepala, lengan, kaki, dan sisanya diletakkan satu per satu, menurut beratnya. Kamu mengangkat lengan sedikit, menjatuhkannya, dan baru tahu apa yang kamu sangga seharian. Lalu semuanya kamu ambil lagi, dan rasanya lebih ringan.",
+    "when": "Paling pas setelah berjam-jam berdiri, atau membungkuk di meja.",
+    "chapters": [
+      "Yang kamu bawa",
+      "Kepala",
+      "Lengan",
+      "Kaki",
+      "Semua sisanya",
+      "Sudah diletakkan",
+      "Bangun lagi"
+    ]
+  },
+  "nsdr-7-the-long-bath": {
+    "title": "Berendam Lama",
+    "short": "Berendam Lama",
+    "hook": "Air hangat naik dari tumitmu, dan tidak ada yang mengetuk pintu.",
+    "description": "Airnya naik melewati lutut, rusuk, bahu, sampai telingamu terendam dan rumah terasa jauh sekali. Lalu kamu mencabut sumbatnya dan tetap di tempat, dua kali lebih berat.",
+    "when": "Paling pas di malam hari, saat tidak ada waktu untuk berendam sungguhan.",
+    "chapters": [
+      "Membuka keran",
+      "Air naik",
+      "Telinga terendam",
+      "Sumbat",
+      "Handuk"
+    ]
+  },
+  "nsdr-10-snowed-in": {
+    "title": "Terkurung Salju",
+    "short": "Terkurung Salju",
+    "hook": "Jalannya hilang, begitu juga semua yang harus kamu kerjakan hari ini.",
+    "description": "Kamu kembali ke tempat tidur sementara salju turun di atap, di kakimu, tanganmu, dan bahumu. Saking heningnya, teriakan pun hanya akan sampai ke pagar. Nanti, kamu mendengar jalan mulai dibersihkan.",
+    "when": "Paling pas saat kamu butuh libur sehari dan cuma punya sepuluh menit.",
+    "chapters": [
+      "Semua batal",
+      "Salju turun",
+      "Tanpa jejak",
+      "Suara mesin"
+    ]
+  },
+  "nsdr-10-the-old-dog": {
+    "title": "Anjing Tua",
+    "short": "Anjing Tua",
+    "hook": "Berputar dua kali, jatuhkan badan, lalu mengerang. Ia sudah bertahun-tahun begitu.",
+    "description": "Kamu berbaring seperti anjing tua, bagian belakang dulu, sampai telinga pun ikut terlipat. Satu telinga tetap berjaga dan mengurus rumah, jadi sisanya boleh turun jauh sekali.",
+    "when": "Paling pas saat berbaring diam bukan hal yang mudah bagimu.",
+    "chapters": [
+      "Berputar-putar",
+      "Di lantai kayu",
+      "Satu telinga",
+      "Ada orang di pagar"
+    ]
+  },
+  "nsdr-15-drawn-around": {
+    "title": "Garis Krayon",
+    "short": "Garis Krayon",
+    "hook": "Seseorang menggambar garis tepi tubuhmu dengan krayon.",
+    "description": "Garisnya melewati bahumu, keluar masuk sela jarimu, turun di satu sisi dan naik di sisi lain, sampai ujungnya bertemu. Lalu kamu berbaring di dalamnya begitu lama sampai garis itu pudar, dan kamu tidak tahu lagi di mana kamu berakhir dan lantai dimulai.",
+    "when": "Paling pas saat kamu lebih sering hidup di dalam kepala.",
+    "chapters": [
+      "Kertas besar",
+      "Krayon",
+      "Di dalam garis",
+      "Terhapus",
+      "Bangun dari kertas"
+    ]
+  },
+  "nsdr-15-after-the-bell": {
+    "title": "Setelah Lonceng Berbunyi",
+    "short": "Setelah Lonceng Berbunyi",
+    "hook": "Dengarkan sebuah bunyi sampai kamu tidak yakin apakah ia masih ada.",
+    "description": "Satu demi satu bagian tubuh dipukul pelan seperti lonceng, lalu bergema sampai habis: dahi, tenggorokan, tulang dada, lutut. Yang tertinggal adalah dengung halus, lalu menara kosong dengan tali-tali yang sudah diikat.",
+    "when": "Paling pas setelah hari yang terlalu penuh suara orang.",
+    "chapters": [
+      "Satu pukulan",
+      "Menuruni menara",
+      "Dengung",
+      "Yang tersisa",
+      "Desa sebelah"
+    ]
+  },
+  "nsdr-20-the-fallen-tree": {
+    "title": "Pohon Tumbang",
+    "short": "Pohon Tumbang",
+    "hook": "Sebatang pohon beech tumbang bertahun-tahun lalu, dan sejak itu ia beristirahat.",
+    "description": "Daun-daun berkumpul di atasmu, musim dingin mematikan apa yang masih menyala, dan lumut naik di sisi yang tidak kena matahari. Tahun-tahun lewat tanpa meminta apa-apa. Pada akhirnya muncul satu kuncup hijau.",
+    "when": "Paling pas saat kamu lelah terus-menerus bertahan berdiri.",
+    "chapters": [
+      "Tumbang",
+      "Musim gugur",
+      "Musim dingin",
+      "Lumut",
+      "Tahun-tahun",
+      "Tunas hijau"
+    ]
+  },
+  "nsdr-20-sheets-on-the-line": {
+    "title": "Seprai di Tali Jemuran",
+    "short": "Seprai di Tali Jemuran",
+    "hook": "Kamu terisi, lalu kosong, lalu ada yang mengangkatmu dari jemuran.",
+    "description": "Kamu tergantung di halaman yang terang dan bernapas bersama angin. Lalu jepitannya dilepas, kamu dihaluskan dengan tangan yang hangat dan disimpan di lemari yang hangat dan gelap, dan lama sekali tidak ada yang memerlukanmu.",
+    "when": "Paling pas di sore yang santai, atau setelah minggu yang memeras habis tenagamu.",
+    "chapters": [
+      "Hari mencuci",
+      "Angin",
+      "Diangkat",
+      "Dihaluskan",
+      "Lemari",
+      "Dikibaskan"
+    ]
+  },
+  "nsdr-25-slow-dive": {
+    "title": "Menyelam Pelan-Pelan",
+    "short": "Menyelam Pelan-Pelan",
+    "hook": "Turun melewati hijau, biru, dan hitam, sambil terus bernapas.",
+    "description": "Di laut ini kamu bisa bernapas di mana saja. Kamu tenggelam melewati cahaya dan bising ombak sampai ke dasar berpasir halus, sementara seekor paus menyanyikan satu nada di kejauhan. Lalu kamu naik lagi, warna demi warna.",
+    "when": "Paling pas saat kamu ingin tidak bisa dihubungi sebentar.",
+    "chapters": [
+      "Permukaan",
+      "Cahaya matahari",
+      "Remang",
+      "Dalam",
+      "Dasar",
+      "Naik"
+    ]
+  },
+  "nsdr-25-three-times-round": {
+    "title": "Tiga Putaran",
+    "short": "Tiga Putaran",
+    "hook": "Sekali cepat, sekali pelan, dan sekali tanpa aku.",
+    "description": "Kamu hanya perlu perhatianmu, tidak lebih. Kamu mengelilingi tubuh tiga kali, yang terakhir sendirian, dengan hitungan pelan di antaranya. Setelah itu tidak ada lagi yang perlu disebut namanya.",
+    "when": "Paling pas saat kamu suka petunjuk yang jelas, dan setelah malam yang pendek.",
+    "chapters": [
+      "Sekali, cepat",
+      "Sekali lagi, pelan",
+      "Hitung mundur",
+      "Putaran ketiga",
+      "Tak ada lagi yang disebut",
+      "Bangun"
+    ]
+  },
+  "nsdr-30-winter-bees": {
+    "title": "Lebah Musim Dingin",
+    "short": "Lebah Musim Dingin",
+    "hook": "Lewatkan malam di tengah sarang lebah yang hangat.",
+    "description": "Kamu ikut berdengung beberapa napas bersama lebah-lebah, lalu mereka meneruskannya tanpamu. Kaki, tangan, dan hidung merayap masuk dari sisi yang dingin, ada simpanan madu, dan salju di atas tutup sarang. Di akhir, ia tidak membangunkanmu.",
+    "when": "Paling pas di tempat tidur, pada malam yang dingin atau yang sepi.",
+    "chapters": [
+      "Sarang",
+      "Berdengung",
+      "Sisi yang dingin",
+      "Madu",
+      "Salju di atas tutup",
+      "Sampai musim semi"
+    ]
+  },
+  "nsdr-30-the-ghost-light": {
+    "title": "Lampu Penjaga Panggung",
+    "short": "Lampu Penjaga Panggung",
+    "hook": "Pertunjukan selesai. Satu bohlam tetap menyala, dan yang lain padam.",
+    "description": "Kostummu dilepas, dekornya didorong pergi, dan lampu dipadamkan satu per satu. Di gedung teater yang kosong, satu lampu menyala sepanjang malam dan tidak perlu diurus siapa pun. Kamu tidak perlu lebih terjaga dari itu.",
+    "when": "Paling pas saat seharian kamu berada di depan orang banyak.",
+    "chapters": [
+      "Tirai turun",
+      "Lepas kostum",
+      "Mengosongkan panggung",
+      "Lampu padam",
+      "Lampu penjaga",
+      "Dini hari",
+      "Petugas kebersihan"
+    ]
+  },
+  "meditation-2-until-the-kettle-boils": {
+    "title": "Sampai Air Mendidih",
+    "short": "Sampai Air Mendidih",
+    "hook": "Dua menit, satu ketel, dan tidak ada tugas lain.",
+    "description": "Mula-mula bunyi tik, lalu desis, lalu gemuruh. Kamu berdiri di sana dengan tangan menjuntai dan mendengarkan semuanya, sesuatu yang hampir tidak pernah dilakukan orang.",
+    "when": "Paling pas di dapur, sebelum cangkir pertama atau yang kelima.",
+    "chapters": [
+      "Dinyalakan",
+      "Bunyi tik",
+      "Mendidih"
+    ]
+  },
+  "meditation-2-a-bit-of-sky": {
+    "title": "Sepotong Langit",
+    "short": "Sepotong Langit",
+    "hook": "Celah di antara dua gedung pun cukup.",
+    "description": "Kamu benar-benar mendongak, mengikuti satu hal sampai ia hilang, dan mengendurkan gigi yang terkatup. Seharian semua itu berlangsung di atas kepalamu, gratis.",
+    "when": "Paling pas di dekat jendela, atau dalam perjalanan dari satu tempat ke tempat lain.",
+    "chapters": [
+      "Cari langitnya",
+      "Mendongak",
+      "Turun lagi"
+    ]
+  },
+  "meditation-5-one-orange": {
+    "title": "Sebutir Jeruk",
+    "short": "Sebutir Jeruk",
+    "hook": "Kupas pelan-pelan. Makan satu per satu.",
+    "description": "Percikan minyak dari kulitnya, bunyi saat dikupas, cahaya yang menembus satu ruas. Kamu perlu sebutir jeruk, atau buah lain yang berkulit dan beruas, dan tempat yang boleh jadi berantakan.",
+    "when": "Paling pas saat kamu biasanya makan di depan layar.",
+    "chapters": [
+      "Sebelum dikupas",
+      "Kulit",
+      "Satu ruas",
+      "Ruas berikutnya",
+      "Tangan lengket"
+    ]
+  },
+  "meditation-5-between-stops": {
+    "title": "Dari Halte ke Halte",
+    "short": "Dari Halte ke Halte",
+    "hook": "Untuk di bus, di kereta, atau di kursi belakang mobil orang.",
+    "description": "Kamu membiarkan jalan mengayunmu, mencari napasmu di tengah bising, dan mengajak pikiranmu naik lagi setiap kali ia melompat turun. Lalu kamu melihat orang-orang lain, yang juga lelah. Bukan untuk yang sedang menyetir.",
+    "when": "Paling pas saat berangkat kerja, atau saat pulang.",
+    "chapters": [
+      "Pintu menutup",
+      "Terayun",
+      "Ikut melaju",
+      "Orang-orang lain",
+      "Haltemu"
+    ]
+  },
+  "meditation-7-dont-scratch": {
+    "title": "Jangan Digaruk",
+    "short": "Jangan Digaruk",
+    "hook": "Duduk diam tujuh menit, dan lihat apa saja yang memanggilmu.",
+    "description": "Pertama hidung, lalu lutut, lalu ponselmu. Kamu melihat rasa gatal memuncak sampai rasanya mau tidak mau harus digaruk, dan menemukan sedikit ruang antara ingin melakukan sesuatu dan melakukannya.",
+    "when": "Paling pas saat kamu ingin tahu bagaimana sebuah kebiasaan bekerja.",
+    "chapters": [
+      "Jangan bergerak",
+      "Rasa gatal",
+      "Puncaknya",
+      "Yang berikutnya",
+      "Bebas"
+    ]
+  },
+  "meditation-7-the-washing-up": {
+    "title": "Mencuci Piring",
+    "short": "Mencuci Piring",
+    "hook": "Satu cangkir setiap kali, bukan seluruh tumpukannya.",
+    "description": "Bawa sesi ini ke bak cuci piring. Air panas di pergelangan, bibir cangkir, lingkaran-lingkaran kecil di wajan, dan tidak ada urusan berikutnya yang jauh lebih menarik.",
+    "when": "Paling pas setelah makan malam, dengan lengan baju digulung.",
+    "chapters": [
+      "Keran",
+      "Cangkir pertama",
+      "Yang berikutnya",
+      "Wajan",
+      "Tangan kering"
+    ]
+  },
+  "meditation-10-dont-feed-the-fire": {
+    "title": "Jangan Tambah Kayu",
+    "short": "Jangan Tambah Kayu",
+    "hook": "Setiap pikiran datang sambil mengepit sepotong kayu bakar.",
+    "description": "Kamu duduk di dekat api dan membiarkan kayu-kayu itu di tempatnya. Tidak ada yang perlu dipadamkan dan tidak ada yang perlu didebat. Kamu melihat apa jadinya sebuah pikiran kalau tidak diberi apa-apa untuk dibakar.",
+    "when": "Paling pas saat pertengkaran yang sama terus berulang di kepalamu.",
+    "chapters": [
+      "Duduk dekat api",
+      "Sepotong kayu lagi",
+      "Bara",
+      "Habis terbakar"
+    ]
+  },
+  "meditation-10-the-shirt-on-your-back": {
+    "title": "Baju yang Kamu Pakai",
+    "short": "Baju yang Kamu Pakai",
+    "hook": "Butuh berapa orang supaya kamu bisa berpakaian hari ini?",
+    "description": "Kamu memegang lengan bajumu sendiri dan menelusurinya ke belakang: ke sebuah ladang dan hujan, pabrik benang, jarum, truk pada pukul empat pagi. Meditasi tentang rasa terima kasih, dan yang tidak adil pun tidak dihapus.",
+    "when": "Paling pas saat kamu merasa harus mengerjakan semuanya sendiri.",
+    "chapters": [
+      "Lengan baju",
+      "Ladang",
+      "Benang",
+      "Jarum",
+      "Jalan raya",
+      "Tanganmu sendiri"
+    ]
+  },
+  "meditation-15-the-porch": {
+    "title": "Di Teras",
+    "short": "Di Teras",
+    "hook": "Ada yang mengganggu hatimu. Duduklah di sebelahnya.",
+    "description": "Kamu mencari di mana ia duduk di dalam tubuh, bergeser sedikit, dan menemaninya seperti menemani teman. Tidak ada yang diperbaiki. Setelah beberapa lama kamu mengangkat kepala, dan ternyata di luar sana masih ada seruas jalan utuh.",
+    "when": "Paling pas di hari ketika kamu lebih suka tidak merasakan apa yang kamu rasakan.",
+    "chapters": [
+      "Di sebelahnya",
+      "Di mana letaknya",
+      "Bergeser",
+      "Teman duduk",
+      "Jalan di depan",
+      "Masuk"
+    ]
+  },
+  "meditation-15-up-close": {
+    "title": "Dari Dekat Sekali",
+    "short": "Dari Dekat Sekali",
+    "hook": "Dua puluh ribu napas sehari, dan kamu tidak bisa menggambarkan satu pun.",
+    "description": "Kamu mengamati beberapa di antaranya dari sangat dekat: lubang hidung mana yang bekerja lebih keras, di mana kamu kehilangan jejak udara saat turun, siapa yang memulai napas berikutnya. Lalu kaca pembesarnya kamu simpan.",
+    "when": "Paling pas saat kamu merasa tidak pandai memperhatikan napas.",
+    "chapters": [
+      "Saat tak ada yang melihat",
+      "Di pintu masuk",
+      "Dalam perjalanan turun",
+      "Titik balik",
+      "Satu napas utuh",
+      "Mundur sedikit"
+    ]
+  },
+  "meditation-20-the-bench": {
+    "title": "Bangku Taman",
+    "short": "Bangku Taman",
+    "hook": "Seorang lelaki tua duduk di taman, dan tidak sedang melakukan apa-apa.",
+    "description": "Kamu duduk di sebelahnya dan belajar darinya. Tidak ada napas yang harus diikuti, tidak ada yang dihitung, dan kamu boleh tidak pandai melakukannya. Bayangan tiang lampu bergeser perlahan.",
+    "when": "Paling pas saat kamu bosan terus-menerus menjadi lebih baik.",
+    "chapters": [
+      "Sudah ada orang",
+      "Tanpa petunjuk",
+      "Seperti ada yang kurang",
+      "Kira-kira satu jam",
+      "Bangkit"
+    ]
+  },
+  "meditation-20-backwards-through-the-day": {
+    "title": "Hari yang Diputar Mundur",
+    "short": "Hari yang Diputar Mundur",
+    "hook": "Dari menit ini, mundur sampai bunyi alarm.",
+    "description": "Kamu menyusuri hari ini dari belakang dan melongok ke setiap ruangan dari pintunya: makan malam, jalan pulang, sore yang kabur, satu hal tadi pagi yang kamu suka. Makin jauh kamu mundur, makin sedikit yang sudah terjadi.",
+    "when": "Paling pas di malam hari, saat hari ini terus berputar di kepala.",
+    "chapters": [
+      "Dari sini",
+      "Malam ini",
+      "Tadi siang",
+      "Tadi pagi",
+      "Sebelum ada yang butuh kamu",
+      "Maju lagi"
+    ]
+  },
+  "meditation-25-old-light": {
+    "title": "Cahaya Tua",
+    "short": "Cahaya Tua",
+    "hook": "Sebagian sudah berangkat sebelum kamu lahir.",
+    "description": "Di luar beralas selimut, atau di kamar gelap yang terhalang langit-langit. Kamu menunggu sampai lebih banyak bintang muncul, dan hal-hal samar di dalam dirimu ikut muncul. Lalu kamu sadar bahwa sebenarnya kamu sedang melihat ke bawah.",
+    "when": "Paling pas di malam yang cerah, atau saat sebuah kekhawatiran jadi terlalu besar.",
+    "chapters": [
+      "Di luar",
+      "Beberapa yang pertama",
+      "Makin banyak",
+      "Tua",
+      "Berputar",
+      "Mana yang atas",
+      "Kembali ke halaman"
+    ]
+  },
+  "meditation-25-whos-asking": {
+    "title": "Siapa yang Bertanya",
+    "short": "Siapa yang Bertanya",
+    "hook": "Satu pertanyaan, diajukan dengan beberapa cara. Biarkan terbuka.",
+    "description": "Ada yang sedang mendengar ini. Di mana dia? Kamu mencari di balik mata, di tanganmu, di pikiran berikutnya yang berkata aku. Ini salah satu meditasi tertua, dan satu-satunya langkah yang salah adalah menemukan jawaban.",
+    "when": "Paling pas saat kamu penasaran dan benar-benar terjaga.",
+    "chapters": [
+      "Satu pertanyaan",
+      "Siapa yang mendengar",
+      "Tangan siapa",
+      "Pintu terbuka",
+      "Tidak ada orang di rumah",
+      "Namamu"
+    ]
+  },
+  "meditation-30-not-much": {
+    "title": "Hampir Tanpa Kata",
+    "short": "Hampir Tanpa Kata",
+    "hook": "Setengah jam duduk, dan aku hampir tidak bicara.",
+    "description": "Kamu merasakan napas di perut bagian bawah, kehilangan jejaknya, lalu menemukannya lagi. Setiap beberapa menit suaranya kembali, supaya kamu tahu ia belum pulang. Sepuluh menit pertama adalah bagian yang berisik.",
+    "when": "Paling pas kalau kamu sudah bisa duduk bermeditasi dan ingin dibiarkan sendiri.",
+    "chapters": [
+      "Setengah jam",
+      "Bagian yang berisik",
+      "Bagian tengah",
+      "Sisi seberang",
+      "Menit terakhir"
+    ]
+  },
+  "meditation-30-one-stitch": {
+    "title": "Satu Tusuk Rajutan",
+    "short": "Satu Tusuk Rajutan",
+    "hook": "Satu napas adalah satu tusuk, dan tidak ada yang butuh syal.",
+    "description": "Kamu merajut satu baris, lalu satu baris lagi. Ada tusuk yang lepas dan kamu pungut kembali, dan suara serta suasana hati ikut terajut bersama yang lain. Lalu kamu menarik ujung benangnya, dan semuanya kembali menjadi benang.",
+    "when": "Paling pas di malam yang panjang, atau saat tanganmu tidak bisa diam.",
+    "chapters": [
+      "Tusuk awal",
+      "Baris pertama",
+      "Tusuk yang lepas",
+      "Warna lain",
+      "Syal tak bertuan",
+      "Diurai",
+      "Disimpan"
+    ]
+  },
+  "hypnosis-2-dont-send-it-yet": {
+    "title": "Jangan Kirim Dulu",
+    "short": "Jangan Kirim Dulu",
+    "hook": "Dua menit lagi isinya masih tetap benar.",
+    "description": "Kamu menelungkupkan ponsel dan melayang sejengkal di atas rasa kesalmu. Dari sana terlihat dua orang, dan dua-duanya kamu: yang sudah mengirimnya, dan yang menghapus satu kalimat.",
+    "when": "Paling pas saat jempolmu sudah menempel di tombolnya.",
+    "chapters": [
+      "Mata ke atas",
+      "Dua dirimu",
+      "Tiga, dua, satu"
+    ]
+  },
+  "hypnosis-2-warm-hands": {
+    "title": "Tangan Hangat",
+    "short": "Tangan Hangat",
+    "hook": "Satu kentang panggang di tiap saku mantel, di hari yang membeku.",
+    "description": "Kamu membayangkan panasnya, menceritakannya kepada tanganmu, dan biasanya mereka percaya. Dahimu tetap sejuk. Kamu pulang dengan isyarat yang tidak akan bisa ditebak siapa pun.",
+    "when": "Paling pas di hari yang dingin, atau saat gugup sudah sampai ke jari-jarimu.",
+    "chapters": [
+      "Mata ke atas",
+      "Tangan hangat",
+      "Tiga, dua, satu"
+    ]
+  },
+  "hypnosis-5-not-right-now": {
+    "title": "Nanti Dulu",
+    "short": "Nanti Dulu",
+    "hook": "Ada yang mengetuk keras sekali. Kamu tidak harus bangun.",
+    "description": "Rokok, biskuit, satu jam lagi di ponsel: di sini rasa ingin adalah seseorang di pintu depan. Kamu tetap di ruang belakang, mendengar ketukannya makin keras, lalu mendengar langkah kakinya menjauh.",
+    "when": "Paling pas tepat saat kamu menginginkan sesuatu yang sebenarnya tidak kamu mau.",
+    "chapters": [
+      "Rasa ingin",
+      "Mata ke atas",
+      "Ketukan di pintu",
+      "Nanti dulu",
+      "Tiga, dua, satu"
+    ]
+  },
+  "hypnosis-5-second-wind": {
+    "title": "Tenaga Kedua",
+    "short": "Tenaga Kedua",
+    "hook": "Di bawah tangki yang kosong ada mata air.",
+    "description": "Yang ini tidak membuatmu mengantuk. Kamu turun ke air yang dingin dan jernih, membasuh tengkukmu, dan membiarkannya naik setiap kali kamu menarik napas. Cukup tekan ujung-ujung jarimu untuk memanggilnya kembali.",
+    "when": "Paling pas sekitar pukul tiga sore, saat pekerjaan masih ada.",
+    "chapters": [
+      "Hampir habis",
+      "Mata ke atas",
+      "Mata air",
+      "Isyaratmu",
+      "Tiga, dua, satu"
+    ]
+  },
+  "hypnosis-7-the-snow-glove": {
+    "title": "Sarung Tangan Salju",
+    "short": "Sarung Tangan Salju",
+    "hook": "Masukkan satu tangan ke salju, lalu letakkan di tempat yang sakit.",
+    "description": "Salah satu kegunaan hipnosis yang paling tua. Satu tangan menjadi sejuk, tumpul, dan jauh, lalu meminjamkan rasa itu ke tempat yang memerlukannya. Rasa sakit yang baru, atau yang tidak jelas sebabnya, sebaiknya diperiksakan dulu.",
+    "when": "Paling pas untuk otot yang pegal, atau di kursi dokter gigi.",
+    "chapters": [
+      "Yang terasa sakit",
+      "Mata ke atas",
+      "Salju",
+      "Sarung tangan",
+      "Isyaratmu",
+      "Tiga, dua, satu"
+    ]
+  },
+  "hypnosis-7-the-coin": {
+    "title": "Sekeping Koin",
+    "short": "Sekeping Koin",
+    "hook": "Lempar, dan perhatikan apa yang kamu harapkan.",
+    "description": "Lenganmu lelah, matamu menutup, dan koinnya jatuh di sisi gambar. Kamu tinggal setahun di sana, lalu setahun di sisi angka, sambil memperhatikan perutmu. Kamu perlu sekeping koin, atau tangan kosong.",
+    "when": "Paling pas saat kamu sudah dua kali membuat daftarnya dan tetap tidak bisa memutuskan.",
+    "chapters": [
+      "Sekeping koin",
+      "Mata ke atas",
+      "Gambar",
+      "Angka",
+      "Di udara",
+      "Tiga, dua, satu"
+    ]
+  },
+  "hypnosis-10-made-to-measure": {
+    "title": "Pas di Badanmu",
+    "short": "Pas di Badanmu",
+    "hook": "Seorang penjahit membuatkanmu mantel dari hari-hari baikmu sendiri.",
+    "description": "Ia mengukurmu, dan ternyata kamu lebih besar daripada yang selama ini kamu kira. Kainnya adalah saat kamu mahir melakukan sesuatu, dan lapisan dalamnya saat yang sulit tapi tetap kamu lewati. Lalu kamu memakainya masuk ke ruangan yang kamu takuti.",
+    "when": "Paling pas sebelum wawancara, pidato, atau percakapan yang sulit.",
+    "chapters": [
+      "Kios penjahit",
+      "Mata ke atas",
+      "Diukur",
+      "Kain",
+      "Mengepas",
+      "Isyaratmu",
+      "Tiga, dua, satu"
+    ]
+  },
+  "hypnosis-10-the-projection-booth": {
+    "title": "Ruang Proyektor",
+    "short": "Ruang Proyektor",
+    "hook": "Adegan memalukan itu lagi, tapi kali ini diiringi tanjidor.",
+    "description": "Kamu naik tangga ke ruang proyektor dan menontonnya dari sana: hitam putih, mundur, dua kali lebih cepat, dan semua orang memakai hidung palsu. Untuk rasa malu lama yang kecil. Luka yang besar tempatnya bersama orang yang kamu percaya.",
+    "when": "Paling pas saat pikiranmu memutar film lama yang sama di malam hari.",
+    "chapters": [
+      "Adegan yang itu",
+      "Mata ke atas",
+      "Ruang proyektor",
+      "Filmnya",
+      "Penonton lainnya",
+      "Isyaratmu",
+      "Tiga, dua, satu"
+    ]
+  },
+  "hypnosis-15-in-slow-motion": {
+    "title": "Gerak Lambat",
+    "short": "Gerak Lambat",
+    "hook": "Lakukan dengan sempurna, setengah kecepatan, sambil berbaring.",
+    "description": "Servis, tangga nada, lompatan ke kolam, langkah menuju mikrofon. Kamu menjalaninya di udara sekental madu, menontonnya dari seberang ruangan, melicinkan bagian yang terburu-buru, lalu membiarkannya kembali ke kecepatan semula.",
+    "when": "Paling pas pada malam sebelum pertandingan, konser, atau pentas.",
+    "chapters": [
+      "Pilih gerakannya",
+      "Mata ke atas",
+      "Setengah kecepatan",
+      "Dari seberang ruangan",
+      "Kecepatan penuh",
+      "Isyaratmu",
+      "Tiga, dua, satu"
+    ]
+  },
+  "hypnosis-15-getting-in": {
+    "title": "Masuk ke Air",
+    "short": "Masuk ke Air",
+    "hook": "Kamu sudah cukup lama berdiri di tepi kolam.",
+    "description": "Ada sesuatu yang terus kamu tunda. Kamu melihat betapa melelahkannya tidak masuk ke air, lalu mencelupkan satu kaki, langkah yang saking kecilnya jadi agak konyol. Sepuluh menit pun sudah namanya berenang.",
+    "when": "Paling pas tepat sebelum formulir, telepon, atau halaman pertama.",
+    "chapters": [
+      "Tepi kolam",
+      "Mata ke atas",
+      "Masih di pinggir",
+      "Satu kaki",
+      "Berenang",
+      "Handuk",
+      "Isyaratmu",
+      "Tiga, dua, satu"
+    ]
+  },
+  "hypnosis-20-the-committee": {
+    "title": "Rapat di Dalam Kepala",
+    "short": "Rapat di Dalam Kepala",
+    "hook": "Seharian mereka membicarakanmu. Masuklah, dan pimpin rapatnya.",
+    "description": "Si pencemas, si pemarah, si pemegang pulpen merah. Kamu mendengarkan mereka satu per satu, mencari tahu dari apa mereka ingin melindungimu, lalu menyuruh satu orang keluar membuat teh. Barulah seseorang yang pendiam sempat bicara.",
+    "when": "Paling pas saat kamu terlalu keras pada diri sendiri.",
+    "chapters": [
+      "Dari balik pintu",
+      "Mata ke atas",
+      "Kursi pimpinan",
+      "Si pencemas",
+      "Pulpen merah",
+      "Si pendiam",
+      "Pemungutan suara",
+      "Isyaratmu",
+      "Tiga, dua, satu"
+    ]
+  },
+  "hypnosis-20-the-longest-afternoon": {
+    "title": "Siang Terpanjang",
+    "short": "Siang Terpanjang",
+    "hook": "Waktu umurmu sembilan tahun, satu siang rasanya selama setahun.",
+    "description": "Kamu memperlambat jam sampai bisa melangkah masuk di antara dua detaknya. Di sana ada rumput tinggi, seekor semut, mesin pemotong rumput tiga rumah dari sini, dan jam terus menunjukkan pukul dua seperempat. Sebagian waktu itu kamu bawa pulang.",
+    "when": "Paling pas saat kamu selalu terburu-buru.",
+    "chapters": [
+      "Waktu umurmu sembilan",
+      "Mata ke atas",
+      "Jam dinding",
+      "Rumput",
+      "Pukul dua seperempat",
+      "Isyaratmu",
+      "Tiga, dua, satu"
+    ]
+  },
+  "hypnosis-25-the-mender": {
+    "title": "Tukang Reparasi",
+    "short": "Tukang Reparasi",
+    "hook": "Ia membuka tutup belakangmu, meniup debunya, dan berkata, wah, wah.",
+    "description": "Kamu masih jalan, hanya sudah lama dipakai. Ia mengeluarkan ketergesaan yang macet, mengendurkan pegas, mematikan alarm lama, dan meneteskan minyak di setiap engsel. Setelah itu kamu beristirahat sebentar di rak.",
+    "when": "Paling pas saat kamu sudah terlalu lama menyala.",
+    "chapters": [
+      "Barang yang sudah aus",
+      "Mata ke atas",
+      "Tutup belakang dibuka",
+      "Yang macet",
+      "Minyak",
+      "Di atas rak",
+      "Secarik catatan",
+      "Isyaratmu",
+      "Tiga, dua, satu"
+    ]
+  },
+  "hypnosis-25-one-good-day": {
+    "title": "Satu Hari yang Baik",
+    "short": "Satu Hari yang Baik",
+    "hook": "Cari satu hari baik yang biasa saja, dan berdirilah lagi di dalamnya.",
+    "description": "Kamu menuruni tangga melewati foto-foto sampai salah satunya bergetar, lalu melangkah masuk. Apa alas kakimu, dari mana cahayanya datang, bagaimana baunya? Rasa itu dulu dibuat oleh tubuhmu sendiri, dan sekarang kamu membuatnya lagi.",
+    "when": "Paling pas di hari yang kelabu, atau saat kamu lupa bagaimana rasanya senang.",
+    "chapters": [
+      "Mencari satu hari",
+      "Mata ke atas",
+      "Menyusuri foto",
+      "Melangkah masuk",
+      "Di dalam tubuhmu",
+      "Kamu tahu caranya",
+      "Isyaratmu",
+      "Tiga, dua, satu"
+    ]
+  },
+  "hypnosis-30-the-weather-at-sea": {
+    "title": "Cuaca di Laut",
+    "short": "Cuaca di Laut",
+    "hook": "Prakiraan cuaca untuk tempat-tempat yang tidak ada. Tidak ada peringatan.",
+    "description": "Kamu berbaring di ranjang bawah sebuah kapal yang sudah ditambatkan untuk malam ini, sementara seseorang membacakan cuaca. Beting Lilin, angin lemah. Teduh Kecil, sama, tapi lebih sedikit. Suaranya makin jarang, dan tidak ada yang membangunkanmu.",
+    "when": "Paling pas di tempat tidur, apalagi kalau sedang hujan.",
+    "chapters": [
+      "Di bawah geladak",
+      "Mata ke atas",
+      "Tanpa peringatan",
+      "Dari utara",
+      "Perairan tengah",
+      "Lebih ke selatan",
+      "Mercusuar",
+      "Hujan di geladak"
+    ]
+  },
+  "hypnosis-30-moving-day": {
+    "title": "Hari Pindahan",
+    "short": "Hari Pindahan",
+    "hook": "Susuri kamar-kamar lama sekali lagi, lalu serahkan kuncinya.",
+    "description": "Untuk akhir sebuah pekerjaan, sebuah rumah, atau satu masa dalam hidupmu. Kamu melihat ke setiap kamar, juga kamar tempat semuanya mulai salah, mengemas satu kardus, dan meninggalkan sisanya untuk truk. Lalu kamu menyusuri jalan yang belum kamu kenal.",
+    "when": "Paling pas saat sesuatu sudah selesai dan kamu masih saja kembali untuk mengeceknya.",
+    "chapters": [
+      "Kardus",
+      "Mata ke atas",
+      "Rumah itu",
+      "Kamar demi kamar",
+      "Yang kamu bawa",
+      "Yang kamu tinggalkan",
+      "Lihat sekali lagi",
+      "Kunci",
+      "Isyaratmu",
+      "Tiga, dua, satu"
     ]
   },
   "open-yoga-nidra-chakras": {
